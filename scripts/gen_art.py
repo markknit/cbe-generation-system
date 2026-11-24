@@ -45,9 +45,10 @@ def die(msg, code=2):
 
 def parse():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--id", required=True, help="slug; becomes the folder name")
-    ap.add_argument("--prompt", required=True, help="scene description (the style preset is prepended)")
-    ap.add_argument("--n", type=int, default=4)
+    ap.add_argument("--id", default=None, help="slug; becomes the folder name (or use --jobs)")
+    ap.add_argument("--prompt", default=None, help="scene description (the style preset is prepended)")
+    ap.add_argument("--jobs", default=None, help="JSON file: a list of {id, prompt, seed?, people?}; the model is loaded ONCE for all of them")
+    ap.add_argument("--n", type=int, default=2, help="candidates per picture (default 2; a person reviews them, see scripts/review_art.py)")
     ap.add_argument("--size", default="1536x864", help="1536x864 or 1024x1024 (any WxH multiple of 16 also works)")
     ap.add_argument("--seed", type=int, default=None, help="base seed (default: random, recorded in meta.json)")
     ap.add_argument("--out", default="data/presentations_art/candidates")
@@ -59,8 +60,15 @@ def parse():
 
 def main():
     a = parse()
-    if not a.id.replace("_", "").replace("-", "").isalnum():
-        die("--id must be letters, digits, - or _")
+    if a.jobs:
+        jobs = json.load(open(a.jobs))
+    elif a.id and a.prompt:
+        jobs = [{"id": a.id, "prompt": a.prompt, "seed": a.seed, "people": a.people}]
+    else:
+        die("give --id and --prompt, or --jobs FILE")
+    for j in jobs:
+        if not j.get("id", "").replace("_", "").replace("-", "").isalnum() or not j.get("prompt", "").strip():
+            die("every job needs an id (letters, digits, - or _) and a prompt: %r" % (j.get("id"),))
     if a.size in SIZES:
         w, h = SIZES[a.size]
     else:
@@ -98,51 +106,57 @@ def main():
     except Exception as e:
         die("could not load model from %s: %s" % (MODEL_DIR, e))
 
-    import random, time
-    base = a.seed if a.seed is not None else random.randrange(0, 2**31 - a.n)
-    import re
-    people = a.people if a.people is not None else bool(re.search(PEOPLE_RE, a.prompt, re.I))
-    full = STYLE_PRESET.replace("{people}", PEOPLE_CLAUSE if people else "").replace("{scene}", a.prompt.strip())
-    d = os.path.join(a.out, a.id)
-    os.makedirs(d, exist_ok=True)
-    cands = []
-    t_all = time.time()
-    for k in range(a.n):
-        seed = base + k
-        t = time.time()
-        try:
-            img = pipe(full, height=h, width=w, num_inference_steps=a.steps, guidance_scale=0.0,
-                       generator=torch.Generator("cuda").manual_seed(seed)).images[0]
-        except Exception as e:
-            die("generation failed on candidate %d: %s" % (k + 1, e))
-        fn = "cand_%d.png" % (k + 1)
-        img.save(os.path.join(d, fn))
-        cands.append({"file": fn, "seed": seed, "seconds": round(time.time() - t, 1)})
-        print("%s/%s  seed %d  %.1fs" % (d, fn, seed, time.time() - t), flush=True)
+    import random, time, re
     rev = ""
     try:
         rev = open(IMGGEN + "/MODEL_REVISION").read().strip()
     except OSError:
         pass
-    meta = {
-        "id": a.id, "scene": a.prompt.strip(), "style_version": STYLE_VERSION, "prompt": full,
-        "negative_prompt": NEGATIVE_PROMPT, "model": MODEL_NAME, "model_revision": rev, "licence": "Apache-2.0",
-        "settings": {"width": w, "height": h, "steps": a.steps, "guidance_scale": 0.0, "dtype": "bfloat16",
-                     "base_seed": base, "people_clause": people, "torch": torch.__version__, "diffusers": diffusers.__version__},
-        "candidates": cands, "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 1e9, 1),
-        "total_seconds": round(time.time() - t_all, 1),
-        "created": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
-    }
-    old = os.path.join(d, "meta.json")
-    if os.path.exists(old):  # keep a regeneration from silently erasing a previous choice record
+    failed = []
+    for job in jobs:
+        jid, prompt = job["id"], job["prompt"]
+        base = job.get("seed") if job.get("seed") is not None else random.randrange(0, 2**31 - a.n)
+        pe = job.get("people") if job.get("people") is not None else a.people
+        people = pe if pe is not None else bool(re.search(PEOPLE_RE, prompt, re.I))
+        full = STYLE_PRESET.replace("{people}", PEOPLE_CLAUSE if people else "").replace("{scene}", prompt.strip())
+        d = os.path.join(a.out, jid)
+        os.makedirs(d, exist_ok=True)
+        cands = []
+        t_all = time.time()
         try:
-            meta["previous"] = {k: v for k, v in json.load(open(old)).items() if k in ("created", "chosen", "base_seed")}
-        except Exception:
-            pass
-    with open(old, "w") as f:
-        json.dump(meta, f, indent=2)
-    print("wrote %s (peak GPU %.1f GB)" % (old, meta["peak_gpu_gb"]))
-
+            for k in range(a.n):
+                seed = base + k
+                t = time.time()
+                img = pipe(full, height=h, width=w, num_inference_steps=a.steps, guidance_scale=0.0,
+                           generator=torch.Generator("cuda").manual_seed(seed)).images[0]
+                fn = "cand_%d.png" % (k + 1)
+                img.save(os.path.join(d, fn))
+                cands.append({"file": fn, "seed": seed, "seconds": round(time.time() - t, 1)})
+                print("%s/%s  seed %d  %.1fs" % (d, fn, seed, time.time() - t), flush=True)
+        except Exception as e:
+            print("gen_art: generation failed for '%s': %s" % (jid, e), file=sys.stderr, flush=True)
+            failed.append(jid)
+            continue
+        meta = {
+            "id": jid, "scene": prompt.strip(), "style_version": STYLE_VERSION, "prompt": full,
+            "negative_prompt": NEGATIVE_PROMPT, "model": MODEL_NAME, "model_revision": rev, "licence": "Apache-2.0",
+            "settings": {"width": w, "height": h, "steps": a.steps, "guidance_scale": 0.0, "dtype": "bfloat16",
+                         "base_seed": base, "people_clause": people, "torch": torch.__version__, "diffusers": diffusers.__version__},
+            "candidates": cands, "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 1e9, 1),
+            "total_seconds": round(time.time() - t_all, 1),
+            "created": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+        }
+        old = os.path.join(d, "meta.json")
+        if os.path.exists(old):  # keep a regeneration from silently erasing a previous choice record
+            try:
+                meta["previous"] = {k: v for k, v in json.load(open(old)).items() if k in ("created", "chosen", "base_seed")}
+            except Exception:
+                pass
+        with open(old, "w") as f:
+            json.dump(meta, f, indent=2)
+        print("wrote %s (peak GPU %.1f GB)" % (old, meta["peak_gpu_gb"]), flush=True)
+    if failed:
+        die("failed: " + ", ".join(failed), 1)
 
 if __name__ == "__main__":
     main()

@@ -195,3 +195,13 @@ The status file for the `presentations` branch (worktree
 - **Not checked:** the geometry/graph slides of `phys3`; whether the model's declines would hold under the final lesson plans; real 6.2 price; the 8 new pictures.
 - **Still open:** remaining families (ray/wave, vectors, number lines, bonding, structural formulae, periodic table); re-run the survey on final plans; cost-lever test; blind quality packet; Drive destination; `main` items (lesson-length requests, quizzes for 701 lessons, Round 2 promotion, link gate). Real run stays paused (PAUSE POINT row).
 
+
+
+## Updates - 2026-11-24 (pictures: 2 candidates, one model load, person reviews)
+
+- **Decision (Mark):** the local vision model (Qwen3-VL-32B, about 50 GB) is no longer part of the picture step. It was dropped earlier as an authoring model; it is now also off for ranking. Each picture gets **2 candidates** and a person reviews them on contact sheets. Candidate 1 is used unless the reviewer swaps it.
+- **Built and tested with a stub (not yet with the real GPU):** `scripts/gen_art.py --jobs FILE` (one model load for many pictures; default `--n 2`; a failed picture no longer stops the others); `scripts/make_art.py SPEC [SPEC ...]` (several specs, one model load, `--rank` to use the vision server, catalogue entries get `review: pending` and the candidate list); `scripts/deck_batch.py` art worker now takes up to 12 lessons per picture run (it reloaded the 20 GB model for every picture ID, then every lesson); `scripts/review_art.py status | sheet | apply` (HTML contact sheets with OK / Use other / Redo / Reject, `decisions.json`, `apply` swaps the picture or lists redo and reject ids).
+- **Verified:** stub run (2 specs, a shared id made once, 2 candidates each, one load, `review: pending`); review `apply` swap and redo on a real catalogue entry (restored afterwards); a sheet screenshot of the first 4 existing pictures (it showed garbled lettering on one candidate, which is the defect the review is for); `art_ids` matches `make_art.requests` on a real spec.
+- **Not verified:** a real GPU run of the new `gen_art.py --jobs` path (it needs about 28 GB free on the shared Spark; do it when the other user is idle); measured memory of the picture model (estimate 22 to 28 GB; the script itself requires 28 GB free).
+- **Measured reject rate of one candidate (19 pictures, 76 candidates, old ranker):** 9% of candidates; 1 picture in 19 had all four rejected. With 2 candidates the expected all-rejected rate is about 1%.
+- The 68 pictures made before this have no review state (`unreviewed`); `review_art.py sheet --all` includes them (17 sheets of 4, or about 3 of 24).

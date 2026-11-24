@@ -319,26 +319,55 @@ def make_art_for(job):
     return gd.run(art_command(sp, job["lesson"]))
 
 
+ART_BATCH = 12   # lessons per picture run: the 20 GB image model is loaded once per run, not once per lesson
+
+
 def art_worker(run, st, lock, stop):
     """One background worker for the single GPU: makes the pictures while the next batches are processing."""
     while not stop.is_set():
         with lock:
-            job = next((j for j in st["jobs"].values() if j["stage"] == "art"), None)
-            if job:
-                job["stage"] = "art~"
-        if not job:
+            jobs = [j for j in st["jobs"].values() if j["stage"] == "art"]
+            jobs = jobs[:ART_BATCH if not os.environ.get("DECK_ART_CMD") else 1]   # the test stub takes one spec
+            for j in jobs:
+                j["stage"] = "art~"
+        if not jobs:
             time.sleep(3)
             continue
         t0 = time.time()
-        rc, out = make_art_for(job)
+        if os.environ.get("DECK_ART_CMD"):
+            rc, out = make_art_for(jobs[0])
+            rcs = {jobs[0]["key"]: (rc, out)}
+        else:
+            sps = [write_spec(j)[0] for j in jobs]
+            rc, out = gd.run([sys.executable, "scripts/make_art.py"] + sps + ["--lesson", "batch"])
+            rcs = {j["key"]: (rc, out) for j in jobs}
         with lock:
-            if rc:
-                job["stage"] = "failed"; job["error"] = "art step failed: " + out.strip()[-300:]
-            else:
-                job["stage"] = "build"
-            job["art_seconds"] = round(time.time() - t0, 1)
-            print(f"  {job['key']}: art {'FAILED' if rc else 'done'} in {job['art_seconds']}s", flush=True)
+            for job in jobs:
+                rc, out = rcs[job["key"]]
+                if rc:
+                    # one failed picture fails the whole call; a lesson whose pictures all exist is still fine (the build checks)
+                    missing = [k for k in art_ids(job) if not os.path.exists(os.path.join("data/presentations_art/final", k + ".png"))]
+                    if missing:
+                        job["stage"] = "failed"; job["error"] = "art step failed: " + out.strip()[-300:]
+                    else:
+                        job["stage"] = "build"
+                else:
+                    job["stage"] = "build"
+                job["art_seconds"] = round((time.time() - t0) / len(jobs), 1)
+                print(f"  {job['key']}: art {'FAILED' if job['stage'] == 'failed' else 'done'} in {job['art_seconds']}s", flush=True)
             save(run, st)
+
+
+def art_ids(job):
+    spec = job["spec"]; out = []
+    h = spec.get("hero") or {}
+    if h.get("art_id"):
+        out.append(h["art_id"])
+    for sl in spec["slides"]:
+        for b in sl["blocks"]:
+            if b["type"] == "illustration" and b.get("items"):
+                out.append(b["items"][0])
+    return out
 
 
 def local_steps(run, st, inline_art=True):

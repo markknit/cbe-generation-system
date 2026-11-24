@@ -2,13 +2,14 @@
 """
 make_art.py — produce the illustrations a deck spec asks for (presentations branch).
 
-  python3 scripts/make_art.py data/presentations_specs/Biology/SS1.1_Cell_Structure/L2.spec.json [--n 4] [--redo ID]
+  python3 scripts/make_art.py SPEC [SPEC ...] [--n 2] [--redo ID] [--rank]
 
 For every art id used by the spec (title-slide hero + `illustration` blocks) that has no final picture yet:
-  1. scripts/gen_art.py   -> N candidates on the Spark GPU (style preset, seeds recorded in meta.json)
-  2. scripts/pick_art.py  -> the local vision model ranks the candidates (advisory)
-  3. post-process the chosen one: square crop, 1024 px, rounded corners -> data/presentations_art/final/<id>.png
-  4. record prompt / alt / seed / model in data/presentations_art/catalogue.json
+  1. scripts/gen_art.py   -> N candidates (default 2) on the Spark GPU, model loaded once for every picture of every spec given
+  2. optional --rank: scripts/pick_art.py, the local vision model ranks the candidates (advisory; needs the vision server, ~50 GB)
+  3. post-process the chosen one (candidate 1 unless ranked): square crop, 1024 px, rounded corners -> data/presentations_art/final/<id>.png
+  4. record prompt / alt / seeds / model and review status ('pending') in data/presentations_art/catalogue.json;
+     a person then reviews with scripts/review_art.py (contact sheets: accept, use the other candidate, or redo)
 Existing ids are REUSED as they are (consistency across the 12 lessons). `--redo ID` regenerates one id.
 Candidates stay in data/presentations_art/candidates/ (not committed); final pictures and the catalogue are.
 """
@@ -63,38 +64,53 @@ def main():
 
 def _main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("spec")
-    ap.add_argument("--n", type=int, default=4)
+    ap.add_argument("spec", nargs="+", help="one or more spec files; the model is loaded ONCE for all of them")
+    ap.add_argument("--n", type=int, default=2, help="candidates per picture (default 2)")
     ap.add_argument("--redo", action="append", default=[])
     ap.add_argument("--lesson", default="")
+    ap.add_argument("--rank", action="store_true", help="rank the candidates with the local vision server (port 8090); off by default, a person reviews with scripts/review_art.py")
     a = ap.parse_args()
-    spec = json.load(open(a.spec))
     cat = json.load(open(CAT)) if os.path.exists(CAT) else {}
-    todo = {k: v for k, v in requests(spec).items() if k in a.redo or not os.path.exists(os.path.join(FINAL, k + ".png"))}
+    todo = {}                                   # id -> (request, spec path); the first spec to ask for an id owns it
+    for sp in a.spec:
+        spec = json.load(open(sp))
+        for k, v in requests(spec).items():
+            if k not in todo and (k in a.redo or not os.path.exists(os.path.join(FINAL, k + ".png"))):
+                todo[k] = (v, sp)
     if not todo:
         print("art: nothing to generate (all ids exist)")
         return 0
-    failed = []
-    for aid, rq in todo.items():
-        if not rq["prompt"].strip():
-            print(f"art: '{aid}' has no prompt and no existing picture"); failed.append(aid); continue
-        print(f"art: generating '{aid}': {rq['prompt'][:90]}")
-        rc = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "gen_art.py"), "--id", aid, "--prompt", rq["prompt"], "--n", str(a.n), "--size", "1024x1024", "--out", CAND], cwd=ROOT).returncode
+    failed = [k for k, (rq, _) in todo.items() if not rq["prompt"].strip()]
+    for k in failed:
+        print(f"art: '{k}' has no prompt and no existing picture")
+    jobs = [{"id": k, "prompt": rq["prompt"]} for k, (rq, _) in todo.items() if k not in failed]
+    if jobs:
+        jf = os.path.join(ART, f".jobs_{os.getpid()}.json")
+        json.dump(jobs, open(jf, "w"))
+        print(f"art: generating {len(jobs)} picture(s), {a.n} candidate(s) each, one model load")
+        rc = subprocess.run([sys.executable, os.environ.get("MAKE_ART_GEN") or os.path.join(ROOT, "scripts", "gen_art.py"), "--jobs", jf, "--n", str(a.n), "--size", "1024x1024", "--out", CAND], cwd=ROOT).returncode
+        os.remove(jf)
         if rc:
-            print(f"art: gen_art.py failed for '{aid}' (exit {rc})"); failed.append(aid); continue
-        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "pick_art.py"), os.path.join(CAND, aid)], cwd=ROOT)  # advisory; falls back to candidate 0
-        meta = json.load(open(os.path.join(CAND, aid, "meta.json")))
-        first = min((f for f in os.listdir(os.path.join(CAND, aid)) if re.fullmatch(r"cand_\d+\.png", f)), default="cand_1.png")
-        if not meta.get("chosen"):
-            print(f"art: WARNING '{aid}': the vision ranker recorded no choice; using {first}. A human must look at it.")
-        chosen = meta.get("chosen") or os.path.join(CAND, aid, first)
-        if not os.path.isabs(chosen):
-            chosen = os.path.join(CAND, aid, os.path.basename(chosen))
-        finish(chosen, os.path.join(FINAL, aid + ".png"))
-        cat[aid] = {"prompt": rq["prompt"], "alt": rq["alt"], "chosen": os.path.basename(chosen), "model": meta.get("model"), "seeds": meta.get("seeds") or meta.get("seed"),
-                    "first_used": a.lesson or os.path.basename(a.spec), "created": datetime.datetime.now().isoformat(timespec="seconds")}
+            print(f"art: gen_art.py reported a failure (exit {rc}); finishing the pictures that were made")
+    for j in jobs:
+        aid = j["id"]; rq, sp = todo[aid]
+        mp = os.path.join(CAND, aid, "meta.json")
+        if not os.path.exists(mp) or not json.load(open(mp)).get("candidates"):
+            failed.append(aid); continue
+        if a.rank:
+            subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "pick_art.py"), os.path.join(CAND, aid)], cwd=ROOT)  # advisory
+        meta = json.load(open(mp))
+        cands = [c["file"] for c in meta["candidates"]]
+        chosen = meta.get("chosen") if a.rank else None
+        chosen = os.path.basename(chosen) if chosen else cands[0]
+        meta["chosen"] = chosen
+        json.dump(meta, open(mp, "w"), indent=2)
+        finish(os.path.join(CAND, aid, chosen), os.path.join(FINAL, aid + ".png"))
+        cat[aid] = {"prompt": rq["prompt"], "alt": rq["alt"], "chosen": chosen, "candidates": cands, "model": meta.get("model"), "seeds": [c["seed"] for c in meta["candidates"]],
+                    "first_used": a.lesson or os.path.basename(sp), "created": datetime.datetime.now().isoformat(timespec="seconds"),
+                    "review": "pending"}   # a person looks at it: scripts/review_art.py
         json.dump(cat, open(CAT, "w"), indent=1, ensure_ascii=False)
-        print(f"art: '{aid}' -> final/{aid}.png")
+        print(f"art: '{aid}' -> final/{aid}.png (review pending)")
     return 1 if failed else 0
 
 
