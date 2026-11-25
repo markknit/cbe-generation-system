@@ -294,7 +294,8 @@ function build(dataPath, lessonNo, specPath, outPath) {
     const mapTitle = i => ((spec.unit_map_titles || []).length === n && spec.unit_map_titles[i]) || data.LESSONS[i].title;
     const availH = fb - y - 1.9;
     let pt = 18; let rowH;
-    const rowsNeeded = (p) => data.LESSONS.map((l, i) => Math.max(0.46, heightIn(mapTitle(i), p, colw - 0.9) + 0.14));
+    // measure each row at the width it is really drawn at: the current lesson is bold and shares its row with 'YOU ARE HERE'
+    const rowsNeeded = (p) => data.LESSONS.map((l, i) => { const cur = l.number === lessonNo; return Math.max(0.46, heightIn(mapTitle(i), p, colw - 0.7 - (cur ? 1.55 : 0) - 0.05, cur) + 0.14); });
     for (; pt >= 14; pt--) { const rh = rowsNeeded(pt); const col = c => rh.slice(c * perCol, (c + 1) * perCol).reduce((a, v) => a + v, 0); if (Math.max(col(0), col(1)) <= availH) { rowH = rh; break; } }
     if (!rowH) { rowH = rowsNeeded(14); report.errors.push('unit map: lesson titles do not fit'); pt = 14; }
     const colY = [y, y];

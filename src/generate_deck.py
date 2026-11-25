@@ -327,6 +327,13 @@ def build_and_validate(data_path, lesson_no, spec_path, deck_path):
                 problems.append(f"{i['id']} slide {i['slide']}: {i['msg']}")
     except Exception:
         problems.append("VALIDATOR CRASH: " + out2.strip()[-600:])
+    try:   # every text shape measured against its own box in the saved file (catches what the layout pass cannot see)
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import check_text_fit
+        for sn, over, h, t in check_text_fit.check(deck_path, 0.04):
+            problems.append(f"TF1 slide {sn}: text does not fit its box ({'a word is wider than the box' if not over else f'{over} in too tall for a {h} in box'}): {t}")
+    except Exception as e:
+        problems.append(f"TEXT-FIT CHECK CRASH: {e}")
     try:
         problems += coverage_problems(json.load(open(spec_path)), required_figures(data_path, lesson_no))
     except Exception as e:

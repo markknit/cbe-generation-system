@@ -71,7 +71,9 @@ function tilesGeom(b, w, pt) {
   const n = b.tiles.length, cols = n <= 5 ? n : (n === 6 ? 3 : 4), gap = 0.2, tw = (w - gap * (cols - 1)) / cols, rows = Math.ceil(n / cols), icon = n > 6 ? 0.7 : (n === 5 ? 0.8 : 0.95);
   const rh = [];
   for (let r = 0; r < rows; r++) { let h = 0; for (let c = 0; c < cols; c++) { const t = b.tiles[r * cols + c]; if (t) h = Math.max(h, heightIn(t.text, pt, tw - 0.3, true)); } rh.push(h + icon + 0.5); }
-  return { cols, gap, tw, rh, icon, total: rh.reduce((a, v) => a + v, 0) + gap * (rows - 1) };
+  // a single word wider than its tile would be broken mid-word: report the block as far too tall so the fitting loop shrinks the type
+  const wide = b.tiles.some(t => t.text.split(/\s+/).some(wd => widthIn(wd, pt, true) > tw - 0.3));
+  return { cols, gap, tw, rh, icon, total: rh.reduce((a, v) => a + v, 0) + gap * (rows - 1) + (wide ? 20 : 0) };
 }
 const rowH = (text, pt, w, bullet) => Math.max(0.56, heightIn(text, pt, w - (bullet ? 0.85 : 0.85)) + 0.16);
 
@@ -233,7 +235,7 @@ function render(pptx, slide, rawBlocks, region, opts) {
       let rx = x;
       const iconQ = require('path').join(__dirname, '..', 'assets', 'icon_quiz.png');
       for (const l of b.links) {
-        const text = b.links.length > 1 || l.n > 1 ? `Check understanding (question ${l.n})` : 'Check understanding';
+        const text = (l.total || 0) > 1 || b.links.length > 1 ? `Check understanding (question ${l.seq || l.n})` : 'Check understanding';
         const lw = Math.min(5.2, widthIn(text, 16, true) + 0.1);
         slide.addImage({ path: iconQ, x: rx, y: y + 0.05, w: 0.5, h: 0.5, hyperlink: { url: l.url, tooltip: text }, altText: `${text} - opens quiz question ${l.q} in ARES` });
         slide.addText(text, { ...common, x: rx + 0.58, y: y + 0.05, w: lw, h: 0.5, fontSize: 16, bold: true, color: 'A3125F', valign: 'middle', hyperlink: { url: l.url, tooltip: text } });
