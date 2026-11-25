@@ -44,14 +44,25 @@ function tableGeom(b, w, pt) {
     const longest = Math.max(widthIn(b.headers[c], pt, true), ...b.rows.map(r => Math.min(widthIn(String(r[c] || ''), pt), 4.2)));
     return Math.max(1.0, Math.sqrt(longest) * 1.25);
   });
-  const sum = weight.reduce((a, v) => a + v, 0), colW = weight.map(v => (v / sum) * w);
+  const sum = weight.reduce((a, v) => a + v, 0);
+  let colW = weight.map(v => (v / sum) * w);
   const padX = 0.2, padY = 0.12;
+  // no column may be narrower than its longest single word (else the word is split mid-word): widen those from the others;
+  // if the words alone do not fit the table width, report the block as far too tall so the fitting loop shrinks the type
+  const minW = Array.from({ length: cols }, (_, c) => Math.max(...[b.headers[c], ...b.rows.map(r => r[c])].map((t, ri) => Math.max(0, ...String(t || '').split(/\s+/).map(wd => widthIn(wd, pt, ri === 0))))) + padX + 0.06);
+  const need = minW.reduce((a, v) => a + v, 0), short = need > w;
+  if (!short) for (let it = 0; it < 4; it++) {
+    const low = colW.map((v, i) => v < minW[i]), lack = colW.reduce((a, v, i) => a + (low[i] ? minW[i] - v : 0), 0);
+    if (lack <= 1e-6) break;
+    const spare = colW.reduce((a, v, i) => a + (low[i] ? 0 : v - minW[i]), 0);
+    colW = colW.map((v, i) => low[i] ? minW[i] : v - (spare > 0 ? (v - minW[i]) / spare * lack : 0));
+  }
   const rowH = [b.headers, ...b.rows].map((r, ri) => {
     let h = 0; r.forEach((c, ci) => { h = Math.max(h, heightIn(String(c || ' '), pt, colW[ci] - padX, ri === 0)); });
     h += padY; const hasBlank = ri > 0 && r.some(isEmptyCell);
     return Math.max(ri === 0 ? 0.45 : 0.5, hasBlank ? 0.7 : 0, h);
   });
-  return { colW, rowH, total: rowH.reduce((a, v) => a + v, 0) };
+  return { colW, rowH, total: rowH.reduce((a, v) => a + v, 0) + (short ? 20 : 0) };
 }
 function cardsGeom(b, w, pt) {
   const n = b.cards.length, cols = n <= 4 ? Math.max(1, n) : (n <= 6 ? 3 : 4), gap = 0.15, cw = (w - gap * (cols - 1)) / cols, rows = Math.ceil(n / cols), rh = [];

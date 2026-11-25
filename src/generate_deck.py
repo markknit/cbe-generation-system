@@ -334,6 +334,15 @@ def build_and_validate(data_path, lesson_no, spec_path, deck_path):
             problems.append(f"TF1 slide {sn}: text does not fit its box ({'a word is wider than the box' if not over else f'{over} in too tall for a {h} in box'}): {t}")
     except Exception as e:
         problems.append(f"TEXT-FIT CHECK CRASH: {e}")
+    try:   # what the renderer actually drew: words printed on top of each other
+        import check_render
+        by = {}
+        for sn, a_, b_ in check_render.check(deck_path):
+            by.setdefault(sn, []).append(f"'{a_}'/'{b_}'")
+        for sn, v in by.items():
+            problems.append(f"RO1 slide {sn}: text drawn on top of other text ({len(v)} places, e.g. {', '.join(v[:2])}): shorten the labels, use fewer items per row, or split the slide")
+    except Exception as e:
+        problems.append(f"RENDER CHECK CRASH: {e}")
     try:
         problems += coverage_problems(json.load(open(spec_path)), required_figures(data_path, lesson_no))
     except Exception as e:

@@ -56,7 +56,13 @@ def check(path, tol):
             bp = re.search(r"<a:bodyPr([^>]*)>", sp); bps = bp[1] if bp else ""
             ins = lambda k, d: int(re.search(k + r'="(\d+)"', bps)[1]) / EMU if re.search(k + r'="(\d+)"', bps) else d
             l, r_, t, b = ins("lIns", 0.1), ins("rIns", 0.1), ins("tIns", 0.05), ins("bIns", 0.05)
-            if "wrap=\"none\"" in bps:
+            nowrap = "wrap=\"none\"" in bps
+            if nowrap:   # text that is not allowed to wrap must fit on one line inside its box, or it spreads over its neighbours
+                for p_ in re.findall(r"<a:p>.*?</a:p>", sp, re.S):
+                    rr_ = [(html.unescape("".join(re.findall(r"<a:t>(.*?)</a:t>", r, re.S))), int((re.search(r'sz="(\d+)"', r) or [0, 1800])[1]) / 100, 'b="1"' in r[:300], 'i="1"' in r[:300]) for r in re.findall(r"<a:r>.*?</a:r>", p_, re.S)]
+                    wd_ = sum(width(a, b, c, d) for a, b, c, d in rr_)
+                    if wd_ > w - l - r_ + 0.05:
+                        out.append((sn, 0, round(h, 2), f"NOT WRAPPED, {wd_:.1f} in of text in a {w:.1f} in box: " + "".join(r[0] for r in rr_)[:50])); break
                 continue
             tot, worst_word, txt = 0.0, 0.0, ""
             for p in re.findall(r"<a:p>.*?</a:p>", sp, re.S):
@@ -77,6 +83,20 @@ def check(path, tol):
                 out.append((sn, round(tot + t + b - h, 2), round(h, 2), txt.strip()[:70]))
             elif worst_word > 0.02:
                 out.append((sn, 0, round(h, 2), "WORD TOO WIDE: " + txt.strip()[:60]))
+        for tbl in re.findall(r"<a:tbl>.*?</a:tbl>", x, re.S):
+            cols = [int(c) / EMU for c in re.findall(r'<a:gridCol w="(\d+)"', tbl)]
+            for tr in re.findall(r"<a:tr .*?</a:tr>", tbl, re.S):
+                ci = 0
+                for tc in re.findall(r"<a:tc[ >].*?</a:tc>", tr, re.S):
+                    span = int((re.search(r'gridSpan="(\d+)"', tc) or [0, 1])[1]); cw = sum(cols[ci:ci + span]); ci += span
+                    pr = re.search(r"<a:tcPr([^>]*)>", tc); prs = pr[1] if pr else ""
+                    g = lambda k, d: int(re.search(k + r'="(\d+)"', prs)[1]) / EMU if re.search(k + r'="(\d+)"', prs) else d
+                    inner = cw - g("marL", 0.1) - g("marR", 0.1)
+                    for r in re.findall(r"<a:r>.*?</a:r>", tc, re.S):
+                        tx = html.unescape("".join(re.findall(r"<a:t>(.*?)</a:t>", r, re.S))); sz = re.search(r'sz="(\d+)"', r); pt = int(sz[1]) / 100 if sz else 18
+                        for wd in tx.split():
+                            if width(wd, pt, 'b="1"' in r[:300], 'i="1"' in r[:300]) > inner + 0.02:
+                                out.append((sn, 0, 0, f"TABLE: '{wd}' is wider than its {inner:.2f} in column (split mid-word at {pt:g} pt)")); break
     return out
 
 
