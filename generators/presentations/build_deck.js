@@ -21,6 +21,7 @@ const { deckAttribution, footerText } = require('./lib/attr');
 const quizLinks = require('./lib/quizlinks');
 const { resourceIndex } = require('./lib/resources');
 const { render } = require('./lib/blocks');
+const { microInfo } = require('./lib/art');
 const { drivingQuestion } = require('./lib/unit');
 const { iconPath } = require('./lib/icons');
 const { artPath } = require('./lib/art');
@@ -148,6 +149,14 @@ function build(dataPath, lessonNo, specPath, outPath) {
   function timerColumn(slide, timers, y) { timers.forEach((t, i) => timerPill(slide, t, T.W - T.MX - 2.3, y + i * 1.1, 2.3)); }
   // generated illustration (or a clearly marked placeholder if the art step has not produced it yet)
   function artPanel(slide, id, alt, x, y, w, h, phaseHex, fallbackIcon) {
+    const mi = microInfo(id);
+    if (mi) {   // a real light micrograph, kept in its own proportions, with its credit under it
+      const capH = 0.42, ar = mi.w / mi.h; let iw = w, ih = iw / ar; if (ih > h - capH) { ih = h - capH; iw = ih * ar; }
+      const ix = x + (w - iw) / 2, iy = y + (h - capH - ih) / 2;
+      slide.addImage({ path: mi.path, x: ix, y: iy, w: iw, h: ih, altText: alt || mi.alt });
+      slide.addText(`Light micrograph · ${mi.credit}`, { x: ix, y: iy + ih + 0.04, w: iw, h: capH - 0.04, fontFace: CFG.font, fontSize: 11, color: T.muted, margin: 0, valign: 'top', fit: 'none' });
+      return true;
+    }
     const p = artPath(id), d = Math.min(w, h);
     if (p) { slide.addImage({ path: p, x: x + (w - d) / 2, y: y + (h - d) / 2, w: d, h: d, altText: alt || id }); return true; }
     if (!process.env.DECK_ALLOW_MISSING_ART) report.errors.push(`illustration '${id}' has not been generated yet (run scripts/make_art.py)`);
@@ -371,11 +380,12 @@ function build(dataPath, lessonNo, specPath, outPath) {
     const y = header(s, { phase: sl.phase, pillText: ph.label, title: sl.title, subtitle: sl.subtitle, cfu: sl.check_for_understanding, badge: PHASE_ICON[sl.phase] });
     const art = sl.blocks.find(bk => bk.type === 'illustration');
     const hasTimers = sl.timers && sl.timers.length;
-    const aw = art ? Math.min(4.6, fb - y) : 0;
+    const micro = art && microInfo(art.items[0]), onlyArt = art && sl.blocks.every(bk => bk.type === 'illustration');
+    const aw = art ? (micro ? (onlyArt ? T.contentW - 0.4 : 6.3) : Math.min(4.6, fb - y)) : 0;
     let region = { x: T.MX, y, w: T.contentW - (art ? aw + 0.4 : 0), h: fb - y };
     if (art) {
-      const ax = T.W - T.MX - aw, ay = y + Math.max(0, (fb - y - aw) / 2);
-      artPanel(s, art.items[0], art.text, ax, ay, aw, aw, ph.hex, PHASE_ICON[sl.phase]);
+      const ah = micro ? fb - y : aw, ax = T.W - T.MX - aw, ay = y + Math.max(0, (fb - y - ah) / 2);
+      artPanel(s, art.items[0], art.text, ax, ay, aw, ah, ph.hex, PHASE_ICON[sl.phase]);
       if (hasTimers) sl.timers.forEach((t, i) => timerPill(s, t, ax + 0.15, ay + 0.15 + i * 1.05, 2.0));
     } else if (hasTimers) { region = { ...region, w: region.w - 2.5 }; timerColumn(s, sl.timers, y); }
     // resource icons referenced by the slide go in a final block

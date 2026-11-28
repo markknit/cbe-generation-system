@@ -75,7 +75,7 @@ def _main():
     for sp in a.spec:
         spec = json.load(open(sp))
         for k, v in requests(spec).items():
-            if k not in todo and (k in a.redo or not os.path.exists(os.path.join(FINAL, k + ".png"))):
+            if k not in todo and not k.startswith("micro_") and (k in a.redo or not os.path.exists(os.path.join(FINAL, k + ".png"))):
                 todo[k] = (v, sp)
     if not todo:
         print("art: nothing to generate (all ids exist)")

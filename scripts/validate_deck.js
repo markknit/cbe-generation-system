@@ -119,6 +119,13 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
   // --- student tasks have an ANSWER KEY (spec-level)
   specSlides.forEach(sl => { if (sl.student_task && !(sl.notes.answer_key || []).filter(x => x.trim()).length) E('S5', 0, `student task slide '${sl.title}' has no ANSWER KEY`); });
   specSlides.forEach(sl => { if (sl.check_for_understanding && (!sl.notes.look_for.length || !sl.notes.if_then.length)) E('S3', 0, `'${sl.title}': check needs look_for and if_then`); });
+  // CFU rules (Build Manual: Check for Understanding Placement and Alignment)
+  { const cf = specSlides.filter(s => s.check_for_understanding), max = len >= 60 ? 2 : 1;
+    if (cf.length > max) E('C1', 0, `${cf.length} checks for understanding; a ${len}-minute lesson gets ${len >= 60 ? 'at most 2' : 'exactly 1'} (discussion questions go in the notes, not on CFU slides)`);
+    if (!cf.length) E('C1', 0, 'no check for understanding: every lesson needs one decision-point CFU');
+    cf.forEach(s => { const txt = JSON.stringify(s.blocks); if (!/PLACEHOLDER CFU/.test(txt)) E('C2', 0, `CFU '${s.title}': until the unit's pre/post and misconception list exist, the slide must be the PLACEHOLDER CFU (no question written)`);
+      if (!/Misconception #/.test(JSON.stringify(s.notes))) E('C3', 0, `CFU '${s.title}': notes must tag the misconception it targets ('Targets Misconception #...')`);
+      if (!/reteach/i.test(JSON.stringify(s.notes.if_then))) E('C4', 0, `CFU '${s.title}': if_then must give the reteach move`); }); }
   if (spec.goals.length > 3 || !spec.goals.length) E('S7', 5, `goals: ${spec.goals.length} (1-3 allowed)`);
   if (spec.safety.rules.length > 5) E('S7', 6, 'more than five safety rules');
   if (spec.key_words.length > 6) W('S7', 5, 'more than six key words');
