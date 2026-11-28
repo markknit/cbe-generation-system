@@ -22,7 +22,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ART = os.path.join(ROOT, "data", "presentations_art")
+ART = os.environ.get("DECK_ART_DIR") or os.path.join(ROOT, "data", "presentations_art")
 FINAL = os.path.join(ART, "final")
 CAND = os.path.join(ART, "candidates")
 CAT = os.path.join(ART, "catalogue.json")

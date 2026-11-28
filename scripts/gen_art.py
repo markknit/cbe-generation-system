@@ -17,21 +17,21 @@ IMGGEN = "/home/markk/imggen"
 VENV_PY = IMGGEN + "/venv/bin/python"
 MODEL_DIR = IMGGEN + "/models/Z-Image-Turbo"
 MODEL_NAME = "Tongyi-MAI/Z-Image-Turbo"
-STYLE_VERSION = "2026-10-22-v4"
+STYLE_VERSION = "2026-11-27-v5"   # v5: semi-realistic, for secondary school (teachers found v4 too cartoonish and childlike)
 # {scene} is replaced by --prompt. Z-Image-Turbo runs at guidance 0, so there is no negative prompt: every
 # exclusion has to live in this positive text (and works only partly: see imggen/README.txt).
 STYLE_PRESET = (
-    "Flat vector educational illustration for a children's science textbook, clean smooth outlines, "
-    "bright friendly colour palette with cyan, lime green, magenta, orange and red accents plus warm browns and greens, "
-    "simple plain soft off-white background, uncluttered, no text, no letters, no numbers, no logos, no watermark, "
-    "not photorealistic, child-friendly.{people} Scene: {scene}"
+    "Semi-realistic digital illustration for a secondary school science lesson, painterly with soft natural lighting, "
+    "realistic proportions and believable textures, warm natural colours with a few clear accent colours, "
+    "authentic Kenyan setting, uncluttered composition, no text, no letters, no numbers, no logos, no watermark, "
+    "not a cartoon, not childlike.{people} Scene: {scene}"
 )
 # Added only when the scene mentions people: putting it in every prompt made the model invent children in
 # kitchens, labs and gardens. Tested and dropped: spelling out 'teenagers about 16, tall' made single-person
 # scenes into groups of extra people. Say 'a single ...' in the scene if you want exactly one person.
 PEOPLE_CLAUSE = (
-    " People are friendly stylised cartoon Kenyan characters with dark brown skin and short black hair, hair braids "
-    "or hair buns, wearing bright clothes."
+    " Any person is a Kenyan teenager of about sixteen, or an adult, with realistic proportions, dark brown skin, "
+    "natural expression, wearing everyday clothes or a school uniform; never a child."
 )
 PEOPLE_RE = r"\b(girl|boy|student|learner|teacher|person|people|child|children|man|woman|farmer|mother|father|family|friend|friends|teenager|teenage|classmates?|scientist|figure)s?\b"
 NEGATIVE_PROMPT = None  # not supported by this distilled model at guidance 0
@@ -118,7 +118,8 @@ def main():
         base = job.get("seed") if job.get("seed") is not None else random.randrange(0, 2**31 - a.n)
         pe = job.get("people") if job.get("people") is not None else a.people
         people = pe if pe is not None else bool(re.search(PEOPLE_RE, prompt, re.I))
-        full = STYLE_PRESET.replace("{people}", PEOPLE_CLAUSE if people else "").replace("{scene}", prompt.strip())
+        scene = re.sub(r"\b(friendly |simple |cute )?(flat )?(vector )?cartoon( scene| style)?\b", "", prompt.strip(), flags=re.I)
+        full = STYLE_PRESET.replace("{people}", PEOPLE_CLAUSE if people else "").replace("{scene}", scene)
         d = os.path.join(a.out, jid)
         os.makedirs(d, exist_ok=True)
         cands = []

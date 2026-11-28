@@ -213,6 +213,26 @@ Every slide has notes in the same order, with the labels in capitals. Leave out 
 
 - If the SoW has no check where one is needed, insert a PLACEHOLDER slide with a dashed border and the text "Formative check to be added". Do not invent an assessment; list it in the build log.
 
+## Check for Understanding (CFU) Placement and Alignment
+
+*Added 2026-11-27 at the request of the teaching lead. This section replaces the placement advice in the bullets above where they differ.*
+
+**What a CFU is.** A CFU is a decision point for the teacher, not a review question. Its only purpose is to tell the teacher whether to move on or reteach. Questions that drive discussion are good and stay, but they are NOT CFUs. Put them in the slide notes as teacher prompts, not on their own slides.
+
+1. **How many.** Each deck is one class period. A 40-minute lesson gets exactly 1 CFU. An 80-minute double lesson gets at most 2.
+2. **Where.** Put the CFU right after the lesson's main idea has been fully developed, and before the activity or idea that depends on it. Never put one after each fact, example or smaller idea.
+3. **The test.** Before adding a CFU, ask: "If half the class gets this wrong, would the teacher change what they do next?" If not, it is not a CFU.
+4. **Format.** 2-3 minutes, answered by the whole class at once (letter cards, hand signals, mini whiteboards). Use a two-tier format (answer + reason) where possible.
+5. **Slide notes for every CFU** must include: what a correct answer looks like; the misconception each wrong answer reveals; what to do next (if most students get it, move on; if many miss it, a specific 3-5 minute reteach move).
+
+**Alignment with the pre/post assessment**
+
+6. Each unit's pre/post assessment comes with a list of key misconceptions. Every CFU must target one misconception from that list.
+7. A CFU must NEVER repeat or paraphrase a pre/post item. Test the same idea with a different context, example or set of numbers. Reusing pre/post items makes the growth data look better than it really is.
+8. In the slide notes, tag each CFU with the misconception it checks, e.g. "Targets Misconception #2: [name]."
+9. If a lesson's main idea doesn't match any misconception on the list, flag it for the teaching lead. Do not invent a new one.
+10. If the unit's pre/post and misconception list don't exist yet, still place the CFU slide at the correct decision point, but mark it clearly: "PLACEHOLDER CFU - write after pre/post is finished." Do not write the question.
+
 # 9. Practicals and demonstrations
 
 - Add a Safety slide before any practical or demonstration. Five rules maximum, specific to today's hazards: chemicals (goggles, handling, disposal), heat (burners, hot water), glass, and electricity (low-voltage supplies only, dry hands).
