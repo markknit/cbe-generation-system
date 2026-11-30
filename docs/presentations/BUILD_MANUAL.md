@@ -233,6 +233,44 @@ Every slide has notes in the same order, with the labels in capitals. Leave out 
 9. If a lesson's main idea doesn't match any misconception on the list, flag it for the teaching lead. Do not invent a new one.
 10. If the unit's pre/post and misconception list don't exist yet, still place the CFU slide at the correct decision point, but mark it clearly: "PLACEHOLDER CFU - write after pre/post is finished." Do not write the question.
 
+### Finding, counting and placing CFUs, and how the CFU slide looks (added 2026-11-30)
+
+*More guidance from the teaching lead. It builds on rules 1-10 above. Follow it for every deck.*
+
+**Step 1 - Find the big idea(s) before you build.** Before writing any slides, read the lesson's learning outcomes in the lesson sequence and write down, one sentence each, the 1 or 2 BIG IDEAS students must understand before the lesson can go on. A big idea is something the rest of the lesson depends on. Facts, vocabulary and steps of an activity are not big ideas. Put the big idea(s) on the hidden "Lesson at a glance" slide.
+
+**Step 2 - How many.** One CFU per big idea. 40-minute lesson: 1 CFU. 80-minute lesson: no more than 2. Never put two CFUs within 15 minutes of each other. If you want more, you are checking facts, not big ideas: turn them into discussion prompts in the slide notes.
+
+**Step 3 - Where.** Put the CFU right after students finish the activity that builds a big idea, and BEFORE the next activity that depends on it. Ask: "If half the class got this wrong, would the next activity fall apart?" That is the spot. These are NOT CFUs and get no CFU slide or label: predictions; partner talk, Driving Question Board notes and votes; written work the teacher already collects and scores (e.g. Claim-Evidence-Reasoning). Do not add a CFU right after such work: that work is the check.
+
+**Step 4 - Exit ticket (optional).** At the end of the lesson you may add one exit ticket: 1 question, 2 minutes, on paper. It does not change today's lesson; it tells the teacher what to start with tomorrow. Label it "EXIT TICKET", never "CHECK FOR UNDERSTANDING". It does not count toward the CFU limit.
+
+**Step 5 - How the CFU slide looks.** Every CFU slide looks the same in every deck:
+- A full-width banner at the top in one bright colour used for nothing else in the deck, reading "STOP - CHECK FOR UNDERSTANDING".
+- A stop icon in the corner.
+- The question in large text.
+- Answer choices A, B, C, D in large text (students hold up letter cards or show 1-4 fingers; no clickers or devices).
+- A second line "Why? Choose the reason:" with 2-3 reason options (two-tier format).
+- One instruction line: "Think quietly. When I say 'show me', everyone shows at once."
+- A 2-3 minute timer.
+Students answer at the same time so the teacher sees the whole class, not just the confident few.
+
+**Step 6 - Slide notes, in this order every time.**
+- TIME: 2-3 minutes
+- DO: Show the slide. Give 30 seconds of silent thinking. Say "show me." Scan the cards; count roughly how many are correct.
+- LOOK FOR: The correct answer and reason, and what it shows the student understands.
+- MISCONCEPTIONS: What each wrong answer reveals. Tag: "Targets Misconception #_: [name]".
+- IF...
+  - Most students (about 8 in 10) are correct: say the right answer and why in one sentence, then move on.
+  - Many are wrong: do a specific 3-5 minute reteach (describe it), then ask one similar question before moving on.
+  - The class is split: pair a correct student with an incorrect one for 1 minute to convince each other, then show again.
+
+**Step 7 - Tell the teacher where the stops are.** On the hidden "Lesson at a glance" slide, mark each CFU in the timeline, e.g. "STOP at minute 47 - CFU on digestion vs absorption", so the teacher knows before class.
+
+**Worked example - Biology Animal Nutrition Lesson 7 (80 minutes).** Big idea: digestion breaks food down; absorption moves the products into the blood, mainly in the small intestine. CFU after the Meal Journey Table and before "Revisit your prediction" = correct (the prediction revision depends on the idea). CFU after the Claim-Evidence-Reasoning writing = remove (the CER is already collected and scored; it is the check). Optional exit ticket at the end to set up Lesson 8. Result: 1 CFU plus 1 optional exit ticket.
+
+*Build note: with the unit's pre/post still unwritten, the slide above is built with placeholder text in the question, options and reasons (rule 10); the layout, banner, timer and glance-slide stop are real.*
+
 # 9. Practicals and demonstrations
 
 - Add a Safety slide before any practical or demonstration. Five rules maximum, specific to today's hazards: chemicals (goggles, handling, disposal), heat (burners, hot water), glass, and electricity (low-voltage supplies only, dry hands).

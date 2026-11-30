@@ -122,6 +122,7 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
   // CFU rules (Build Manual: Check for Understanding Placement and Alignment)
   { const cf = specSlides.filter(s => s.check_for_understanding), max = len >= 60 ? 2 : 1;
     if (cf.length > max) E('C1', 0, `${cf.length} checks for understanding; a ${len}-minute lesson gets ${len >= 60 ? 'at most 2' : 'exactly 1'} (discussion questions go in the notes, not on CFU slides)`);
+    { let at = 0, prev = null; for (const sl of specSlides) { if (sl.check_for_understanding) { if (prev !== null && at - prev < 15) E('C5', 0, `two checks for understanding ${at - prev} minutes apart (minimum 15)`); prev = at; } at += sl.minutes; } }
     if (!cf.length) E('C1', 0, 'no check for understanding: every lesson needs one decision-point CFU');
     cf.forEach(s => { const txt = JSON.stringify(s.blocks); if (!/PLACEHOLDER CFU/.test(txt)) E('C2', 0, `CFU '${s.title}': until the unit's pre/post and misconception list exist, the slide must be the PLACEHOLDER CFU (no question written)`);
       if (!/Misconception #/.test(JSON.stringify(s.notes))) E('C3', 0, `CFU '${s.title}': notes must tag the misconception it targets ('Targets Misconception #...')`);
