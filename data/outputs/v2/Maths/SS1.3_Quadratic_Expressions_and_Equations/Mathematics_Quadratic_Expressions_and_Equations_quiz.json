@@ -763,6 +763,105 @@
      "placement": "Cumulative model: 'Form and solve' flowchart"
     }
    ]
+  },
+  {
+   "number": 8,
+   "title": "Applying and Synthesising: Design a School-Garden Plot for a Target Area",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Mama Wanjiru's 108 m² garden in Kericho has a length 3 m more than its width, and its width is 9 m. The school wants a plot with a length 3 m more than its width, but with a smaller area of 54 m². Which prediction is the most sensible?",
+     "choices": [
+      "The width is exactly 9 m, because the length is 3 m more than the width in both plots.",
+      "The width is more than 9 m, because a plot with a smaller area needs more width.",
+      "The width is less than 9 m, because the length is still 3 m more than the width and the area is smaller than 108 m².",
+      "The width cannot be predicted, because the area is not 108 m²."
+     ],
+     "correctIndex": 2,
+     "rationale": "With the same difference of 3 m between length and width, a smaller area means a smaller plot, so the width is below 9 m. The Lesson 1 area table shows the same pattern.",
+     "phase": "predict",
+     "placement": "Predict: school-garden challenge (54 m² plot, length 3 m more than width)"
+    },
+    {
+     "prompt": "A rectangular plot has a width of x metres. Its length is 3 m more than its width and its area is 54 m². Which equation shows this?",
+     "choices": [
+      "x(x − 3) = 54",
+      "x(x + 3) = 54",
+      "x + (x + 3) = 54",
+      "x² + 3 = 54"
+     ],
+     "correctIndex": 1,
+     "rationale": "The length is (x + 3) m. Area is width × length, so x(x + 3) = 54. Adding the sides gives a perimeter-type expression, not the area.",
+     "phase": "observe",
+     "placement": "Observe: Steps 1 and 2, define the variable and form the equation x(x + 3) = 54"
+    },
+    {
+     "prompt": "Which is the correct factorisation of x² + 3x − 54 = 0?",
+     "choices": [
+      "(x + 18)(x − 3) = 0",
+      "(x + 9)(x + 6) = 0",
+      "(x + 9)(x − 6) = 0",
+      "(x − 9)(x + 6) = 0"
+     ],
+     "correctIndex": 2,
+     "rationale": "We need two numbers with sum 3 and product −54. These are 9 and −6, so (x + 9)(x − 6) = 0. Expanding gives x² + 3x − 54. The option (x − 9)(x + 6) is a sign error that gives −3x.",
+     "phase": "observe",
+     "placement": "Observe: Step 4, factorise using the sum-and-product method"
+    },
+    {
+     "prompt": "For a plot with a length 3 m more than its width and an area of 54 m², the equation is (x + 9)(x − 6) = 0, where x is the width in metres. What are the dimensions of the plot?",
+     "choices": [
+      "6 m wide and 9 m long",
+      "9 m wide and 12 m long",
+      "9 m wide and 6 m long",
+      "−9 m wide and −6 m long"
+     ],
+     "correctIndex": 0,
+     "rationale": "The zero-product property gives x = −9 or x = 6. A width cannot be negative, so the width is 6 m and the length is 6 + 3 = 9 m. Check: 6 × 9 = 54 m².",
+     "phase": "observe",
+     "placement": "Observe: Steps 5 to 7, use the zero-product property, reject x = −9 and verify"
+    },
+    {
+     "prompt": "A second plot has an area of 84 m² and a length 5 m more than its width x. The equation x² + 5x − 84 = 0 factorises as (x + 12)(x − 7) = 0. What are the width and length of the plot?",
+     "choices": [
+      "Width 7 m and length 2 m",
+      "Width 7 m and length 12 m",
+      "Width 12 m and length 7 m",
+      "Width 12 m and length 17 m"
+     ],
+     "correctIndex": 1,
+     "rationale": "The zero-product property gives x = −12 or x = 7. Reject −12 because a width cannot be negative, so the width is 7 m and the length is 7 + 5 = 12 m. Check: 7 × 12 = 84 m² and 12 − 7 = 5 m.",
+     "phase": "observe",
+     "placement": "Observe: Step 8, repeat the cycle for the second target, 84 m² with length 5 m more than width"
+    },
+    {
+     "prompt": "Solving a garden problem gives the two solutions x = 6 and x = −9, where x is the width in metres. Why do we keep only x = 6?",
+     "choices": [
+      "A negative number can never be a solution of any equation.",
+      "We always keep the first solution we find.",
+      "The factorisation is wrong when one solution is negative.",
+      "A width is a length, so it cannot be negative. The situation decides which solution fits."
+     ],
+     "correctIndex": 3,
+     "rationale": "The zero-product property gives two candidates for x. The situation decides which one makes sense, and a width must be greater than 0. Negative solutions are valid for the equation but not for the garden.",
+     "phase": "explain",
+     "placement": "Explain: Look at the two solutions in each of our designs; why do we reject the negative solution?"
+    },
+    {
+     "prompt": "The garden equation is x² + 3x = 54. Why do we first rewrite it as x² + 3x − 54 = 0 before factorising and solving?",
+     "choices": [
+      "So that the width becomes negative.",
+      "The zero-product property only works when the product of the factors equals zero.",
+      "So that the area of the garden is zero.",
+      "So that the equation has only one solution."
+     ],
+     "correctIndex": 1,
+     "rationale": "If a product equals zero, then at least one factor must be zero. This idea only works when one side of the equation is 0. A product equal to 54 does not tell us that any factor is 54 or 6.",
+     "phase": "observe",
+     "placement": "Observe: Step 3, expand and rearrange to standard form x² + 3x − 54 = 0"
+    }
+   ]
   }
  ]
 }

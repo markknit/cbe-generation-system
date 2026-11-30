@@ -77,6 +77,7 @@ def safe_eval(expr: str) -> float:
             if isinstance(n.op, ast.Sub): return a - b
             if isinstance(n.op, ast.Mult): return a * b
             if isinstance(n.op, ast.Div): return a / b
+            if isinstance(n.op, ast.FloorDiv): return a // b
             if isinstance(n.op, ast.Pow): return a ** b
             if isinstance(n.op, ast.Mod): return a % b
         if isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.UAdd)):

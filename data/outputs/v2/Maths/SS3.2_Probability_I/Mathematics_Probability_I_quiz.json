@@ -1,0 +1,1282 @@
+{
+ "quizSchemaVersion": "1.0.0",
+ "meta": {
+  "subject": "Mathematics",
+  "grade": 10,
+  "substrandId": "3.2",
+  "substrandName": "Probability I",
+  "filePrefix": "Mathematics_Probability_I"
+ },
+ "lessons": [
+  {
+   "number": 1,
+   "title": "Anchoring the Phenomenon: Why Can't Kamau Predict His Full Bus?",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Kamau recorded the number of passengers on his 14-seater matatu for 20 trips: 6, 9, 14, 11, 14, 8, 14, 12, 7, 14, 10, 14, 13, 6, 14, 9, 14, 11, 8, 14. Which rule fits ALL 20 trips?",
+     "choices": [
+      "Every trip has 14 passengers.",
+      "No simple rule like these fits all 20 trips.",
+      "Every odd-numbered trip (Trip 1, 3, 5, ...) has a full bus.",
+      "Every second trip has a full bus of 14 passengers."
+     ],
+     "correctIndex": 1,
+     "rationale": "Trip 1 had 6 passengers, Trip 2 had 9 and many trips were not full, so each of the first three rules fails. Learners found that no simple rule fits all 20 trips.",
+     "phase": "predict",
+     "placement": "Predict: writing a prediction and a rule for Trip 21 (KAMAU'S RULE CANDIDATES)"
+    },
+    {
+     "prompt": "Kamau's passenger counts for 20 trips were: 6, 9, 14, 11, 14, 8, 14, 12, 7, 14, 10, 14, 13, 6, 14, 9, 14, 11, 8, 14. His matatu has 14 seats. On how many of the 20 trips was the bus full (14 passengers)?",
+     "choices": [
+      "7",
+      "8",
+      "6",
+      "12"
+     ],
+     "correctIndex": 1,
+     "rationale": "The full trips are Trips 3, 5, 7, 10, 12, 15, 17 and 20, which makes 8 trips. The other 12 trips had fewer than 14 passengers.",
+     "phase": "observe",
+     "placement": "Part A: Analysing Kamau's Notebook, question (i) counting full-bus trips"
+    },
+    {
+     "prompt": "In Kamau's notebook, 8 of the 20 trips ended with a full bus. What is this fraction written as a decimal?",
+     "choices": [
+      "0.8",
+      "0.6",
+      "2.5",
+      "0.4"
+     ],
+     "correctIndex": 3,
+     "rationale": "8 out of 20 is 8 ÷ 20 = 0.4, which is the same as 2/5. A learner who gets 0.8 has probably divided by 10 instead of 20.",
+     "phase": "observe",
+     "placement": "Part A: Analysing Kamau's Notebook, questions (iii) and (iv) fraction and decimal",
+     "check": "8/20"
+    },
+    {
+     "prompt": "Out of 20 trips, Kamau had 8 full buses. He also worked out that the fraction of trips that were NOT full is 12/20 = 0.6. What do the two decimals, 0.4 and 0.6, add up to?",
+     "choices": [
+      "0.2",
+      "0.24",
+      "1",
+      "10"
+     ],
+     "correctIndex": 2,
+     "rationale": "Every trip was either full or not full, so 8 + 12 = 20 trips and 8/20 + 12/20 = 20/20. In decimals, 0.4 + 0.6 = 1.",
+     "phase": "observe",
+     "placement": "Part A: stretch question for early finishers (fraction not full, sum of the two fractions)",
+     "check": "0.4+0.6"
+    },
+    {
+     "prompt": "Experimental probability (relative frequency) = number of times the event occurs ÷ total number of trials. In Kamau's 20 trips, 12 had FEWER than 14 passengers. What is the experimental probability of a trip with fewer than 14 passengers?",
+     "choices": [
+      "0.4",
+      "0.12",
+      "1.5",
+      "0.6"
+     ],
+     "correctIndex": 3,
+     "rationale": "The experimental probability is 12 ÷ 20 = 0.6. A learner who gets 0.4 has used the number of full trips instead.",
+     "phase": "explain",
+     "placement": "Explain: computing experimental probability for 'fewer than 14 passengers' (12 ÷ 20 = 0.6)",
+     "check": "12/20"
+    },
+    {
+     "prompt": "Kamau's notebook shows 8 full buses in 20 trips, so the relative frequency of a full bus is 0.4. Trip 20 was a full bus. Which statement is correct about Trip 21?",
+     "choices": [
+      "Trip 21 will be full, because 8 of the 20 trips were full.",
+      "Trip 21 will be full, because 0.4 is less than 0.5.",
+      "Nobody can say for certain; 0.4 only describes how often a full bus happened in the 20 recorded trips.",
+      "Trip 21 will not be full, because Trip 20 was already full."
+     ],
+     "correctIndex": 2,
+     "rationale": "The relative frequency describes the 20 trips already recorded. It does not tell Kamau for certain what will happen on any single new trip.",
+     "phase": "explain",
+     "placement": "Explain: closing task 'Should Kamau expect exactly 8 full buses in the NEXT 20 trips?' and the puzzle of predicting Trip 21"
+    },
+    {
+     "prompt": "On a probability number line from 0 (impossible) to 1 (certain), 0.5 is marked as 'even chance'. Where should Kamau's experimental probability of a full bus, 0.4, be placed?",
+     "choices": [
+      "Exactly at 0.5.",
+      "To the left of 0.5, but close to it.",
+      "To the right of 0.5, closer to certain.",
+      "At 0, because a full bus is impossible to predict."
+     ],
+     "correctIndex": 1,
+     "rationale": "0.4 is less than 0.5, so it sits just left of 'even chance'. It is not at 0, because a full bus did happen in 8 of the 20 trips.",
+     "phase": "model",
+     "placement": "Model: first version of the class model, a number line from 0 to 1 with P(Full Bus, Kamau's data) = 0.4"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Experimental Probability: Tossing a 10-Shilling Coin and Pooling the Class Data",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "In Lesson 1, Kamau's notebook showed 8 full-bus trips out of 20 trips. What is his experimental probability of a full bus, and what does it mean?",
+     "choices": [
+      "0.4, which means exactly 8 of every 20 future trips will be full",
+      "0.4, the relative frequency of full buses: 8 full trips out of 20 trips",
+      "0.8, because 8 is the number of full trips",
+      "0.6, because 12 trips were not full"
+     ],
+     "correctIndex": 1,
+     "rationale": "Experimental probability is frequency divided by number of trials: 8 ÷ 20 = 0.4. It describes what was observed, not a guarantee for future trips.",
+     "phase": "predict",
+     "placement": "Recap of Kamau's experimental probability using the number-line model from Lesson 1",
+     "check": "8/20"
+    },
+    {
+     "prompt": "A pair tosses a 10-shilling coin 30 times and records 18 heads and 12 tails. What is their relative frequency (experimental probability) of heads?",
+     "choices": [
+      "0.40",
+      "0.18",
+      "0.60",
+      "0.50"
+     ],
+     "correctIndex": 2,
+     "rationale": "Relative frequency of heads = number of heads ÷ number of tosses = 18 ÷ 30 = 0.60.",
+     "phase": "observe",
+     "placement": "COIN TOSS EXPERIMENT: calculating Relative Frequency of Heads = (Number of Heads) ÷ 30",
+     "check": "18/30"
+    },
+    {
+     "prompt": "A pair tosses a coin and their tally table shows 13 heads and 15 tails. They were told to do exactly 30 tosses. What should they do?",
+     "choices": [
+      "Divide by 28 and tell the teacher that the coin is unfair",
+      "Recount their tallies calmly together, because the tallies should add up to 30",
+      "Add 2 heads so that the total is 30",
+      "Write the heads value as 13 ÷ 30 and ignore the problem, since chance varies"
+     ],
+     "correctIndex": 1,
+     "rationale": "13 + 15 = 28, not 30, so a toss was missed or miscounted. The pair should recount rather than invent results or blame the coin.",
+     "phase": "observe",
+     "placement": "COIN TOSS EXPERIMENT: checking that tallies add to 30 before calculating relative frequencies"
+    },
+    {
+     "prompt": "The class pools the results of 10 pairs, each tossing a coin 30 times. The class total is 144 heads. What is the class experimental probability of heads?",
+     "choices": [
+      "0.48",
+      "0.52",
+      "0.144",
+      "0.30"
+     ],
+     "correctIndex": 0,
+     "rationale": "Total tosses = 10 × 30 = 300. Experimental probability = 144 ÷ 300 = 0.48.",
+     "phase": "explain",
+     "placement": "Calculating the CLASS TOTAL = ___ heads out of ___ tosses = ___ on the board",
+     "check": "144/(10*30)"
+    },
+    {
+     "prompt": "The class total for heads came out closer to 0.5 than most individual pairs' results. What is the best reason?",
+     "choices": [
+      "The pooled data comes from many more tosses, so unusual results from single pairs balance out",
+      "Pairs that got values far from 0.5 were recording dishonestly",
+      "The coin becomes fairer the more times it is tossed",
+      "The teacher's tally is always more accurate than the learners' tallies"
+     ],
+     "correctIndex": 0,
+     "rationale": "More trials make the experimental probability vary less and move closer to the expected value of 0.5. Individual pairs with only 30 tosses can be further from 0.5 by chance.",
+     "phase": "explain",
+     "placement": "Asking 'Why is the class total closer to 0.5 than most individual pairs?'"
+    },
+    {
+     "prompt": "The long-run chance of a full bus on Kamau's route is about 0.4. Should Kamau expect exactly 8 full buses in every 20 trips?",
+     "choices": [
+      "Yes, because 0.4 × 20 = 8 so it must happen every time",
+      "No, he should expect about 8 full buses, but the actual number can differ from one set of 20 trips to the next",
+      "Yes, as long as he records the trips carefully",
+      "No, because the probability 0.4 is wrong and the notebook should be thrown away"
+     ],
+     "correctIndex": 1,
+     "rationale": "Experimental probability gives a good estimate of what to expect, but chance causes variation. Like the coin pairs, the number of full buses in 20 trips will vary around 8.",
+     "phase": "explain",
+     "placement": "Bridge to Kamau: 'should we expect exactly 8 full trips in every 20?'"
+    },
+    {
+     "prompt": "A learner predicted 'exactly 15 heads' in 30 tosses of a fair coin. When the class results were shown, some pairs got 15 heads, but many did not. What does this show?",
+     "choices": [
+      "Only the pair with 15 heads recorded their results honestly",
+      "15 is a sensible estimate, but even with a fair coin the number of heads varies, so a range is a better prediction than a single exact number",
+      "Pairs that did not get 15 heads must have tossed the coin wrongly",
+      "The coin is unfair because it did not give 15 heads every time"
+     ],
+     "correctIndex": 1,
+     "rationale": "For a fair coin, 15 heads is about the most likely single result, yet only about 1 pair in 7 gets it exactly. Predictions should therefore include a range.",
+     "phase": "explain",
+     "placement": "Returning to the Prediction Bank: 'Who was closest? Whose range captured the class result?'"
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "The Probability Scale — Placing Kamau's World on a Number Line from 0 to 1",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Which of these events has a probability of exactly 0?",
+     "choices": [
+      "It rains in Kisumu at some point during the month of April",
+      "A 14-seater matatu in Nairobi carries exactly 20 seated passengers on one trip",
+      "A fair coin flipped once lands on heads",
+      "Kamau's matatu is completely full on a randomly chosen trip"
+     ],
+     "correctIndex": 1,
+     "rationale": "A 14-seater cannot seat 20 passengers, so the event is impossible and P = 0. Rain in Kisumu in April is very likely but not certain, so it is not 0. The coin and the full bus are possible but uncertain.",
+     "phase": "predict",
+     "placement": "Predict: sticky note on one IMPOSSIBLE and one CERTAIN event from Kamau's matatu world"
+    },
+    {
+     "prompt": "Which of these events has a probability of exactly 1?",
+     "choices": [
+      "It rains in Kisumu at some point during the month of April",
+      "A fair coin flipped once lands on heads",
+      "A learner chosen at random from a class of 30 is either a boy or a girl",
+      "Kamau's matatu is completely full on a randomly chosen trip"
+     ],
+     "correctIndex": 2,
+     "rationale": "Every learner in the class is a boy or a girl, so the event must happen and P = 1. Rain in Kisumu in April is highly likely but not guaranteed, so it is less than 1. The coin and the full bus are uncertain events.",
+     "phase": "observe",
+     "placement": "Observe: placing the 12 event-cards on the 0-to-1 line (cards C, D and I)"
+    },
+    {
+     "prompt": "A fair coin is flipped once. Where does P(heads) sit on a probability line from 0 (impossible) to 1 (certain)?",
+     "choices": [
+      "At 0.5, halfway between impossible and certain",
+      "At 0, because it might not land on heads",
+      "At 2, because a coin has two sides",
+      "At 1, because heads is one of the possible results"
+     ],
+     "correctIndex": 0,
+     "rationale": "A fair coin has two equally likely results, so P(heads) = 1/2 = 0.5, halfway along the line. No probability can be 2, and heads is not certain.",
+     "phase": "observe",
+     "placement": "Observe: card F (a fair coin flipped once lands on heads) on the number line",
+     "check": "1/2"
+    },
+    {
+     "prompt": "Which of these values can NOT be the probability of an event?",
+     "choices": [
+      "0",
+      "1.5",
+      "1",
+      "0.15"
+     ],
+     "correctIndex": 1,
+     "rationale": "Every probability must satisfy 0 ≤ P(E) ≤ 1. Since 1.5 is greater than 1, it cannot be a probability. 0 and 1 are the boundary values and 0.15 lies between them.",
+     "phase": "explain",
+     "placement": "Explain: writing the rule 0 ≤ P(E) ≤ 1 in a box and asking why no probability can be 1.5"
+    },
+    {
+     "prompt": "Kamau's notebook records the number of passengers on 20 trips: 6, 9, 14, 11, 14, 8, 14, 12, 7, 14, 10, 14, 13, 6, 14, 9, 14, 11, 8, 14. What is the experimental probability that a randomly chosen trip carried fewer than 8 passengers?",
+     "choices": [
+      "0.4",
+      "0.85",
+      "0.15",
+      "0.25"
+     ],
+     "correctIndex": 2,
+     "rationale": "Only the trips with 6, 7 and 6 passengers are fewer than 8, so 3 trips out of 20 give P = 3/20 = 0.15. 0.25 wrongly includes the two trips with exactly 8 passengers, 0.4 is the probability of a full bus, and 0.85 is the probability of NOT having fewer than 8.",
+     "phase": "explain",
+     "placement": "Explain: guided calculation (2) P(Fewer than 8 passengers) = 3/20 using Kamau's tally",
+     "check": "3/20"
+    },
+    {
+     "prompt": "In 20 trips, Kamau's 14-seater matatu was completely full 0 times. A learner says the experimental probability of a full bus is therefore negative. What is the correct probability of a full bus from this data?",
+     "choices": [
+      "0/20 = 0, which is still on the probability scale",
+      "-1, because nothing happened",
+      "It cannot be worked out because the count is zero",
+      "1, because the matatu was never partly full"
+     ],
+     "correctIndex": 0,
+     "rationale": "P = number of times it happened ÷ total trials = 0/20 = 0. A count can never be below 0, so a probability can never be negative. A probability of 0 is the lowest value on the scale.",
+     "phase": "explain",
+     "placement": "Explain: 60-second pair discussion on whether any trip-result in Kamau's notebook could give a probability outside 0 to 1",
+     "check": "0/20"
+    },
+    {
+     "prompt": "Kamau's data gives P(Full Bus) = 0.4. On a number line from 0 (impossible) to 1 (certain), where does 0.4 sit?",
+     "choices": [
+      "At 0.6, the same place as P(Not Full Bus)",
+      "To the left of 0.5, closer to impossible than to certain",
+      "To the right of 0.5, closer to certain than to impossible",
+      "At 1, because the bus was full 8 times"
+     ],
+     "correctIndex": 1,
+     "rationale": "0.4 is less than 0.5, so it sits left of the middle, nearer to 0 than to 1, meaning a full bus is possible but less likely than not. P(Not Full Bus) = 0.6 sits on the other side of 0.5.",
+     "phase": "model",
+     "placement": "Model Building: adding P(Full Bus) = 0.4 and P(Not Full Bus) = 0.6 to the cumulative 0-to-1 number line"
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Probability Space (Sample Space): Listing Every Possibility for Kamau's Route",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "At the Mlolongo stop a seat is either Taken (T) or Empty (E). At the Athi River stop the same seat is also either T or E. Which list shows every possible pair of outcomes for the two stops, in order (Mlolongo first, then Athi River)?",
+     "choices": [
+      "{TT, TE, ET, EE}",
+      "{TT, TE, EE}",
+      "{TT, EE}",
+      "{TT, TE}"
+     ],
+     "correctIndex": 0,
+     "rationale": "Order matters across stops, so T then E (TE) is different from E then T (ET). That gives four outcomes: TT, TE, ET, EE. The other lists miss mixed outcomes.",
+     "phase": "predict",
+     "placement": "Predict: Kamau's two-stop scenario card (listing every possible pair of outcomes)"
+    },
+    {
+     "prompt": "The sample space for Kamau's two stops is {TT, TE, ET, EE}, where T means the seat is Taken and E means it is Empty. In how many of these outcomes is at least one seat Taken?",
+     "choices": [
+      "2",
+      "3",
+      "4",
+      "1"
+     ],
+     "correctIndex": 1,
+     "rationale": "Only EE has no Taken seat. The other three outcomes (TT, TE, ET) each have at least one T, so the answer is 3.",
+     "phase": "observe",
+     "placement": "Part A: Kamau's Two-Stop Sample Space (question ii on the ARES activity card)"
+    },
+    {
+     "prompt": "Treat Taken and Empty as equally likely at each stop. Using the sample space {TT, TE, ET, EE}, what is the theoretical probability that both seats are Empty?",
+     "choices": [
+      "1/2",
+      "3/4",
+      "1/4",
+      "1/3"
+     ],
+     "correctIndex": 2,
+     "rationale": "Only EE is favourable, out of 4 equally likely outcomes in the sample space. So P = 1 ÷ 4 = 1/4.",
+     "phase": "observe",
+     "placement": "Part A: Kamau's Two-Stop Sample Space (question iii: probability that both seats are Empty)",
+     "check": "1/4"
+    },
+    {
+     "prompt": "At the Athi River Secondary School fundi fair, a player rolls two fair dice and wins a prize if both dice show the same number. All 36 ordered pairs (Die 1, Die 2) are listed in a 6×6 grid. What is the theoretical probability of winning?",
+     "choices": [
+      "1/3",
+      "1/12",
+      "1/6",
+      "1/36"
+     ],
+     "correctIndex": 2,
+     "rationale": "The winning outcomes are (1,1), (2,2), (3,3), (4,4), (5,5) and (6,6), which is 6 outcomes out of 36. So P = 6/36 = 1/6.",
+     "phase": "observe",
+     "placement": "Part B: School Game Stall Extension (6×6 grid and probability of winning)",
+     "check": "6/36"
+    },
+    {
+     "prompt": "Kamau adds a third stop, Kitengela. At each of the three stops a seat is either Taken (T) or Empty (E). How many outcomes are in the full sample space for the three stops?",
+     "choices": [
+      "6",
+      "3",
+      "8",
+      "9"
+     ],
+     "correctIndex": 2,
+     "rationale": "Each of the 4 outcomes for two stops can be followed by T or E at the third stop. That gives 2 × 2 × 2 = 8 outcomes, e.g. TTT, TTE, TET, TEE, ETT, ETE, EET, EEE.",
+     "phase": "explain",
+     "placement": "Explain: Problem 1 (Kamau adds a third stop, Kitengela town)",
+     "check": "2*2*2"
+    },
+    {
+     "prompt": "A learner at Machakos Boys rolls a fair die once. What is the probability of rolling a prime number?",
+     "choices": [
+      "1/6",
+      "1/2",
+      "2/3",
+      "1/3"
+     ],
+     "correctIndex": 1,
+     "rationale": "The sample space is {1, 2, 3, 4, 5, 6}. The primes are 2, 3 and 5, so there are 3 favourable outcomes and P = 3/6 = 1/2. The number 1 is not prime.",
+     "phase": "explain",
+     "placement": "Explain: Problem 2 (rolling a fair die, probability of a prime number)",
+     "check": "3/6"
+    },
+    {
+     "prompt": "A fair coin is flipped and a fair die is rolled at the same time. What is the probability of getting Heads AND a 6?",
+     "choices": [
+      "1/8",
+      "1/12",
+      "1/2",
+      "1/6"
+     ],
+     "correctIndex": 1,
+     "rationale": "The sample space has 2 × 6 = 12 outcomes: H1 to H6 and T1 to T6. Only H6 is favourable, so P = 1/12.",
+     "phase": "explain",
+     "placement": "Explain: ticket-out (sample space for flipping a coin and rolling a die)",
+     "check": "1/12"
+    },
+    {
+     "prompt": "On Kamau's real route a seat is Taken more often than Empty at each stop. A learner says, 'The probability that both seats are Empty is 1/4 because the sample space is {TT, TE, ET, EE}.' What is the problem with this statement?",
+     "choices": [
+      "1/4 is only correct if the four outcomes are equally likely, and on Kamau's route they are not",
+      "TE and ET are the same outcome, so the probability should be 1/3",
+      "The sample space is wrong because it should have only 3 outcomes",
+      "Theoretical probability can never be written as a fraction"
+     ],
+     "correctIndex": 0,
+     "rationale": "The sample space lists all outcomes correctly, but dividing 1 by 4 only works when every outcome is equally likely. Because seats are taken more often than empty, EE is less likely than 1/4 on the real route.",
+     "phase": "model",
+     "placement": "Model Building: annotating TT with 'Theoretical probability = 1/4 (if equally likely)'"
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Theoretical Probability and Single Events: What Should Kamau Expect?",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Kamau's matatu has 14 seats. On an average trip about 11 seats are filled. In 20 recorded trips, 8 trips were completely full. A seat is chosen at random. Which fraction is the theoretical probability that the chosen seat is occupied?",
+     "choices": [
+      "11/14",
+      "11/20",
+      "14/11",
+      "8/20"
+     ],
+     "correctIndex": 0,
+     "rationale": "Theoretical probability = favourable outcomes ÷ total equally likely outcomes. Here that is 11 occupied seats out of 14 seats. The fraction 8/20 describes how often a trip was completely full, which is a different question.",
+     "phase": "predict",
+     "placement": "Predict: Kamau's tally notebook prediction (single fraction for a randomly chosen seat being occupied)",
+     "check": "11/14"
+    },
+    {
+     "prompt": "Two fair six-sided dice are rolled. What is the theoretical probability that the sum of the two numbers is 7?",
+     "choices": [
+      "1/12",
+      "1/6",
+      "1/11",
+      "7/36"
+     ],
+     "correctIndex": 1,
+     "rationale": "The favourable outcomes are (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1), which is 6 outcomes. There are 36 equally likely outcomes in total, so P = 6/36 = 1/6.",
+     "phase": "observe",
+     "placement": "Observe, Task 1: theoretical P(sum = 7) from the two-dice sample space grid",
+     "check": "6/36"
+    },
+    {
+     "prompt": "A learner says: \"Two dice can give 11 different sums (2 to 12), so P(sum = 7) = 1/11.\" Why is this reasoning wrong?",
+     "choices": [
+      "The probability should be found by dividing by 12, not 11",
+      "Probability can only be found by rolling the dice many times",
+      "The 11 sums are not equally likely: only 1 pair gives a sum of 2 but 6 pairs give a sum of 7",
+      "A sum of 7 is impossible to get with two dice"
+     ],
+     "correctIndex": 2,
+     "rationale": "The formula needs equally likely outcomes. The 36 pairs of numbers are equally likely, but the sums are not. A sum of 2 has 1 pair and a sum of 7 has 6 pairs.",
+     "phase": "observe",
+     "placement": "Observe, Task 1: teacher question 'How many pairs give a sum of 2? How many give 7?'"
+    },
+    {
+     "prompt": "Kamau's notebook shows that 222 passengers were carried in total over 20 trips in his 14-seater matatu. What is the experimental relative frequency of a seat being occupied, to 2 decimal places? (Total seats available = 20 × 14 = 280.)",
+     "choices": [
+      "0.79",
+      "0.40",
+      "0.57",
+      "11.10"
+     ],
+     "correctIndex": 0,
+     "rationale": "Experimental relative frequency = seats filled ÷ total seats = 222 ÷ 280 ≈ 0.79. The value 11.1 is the average number of passengers per trip, not a probability.",
+     "phase": "observe",
+     "placement": "Observe, Task 2: Kamau's matatu seat, comparison of experimental value (222 ÷ 280) with theoretical value",
+     "check": "222/(20*14)"
+    },
+    {
+     "prompt": "At the Kericho tea estate canteen, a worker picks one mandazi at random from a tray of 5 plain, 3 sugar-coated and 2 coconut mandazi. What is P(not coconut)?",
+     "choices": [
+      "1/5",
+      "4/5",
+      "8/5",
+      "3/5"
+     ],
+     "correctIndex": 1,
+     "rationale": "There are 10 mandazi in total and 2 are coconut, so 8 are not coconut. P(not coconut) = 8/10 = 4/5, which is the same as 1 − 2/10.",
+     "phase": "explain",
+     "placement": "Explain: Kericho tea estate canteen mandazi task",
+     "check": "8/10"
+    },
+    {
+     "prompt": "Kamau's 20-trip notebook gives an experimental probability that is close to, but not exactly equal to, the theoretical probability. Suppose he recorded 1,000 trips instead of 20. What would we expect?",
+     "choices": [
+      "The experimental probability would move further away from the theoretical probability",
+      "The theoretical probability would change to match the experimental probability",
+      "The experimental probability would become exactly equal to the theoretical probability",
+      "The experimental probability would usually be closer to the theoretical probability, but not always exactly equal"
+     ],
+     "correctIndex": 3,
+     "rationale": "By the Law of Large Numbers, as the number of trials increases, experimental probability gets closer to theoretical probability. It does not have to match exactly, and the theoretical value does not change.",
+     "phase": "explain",
+     "placement": "Explain: Convergence Chart discussion on what would happen with 1,000 trips instead of 20"
+    },
+    {
+     "prompt": "Which of these values can NOT be the probability of an event?",
+     "choices": [
+      "0",
+      "1",
+      "0.35",
+      "5/4"
+     ],
+     "correctIndex": 3,
+     "rationale": "Theoretical probability is favourable outcomes ÷ total outcomes, and favourable outcomes can never be more than the total. So probabilities lie from 0 to 1 inclusive, and 5/4 is greater than 1.",
+     "phase": "model",
+     "placement": "Model Building: adding the formula box P(E) = favourable ÷ total equally likely outcomes to the cumulative model"
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "title": "Mutually Exclusive Events and the Addition Law",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:38:36+00:00",
+   "quiz": [
+    {
+     "prompt": "At Kisumu Day School, 30 students are numbered S1 to S30. S1 to S12 are in Grade 10 and S13 to S30 are in Grade 11. One name is drawn at random. Event A is 'the student is in Grade 10' and Event B is 'the student is in Grade 11'. Which reason shows that A and B are mutually exclusive?",
+     "choices": [
+      "P(A) + P(B) is more than P(A)",
+      "The probability of A is smaller than the probability of B",
+      "Both probabilities are written as fractions out of 30",
+      "No student is in both lists, so A and B share no outcomes and cannot happen in the same draw"
+     ],
+     "correctIndex": 3,
+     "rationale": "Events are mutually exclusive when they cannot occur at the same time in a single trial. A and B share no outcomes, so one draw cannot give both.",
+     "phase": "observe",
+     "placement": "Activity A: Prize-Draw Sample Space Investigation (Task 1)"
+    },
+    {
+     "prompt": "Kamau recorded the passengers on 20 trips of his 14-seater matatu: 6, 9, 14, 11, 14, 8, 14, 12, 7, 14, 10, 14, 13, 6, 14, 9, 14, 11, 8, 14. Event F is 'the trip is fully booked (14 passengers)'. Event L is 'the trip has fewer than 7 passengers'. A trip cannot be both F and L. What is P(F or L) from this tally?",
+     "choices": [
+      "1/2",
+      "2/5",
+      "1/25",
+      "1/10"
+     ],
+     "correctIndex": 0,
+     "rationale": "There are 8 trips with 14 passengers and 2 trips with 6 passengers. P(F) = 8/20 and P(L) = 2/20, so P(F or L) = 8/20 + 2/20 = 10/20 = 1/2.",
+     "phase": "observe",
+     "placement": "Activity B: Kamau's Tally Check (Task 4)",
+     "check": "8/20+2/20"
+    },
+    {
+     "prompt": "A fair die is rolled once. Event X is 'the score is a multiple of 3', which is {3, 6}. Event Y is 'the score is an odd number less than 3', which is {1}. What is P(X or Y)?",
+     "choices": [
+      "1/2",
+      "1/3",
+      "2/3",
+      "1/6"
+     ],
+     "correctIndex": 0,
+     "rationale": "X and Y share no outcomes, so they are mutually exclusive. P(X or Y) = 2/6 + 1/6 = 3/6 = 1/2.",
+     "phase": "explain",
+     "placement": "Application Problem 1 (Dice)",
+     "check": "2/6+1/6"
+    },
+    {
+     "prompt": "A box holds 20 mandazi: 8 plain, 7 coconut-flavoured and 5 cardamom-flavoured. One mandazi is picked at random. What is the probability that it is plain or coconut-flavoured?",
+     "choices": [
+      "1/4",
+      "3/4",
+      "2/5",
+      "1/20"
+     ],
+     "correctIndex": 1,
+     "rationale": "A mandazi cannot be both plain and coconut, so the events are mutually exclusive. P(plain or coconut) = 8/20 + 7/20 = 15/20 = 3/4.",
+     "phase": "explain",
+     "placement": "Application Problem 2 (Mandazi stall)",
+     "check": "8/20+7/20"
+    },
+    {
+     "prompt": "A fair die is rolled once. Which pair of events is mutually exclusive?",
+     "choices": [
+      "Getting a multiple of 3 and getting an even number",
+      "Getting an even number and getting a number greater than 4",
+      "Getting a number less than 4 and getting an odd number",
+      "Getting a 6 and getting an odd number"
+     ],
+     "correctIndex": 3,
+     "rationale": "A 6 is even, so it cannot also be odd and the two events share no outcomes. The other pairs share an outcome: 6 in the first, 1 and 3 in the second, and 6 in the last.",
+     "phase": "explain",
+     "placement": "Whole-class concept consolidation: definition of mutually exclusive events and the key test"
+    },
+    {
+     "prompt": "Kamau finds that P(trip is fully booked or has fewer than 7 passengers) = 1/2. What does this tell him for planning?",
+     "choices": [
+      "Exactly 10 of his next 20 trips will be either fully booked or nearly empty",
+      "Every trip will be half full, with 7 passengers",
+      "About half of his trips are expected to be either very full or very empty, so he should plan for both extremes",
+      "His next trip will definitely be fully booked"
+     ],
+     "correctIndex": 2,
+     "rationale": "A probability describes how likely an outcome is over many trips. It does not guarantee an exact count or the result of one trip, but it still helps Kamau plan.",
+     "phase": "dqb",
+     "placement": "Driving question connection: Kamau now knows P(fully booked OR nearly empty) = 1/2"
+    },
+    {
+     "prompt": "Which statement belongs in a model node called 'Mutually Exclusive Events & Addition Law'?",
+     "choices": [
+      "If two events cannot happen at the same time in one trial, then P(A or B) = P(A) − P(B)",
+      "If two events cannot happen at the same time in one trial, then P(A or B) = P(A) × P(B)",
+      "Two events are mutually exclusive when they have the same probability",
+      "If two events cannot happen at the same time in one trial, then P(A or B) = P(A) + P(B)"
+     ],
+     "correctIndex": 3,
+     "rationale": "For mutually exclusive events there is no overlap, so their probabilities are simply added. Multiplying or subtracting is wrong, and equal probabilities do not make events mutually exclusive.",
+     "phase": "model",
+     "placement": "Cumulative Model Revision: adding the 'Mutually Exclusive Events & Addition Law' node"
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "title": "Independent Events: Does the First Toss Change the Second?",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Kamau tosses a fair Kenyan 5-shilling coin to choose the morning driver. It lands HEADS. He tosses it again to choose the afternoon driver. What is the probability that the second toss lands HEADS?",
+     "choices": [
+      "1, because the coin repeats its result",
+      "1/4, because Heads has already happened once",
+      "Less than 1/2, because Tails is now due",
+      "1/2, because the first toss does not change the second toss"
+     ],
+     "correctIndex": 3,
+     "rationale": "A fair coin has P(Heads) = 1/2 on every toss. The first result does not change the chance of the second, so the second toss is still 1/2. The other choices reflect the gambler's fallacy or dependence thinking.",
+     "phase": "predict",
+     "placement": "Predict: Kamau's coin-toss prompt card (does the first result change the second toss?)",
+     "check": "1/2"
+    },
+    {
+     "prompt": "A pair of learners tosses a coin twice in each trial and records the ordered outcome. Which list shows ALL the equally likely outcomes of one trial?",
+     "choices": [
+      "HH, HT, TH, TT",
+      "HH, TT",
+      "H, T",
+      "HH, HT, TT"
+     ],
+     "correctIndex": 0,
+     "rationale": "Each toss can be H or T, so two ordered tosses give 2 × 2 = 4 equally likely outcomes: HH, HT, TH and TT. HT and TH are different because the order matters.",
+     "phase": "observe",
+     "placement": "Observe: Worksheet Task A (the 2×2 sample space grid for the double coin toss)"
+    },
+    {
+     "prompt": "In The Double Coin Toss experiment, one pair completed 20 trials and got Heads-Heads (HH) in 6 of them. What is their experimental probability of HH?",
+     "choices": [
+      "6/14",
+      "1/4",
+      "6/4",
+      "3/10"
+     ],
+     "correctIndex": 3,
+     "rationale": "Experimental probability = number of times HH occurred ÷ total trials = 6/20 = 3/10. The value 1/4 is the theoretical probability, not this pair's result.",
+     "phase": "observe",
+     "placement": "Observe: Worksheet Task B (experimental probability of each outcome from the pair's 20 trials)",
+     "check": "6/20"
+    },
+    {
+     "prompt": "A class pools the results of 400 double coin tosses: HH = 98, HT = 102, TH = 101, TT = 99. What do these results suggest?",
+     "choices": [
+      "The first toss controls the second, because the counts are not exactly 100 each",
+      "The experiment failed, because the results should have been exactly 100 each",
+      "Each outcome is close to 1/4 of the trials, so the first toss does not seem to control the second",
+      "HH is the most likely outcome, because it has the lowest count"
+     ],
+     "correctIndex": 2,
+     "rationale": "Each count is close to 100, which is 1/4 of 400. Small differences from exact values are normal in experiments. This pattern gives no sign that the first toss changes the second.",
+     "phase": "observe",
+     "placement": "Observe: pooling all pairs' results on the teacher's master tally (about 400 trials)"
+    },
+    {
+     "prompt": "In the pooled class results, the first toss was Heads in 200 trials. In 98 of those 200 trials the second toss was also Heads. What fraction of the Heads-first trials had Heads on the second toss?",
+     "choices": [
+      "200/98 = about 2.04",
+      "98/400 = 0.245",
+      "98/200 = 0.49, which is about 1/2",
+      "102/200 = 0.51, which is the fraction that gave Heads"
+     ],
+     "correctIndex": 2,
+     "rationale": "Among Heads-first trials, the fraction with Heads second is 98/200 = 0.49, about 1/2. This is about equal to the overall P(second = H) of 1/2, so the events are independent.",
+     "phase": "explain",
+     "placement": "Explain Part A: comparing P(second = H given first = H) with P(second = H) from the pooled data",
+     "check": "98/200"
+    },
+    {
+     "prompt": "Two coin tosses are independent events. For a fair coin, P(Heads) = 1/2 on each toss. Using P(A and B) = P(A) × P(B), what is the probability of getting Heads on the first toss AND Heads on the second toss?",
+     "choices": [
+      "1",
+      "1/2",
+      "1/4",
+      "3/4"
+     ],
+     "correctIndex": 2,
+     "rationale": "For independent events, P(HH) = P(H) × P(H) = 1/2 × 1/2 = 1/4. This matches the pooled HH frequency of about 1/4 and the sample space, where HH is one of four equally likely outcomes.",
+     "phase": "explain",
+     "placement": "Explain Part A: the multiplication law checked against the pooled HH frequency",
+     "check": "1/2*1/2"
+    },
+    {
+     "prompt": "Which statement about independent events is correct?",
+     "choices": [
+      "Independent events can happen together, but one does not change the probability of the other",
+      "Independent events cannot happen at the same time",
+      "Independent events are events where the first result decides the second result",
+      "Independent events always each have a probability of 1/2"
+     ],
+     "correctIndex": 0,
+     "rationale": "Events are independent when one does not change the probability of the other, and they can still both happen, as with HH. Events that cannot happen together are mutually exclusive, which is a different idea.",
+     "phase": "explain",
+     "placement": "Explain Part B: Revisiting the predictions and contrasting independent with mutually exclusive events"
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "title": "The Multiplication Law: Can Kamau Count on Both Trips?",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Two events A and B are independent. Which rule gives the probability that both A and B happen?",
+     "choices": [
+      "P(A and B) = P(A) × P(B)",
+      "P(A and B) = P(A) − P(B)",
+      "P(A and B) = P(A) ÷ P(B)",
+      "P(A and B) = P(A) + P(B)"
+     ],
+     "correctIndex": 0,
+     "rationale": "For independent events the probability of both happening is found by multiplying the separate probabilities, as found with the double coin toss in Lesson 7. Adding is a common misconception.",
+     "phase": "predict",
+     "placement": "Predict: recap of Lesson 7 pair talk (rule for independent events)"
+    },
+    {
+     "prompt": "In Kericho, the probability of rain on Monday is 3/5 and the probability of rain on Tuesday is 3/5. The two days are independent. What is the probability that it rains on BOTH days?",
+     "choices": [
+      "0.24",
+      "1.2",
+      "0.6",
+      "0.36"
+     ],
+     "correctIndex": 3,
+     "rationale": "P(rain both days) = 3/5 × 3/5 = 9/25 = 0.36. Adding gives 6/5, which is impossible because a probability cannot be more than 1, and 0.6 wrongly assumes the probability does not change.",
+     "phase": "observe",
+     "placement": "Observe: Kericho tea farmer and tree diagram (individual calculation of P(rain both days))",
+     "check": "3/5*3/5"
+    },
+    {
+     "prompt": "A learner draws a two-stage tree diagram for rain or no rain on two days and finds the four end-branch probabilities 9/25, 6/25, 6/25 and 4/25. Why must these four probabilities add up to exactly 1?",
+     "choices": [
+      "Because the rule multiplies the answer by 1 at the end of the tree",
+      "Because rain and no rain are always equally likely",
+      "Because the four end branches cover every possible outcome of the two days and no two of them can happen together",
+      "Because every branch on the tree has a probability of 1/4"
+     ],
+     "correctIndex": 2,
+     "rationale": "The end branches list all possible outcomes of the two days, and only one can happen, so their probabilities must total 1 (25/25). The branches do not need equal probabilities.",
+     "phase": "observe",
+     "placement": "Observe: tree diagram with four end-branch probabilities that must sum to 1 (cold-call question 'Do they add to 1? Why must they?')"
+    },
+    {
+     "prompt": "Kamau recorded the number of passengers on 20 trips of his 14-seater matatu: 6, 9, 14, 11, 14, 8, 14, 12, 7, 14, 10, 14, 13, 6, 14, 9, 14, 11, 8, 14. A trip with 14 passengers is a full trip. What is the experimental probability that a trip is full?",
+     "choices": [
+      "1/8",
+      "2/5 (8 out of 20 trips)",
+      "14/20",
+      "8/14"
+     ],
+     "correctIndex": 1,
+     "rationale": "The number 14 appears 8 times in the 20 records, so P(full trip) = 8/20 = 2/5 = 0.4. The other choices wrongly use 14 (the number of seats) as the number of full trips or as the total.",
+     "phase": "observe",
+     "placement": "Observe: pairs re-count full trips in Kamau's tally notebook (8 out of 20)",
+     "check": "8/20"
+    },
+    {
+     "prompt": "The probability that Kamau's matatu is full on any single trip is 0.4. The morning trip and the afternoon trip are independent. What is the probability that the matatu is full on BOTH the morning trip AND the afternoon trip?",
+     "choices": [
+      "0.8",
+      "0.4",
+      "0.16",
+      "0.04"
+     ],
+     "correctIndex": 2,
+     "rationale": "P(full morning AND full afternoon) = 0.4 × 0.4 = 0.16. Adding (0.8) and keeping 0.4 are the guesses learners often make before using the rule.",
+     "phase": "explain",
+     "placement": "Explain, Part A: Kamau's matatu, anchor phenomenon (P(full morning AND full afternoon))",
+     "check": "0.4*0.4"
+    },
+    {
+     "prompt": "At Kitengela stage there is a queue of 14 passengers and 5 of them are women. Two passengers are chosen one after the other and the first passenger is NOT put back in the queue. The first passenger chosen is a woman. What is the probability that the second passenger chosen is also a woman?",
+     "choices": [
+      "5/13",
+      "4/13",
+      "5/14",
+      "4/14"
+     ],
+     "correctIndex": 1,
+     "rationale": "After a woman leaves the queue, 13 passengers remain and 4 of them are women, so the probability is 4/13. It is different from the first probability (5/14), so these events are dependent.",
+     "phase": "explain",
+     "placement": "Explain, Part B: independent versus dependent (queue of 14 passengers at Kitengela stage, 5 women)",
+     "check": "4/13"
+    },
+    {
+     "prompt": "Kamau finds that the probability that his matatu is full on both the morning and the afternoon trip is 0.16. Which statement explains this in plain language?",
+     "choices": [
+      "Both trips will be full on exactly 16 days out of every 100 days",
+      "Only 16% of the passengers will board on both trips",
+      "Kamau can be sure that both trips will be full on the 16th day of every month",
+      "Over many days, both trips will be full on about 16 out of every 100 days"
+     ],
+     "correctIndex": 3,
+     "rationale": "A probability of 0.16 describes what to expect over many days, about 16 out of 100 days or roughly once a week. It does not give an exact count or a certain day, and it is not about the percentage of passengers.",
+     "phase": "model",
+     "placement": "Model Building: Probability Model page, 'Kamau's trips' interpretation statement"
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "title": "Probability Tree Diagrams (1): Building Kamau's Two-Stop Tree",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Kamau's matatu stops at Mlolongo and then Athi River. At each stop the probability that a seat is filled is 4/5, and the two stops are independent. Which value is the probability that BOTH seats are filled?",
+     "choices": [
+      "8/5",
+      "16/25",
+      "8/10",
+      "4/5"
+     ],
+     "correctIndex": 1,
+     "rationale": "For independent events, multiply: 4/5 × 4/5 = 16/25. Answering 4/5 treats two events as one, and 8/5 comes from adding and is greater than 1.",
+     "phase": "predict",
+     "placement": "Predict: learners write ONE number for P(both seats filled) and check it against the tree later",
+     "check": "4/5*4/5"
+    },
+    {
+     "prompt": "On a tree diagram for one stop, the branch 'seat Filled' has probability 4/5 and the branch 'seat Empty' has probability 1/5. Why must these two probabilities add up to 1?",
+     "choices": [
+      "Because the second stop must have the same probabilities as the first stop",
+      "Because the two branches always have equal probabilities",
+      "Because the seat is either filled or empty, never both, and there are no other outcomes",
+      "Because the probabilities on a tree diagram are always fractions with denominator 5"
+     ],
+     "correctIndex": 2,
+     "rationale": "Filled and Empty are mutually exclusive and cover every possible outcome, so their probabilities add to 1.",
+     "phase": "observe",
+     "placement": "Observe, Step 2: first-level branches 'Stop 1: Filled (F₁)' 4/5 and 'Stop 1: Empty (E₁)' 1/5"
+    },
+    {
+     "prompt": "In Kamau's two-stop tree, the Stop 2 branches read Filled = 4/5 and Empty = 1/5 on BOTH the 'Stop 1 Filled' side and the 'Stop 1 Empty' side. Why are the Stop 2 probabilities the same on both sides?",
+     "choices": [
+      "Because probabilities in the second stage must always be copied from the first stage by rule, even for dependent events",
+      "Because a passenger's decision at Stop 2 does not depend on what happened at Stop 1 (the events are independent)",
+      "Because Stop 2 has fewer passengers than Stop 1",
+      "Because a full seat at Stop 1 makes a full seat at Stop 2 more likely"
+     ],
+     "correctIndex": 1,
+     "rationale": "The events are independent, so what happens at Stop 1 does not change the chances at Stop 2. The second-stage probabilities therefore stay the same on every branch.",
+     "phase": "observe",
+     "placement": "Observe, Step 3: second-level branches 'Stop 2: Filled (F₂)' and 'Stop 2: Empty (E₂)', pair discussion on why they are the SAME on both sides"
+    },
+    {
+     "prompt": "On Kamau's tree, P(Filled) = 4/5 and P(Empty) = 1/5 at each stop, and the stops are independent. What is the probability that the seat is Filled at Stop 1 and Empty at Stop 2?",
+     "choices": [
+      "4/25",
+      "5/10",
+      "1/25",
+      "4/5"
+     ],
+     "correctIndex": 0,
+     "rationale": "Multiply along the path: 4/5 × 1/5 = 4/25. Adding the branch probabilities would give 5/5, which is wrong for a sequence of events.",
+     "phase": "observe",
+     "placement": "Observe, Step 4: product along each path, F₁E₂ = 4/5 × 1/5",
+     "check": "4/5*1/5"
+    },
+    {
+     "prompt": "A learner draws Kamau's two-stop tree. Three end-branch probabilities are 16/25, 4/25 and 4/25. For the tree to be complete and correct, what must the fourth end-branch probability be?",
+     "choices": [
+      "9/25",
+      "5/25",
+      "4/25",
+      "1/25"
+     ],
+     "correctIndex": 3,
+     "rationale": "All end-branch probabilities must sum to 1 = 25/25. Since 16 + 4 + 4 = 24, the fourth must be 25 − 24 = 1, so 1/25.",
+     "phase": "observe",
+     "placement": "Observe, Step 5: add all four terminal values and check the sum is 1",
+     "check": "1-(16+4+4)/25"
+    },
+    {
+     "prompt": "A learner finds P(both seats filled) by adding along the path: 4/5 + 4/5 = 8/5. What is wrong with this answer?",
+     "choices": [
+      "Nothing is wrong, because adding is the correct rule for events that happen one after the other",
+      "A probability can never be greater than 1, and for events happening one after the other we multiply along the path, not add",
+      "The learner should have subtracted the probabilities",
+      "The learner should have used 1/5 instead of 4/5"
+     ],
+     "correctIndex": 1,
+     "rationale": "8/5 is greater than 1, which is impossible for a probability. Along a path the events happen one after the other, so we multiply: 4/5 × 4/5 = 16/25.",
+     "phase": "explain",
+     "placement": "Explain, Part A: formalising the multiplication rule in the 'Rules' box"
+    },
+    {
+     "prompt": "On Kamau's tree, P(both seats filled) = 16/25, which is smaller than the probability of one seat being filled (4/5). Why is it smaller?",
+     "choices": [
+      "Because multiplying two fractions that are less than 1 gives a smaller number, and 'both' is harder to achieve than 'one'",
+      "Because we should have added 1/5 to the answer",
+      "Because the tree diagram always gives answers smaller than the real probability",
+      "Because the second stop always has fewer passengers than the first"
+     ],
+     "correctIndex": 0,
+     "rationale": "Multiplying 4/5 by another fraction below 1 makes the result smaller. Like two coins both landing heads, both events happening is less likely than one happening.",
+     "phase": "explain",
+     "placement": "Explain, Part B: why intuition fails, 16/25 is SMALLER than 4/5"
+    },
+    {
+     "prompt": "Kamau's two-stop tree has four end branches: Filled–Filled, Filled–Empty, Empty–Filled and Empty–Empty. At each stop P(Filled) = 4/5 and P(Empty) = 1/5. Which end branch is the LEAST likely?",
+     "choices": [
+      "Empty–Empty",
+      "Empty–Filled",
+      "Filled–Filled",
+      "Filled–Empty"
+     ],
+     "correctIndex": 0,
+     "rationale": "Empty–Empty is 1/5 × 1/5 = 1/25, the smallest of the four values (16/25, 4/25, 4/25, 1/25) because it uses the smaller probability at both stops.",
+     "phase": "explain",
+     "placement": "Explain, Part B: which end branch is the most likely (F₁F₂) and which is the least likely (E₁E₂)"
+    },
+    {
+     "prompt": "Which statement best answers the Driving Question Board question: 'How do we calculate the probability of two independent events happening together?'",
+     "choices": [
+      "Add the probabilities of the two events",
+      "Multiply along the branches of a tree diagram to get the probability of both events",
+      "Choose the larger of the two probabilities",
+      "Divide the first probability by the second"
+     ],
+     "correctIndex": 1,
+     "rationale": "For independent events happening one after the other, the probability of both is found by multiplying the probabilities along the tree-diagram path.",
+     "phase": "dqb",
+     "placement": "DQB: new card answering 'How do we calculate the probability of two independent events happening together?'"
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "title": "Probability Tree Diagrams (2): Adding Across Branches and the Road-Safety Tree",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Kamau's matatu makes two stops. At each stop a seat is either filled or empty. The four end branches of his tree have these probabilities: both filled 16/25, first filled and second empty 4/25, first empty and second filled 4/25, both empty 1/25. What is the probability that AT LEAST ONE seat is filled?",
+     "choices": [
+      "24/25",
+      "1/25",
+      "8/25",
+      "16/25"
+     ],
+     "correctIndex": 0,
+     "rationale": "'At least one filled' includes three end branches: both filled, first filled only and second filled only. Add them: 16/25 + 4/25 + 4/25 = 24/25.",
+     "phase": "observe",
+     "placement": "Part A: Reading the Tree, finding P(at least one seat is filled)",
+     "check": "(16+4+4)/25"
+    },
+    {
+     "prompt": "Kamau's two-stop tree has these end-branch probabilities: both filled 16/25, first filled and second empty 4/25, first empty and second filled 4/25, both empty 1/25. What is the probability that EXACTLY ONE seat is filled?",
+     "choices": [
+      "4/25",
+      "8/25",
+      "24/25",
+      "16/25"
+     ],
+     "correctIndex": 1,
+     "rationale": "Exactly one filled means only two end branches: first filled and second empty, or first empty and second filled. Add them: 4/25 + 4/25 = 8/25.",
+     "phase": "observe",
+     "placement": "Part A: Reading the Tree, finding P(exactly one seat is filled)",
+     "check": "(4+4)/25"
+    },
+    {
+     "prompt": "On a probability tree diagram, which statement about the two rules is correct?",
+     "choices": [
+      "Add along a path and also add across end branches",
+      "Multiply along a path; add the probabilities of the end branches that fit the condition",
+      "Multiply along a path and also multiply across end branches",
+      "Add along a path; multiply the probabilities of the end branches that fit the condition"
+     ],
+     "correctIndex": 1,
+     "rationale": "Probabilities along one path are multiplied to give the probability of that end branch. The end branches are mutually exclusive, so those that satisfy a condition are added.",
+     "phase": "explain",
+     "placement": "Part A: Formalising the Addition Rule (the 'Rules' box)"
+    },
+    {
+     "prompt": "In Kamau's two-stop tree, the probability that both seats are empty is 1/25. Which calculation correctly gives the probability that at least one seat is filled?",
+     "choices": [
+      "P(both filled) + P(both empty)",
+      "1 − P(both filled)",
+      "1 − P(both empty)",
+      "P(both filled) × P(both empty)"
+     ],
+     "correctIndex": 2,
+     "rationale": "'At least one filled' is every outcome except 'both empty'. So the probability is 1 − 1/25 = 24/25, the same as adding the three end branches.",
+     "phase": "explain",
+     "placement": "Part A: Formalising the Addition Rule (the shortcut 24/25 = 1 − 1/25)"
+    },
+    {
+     "prompt": "In an illustrative practice survey (made-up numbers), the probability that a pedestrian in Nairobi's CBD crosses at an undesignated point is 3/5. Given that they cross there, the probability of a near-miss is 2/5. What is P(undesignated crossing AND near-miss)?",
+     "choices": [
+      "6/25",
+      "1",
+      "9/25",
+      "1/25"
+     ],
+     "correctIndex": 0,
+     "rationale": "Multiply along the path: 3/5 × 2/5 = 6/25. Adding 3/5 + 2/5 = 1 is the mistake of adding along a path.",
+     "phase": "observe",
+     "placement": "Part B: Road-Safety Tree, computing P(Undesignated AND Near-miss)",
+     "check": "3/5*2/5"
+    },
+    {
+     "prompt": "In an illustrative practice survey (made-up numbers), the chance of a near-miss is 2/5 for a pedestrian crossing at an undesignated point and 1/10 for a pedestrian crossing at a designated crossing. Per crossing, how many times as likely is a near-miss at an undesignated point compared with a designated crossing?",
+     "choices": [
+      "10 times",
+      "2 times",
+      "4 times",
+      "6 times"
+     ],
+     "correctIndex": 2,
+     "rationale": "Compare the near-miss probabilities per crossing: (2/5) ÷ (1/10) = 4. The figure 6 compares the totals of near-misses, which are also affected by how many people cross at each type of point.",
+     "phase": "explain",
+     "placement": "Part B: Civic Connection, comparing undesignated and designated crossings",
+     "check": "(2/5)/(1/10)"
+    },
+    {
+     "prompt": "In the road-safety tree, the probability of a near-miss is 2/5 for pedestrians crossing at an undesignated point and 1/10 for pedestrians crossing at a designated crossing. What does this tell us about the two events 'where the person crosses' and 'near-miss'?",
+     "choices": [
+      "They are independent, because both near-miss probabilities are less than 1/2",
+      "They are independent, because the first-stage probabilities 3/5 and 2/5 add to 1",
+      "They are not independent, because the four end branches add to 1",
+      "They are not independent, because the chance of a near-miss changes depending on where the person crosses"
+     ],
+     "correctIndex": 3,
+     "rationale": "Events are independent only if the second-stage probability is the same on every branch. Here it differs (2/5 and 1/10), so the near-miss depends on where the person crosses.",
+     "phase": "explain",
+     "placement": "Part B: Civic Connection, discussion of why these events are NOT independent"
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "title": "Application: Kamau's Probability Report, When the Data and the Model Disagree",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:34:19+00:00",
+   "quiz": [
+    {
+     "prompt": "Kamau's notebook records 20 matatu trips. On 8 of those trips the matatu was fully booked (all 14 seats taken). What is the experimental probability that a trip is fully booked?",
+     "choices": [
+      "0.57",
+      "0.4",
+      "0.8",
+      "0.7"
+     ],
+     "correctIndex": 1,
+     "rationale": "Experimental probability = frequency ÷ total trials = 8 ÷ 20 = 0.4. The 14 is the number of seats, not the number of trials.",
+     "phase": "observe",
+     "placement": "Probability Report, Q1: experimental probability of a fully booked trip",
+     "check": "8/20"
+    },
+    {
+     "prompt": "Suppose each of the 14 seats in Kamau's matatu is filled independently, with probability 11/14 (about 0.79) for each seat. What is the probability that ALL 14 seats are filled?",
+     "choices": [
+      "About 0.034",
+      "About 0.4",
+      "About 0.79",
+      "About 11"
+     ],
+     "correctIndex": 0,
+     "rationale": "For independent events, all 14 must happen, so multiply: (11/14)^14 ≈ 0.034.",
+     "phase": "observe",
+     "placement": "Probability Report, Q2: naive independent-seats model, (11/14)^14",
+     "check": "(11/14)**14"
+    },
+    {
+     "prompt": "Kamau's data gives P(full trip) = 0.4, but the independent-seats model gives about 0.034. What is the best explanation for this big difference?",
+     "choices": [
+      "Twenty trips is too few, so the difference is only bad luck and the model should still be trusted.",
+      "Theoretical probability is always correct, so Kamau's tally must have been recorded wrongly.",
+      "The model has a calculation error, because the correct answer must always equal 0.4.",
+      "Seats are not filled independently: school groups, market days and friends travelling together make passengers board in clusters."
+     ],
+     "correctIndex": 3,
+     "rationale": "When a model's prediction disagrees strongly with the data, we question its assumptions. Here the independence assumption fails because passengers board in groups.",
+     "phase": "observe",
+     "placement": "Probability Report, Q3: why the experimental and theoretical values differ"
+    },
+    {
+     "prompt": "Kamau's data suggests that the probability of a fully booked trip is 0.4. In a working week with 5 morning departures, about how many should he expect to be fully booked?",
+     "choices": [
+      "1",
+      "2",
+      "4",
+      "3"
+     ],
+     "correctIndex": 1,
+     "rationale": "Expected number of full trips = 0.4 × 5 = 2, which is 2 out of every 5 departures. This is a planning estimate, not a certain prediction for the week.",
+     "phase": "observe",
+     "placement": "Probability Report: MY ADVICE TO KAMAU (2 out of every 5 departures)",
+     "check": "0.4*5"
+    },
+    {
+     "prompt": "In Kamau's 20 trips, 2 trips carried exactly 6 passengers and 2 trips carried exactly 9 passengers. A trip cannot carry both 6 and 9 passengers. What is the probability that a trip carried 6 or 9 passengers?",
+     "choices": [
+      "0.1",
+      "0.4",
+      "0.01",
+      "0.2"
+     ],
+     "correctIndex": 3,
+     "rationale": "These events are mutually exclusive, so use the Addition Law: P(6 or 9) = 2/20 + 2/20 = 4/20 = 0.2.",
+     "phase": "explain",
+     "placement": "Final Probability Framework, Node 4: Addition Law (mutually exclusive events)",
+     "check": "2/20+2/20"
+    },
+    {
+     "prompt": "Assume that whether one trip is fully booked does not affect the next trip, and that P(full trip) = 0.4 for each trip. What is the probability that two consecutive trips are both fully booked?",
+     "choices": [
+      "0.8",
+      "0.16",
+      "0.2",
+      "0.4"
+     ],
+     "correctIndex": 1,
+     "rationale": "Independent events use the Multiplication Law: P(both full) = 0.4 × 0.4 = 0.16.",
+     "phase": "model",
+     "placement": "Annotated six-node framework, Node 5: multiplication law for two consecutive trips",
+     "check": "0.4*0.4"
+    },
+    {
+     "prompt": "Which claim best answers the question: 'Why can Kamau not know for certain whether the next trip will be full, yet we can say something useful about his chances?'",
+     "choices": [
+      "Kamau can predict exactly, because 0.4 means that every fifth trip will be full.",
+      "Kamau cannot predict anything, so the data from his notebook is of no use for planning.",
+      "Probability is useful, so Kamau should just use it.",
+      "Kamau cannot know what will happen on one trip, but he can expect about 2 in 5 trips to be full, because 8 of his 20 recorded trips were full."
+     ],
+     "correctIndex": 3,
+     "rationale": "A strong claim admits uncertainty for a single trip, uses a probability tool (experimental probability 8/20), and links to Kamau's data and planning. The others are vague, claim certainty, or reject probability.",
+     "phase": "dqb",
+     "placement": "DQB CLAIM card: 'Kamau cannot… but he can… because…'"
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "title": "Games and Unit Synthesis: Design, Exchange, Play, and Advise Kamau",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A game card says: 'Two dice are rolled and their sum is found. Player A wins if the sum is 7. Player B wins if the sum is 2, 3, 11 or 12.' Which is the best way to decide whether this game is fair?",
+     "choices": [
+      "Check that the sums 2 to 12 are all included in the game.",
+      "Compare the probability that A wins with the probability that B wins, using the sample space of all possible outcomes of the two dice.",
+      "Count how many sums each player has: B has 4 sums and A has only 1, so B is favoured.",
+      "Play the game a few times and see who wins more often."
+     ],
+     "correctIndex": 1,
+     "rationale": "Fairness is judged by computing P(each player wins) from the complete sample space and checking whether they are equal. The number of sums each player has is misleading because the sums are not equally likely.",
+     "phase": "predict",
+     "placement": "Predict: the two-dice game card (Player A wins on a sum of 7, Player B on 2, 3, 11 or 12)"
+    },
+    {
+     "prompt": "A group designs a game in which two fair coins are tossed. They write the sample space as {HH, HT, TT}. What is wrong with this sample space?",
+     "choices": [
+      "It has too few outcomes, because there should be 6 outcomes with two coins.",
+      "It is missing TH, so the complete sample space is HH, HT, TH, TT with 4 equally likely outcomes.",
+      "Nothing is wrong, because HT and TH are the same result.",
+      "It should show only the outcomes that make one player win."
+     ],
+     "correctIndex": 1,
+     "rationale": "Tossing two coins gives HH, HT, TH and TT. HT (first coin head, second tail) and TH (first coin tail, second head) are different outcomes. The sample space must be complete, not just the outcomes for one player.",
+     "phase": "observe",
+     "placement": "Game design: writing the complete sample space on the A3 sheet"
+    },
+    {
+     "prompt": "A group designs this game with two fair coins: Player A wins if both coins show heads. Player B wins if at least one coin shows a tail. Which fairness verdict is correct?",
+     "choices": [
+      "Fair, because each player has exactly one winning condition.",
+      "Fair, because the coins themselves are fair.",
+      "Not fair, because A can never win.",
+      "Not fair, because P(A wins) = 1/4 and P(B wins) = 3/4, so B is three times as likely to win."
+     ],
+     "correctIndex": 3,
+     "rationale": "The sample space is HH, HT, TH, TT. A wins only with HH, so P(A) = 1/4. B wins with HT, TH or TT, so P(B) = 3/4. The probabilities are not equal, so the game is not fair.",
+     "phase": "observe",
+     "placement": "Game exchange and play: writing the Fairness Verdict with a calculation"
+    },
+    {
+     "prompt": "Two fair dice are rolled and their sum is found. There are 36 equally likely outcomes. One outcome gives a sum of 2, two give a sum of 3, two give a sum of 11 and one gives a sum of 12. How many of the 36 outcomes give a sum of 2, 3, 11 or 12?",
+     "choices": [
+      "12",
+      "4",
+      "6",
+      "8"
+     ],
+     "correctIndex": 2,
+     "rationale": "These sums are mutually exclusive, so add the outcomes: 1 + 2 + 2 + 1 = 6. This gives P(B wins) = 6/36, the same as P(sum = 7) = 6/36, so the game is fair.",
+     "phase": "explain",
+     "placement": "Explain: returning to the Predict card and counting cells on the 6×6 grid",
+     "check": "1+2+2+1"
+    },
+    {
+     "prompt": "A game has a theoretical probability of 1/2 that Player A wins each round. Another group plays 10 rounds and A wins 7 times. What is the best explanation?",
+     "choices": [
+      "The designers calculated the probability wrongly, because A should have won exactly 5 times.",
+      "The game must be rigged in favour of A.",
+      "A short run of 10 rounds can differ from theory. With many more rounds, the proportion of wins should get closer to 1/2.",
+      "The theoretical probability changes to 7/10 after the game is played."
+     ],
+     "correctIndex": 2,
+     "rationale": "Experimental results from a few rounds vary around the theoretical probability. By the Law of Large Numbers, the more rounds played, the closer the experimental result gets to the theoretical probability.",
+     "phase": "explain",
+     "placement": "Explain: linking recorded results from 10 rounds to the Law of Large Numbers"
+    },
+    {
+     "prompt": "Kamau recorded the number of passengers on 20 trips: 6, 9, 14, 11, 14, 8, 14, 12, 7, 14, 10, 14, 13, 6, 14, 9, 14, 11, 8, 14. Using the Addition Law for mutually exclusive events, what is the experimental probability that a trip had 6 passengers OR 14 passengers?",
+     "choices": [
+      "0.8",
+      "0.1",
+      "0.5",
+      "0.4"
+     ],
+     "correctIndex": 2,
+     "rationale": "6 passengers occurred 2 times and 14 passengers occurred 8 times. The events cannot happen on the same trip, so P = 2/20 + 8/20 = 10/20 = 0.5.",
+     "phase": "dqb",
+     "placement": "Driving Question Board review: sticky-note answer using the Addition Law with Kamau's data",
+     "check": "(2+8)/20"
+    },
+    {
+     "prompt": "Which sentence best answers the question: 'How can Kamau use mathematics to make smarter decisions even though he can never predict any single trip with certainty?'",
+     "choices": [
+      "Kamau should keep guessing, because probability cannot help when trips are different.",
+      "Kamau will be certain about each trip once he has a long tally notebook.",
+      "Kamau cannot predict one trip, but his tallies give experimental probabilities that estimate his chances over many trips, so he can plan staffing and fuel.",
+      "Kamau can never know what will happen, so mathematics is of no use to him."
+     ],
+     "correctIndex": 2,
+     "rationale": "A strong answer admits uncertainty for a single trip, names a probability tool (experimental probability from tallies) and links it to a practical decision (staffing and fuel).",
+     "phase": "end",
+     "placement": "Explain: Final Explanation Sentence answering the driving question, and the return to Kamau's phenomenon"
+    }
+   ]
+  }
+ ]
+}

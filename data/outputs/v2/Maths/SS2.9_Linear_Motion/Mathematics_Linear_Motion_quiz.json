@@ -1,0 +1,1448 @@
+{
+ "quizSchemaVersion": "1.0.0",
+ "meta": {
+  "subject": "Mathematics",
+  "grade": 10,
+  "substrandId": "2.9",
+  "substrandName": "Linear Motion",
+  "filePrefix": "Mathematics_Linear_Motion"
+ },
+ "lessons": [
+  {
+   "number": 1,
+   "title": "Anchoring Phenomenon & Key Terms: What Is Really Happening in the Nairobi Marathon?",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "In the 2023 Nairobi Marathon split-time table, Runner A reached the 30 km mark after 94 minutes and Runner B reached it after 92 minutes. Which runner was ahead at 30 km?",
+     "choices": [
+      "Neither, because they both run 42 km in total",
+      "Runner A, because 94 is the bigger number",
+      "It cannot be told from the table",
+      "Runner B, because B reached 30 km in less time"
+     ],
+     "correctIndex": 3,
+     "rationale": "Reaching the same distance in less time means being ahead. Runner B took 92 min and Runner A took 94 min, so B led by 2 minutes at 30 km.",
+     "phase": "predict",
+     "placement": "Predict: individual study of the split-time table and the prediction prompt 'At what point in the race did the situation change between the two runners?'"
+    },
+    {
+     "prompt": "Runner B reached the 25 km mark after 73 minutes and the 30 km mark after 92 minutes. How many minutes did Runner B take to run from 25 km to 30 km?",
+     "choices": [
+      "19 minutes",
+      "14 minutes",
+      "165 minutes",
+      "92 minutes"
+     ],
+     "correctIndex": 0,
+     "rationale": "The split between two marks is the difference of the elapsed times: 92 - 73 = 19 minutes. Runner A took only 15 minutes over the same stretch (94 - 79).",
+     "phase": "observe",
+     "placement": "Observe: guided reading of the colour-coded split-time table (Notice and Wonder), the 25-30 km rows",
+     "check": "92-73"
+    },
+    {
+     "prompt": "At the 35 km mark, Runner A's elapsed time was 110 minutes and Runner B's was 110.5 minutes. Between the 30 km and 35 km marks, what happened to the race?",
+     "choices": [
+      "Runner B stayed ahead until the finish",
+      "Runner A was ahead at 30 km and kept the lead to 35 km",
+      "The runners were exactly level at 35 km",
+      "Runner A moved into the lead, so the lead changed between 30 km and 35 km"
+     ],
+     "correctIndex": 3,
+     "rationale": "At 30 km Runner B led (92 min against 94 min). At 35 km Runner A had the smaller time (110 min against 110.5 min), so A had taken the lead.",
+     "phase": "observe",
+     "placement": "Observe: guided table reading from the 30 km row to the 42 km row ('What changed?')"
+    },
+    {
+     "prompt": "A matatu in Nairobi travels 10 km east and then 10 km west, back to where it started. What are its distance and displacement for the whole trip?",
+     "choices": [
+      "Distance 0 km, displacement 0 km",
+      "Distance 20 km, displacement 0 km",
+      "Distance 0 km, displacement 20 km",
+      "Distance 20 km, displacement 20 km"
+     ],
+     "correctIndex": 1,
+     "rationale": "Distance is the total path covered (10 + 10 = 20 km). Displacement is the straight-line change in position, and the matatu ends at its start, so it is 0 km.",
+     "phase": "explain",
+     "placement": "Explain: Vocabulary Anchor Chart, distance vs displacement, and the matatu rapid-fire oral check"
+    },
+    {
+     "prompt": "Runner A ran the 42 km marathon in 2 hours 12 minutes (132 minutes). What was Runner A's average speed?",
+     "choices": [
+      "19.81 km/h",
+      "21.00 km/h",
+      "19.09 km/h",
+      "0.32 km/h"
+     ],
+     "correctIndex": 2,
+     "rationale": "Convert 2 h 12 min to 2.2 h (12 min = 0.2 h). Average speed = distance / time = 42 / 2.2 = 19.09 km/h (approximately).",
+     "phase": "explain",
+     "placement": "Explain: calculation task 'Runner A finishes in 2 hours 12 minutes. Calculate Runner A's average speed.'",
+     "check": "42/2.2"
+    },
+    {
+     "prompt": "Which pair of quantities are both vectors, meaning they have direction as well as size?",
+     "choices": [
+      "Displacement and velocity",
+      "Distance and velocity",
+      "Distance and speed",
+      "Speed and displacement"
+     ],
+     "correctIndex": 0,
+     "rationale": "Displacement and velocity both include direction, so they are vectors. Distance and speed have size only, so they are scalars.",
+     "phase": "explain",
+     "placement": "Explain: Vocabulary Anchor Chart, scalar and vector pairs (distance/displacement, speed/velocity)"
+    },
+    {
+     "prompt": "At the end of the first lesson, you have a split-time table (elapsed times at every 5 km) showing that Runner B was ahead at 30 km but Runner A won the 42 km race. Which statement is the best one to write on the Driving Question Board about this puzzle?",
+     "choices": [
+      "The table only gives times at 5 km marks, so we still need graphs and calculations to describe the motion at every point in the race",
+      "Runner B was faster than Runner A over the whole race, so B should have won",
+      "Runner B ran a longer distance than Runner A, so B lost",
+      "Runner B's displacement was smaller than Runner A's, so B lost"
+     ],
+     "correctIndex": 0,
+     "rationale": "Both runners ran 42 km and A finished first, so the first, third and fourth statements are wrong. At this stage the puzzle is not yet explained: the table shows only elapsed times, and graphs and calculations are needed to describe the motion between the marks.",
+     "phase": "dqb",
+     "placement": "Driving Question Board: posting the 'one question I still have' note and reading the driving question"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Key Terms in Action: A Class Race and Our First Motion Model",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A learner starts from standing and sprints 40 m in a straight line. Which prediction about the time taken for the first 10 m and the last 10 m is most sensible?",
+     "choices": [
+      "Both take the same time because the distance is the same, 10 m.",
+      "It is impossible to predict without knowing the runner's name.",
+      "The first 10 m takes less time because the runner is fresh and fastest at the start.",
+      "The first 10 m takes more time because the runner starts from rest and is still speeding up."
+     ],
+     "correctIndex": 3,
+     "rationale": "A runner starting from rest is slow at first and speeds up, so the first 10 m takes longer than the last 10 m. Equal distances do not mean equal times when the speed changes.",
+     "phase": "predict",
+     "placement": "Prediction: 'Over a 40 m sprint from standing, is the first 10 m faster or slower than the last 10 m? Why?'"
+    },
+    {
+     "prompt": "In a 40 m class race, timers must start their stopwatches at a particular moment. When should they start?",
+     "choices": [
+      "When the teacher gives the command, even if the runner has not moved yet.",
+      "When the runner first moves.",
+      "When the runner is about halfway to the first mark.",
+      "When the runner crosses the 10 m mark."
+     ],
+     "correctIndex": 1,
+     "rationale": "Timing must begin at the runner's first movement so that the recorded times measure the real motion. Starting at the command or at a later mark gives wrong times.",
+     "phase": "observe",
+     "placement": "Race activity: timers operate stopwatches at 10 m, 20 m, 30 m and 40 m"
+    },
+    {
+     "prompt": "Four groups recorded a runner's times (in seconds) at the 10 m, 20 m, 30 m and 40 m marks. Which group's table must contain a mistake?",
+     "choices": [
+      "Group 2: 2.5 s, 4.4 s, 6.3 s, 8.2 s",
+      "Group 3: 2.6 s, 4.5 s, 6.5 s, 8.6 s",
+      "Group 4: 2.3 s, 4.0 s, 5.8 s, 7.7 s",
+      "Group 1: 2.4 s, 4.3 s, 3.9 s, 7.9 s"
+     ],
+     "correctIndex": 3,
+     "rationale": "Time recorded at each mark must keep increasing as the runner moves further. In Group 1 the time at 30 m (3.9 s) is less than the time at 20 m (4.3 s), which is impossible.",
+     "phase": "observe",
+     "placement": "Race activity: each group's shared data table of times at 10 m, 20 m, 30 m and 40 m"
+    },
+    {
+     "prompt": "A runner's times were 2.5 s at the 10 m mark and 4.5 s at the 20 m mark. What was the runner's average speed in the interval from 10 m to 20 m?",
+     "choices": [
+      "4.0 m/s",
+      "2.2 m/s",
+      "5.0 m/s",
+      "4.4 m/s"
+     ],
+     "correctIndex": 2,
+     "rationale": "The interval time is the difference between successive times: 4.5 − 2.5 = 2.0 s. Speed = distance / time = 10 / 2.0 = 5.0 m/s.",
+     "phase": "explain",
+     "placement": "Data analysis: calculate average speed for each 10 m interval using Speed = Distance / Time",
+     "check": "10/(4.5-2.5)"
+    },
+    {
+     "prompt": "A learner's average speed was 4.2 m/s in interval 1 and 5.1 m/s in interval 2 of a race. How should interval 2 be labelled?",
+     "choices": [
+      "Accelerating, because the speed increased from the interval before.",
+      "Decelerating, because the number is bigger so the runner is working harder.",
+      "Decelerating, because interval 2 comes after interval 1.",
+      "Steady, because both speeds are between 4 and 6 m/s."
+     ],
+     "correctIndex": 0,
+     "rationale": "The speed rose from 4.2 m/s to 5.1 m/s, so the runner was accelerating. A bigger speed number means speeding up.",
+     "phase": "explain",
+     "placement": "Check: 'If your speed in interval 1 is 4.2 m/s and your speed in interval 2 is 5.1 m/s, are you accelerating or decelerating?'"
+    },
+    {
+     "prompt": "A runner's average speeds in four successive 10 m intervals were 4.0 m/s, 5.5 m/s, 5.5 m/s and 4.5 m/s. Which description of intervals 2, 3 and 4 is correct?",
+     "choices": [
+      "Accelerating in interval 2, accelerating in interval 3, steady in interval 4.",
+      "Steady in interval 2, decelerating in interval 3, accelerating in interval 4.",
+      "Accelerating in interval 2, steady in interval 3, decelerating in interval 4.",
+      "Decelerating in interval 2, steady in interval 3, accelerating in interval 4."
+     ],
+     "correctIndex": 2,
+     "rationale": "Speed rose from 4.0 to 5.5 m/s (accelerating), stayed at 5.5 m/s (steady), then fell from 5.5 to 4.5 m/s (decelerating).",
+     "phase": "explain",
+     "placement": "Labelling each interval 'accelerating', 'steady' or 'decelerating'"
+    },
+    {
+     "prompt": "A sprinter's speed over one 10 m interval was 8 m/s. Runner A in the Nairobi Marathon averaged about 19 km/h, which is about 5.3 m/s. Which statement is correct?",
+     "choices": [
+      "The two speeds are equal, because both are average speeds.",
+      "Runner A was faster, because 19 is bigger than 8.",
+      "The two speeds cannot be compared, because one is for a sprint and one is for a marathon.",
+      "The sprinter was faster in that interval, because 8 m/s is greater than 5.3 m/s."
+     ],
+     "correctIndex": 3,
+     "rationale": "Speeds can only be compared in the same units. 19 km/h is about 19 × 1000 / 3600 ≈ 5.3 m/s, which is less than 8 m/s.",
+     "phase": "explain",
+     "placement": "Units: comparing a sprinter's m/s against Runner A's 19 km/h"
+    },
+    {
+     "prompt": "Why do we calculate the average speed for each 10 m interval of the race instead of only one average speed for the whole 40 m?",
+     "choices": [
+      "Four answers are needed because a stopwatch can only time 10 m.",
+      "One average for 40 m hides how the speed changed during the race, such as speeding up at the start.",
+      "The speed is the same in every interval, so it is just a way of checking the answer.",
+      "One average for 40 m is always wrong."
+     ],
+     "correctIndex": 1,
+     "rationale": "A single average gives only the overall result and hides changes. Interval speeds show where the runner accelerated, ran steadily or slowed, which is why the first motion model uses intervals.",
+     "phase": "dqb",
+     "placement": "Driving Question Board update: what the race data lets us say about speed"
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Calculating Velocity and Acceleration — Making the Numbers Tell the Story",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "In a marathon, Runner B took 19 minutes to run one 5 km segment of the race. Using v = s/t, what was Runner B's velocity for this segment, in km/h (to one decimal place)?",
+     "choices": [
+      "0.3 km/h",
+      "3.8 km/h",
+      "94.8 km/h",
+      "15.8 km/h"
+     ],
+     "correctIndex": 3,
+     "rationale": "Convert the time to hours: 19 min = 19/60 h. v = 5 ÷ (19/60) ≈ 15.8 km/h. Dividing 5 by 19 gives km per minute, and multiplying the numbers or inverting the division gives the other values.",
+     "phase": "observe",
+     "placement": "Observe: pairs complete the velocity table using v = s/t for each 5 km split",
+     "check": "round(5/(19/60),1)"
+    },
+    {
+     "prompt": "Runner B's cumulative times were: 10 km after 28 minutes and 15 km after 43 minutes. What was Runner B's velocity between the 10 km and 15 km marks?",
+     "choices": [
+      "0.33 km/h",
+      "20.0 km/h",
+      "7.0 km/h",
+      "20.9 km/h"
+     ],
+     "correctIndex": 1,
+     "rationale": "For the segment, s = 15 − 10 = 5 km and t = 43 − 28 = 15 min = 0.25 h. v = 5 ÷ 0.25 = 20.0 km/h. Using the cumulative time (43 min) is the common error.",
+     "phase": "observe",
+     "placement": "Observe: mid-task check on whether pairs use the split time or the cumulative time",
+     "check": "5/(15/60)"
+    },
+    {
+     "prompt": "Over four consecutive 5 km segments, Runner A's velocities were 18.8, 20.0, 18.8 and 18.8 km/h. Runner B's velocities over four segments were 21.4, 20.0, 15.8 and 21.8 km/h. Which statement describes their motion best?",
+     "choices": [
+      "Both runners show non-uniform motion because both finished at the same place.",
+      "Runner A's motion is (approximately) uniform because velocity stays nearly constant. Runner B's motion is non-uniform because velocity changes.",
+      "Both runners show uniform motion because every segment was 5 km long.",
+      "Runner A's motion is non-uniform because the velocity is not written exactly the same each time. Runner B's motion is uniform."
+     ],
+     "correctIndex": 1,
+     "rationale": "Uniform motion means (approximately) constant velocity, as for Runner A. Runner B's velocity rises and falls, so the motion is non-uniform. Segment length and the finishing place do not decide this.",
+     "phase": "observe",
+     "placement": "Observe: labelling Runner A as UNIFORM MOTION and Runner B as NON-UNIFORM MOTION"
+    },
+    {
+     "prompt": "A boda-boda has an acceleration of 1 m/s². What does this mean?",
+     "choices": [
+      "Its velocity becomes 1 m/s after 1 minute.",
+      "It travels 1 metre every second.",
+      "Its velocity increases by 1 m/s every second.",
+      "It travels at a constant velocity of 1 m/s."
+     ],
+     "correctIndex": 2,
+     "rationale": "Acceleration is the change in velocity per unit time (a = Δv/Δt), so 1 m/s² means velocity increases by 1 m/s each second. Travelling 1 m each second describes velocity, not acceleration.",
+     "phase": "explain",
+     "placement": "Explain: Worked Example 2, boda-boda on Mombasa Road (meaning of 1 m/s²)"
+    },
+    {
+     "prompt": "A boda-boda starts from rest at a stage and reaches a velocity of 72 km/h in 8 seconds. What is its acceleration in m/s²?",
+     "choices": [
+      "2.5 m/s²",
+      "9 m/s²",
+      "0.4 m/s²",
+      "160 m/s²"
+     ],
+     "correctIndex": 0,
+     "rationale": "Convert: 72 km/h = 72 000 ÷ 3600 = 20 m/s. a = (20 − 0) ÷ 8 = 2.5 m/s². Using 72 without converting gives 9, and multiplying 20 by 8 gives 160.",
+     "phase": "explain",
+     "placement": "Explain: Worked Example 2, boda-boda accelerating from rest",
+     "check": "(72*1000/3600 - 0)/8"
+    },
+    {
+     "prompt": "A marathon runner's velocity increases from 16 km/h to 22 km/h over a period of 12 minutes (720 seconds). What is the runner's acceleration in m/s² (to 2 significant figures)?",
+     "choices": [
+      "0.0023 m/s²",
+      "0.50 m/s²",
+      "1.7 m/s²",
+      "0.14 m/s²"
+     ],
+     "correctIndex": 0,
+     "rationale": "Δv = 22 − 16 = 6 km/h = 6 ÷ 3.6 ≈ 1.67 m/s. a = 1.67 ÷ 720 ≈ 0.0023 m/s². The number is tiny because a runner changes velocity gently over many minutes.",
+     "phase": "explain",
+     "placement": "Explain: independent practice problem, acceleration of Runner B between the slow and sprint sections",
+     "check": "round(6/3.6/720,4)"
+    },
+    {
+     "prompt": "A train moving at 30 m/s slows down to 20 m/s in 5 seconds. What is its acceleration?",
+     "choices": [
+      "−2 m/s²",
+      "+2 m/s²",
+      "−10 m/s²",
+      "−0.5 m/s²"
+     ],
+     "correctIndex": 0,
+     "rationale": "a = Δv ÷ Δt = (20 − 30) ÷ 5 = −2 m/s². The negative sign shows the velocity is decreasing (deceleration). Forgetting to divide by time gives −10, and inverting the fraction gives −0.5.",
+     "phase": "model",
+     "placement": "Model Building: annotating the model with positive and negative acceleration labels",
+     "check": "(20-30)/5"
+    },
+    {
+     "prompt": "In a marathon, Runner B was ahead at the 30 km mark, but Runner A won the race. Which explanation fits the velocity and acceleration data?",
+     "choices": [
+      "Runner B ran a shorter total distance than Runner A, so his total time was less meaningful.",
+      "Runner B's speed was never above 20 km/h, so he could not have been ahead at 30 km.",
+      "Runner A ran at a much higher velocity than Runner B in every segment of the race.",
+      "Runner B's slow middle section lasted so long that his short sprint at the end could not win back the time lost."
+     ],
+     "correctIndex": 3,
+     "rationale": "Runner B ran fast early, slowed to around 16 km/h in the middle, and sprinted only over the last 2 km. The time lost in the long slow middle was greater than the time gained in the short sprint. Runner B was faster than Runner A in the first segments, and both ran the same distance.",
+     "phase": "end",
+     "placement": "End of lesson: closing statement on why Runner B lost despite being ahead at 30 km"
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Drawing Displacement-Time Graphs (1): Predicting the Shape and Setting Up the Graph",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "You are setting up a displacement-time graph for a marathon runner. Which way round should the axes be?",
+     "choices": [
+      "Speed on the horizontal axis and time on the vertical axis",
+      "Time on the horizontal axis and displacement on the vertical axis",
+      "It does not matter, as long as both axes are labelled",
+      "Displacement on the horizontal axis and time on the vertical axis"
+     ],
+     "correctIndex": 1,
+     "rationale": "By convention, time always goes on the horizontal (x) axis and displacement on the vertical (y) axis.",
+     "phase": "predict",
+     "placement": "Predict: sketching Runner A's and Runner B's lines on the blank displacement-time axis template"
+    },
+    {
+     "prompt": "On a displacement-time graph, Runner B's line is above Runner A's line at 60 minutes. What does this tell you?",
+     "choices": [
+      "Runner B started the race before Runner A",
+      "Runner B is running faster than Runner A at every moment in the race",
+      "Runner B has covered a greater displacement than Runner A at that time",
+      "Runner B will win the race"
+     ],
+     "correctIndex": 2,
+     "rationale": "A higher point at the same time means more displacement covered so far. Being ahead in distance does not mean being faster at every moment, and it does not decide who wins.",
+     "phase": "predict",
+     "placement": "Predict: sketching Runner A's and Runner B's lines (misconception: 'ahead in distance' means 'faster')"
+    },
+    {
+     "prompt": "You draw a displacement axis from 0 to 42 km on squared paper. You choose the scale 1 cm = 5 km. How long, in cm, must the axis be so that 42 km fits?",
+     "choices": [
+      "210 cm",
+      "8.4 cm",
+      "42 cm",
+      "4.2 cm"
+     ],
+     "correctIndex": 1,
+     "rationale": "Length = 42 km ÷ 5 km per cm = 8.4 cm, so the axis needs at least 8.4 cm (9 cm in practice).",
+     "phase": "observe",
+     "placement": "Observe, Step 1: setting up the axes and choosing a scale on squared paper",
+     "check": "42/5"
+    },
+    {
+     "prompt": "The table says Runner A had covered 30 km after 94 minutes. Which point should you plot, written as (time in minutes, displacement in km)?",
+     "choices": [
+      "(30, 30)",
+      "(30, 94)",
+      "(94, 30)",
+      "(94, 94)"
+     ],
+     "correctIndex": 2,
+     "rationale": "Time is on the horizontal axis and is written first. So 94 minutes and 30 km gives the point (94, 30).",
+     "phase": "observe",
+     "placement": "Observe, Step 2: plotting Runner A's points in blue from the split-time table"
+    },
+    {
+     "prompt": "A learner has Runner A's data only at the 25 km and 30 km checkpoints. They join these two plotted points with a straight line. Why is this done?",
+     "choices": [
+      "Because the runner ran along a perfectly straight road",
+      "Because we do not know exactly what happened between the checkpoints, so we assume a steady pace between them",
+      "Because the straight line shows the runner stopped between the checkpoints",
+      "Because a curve is never allowed on any graph in mathematics"
+     ],
+     "correctIndex": 1,
+     "rationale": "We only have data at the checkpoints. Joining them with a straight segment assumes a steady pace in between, and learners should not 'tidy up' or invent a curve.",
+     "phase": "observe",
+     "placement": "Observe, Step 2: joining consecutive checkpoints with straight line segments (not smoothing into a curve)"
+    },
+    {
+     "prompt": "On a displacement-time graph, one section shows a runner covering 5 km in 15 minutes. Another section shows the runner covering 5 km in 16 minutes. Which section is steeper, and what does that tell you?",
+     "choices": [
+      "The 16-minute section is steeper because a longer time means a longer distance",
+      "The 15-minute section is steeper because the same distance in less time means a higher speed",
+      "The 16-minute section is steeper because it takes longer",
+      "Both sections are equally steep because both cover 5 km"
+     ],
+     "correctIndex": 1,
+     "rationale": "A steeper line means more displacement in the same time, which means a higher speed. 5 km in 15 min is faster than 5 km in 16 min, so that section is steeper.",
+     "phase": "explain",
+     "placement": "Explain, Q1: which section of Runner A's graph is steepest and what that says about speed"
+    },
+    {
+     "prompt": "A runner stops completely at a water station for a few minutes. What does the displacement-time graph look like during the stop?",
+     "choices": [
+      "A line going downwards",
+      "A gentle line going upwards",
+      "A steep line going upwards",
+      "A horizontal line"
+     ],
+     "correctIndex": 3,
+     "rationale": "While the runner is stationary, displacement does not change as time passes. That gives a horizontal line, meaning zero velocity.",
+     "phase": "explain",
+     "placement": "Explain, Q2: what the graph looks like if a runner stopped completely at a water station"
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Drawing Displacement-Time Graphs (2): Two Runners, One Graph, and Where the Lead Changed",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "On the same displacement-time axes, Runner B's point is above Runner A's point at 60 minutes. What does this tell us at that moment?",
+     "choices": [
+      "Runner B has covered a greater displacement than Runner A by 60 minutes",
+      "Runner B will win the race",
+      "Runner B is running faster than Runner A at that moment",
+      "Runner B's line must be steeper than Runner A's line at that moment"
+     ],
+     "correctIndex": 0,
+     "rationale": "A higher point at the same time means more distance covered so far. It says nothing about who is faster at that moment (steepness) or who will win.",
+     "phase": "predict",
+     "placement": "Predict: writing where Runner B's line will be steeper, flatter, and where the two lines cross"
+    },
+    {
+     "prompt": "On a displacement-time graph with Runner A in blue and Runner B in red, the two lines cross at one point. What does the crossing point show?",
+     "choices": [
+      "Both runners have finished the race together",
+      "The two runners are at the same displacement at the same time, so one has overtaken the other",
+      "The two runners have the same speed for the whole race",
+      "Both runners have stopped for a rest"
+     ],
+     "correctIndex": 1,
+     "rationale": "Where two displacement-time lines meet, both runners have the same displacement at the same time. Here that is the overtake, where the lead changes.",
+     "phase": "observe",
+     "placement": "Observe Step 2: circling the point where Runner A's line crosses Runner B's line"
+    },
+    {
+     "prompt": "In the Nairobi Marathon data, Runner A reaches km 30 at minute 94 and km 35 at minute 110. Runner B reaches km 30 at minute 92 and km 35 at minute 110.5. Where on the graph do the two lines cross?",
+     "choices": [
+      "Exactly at the 35 km checkpoint",
+      "Exactly at the 30 km checkpoint",
+      "After the 35 km checkpoint",
+      "Between the 30 km and 35 km checkpoints"
+     ],
+     "correctIndex": 3,
+     "rationale": "At km 30, B arrives first (92 min against 94 min), so B is ahead. At km 35, A arrives first (110 min against 110.5 min), so A is ahead. The lead must change between the two checkpoints, at about minute 107 and km 34.",
+     "phase": "observe",
+     "placement": "Observe Step 2: circling the overtake between the 30 km and 35 km checkpoints"
+    },
+    {
+     "prompt": "Looking at Runner B's displacement-time graph, one section is less steep than the section before it, but it is not horizontal. What was Runner B doing in that section?",
+     "choices": [
+      "Running backwards towards the start",
+      "Speeding up",
+      "Standing still",
+      "Still running forward, but more slowly"
+     ],
+     "correctIndex": 3,
+     "rationale": "A gentler line that is still rising means displacement is still increasing, but at a lower speed. A horizontal line would mean rest, and a downward line would mean returning.",
+     "phase": "explain",
+     "placement": "Explain Q2: finding a section of Runner B's graph that is less steep than the section before it"
+    },
+    {
+     "prompt": "Runner B was ahead at the 30 km checkpoint (minute 92 against minute 94 for Runner A), yet Runner A won the race. Which explanation uses the shapes of the graph lines correctly?",
+     "choices": [
+      "Runner B's line became horizontal at 30 km because he stopped running",
+      "Runner A's line was higher than Runner B's line for the whole race",
+      "Runner B's line was steeper than Runner A's line all the way to the finish",
+      "Between about km 25 and km 35, Runner A's line was steeper than Runner B's, so Runner A was running faster and caught up"
+     ],
+     "correctIndex": 3,
+     "rationale": "A steeper line means a higher speed. Runner A's steeper line in the middle of the race closed the gap and passed Runner B at about km 34. Runner B was ahead at 30 km, so A's line was not higher throughout.",
+     "phase": "explain",
+     "placement": "Explain: connecting to the phenomenon, 'where EXACTLY did Runner B lose the race?'"
+    },
+    {
+     "prompt": "Runner B ran the 42 km marathon in 134 minutes. What was his average speed in km/h (to one decimal place)?",
+     "choices": [
+      "31.3 km/h",
+      "3.2 km/h",
+      "18.8 km/h",
+      "0.3 km/h"
+     ],
+     "correctIndex": 2,
+     "rationale": "134 minutes = 134 ÷ 60 hours. Average speed = 42 ÷ (134 ÷ 60) = 18.8 km/h. This one number cannot show where Runner B led, slowed or sprinted, which only the graph shape shows.",
+     "phase": "explain",
+     "placement": "Explain: debrief linking the graph to Runner B's average speed (42 km in 134 min)",
+     "check": "round(42/(134/60), 1)"
+    },
+    {
+     "prompt": "Complete the sentence: 'The gradient of a displacement-time graph tells us...'",
+     "choices": [
+      "how quickly displacement is changing, which is the speed",
+      "the place where the runner started",
+      "the total distance the runner covered in the race",
+      "the time at which the race started"
+     ],
+     "correctIndex": 0,
+     "rationale": "A steeper section means displacement changes faster, so the gradient describes the speed. It is not the displacement itself, which is the common confusion.",
+     "phase": "model",
+     "placement": "Model Building: completing 'The gradient of a displacement-time graph tells us...' in the Motion Story Model"
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "title": "Interpreting Displacement-Time Graphs (1): Gradient as Velocity on Three Kenyan Journeys",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A displacement-time graph of a matatu travelling from Nakuru has one horizontal segment, where the line runs flat along the time axis. What does this segment tell us about the matatu?",
+     "choices": [
+      "The matatu is returning towards Nakuru",
+      "The matatu is stationary, for example stopped at a stage",
+      "The matatu is moving at a very high constant velocity",
+      "The matatu is slowing down until it stops"
+     ],
+     "correctIndex": 1,
+     "rationale": "On a horizontal segment the displacement does not change while time passes, so the gradient is zero and the matatu is not moving.",
+     "phase": "predict",
+     "placement": "Predict: Graph 1, the matatu, which segment shows the matatu stopped at a stage"
+    },
+    {
+     "prompt": "On a displacement-time graph, a matatu from Nakuru town centre is at 0 km at 0 min and at 25 km at 20 min, with a straight line between the two points. What is the gradient of this segment?",
+     "choices": [
+      "45 km/min",
+      "0.8 km/min",
+      "25 km/min",
+      "1.25 km/min"
+     ],
+     "correctIndex": 3,
+     "rationale": "Gradient = change in displacement / change in time = (25 − 0) / (20 − 0) = 1.25 km/min, which is the velocity of the matatu (75 km/h).",
+     "phase": "observe",
+     "placement": "Part: Gradient Hunter table, Graph 1 (matatu from Nakuru), first segment",
+     "check": "25/20"
+    },
+    {
+     "prompt": "A boda-boda rider is 5 km from home at 15 min and back at home (0 km) at 25 min, with a straight line between these points on a displacement-time graph. What is the gradient of this segment?",
+     "choices": [
+      "+0.5 km/min",
+      "+2 km/min",
+      "−0.5 km/min",
+      "−2 km/min"
+     ],
+     "correctIndex": 2,
+     "rationale": "Gradient = (0 − 5) / (25 − 15) = −5/10 = −0.5 km/min. The negative sign shows the displacement is decreasing as the rider returns home.",
+     "phase": "observe",
+     "placement": "Part: Gradient Hunter table, Graph 3 (boda-boda rider), return segment",
+     "check": "(0-5)/(25-15)"
+    },
+    {
+     "prompt": "A marathon runner covers 5 km in 18 minutes at a steady pace, giving a gradient of about 0.28 km/min on a displacement-time graph. What is this velocity in km/h?",
+     "choices": [
+      "90 km/h",
+      "3.6 km/h",
+      "0.28 km/h",
+      "16.7 km/h"
+     ],
+     "correctIndex": 3,
+     "rationale": "Velocity = 5 km / 18 min = 0.278 km/min. Multiplying by 60 minutes per hour gives about 16.7 km/h.",
+     "phase": "observe",
+     "placement": "Part: Gradient Hunter table, Graph 2 (runner at a water station), converting km/min to km/h",
+     "check": "5/18*60"
+    },
+    {
+     "prompt": "On a displacement-time graph, a boda-boda rider's line slopes downward from 5 km to 0 km. A learner says, 'The line goes down, so the rider is slowing down.' Which response is correct?",
+     "choices": [
+      "The learner is wrong, because a downward line shows the rider has stopped",
+      "The learner is wrong, because a negative gradient shows the displacement is decreasing, so the rider is returning towards home",
+      "The learner is wrong, because a downward line means the rider is moving faster than before",
+      "The learner is right, because a downward line always shows deceleration"
+     ],
+     "correctIndex": 1,
+     "rationale": "A negative gradient means the displacement is decreasing, so the rider is moving back towards the starting point. The sign shows direction, not whether the rider is speeding up or slowing down.",
+     "phase": "explain",
+     "placement": "Explain: misconception discussion, 'CLAIM: A downward slope means the object is slowing down'"
+    },
+    {
+     "prompt": "Which statement best answers the question 'How do we use displacement-time graphs in real life?' using what we learned about the matatu, runner and boda-boda journeys?",
+     "choices": [
+      "A line that slopes downward shows that the rider is slowing down",
+      "The total time alone is enough to tell what happened at every point of a journey",
+      "The final point on the graph gives the speed for the whole journey, so the shape of the line is not important",
+      "The gradient of each segment gives the velocity, so we can tell when a vehicle or person is moving, stopped or returning"
+     ],
+     "correctIndex": 3,
+     "rationale": "Gradient = Δs/Δt gives velocity for each segment. A zero gradient means stationary and a negative gradient means returning. This shows that a graph tells more than a single number.",
+     "phase": "dqb",
+     "placement": "Driving Question Board: green note answering Key Inquiry Question 2"
+    },
+    {
+     "prompt": "In the Nairobi Marathon split-time table, Runner B covered the first 5 km in 14 minutes. Which gradient, written as a velocity, should be added to the first segment of Runner B's displacement-time graph?",
+     "choices": [
+      "70 km/h",
+      "0.36 km/h",
+      "2.8 km/h",
+      "About 21.4 km/h"
+     ],
+     "correctIndex": 3,
+     "rationale": "Gradient = 5 km / 14 min = about 0.36 km/min. Multiplying by 60 gives about 21.4 km/h.",
+     "phase": "model",
+     "placement": "Model Building: adding gradient labels to the Motion Story Model, Runner B's first 5 km",
+     "check": "5/14*60"
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "title": "Interpreting Displacement-Time Graphs (2): The SGR Journey and Why the Marathon Slowdown Decided the Race",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "On a displacement-time graph of a train journey with several segments, which segment shows the fastest motion?",
+     "choices": [
+      "The segment that is drawn last",
+      "The segment that ends highest on the graph",
+      "The segment that is longest on the page",
+      "The segment with the steepest line"
+     ],
+     "correctIndex": 3,
+     "rationale": "The gradient of a segment is the velocity, so a steeper line means a greater change in displacement in the same time. Length on the page tells nothing about speed.",
+     "phase": "predict",
+     "placement": "Prediction prompt: rank the five travel segments of Graph 4 from fastest to slowest by steepness"
+    },
+    {
+     "prompt": "On the SGR Madaraka Express graph, the line is horizontal during the 10-minute stop at Mtito Andei. What does the gradient of 0 tell us?",
+     "choices": [
+      "The train is moving at its highest velocity",
+      "The train is returning towards Nairobi",
+      "The train is stationary because its displacement is not changing",
+      "The train is moving at a very slow constant velocity"
+     ],
+     "correctIndex": 2,
+     "rationale": "A horizontal segment means displacement stays the same as time passes, so the velocity (gradient) is 0 and the train is stationary.",
+     "phase": "observe",
+     "placement": "Part: Gradient Hunter table, the Mtito Andei stop (horizontal segment)"
+    },
+    {
+     "prompt": "On a straight segment of the SGR graph, the train's displacement from Nairobi is 0 km at 0 min and 30 km at 25 min (Nairobi to Athi River). What is the gradient of this segment?",
+     "choices": [
+      "1.2 km/min",
+      "55 km/min",
+      "0.83 km/min",
+      "5 km/min"
+     ],
+     "correctIndex": 0,
+     "rationale": "Gradient = change in displacement / change in time = (30 - 0)/(25 - 0) = 1.2 km/min. Dividing time by displacement gives the wrong value of 0.83.",
+     "phase": "observe",
+     "placement": "Part: Gradient Hunter table, Nairobi departure to Athi River segment",
+     "check": "30/25"
+    },
+    {
+     "prompt": "Between Athi River and Emali, the SGR graph goes from (25 min, 30 km) to (80 min, 130 km). What is the gradient of this segment, to 2 decimal places?",
+     "choices": [
+      "0.55 km/min",
+      "5.50 km/min",
+      "1.82 km/min",
+      "1.63 km/min"
+     ],
+     "correctIndex": 2,
+     "rationale": "Gradient = (130 - 30)/(80 - 25) = 100/55 = 1.82 km/min, which is the velocity of the train in this phase.",
+     "phase": "observe",
+     "placement": "Part: Gradient Hunter table, Athi River to Emali segment",
+     "check": "round(100/55, 2)"
+    },
+    {
+     "prompt": "In the Nairobi Marathon, Runner B was ahead at 30 km, but Runner A won. Between 25 km and 40 km, Runner A covered the 15 km in 47 minutes and Runner B took 55.5 minutes. Which statement explains the result?",
+     "choices": [
+      "The runner who was ahead at 30 km must have the higher gradient, so Runner B was faster",
+      "Both runners covered 15 km, so their gradients were equal in that section",
+      "Runner A's line was steeper between 25 km and 40 km, so Runner A had the higher velocity and gained on Runner B",
+      "Runner B's line was steeper between 25 km and 40 km, so Runner B gained on Runner A"
+     ],
+     "correctIndex": 2,
+     "rationale": "Covering the same 15 km in less time means a higher gradient (velocity). Runner A gained time while Runner B slowed, so B's earlier lead was not enough.",
+     "phase": "model",
+     "placement": "Model Building: annotate the two-runner graph for 25 km to 40 km and circle the winner of that section"
+    },
+    {
+     "prompt": "Runner B covers the 15 km from 25 km to 40 km of the marathon in 55.5 minutes. What is Runner B's average velocity over this section, in km/h to 1 decimal place?",
+     "choices": [
+      "3.7 km/h",
+      "832.5 km/h",
+      "16.2 km/h",
+      "0.3 km/h"
+     ],
+     "correctIndex": 2,
+     "rationale": "Average velocity = change in displacement / change in time = 15 km / 55.5 min x 60 min/h = 16.2 km/h. Using 0.27 would leave the answer in km/min, not km/h.",
+     "phase": "explain",
+     "placement": "Explain: whole-class marathon discussion comparing Runner A and Runner B between 25 km and 40 km",
+     "check": "round(15/55.5*60, 1)"
+    },
+    {
+     "prompt": "A learner writes a green note to answer 'How do we use displacement-time graphs in real life?' Which note is the best answer?",
+     "choices": [
+      "The gradient of each part of the graph gives the velocity, so we can compare which runner or vehicle is faster and see when it stops.",
+      "A horizontal line shows the fastest part of a journey, such as a sprint finish.",
+      "Graphs only tell us the total time taken, which is all we need to know about a race.",
+      "The longer a line is on the graph, the faster the vehicle was moving."
+     ],
+     "correctIndex": 0,
+     "rationale": "Gradient gives velocity in each phase, a zero gradient shows a stop, and comparing gradients shows which body is faster. This is why graphs tell more than a single total time.",
+     "phase": "dqb",
+     "placement": "Driving Question Board: green note answering Key Inquiry Question 2"
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "title": "Drawing Velocity-Time Graphs — Reading Acceleration in the Shape of the Race",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A matatu leaves the Kencom bus stop from rest, builds up speed for 10 seconds, travels at a steady speed for 30 seconds, then slows down and stops at the next stage. Which description matches its velocity-time graph (velocity on the y-axis, time on the x-axis)?",
+     "choices": [
+      "A horizontal line at the same height for the whole journey",
+      "A line rising from zero, then a horizontal line, then a line falling back to zero",
+      "A line rising from zero, then a horizontal line, then a horizontal line at a lower height that never reaches zero",
+      "A single straight diagonal line rising from zero for the whole journey"
+     ],
+     "correctIndex": 1,
+     "rationale": "Speeding up gives a rising line, steady speed gives a horizontal line, and slowing to a stop gives a falling line that ends at zero velocity. A single diagonal line or a flat line would miss the three phases of the motion.",
+     "phase": "predict",
+     "placement": "Predict: individual sketch of the matatu velocity-time graph (Prediction A, B, C)"
+    },
+    {
+     "prompt": "On a velocity-time graph for a matatu, there is a horizontal section at 15 m/s from t = 10 s to t = 40 s. What does this section show?",
+     "choices": [
+      "The matatu is slowing down gradually",
+      "The matatu has stopped",
+      "The matatu is moving at a constant velocity of 15 m/s, so its acceleration is zero",
+      "The matatu is accelerating steadily at 15 m/s²"
+     ],
+     "correctIndex": 2,
+     "rationale": "A horizontal line means velocity is not changing, so the gradient and the acceleration are zero. The matatu is still moving at 15 m/s, so it is not stopped.",
+     "phase": "observe",
+     "placement": "Observe: constructing the matatu velocity-time graph, labelling 'Phase 2: Constant velocity'"
+    },
+    {
+     "prompt": "A matatu starts from rest. Its velocity is 0 m/s at t = 0 s and rises steadily to 15 m/s at t = 10 s. What is its acceleration, which is the gradient of this section of the velocity-time graph?",
+     "choices": [
+      "7.5 m/s²",
+      "15 m/s²",
+      "0.67 m/s²",
+      "1.5 m/s²"
+     ],
+     "correctIndex": 3,
+     "rationale": "Gradient = Δv ÷ Δt = (15 − 0) ÷ (10 − 0) = 1.5 m/s². Dividing the time by the velocity instead gives 0.67, which is wrong.",
+     "phase": "observe",
+     "placement": "Observe: calculating the gradient of Phase 1 using rise-over-run",
+     "check": "(15-0)/(10-0)"
+    },
+    {
+     "prompt": "Near the end of its journey, a matatu has velocity 15 m/s at t = 40 s. It slows down steadily and stops, with velocity 0 m/s at t = 55 s. What is the gradient of this section of its velocity-time graph?",
+     "choices": [
+      "−15 m/s²",
+      "−0.27 m/s²",
+      "+1 m/s²",
+      "−1 m/s²"
+     ],
+     "correctIndex": 3,
+     "rationale": "Gradient = Δv ÷ Δt = (0 − 15) ÷ (55 − 40) = −1 m/s². The negative sign shows deceleration (slowing down).",
+     "phase": "observe",
+     "placement": "Observe: calculating the gradient of Phase 3 (decelerating) with a third pair",
+     "check": "(0-15)/(55-40)"
+    },
+    {
+     "prompt": "In the 2023 Nairobi Marathon, Runner B's velocity rose from 4.44 m/s to 6.11 m/s over the final 12 minutes (720 s) of the race. What was Runner B's acceleration in this sprint?",
+     "choices": [
+      "About 0.0023 m/s²",
+      "0.23 m/s²",
+      "0.14 m/s²",
+      "1.67 m/s²"
+     ],
+     "correctIndex": 0,
+     "rationale": "Change the time to seconds first: 12 min = 720 s. Acceleration = Δv ÷ Δt = (6.11 − 4.44) ÷ 720 ≈ 0.0023 m/s². Using 12 minutes gives the wrong answer of 0.14, and 1.67 is only the change in velocity.",
+     "phase": "explain",
+     "placement": "Explain: calculating the gradient of Runner B's final sprint from the velocity-time sketch",
+     "check": "(6.11-4.44)/720"
+    },
+    {
+     "prompt": "Runner B had a positive acceleration (a rising velocity-time graph) in the final 2 km, but Runner A still won the marathon. Which explanation is correct?",
+     "choices": [
+      "Runner A had a much larger acceleration than Runner B in the final 2 km",
+      "A positive gradient means Runner B was moving more slowly than Runner A at the end",
+      "Runner B's acceleration at the end was zero, so he could not gain any time",
+      "Runner B's late increase in velocity did not make up for his lower velocity in the middle of the race, so his average velocity over the whole race was lower"
+     ],
+     "correctIndex": 3,
+     "rationale": "A positive gradient only shows that Runner B was speeding up at the end. It does not undo the time lost while his velocity was low in the middle, so Runner A's steadier velocity gave the lower total time.",
+     "phase": "explain",
+     "placement": "Explain: 'If Runner B was accelerating, why did Runner A still win?' discussion"
+    },
+    {
+     "prompt": "A learner draws a displacement-time graph and a velocity-time graph for the same runner. What does the gradient tell us on each graph?",
+     "choices": [
+      "The gradient of the displacement-time graph gives acceleration, and the gradient of the velocity-time graph gives velocity",
+      "Both gradients give velocity",
+      "The gradient of the displacement-time graph gives velocity, and the gradient of the velocity-time graph gives displacement",
+      "The gradient of the displacement-time graph gives velocity, and the gradient of the velocity-time graph gives acceleration"
+     ],
+     "correctIndex": 3,
+     "rationale": "On a displacement-time graph the gradient is the rate of change of displacement, which is velocity. On a velocity-time graph the gradient is the rate of change of velocity, which is acceleration (a = Δv/Δt).",
+     "phase": "model",
+     "placement": "Model: adding velocity-time sketches beneath the displacement-time graphs for Runner A and Runner B"
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "title": "Interpreting Velocity-Time Graphs (1): Drawing Real Journeys and Reading Acceleration from the Gradient",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A marathon runner keeps a steady speed of 5 m/s along a straight road. The graph has velocity on the y-axis and time on the x-axis. What does this runner's velocity-time graph look like?",
+     "choices": [
+      "A straight line sloping upwards from zero",
+      "A horizontal line along the time axis (velocity 0)",
+      "A horizontal line at a velocity of 5 m/s",
+      "A straight line sloping downwards"
+     ],
+     "correctIndex": 2,
+     "rationale": "Constant velocity means the velocity value does not change, so the graph is a horizontal line at 5 m/s. A horizontal line at zero would mean the runner is stopped.",
+     "phase": "predict",
+     "placement": "Predict: sketching Runner A and Runner B velocity-time graphs on blank axes"
+    },
+    {
+     "prompt": "The SGR Madaraka Express leaves Nairobi. Its velocity is 0 km/h at t = 0 min, 60 km/h at t = 5 min and 120 km/h at t = 10 min. When these points are plotted on a velocity-time graph and joined, what does the first 10 minutes show?",
+     "choices": [
+      "A horizontal line: the train is moving at constant velocity",
+      "A straight line sloping upwards: the train is accelerating at a steady rate",
+      "A horizontal line at zero: the train has not started moving",
+      "A straight line sloping downwards: the train is decelerating"
+     ],
+     "correctIndex": 1,
+     "rationale": "Velocity increases by the same amount (60 km/h) every 5 minutes, so the points lie on a straight line with a positive gradient. This is steady acceleration.",
+     "phase": "observe",
+     "placement": "Graph 1: plotting and reading the SGR Madaraka Express velocity-time graph"
+    },
+    {
+     "prompt": "On the SGR velocity-time graph, the train's velocity increases from 0 km/h at t = 0 min to 120 km/h at t = 10 min. What is the gradient (acceleration) of this segment?",
+     "choices": [
+      "1.2 km/h per minute",
+      "120 km/h per minute",
+      "10 km/h per minute",
+      "12 km/h per minute"
+     ],
+     "correctIndex": 3,
+     "rationale": "Gradient = change in velocity / change in time = (120 - 0) / (10 - 0) = 12 km/h per minute.",
+     "phase": "explain",
+     "placement": "Teacher demonstrates the gradient of the SGR acceleration phase (Gradient = Acceleration)",
+     "check": "(120-0)/(10-0)"
+    },
+    {
+     "prompt": "The SGR train's acceleration is 12 km/h per minute. Which value is the same acceleration in m/s²? (Use 1 km/h = 1/3.6 m/s and 1 minute = 60 s.)",
+     "choices": [
+      "About 0.056 m/s²",
+      "About 0.2 m/s²",
+      "12 m/s²",
+      "About 3.3 m/s²"
+     ],
+     "correctIndex": 0,
+     "rationale": "Using the lesson's working, 120 km/h = 120/3.6 = 33.3 m/s gained in 10 min = 600 s, so acceleration = 33.3 / 600 ≈ 0.056 m/s². Forgetting to divide by 60 gives 3.3, and forgetting to convert km/h gives 0.2.",
+     "phase": "explain",
+     "placement": "Teacher converts 12 km/h per minute into m/s² for the SGR acceleration phase",
+     "check": "(120/3.6)/(10*60)"
+    },
+    {
+     "prompt": "Later in the same journey, the SGR train slows from 60 km/h at t = 20 min to 0 km/h at t = 25 min. What is the gradient of this segment of the velocity-time graph?",
+     "choices": [
+      "0 km/h per minute",
+      "-60 km/h per minute",
+      "+12 km/h per minute",
+      "-12 km/h per minute"
+     ],
+     "correctIndex": 3,
+     "rationale": "Gradient = (0 - 60) / (25 - 20) = -12 km/h per minute. The negative sign shows deceleration.",
+     "phase": "explain",
+     "placement": "Learners independently calculate the gradient of the SGR deceleration phase",
+     "check": "(0-60)/(25-20)"
+    },
+    {
+     "prompt": "In a 400 m race at Nakuru High School, Achieng's velocity rises from 0 to 6 m/s in the first 10 seconds. Kamau's velocity rises from 0 to 8 m/s in the same 10 seconds. Which statement is correct?",
+     "choices": [
+      "Kamau has the greater acceleration because his line on the velocity-time graph is steeper",
+      "They have the same acceleration because both started from 0 and took 10 seconds",
+      "Achieng has the greater acceleration because she runs at a steady pace",
+      "Kamau has the greater acceleration because his line is higher at the end of the race"
+     ],
+     "correctIndex": 0,
+     "rationale": "Kamau's gradient is 8/10 = 0.8 m/s² and Achieng's is 6/10 = 0.6 m/s². A steeper line on a velocity-time graph means velocity is changing faster, so acceleration is greater.",
+     "phase": "explain",
+     "placement": "Comparing the starts of Achieng and Kamau in the Nakuru race (steeper line means greater acceleration)"
+    },
+    {
+     "prompt": "In the last 10 seconds of a race, a runner's velocity increases from 6.5 m/s to 8 m/s. How is this sprint finish shown on the runner's velocity-time graph?",
+     "choices": [
+      "A horizontal line, showing constant velocity",
+      "A line with a negative gradient, showing deceleration",
+      "A line with a positive gradient, showing positive acceleration",
+      "A vertical line, showing that the runner has stopped"
+     ],
+     "correctIndex": 2,
+     "rationale": "Velocity is increasing with time, so the line slopes upwards. A positive gradient means acceleration, so the final sprint is a period of positive acceleration.",
+     "phase": "model",
+     "placement": "Cumulative model: adding the velocity-time graph layer and labelling the final sprint as positive acceleration"
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "title": "Interpreting Velocity-Time Graphs (2): Area Under the Graph as Distance, and Why Runner A Won",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "The SGR train travels at a constant 120 km/h for 5 minutes. How far does it travel in that time?",
+     "choices": [
+      "120 km",
+      "600 km",
+      "24 km",
+      "10 km"
+     ],
+     "correctIndex": 3,
+     "rationale": "Distance = speed x time. Change 5 minutes to hours first: 120 x 5/60 = 10 km. Multiplying 120 by 5 without converting gives the wrong answer of 600 km.",
+     "phase": "predict",
+     "placement": "Predict: SGR train at a constant 120 km/h for 5 minutes (minutes 10 to 15)",
+     "check": "120*5/60"
+    },
+    {
+     "prompt": "On a velocity-time graph, velocity is in km/h on the vertical axis and time is in hours on the horizontal axis. What does the area between the graph line and the time axis represent, and what is its unit?",
+     "choices": [
+      "Average speed, in km/h",
+      "The distance travelled, in km",
+      "The time taken, in hours",
+      "Acceleration, in km/h per hour"
+     ],
+     "correctIndex": 1,
+     "rationale": "Velocity (km/h) multiplied by time (h) gives km, so the area under a velocity-time graph is the distance travelled. The gradient, not the area, gives acceleration.",
+     "phase": "observe",
+     "placement": "Observe, Task 2: checking the units of the area under the SGR graph"
+    },
+    {
+     "prompt": "On the SGR velocity-time graph, each grid square is 2 minutes wide and 20 km/h high, so one square is worth 2/3 km of distance. The train's total distance is 30 km. About how many grid squares should be under the graph?",
+     "choices": [
+      "90 squares",
+      "15 squares",
+      "45 squares",
+      "30 squares"
+     ],
+     "correctIndex": 2,
+     "rationale": "Number of squares = total distance / distance per square = 30 / (2/3) = 45 squares. The value 15 is the number of squares in one triangle, not the whole shape.",
+     "phase": "observe",
+     "placement": "Observe, Task 3: counting grid squares under the SGR graph as a check",
+     "check": "30*60/(20*2)"
+    },
+    {
+     "prompt": "On a velocity-time graph, the SGR train's velocity rises steadily from 0 to 120 km/h in 10 minutes. The region under this part of the graph is a triangle. What distance does the train cover in these 10 minutes?",
+     "choices": [
+      "20 km",
+      "1200 km",
+      "600 km",
+      "10 km"
+     ],
+     "correctIndex": 3,
+     "rationale": "Convert 10 minutes to 10/60 h. Area of the triangle = 1/2 x base x height = 1/2 x (10/60) x 120 = 10 km. Forgetting the 1/2 gives 20 km, and forgetting to convert minutes to hours gives 600 km.",
+     "phase": "explain",
+     "placement": "Explain, Part A: SGR graph, triangle for the acceleration phase (0 to 10 min)",
+     "check": "0.5*(10/60)*120"
+    },
+    {
+     "prompt": "The SGR graph is a trapezium. The velocity rises from 0 to 120 km/h in 10 minutes, stays at 120 km/h for 5 minutes, then falls to 0 in 10 minutes. The parallel sides of the trapezium are the 25-minute base and the 5-minute top. Using area = 1/2 x (sum of parallel sides) x height, what is the total distance?",
+     "choices": [
+      "60 km",
+      "50 km",
+      "25 km",
+      "30 km"
+     ],
+     "correctIndex": 3,
+     "rationale": "Convert minutes to hours and use the trapezium formula: 1/2 x (25 + 5)/60 h x 120 km/h = 1/2 x 0.5 x 120 = 30 km. This agrees with 10 + 10 + 10 km from the two triangles and the rectangle.",
+     "phase": "explain",
+     "placement": "Explain, Part A: checking the SGR total by treating the whole shape as a trapezium",
+     "check": "0.5*(25+5)/60*120"
+    },
+    {
+     "prompt": "Between two readings 10 seconds apart, an athlete's velocity changes steadily from 6 m/s to 9 m/s. Using the area of a trapezium under the graph, how far does the athlete run in these 10 seconds?",
+     "choices": [
+      "75 m",
+      "150 m",
+      "90 m",
+      "60 m"
+     ],
+     "correctIndex": 0,
+     "rationale": "Area = 1/2 x (sum of parallel sides) x width = 1/2 x (6 + 9) x 10 = 75 m. Using only 6 m/s or only 9 m/s gives 60 m or 90 m, which ignores the change in velocity.",
+     "phase": "explain",
+     "placement": "Explain, Part B: Athlete Kamau's Nakuru 400 m race, trapezium between readings",
+     "check": "0.5*(6+9)*10"
+    },
+    {
+     "prompt": "Between minute 73 and minute 128 of a marathon, Runner A runs at a constant 19 km/h. This is a period of 55 minutes. What distance does Runner A cover in this time?",
+     "choices": [
+      "About 2.7 km",
+      "About 14.7 km",
+      "1045 km",
+      "About 17.4 km"
+     ],
+     "correctIndex": 3,
+     "rationale": "Convert 55 minutes to 55/60 h. Distance = area under the line = 19 x 55/60, which is about 17.4 km. Using 55 without converting gives 1045 km, and 14.7 km is the distance Runner B covers at 16 km/h.",
+     "phase": "explain",
+     "placement": "Explain, Part C: Marathon application, Runner A vs Runner B from minute 73 to minute 128",
+     "check": "19*55/60"
+    },
+    {
+     "prompt": "Runner B led at 30 km, but Runner A won the marathon. Between minute 73 and minute 128, Runner A ran at a constant 19 km/h and Runner B at a constant 16 km/h. Which statement best explains why Runner A caught up with and overtook Runner B?",
+     "choices": [
+      "Runner B's graph was higher at the start, so Runner B must have covered more distance in the 55 minutes.",
+      "The area under Runner A's graph was larger over the same 55 minutes, so Runner A covered more distance in that time.",
+      "The gradients of both graphs were the same, so the final positions were decided by luck.",
+      "Runner A's graph had a steeper gradient, so Runner A ran a longer total race distance than Runner B."
+     ],
+     "correctIndex": 1,
+     "rationale": "Distance is the area under a velocity-time graph. In the same 55 minutes, Runner A's larger area means more distance covered, which cancelled Runner B's lead. Both runners ran the same 42 km race, and the height of the line alone is not the distance.",
+     "phase": "model",
+     "placement": "Model: shading minute 73 to minute 128 on each runner's graph and writing the area comparison"
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "title": "Relative Speed — Who Gets There First When Everyone Is Moving?",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A matatu travelling at 90 km/h follows a bus travelling at 60 km/h on the Nakuru–Nairobi highway. Both are going in the SAME direction. At what speed is the matatu closing in on the bus?",
+     "choices": [
+      "150 km/h",
+      "30 km/h",
+      "60 km/h",
+      "90 km/h"
+     ],
+     "correctIndex": 1,
+     "rationale": "For bodies moving in the same direction, relative speed is the difference of their speeds: 90 − 60 = 30 km/h. Adding the speeds is the common misconception.",
+     "phase": "observe",
+     "placement": "Scenario 1: matatu and bus (same direction)",
+     "check": "90-60"
+    },
+    {
+     "prompt": "A matatu is closing in on a bus at a relative speed of 30 km/h. The matatu is 0.5 km behind the bus. How long does the matatu take to draw level with the bus?",
+     "choices": [
+      "30 minutes",
+      "12 seconds",
+      "20 seconds",
+      "1 minute"
+     ],
+     "correctIndex": 3,
+     "rationale": "Time = distance ÷ relative speed = 0.5 ÷ 30 = 0.0167 h, which is 0.0167 × 60 = 1 minute.",
+     "phase": "observe",
+     "placement": "Scenario 1: matatu and bus (same direction), time to close the 0.5 km gap",
+     "check": "0.5/30*60"
+    },
+    {
+     "prompt": "A matatu travelling at 90 km/h heads towards an oncoming car travelling at 100 km/h on the same road, in the opposite direction. They are 3 km apart. About how long until they meet?",
+     "choices": [
+      "about 18 minutes",
+      "about 6 minutes",
+      "about 2 minutes",
+      "about 57 seconds"
+     ],
+     "correctIndex": 3,
+     "rationale": "The vehicles move in opposite directions, so the speeds add: 90 + 100 = 190 km/h. Time = 3 ÷ 190 h = 0.0158 h, which is about 57 seconds.",
+     "phase": "observe",
+     "placement": "Scenario 1: matatu and the oncoming car (opposite-direction rule)",
+     "check": "3/190*3600"
+    },
+    {
+     "prompt": "A matatu needs at least 60 seconds just to draw level with a bus it is overtaking. An oncoming car will meet the matatu in about 57 seconds. What is the correct conclusion?",
+     "choices": [
+      "The overtake is safe, because the matatu is faster than the bus.",
+      "The overtake is safe, because 57 seconds is almost the same as 60 seconds.",
+      "The overtake is NOT safe, because the car arrives before the matatu has even drawn level with the bus.",
+      "The overtake is safe, because the car is still 3 km away."
+     ],
+     "correctIndex": 2,
+     "rationale": "The car arrives at about 57 s, but the matatu needs 60 s only to draw level, and longer to pull back in. The matatu's higher speed and the car's distance do not make the manoeuvre safe.",
+     "phase": "explain",
+     "placement": "Returning to the prediction: working through Scenario 1 on the board"
+    },
+    {
+     "prompt": "A passenger ferry leaves Kisumu at 25 km/h towards Homa Bay. At the same time, a cargo vessel leaves Homa Bay at 15 km/h towards Kisumu. The ports are 60 km apart. How long until the two vessels meet?",
+     "choices": [
+      "4 hours",
+      "1.5 hours",
+      "6 hours",
+      "2.4 hours"
+     ],
+     "correctIndex": 1,
+     "rationale": "The vessels move towards each other, so the relative speed is 25 + 15 = 40 km/h. Time = 60 ÷ 40 = 1.5 hours.",
+     "phase": "observe",
+     "placement": "Scenario 2: Lake Victoria ferries (opposite direction)",
+     "check": "60/(25+15)"
+    },
+    {
+     "prompt": "A ferry leaves Kisumu at 25 km/h and a cargo vessel leaves Homa Bay at 15 km/h. They sail towards each other from ports 60 km apart and meet after 1.5 hours. How far from Kisumu do they meet?",
+     "choices": [
+      "25 km",
+      "30 km",
+      "37.5 km",
+      "22.5 km"
+     ],
+     "correctIndex": 2,
+     "rationale": "The ferry travels for 1.5 hours at 25 km/h, so distance from Kisumu = 25 × 1.5 = 37.5 km. The cargo vessel covers the other 22.5 km (15 × 1.5).",
+     "phase": "observe",
+     "placement": "Scenario 2: Lake Victoria ferries, where the vessels meet",
+     "check": "25*1.5"
+    },
+    {
+     "prompt": "In the middle of a marathon, Runner A runs at 19 km/h and Runner B, 200 m ahead in the same direction, runs at 16 km/h. How long does Runner A take to catch Runner B?",
+     "choices": [
+      "about 12 minutes",
+      "about 38 seconds",
+      "4 minutes",
+      "about 20 seconds"
+     ],
+     "correctIndex": 2,
+     "rationale": "Same direction, so relative speed = 19 − 16 = 3 km/h. Time = 0.2 km ÷ 3 km/h = 0.0667 h, which is 4 minutes.",
+     "phase": "observe",
+     "placement": "Scenario 3: runners in the Nairobi Marathon (same direction)",
+     "check": "0.2/3*60"
+    },
+    {
+     "prompt": "Two cars, each travelling at 80 km/h, crash head-on on a Kenyan highway. What is the relative speed at which they approach each other?",
+     "choices": [
+      "0 km/h",
+      "160 km/h",
+      "320 km/h",
+      "80 km/h"
+     ],
+     "correctIndex": 1,
+     "rationale": "Opposite directions, so the speeds add: 80 + 80 = 160 km/h. This large closing speed is why head-on crashes are so catastrophic, compared with a same-direction rear-end collision at a difference of speeds.",
+     "phase": "explain",
+     "placement": "Discussion: why head-on collisions are more deadly than rear-end collisions",
+     "check": "80+80"
+    },
+    {
+     "prompt": "A piki-piki travelling at 70 km/h is chased by a police car travelling at 110 km/h in the same direction. They start 1.2 km apart. How long before the police car catches the piki-piki?",
+     "choices": [
+      "1.8 minutes",
+      "40 minutes",
+      "0.65 minutes",
+      "0.4 minutes"
+     ],
+     "correctIndex": 0,
+     "rationale": "Same direction, so relative speed = 110 − 70 = 40 km/h. Time = 1.2 ÷ 40 = 0.03 h, which is 0.03 × 60 = 1.8 minutes.",
+     "phase": "explain",
+     "placement": "Extension problem (a): piki-piki and police car",
+     "check": "1.2/(110-70)*60"
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "title": "Consolidation (1): Building the Full Mathematical Explanation of the Nairobi Marathon",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Before the final explanation, a learner says: \"A runner's average speed for a whole marathon is 20 km/h, so the runner must have been running at exactly 20 km/h at every moment.\" Which statement is correct?",
+     "choices": [
+      "The learner is wrong: average speed is always less than the speed at every moment.",
+      "The learner is correct, because a runner who finishes a race cannot change speed.",
+      "The learner is correct, because average speed means the speed stays the same throughout.",
+      "The learner is wrong: the runner may have been faster than 20 km/h at some moments and slower at others, because average speed hides changes in velocity."
+     ],
+     "correctIndex": 3,
+     "rationale": "Average speed is total distance divided by total time, so it hides changes during the race. Instantaneous velocity can be higher or lower than the average at different moments, such as at water stations or the sprint finish.",
+     "phase": "predict",
+     "placement": "Predict: 'Then vs. Now' comparison and Our Current Best Explanation"
+    },
+    {
+     "prompt": "Runner A finishes a 42 km race in 2 hours 6 minutes. What is the average speed for the whole race?",
+     "choices": [
+      "21 km/h",
+      "20 km/h",
+      "126 km/h",
+      "0.05 km/h"
+     ],
+     "correctIndex": 1,
+     "rationale": "2 hours 6 minutes = 2.1 hours. Average speed = distance ÷ time = 42 ÷ 2.1 = 20 km/h. The 21 km/h answer comes from ignoring the 6 minutes.",
+     "phase": "observe",
+     "placement": "Task 1, Calculations: average speed for the whole race",
+     "check": "42/2.1"
+    },
+    {
+     "prompt": "Runner B covers the 20 km to 25 km segment in 15 minutes. Then Runner B covers the 25 km to 30 km segment in 25 minutes. What is Runner B's average velocity in the 25 km to 30 km segment?",
+     "choices": [
+      "0.2 km/h",
+      "25 km/h",
+      "12 km/h",
+      "20 km/h"
+     ],
+     "correctIndex": 2,
+     "rationale": "Velocity = change in displacement ÷ change in time = 5 km ÷ (25/60) h = 12 km/h. The 20 km/h answer is the velocity of the earlier segment (5 ÷ 15/60).",
+     "phase": "observe",
+     "placement": "Task 1, Calculations: segment velocities for 20-25 km and 25-30 km",
+     "check": "5/(25/60)"
+    },
+    {
+     "prompt": "During the sprint finish, a runner's velocity increases from 4 m/s to 6 m/s in 10 seconds. What is the acceleration?",
+     "choices": [
+      "10 m/s²",
+      "0.2 m/s²",
+      "2 m/s²",
+      "5 m/s²"
+     ],
+     "correctIndex": 1,
+     "rationale": "Acceleration = change in velocity ÷ time = (6 − 4) ÷ 10 = 0.2 m/s². The 2 m/s² answer forgets to divide by the time.",
+     "phase": "observe",
+     "placement": "Task 1, Calculations: acceleration at the sprint finish (method from Lesson 9)",
+     "check": "(6-4)/10"
+    },
+    {
+     "prompt": "On a displacement-time graph, a runner's line rises steadily between 0 and 25 km. Between 25 km and 40 km it is still rising, but it is much shallower. What does the shallower gradient show?",
+     "choices": [
+      "The runner ran backwards towards the start.",
+      "The runner stopped for the whole period.",
+      "The runner's velocity increased because the line is still rising.",
+      "The runner's velocity decreased, but the runner was still moving forward."
+     ],
+     "correctIndex": 3,
+     "rationale": "The gradient of a displacement-time graph is velocity. A smaller but positive gradient means a lower velocity in the forward direction. A stopped runner would give a horizontal line, and running backwards would give a downward slope.",
+     "phase": "observe",
+     "placement": "Task 2, Displacement-Time Graph: Runner B's shallower segment and the gradient prompts"
+    },
+    {
+     "prompt": "A runner holds a nearly constant velocity of 5 m/s for the whole race. What does this runner's velocity-time graph look like, and what does it show about acceleration?",
+     "choices": [
+      "A straight line sloping upwards, so acceleration is positive.",
+      "A horizontal straight line, so the acceleration equals 5 m/s².",
+      "A straight line sloping downwards, so acceleration is negative.",
+      "A horizontal straight line, so the gradient and the acceleration are zero."
+     ],
+     "correctIndex": 3,
+     "rationale": "Constant velocity gives a horizontal line on a velocity-time graph. Its gradient is zero, so the acceleration is zero. The height of the line is the velocity, not the acceleration.",
+     "phase": "observe",
+     "placement": "Task 3, Velocity-Time Graph: Runner A's consistent gradient"
+    },
+    {
+     "prompt": "At the 30 km mark Runner B was ahead of Runner A, yet Runner A crossed the finish line first. Which explanation uses the mathematics correctly?",
+     "choices": [
+      "Runner A kept a nearly constant velocity, but Runner B's velocity dropped in the middle of the race, so Runner A's line on the displacement-time graph caught up and crossed Runner B's line.",
+      "Runner A ran a longer distance than Runner B, so Runner A had more time to win.",
+      "Runner A had a bigger acceleration in the final sprint than Runner B, and that alone decided the race.",
+      "Runner A had a greater velocity than Runner B at every moment of the race."
+     ],
+     "correctIndex": 0,
+     "rationale": "Runner A's steady velocity gave a steady gradient, while Runner B's velocity fell between about 25 km and 40 km. A's displacement-time line therefore overtook B's. A cannot have been faster at every moment, since B was ahead at 30 km.",
+     "phase": "explain",
+     "placement": "Class consensus explanation: why Runner A won despite Runner B leading at 30 km"
+    },
+    {
+     "prompt": "During a race, a runner turns back to collect a water bottle. The runner's displacement from the start line is decreasing during this time. How is this motion described on the displacement-time graph?",
+     "choices": [
+      "The velocity is zero, because the runner has not finished the race.",
+      "The velocity is positive, because the runner is still moving.",
+      "The velocity is negative, because the line slopes downwards.",
+      "The speed is negative, because the line slopes downwards."
+     ],
+     "correctIndex": 2,
+     "rationale": "Velocity includes direction. When displacement decreases, the gradient is negative, so the velocity is negative. Speed has no direction and is never negative.",
+     "phase": "dqb",
+     "placement": "Driving Question Board: closing 'What is speed?' and checking 'Is velocity the same as speed?'"
+    },
+    {
+     "prompt": "Which pair of statements about a velocity-time graph is correct?",
+     "choices": [
+      "Gradient = velocity; area under the graph = acceleration.",
+      "Gradient = acceleration; area under the graph = distance travelled (displacement).",
+      "Gradient = displacement; area under the graph = velocity.",
+      "Gradient = speed; area under the graph = time."
+     ],
+     "correctIndex": 1,
+     "rationale": "On a velocity-time graph, the gradient (change in velocity ÷ time) is acceleration. The area between the graph and the time axis is the distance or displacement.",
+     "phase": "model",
+     "placement": "Part B, Final Model: one-page summary of the six key relationships"
+    }
+   ]
+  },
+  {
+   "number": 13,
+   "title": "Consolidation (2): Reviewing the Outcomes, Written Assessment and Careers that Use Linear Motion",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Which pair of statements about graph gradients is correct?",
+     "choices": [
+      "Displacement-time graph: gradient = velocity. Velocity-time graph: gradient = acceleration.",
+      "Displacement-time graph: gradient = acceleration. Velocity-time graph: gradient = velocity.",
+      "Displacement-time graph: gradient = distance. Velocity-time graph: gradient = displacement.",
+      "Both graphs: gradient = velocity."
+     ],
+     "correctIndex": 0,
+     "rationale": "Gradient is the change in the vertical quantity divided by the change in time. For displacement it gives velocity, and for velocity it gives acceleration.",
+     "phase": "predict",
+     "placement": "Retrieval check, question (2): gradient of a displacement-time graph and of a velocity-time graph"
+    },
+    {
+     "prompt": "An athlete runs one full lap of a 400 m track at Kipchoge Keino Stadium and stops exactly where she started. What are her distance and displacement?",
+     "choices": [
+      "Distance 400 m, displacement 400 m",
+      "Distance 0 m, displacement 0 m",
+      "Distance 400 m, displacement 0 m",
+      "Distance 0 m, displacement 400 m"
+     ],
+     "correctIndex": 2,
+     "rationale": "Distance is the total length of path travelled (400 m). Displacement is the straight-line change in position from start to finish, which is 0 m because she ends where she began.",
+     "phase": "predict",
+     "placement": "Retrieval check, question (1): difference between distance and displacement"
+    },
+    {
+     "prompt": "A matatu from Nakuru travels 25 km in the first 20 minutes, stops for 10 minutes, then travels a further 30 km in the next 30 minutes. What is its average speed over the whole 60-minute journey, including the stop?",
+     "choices": [
+      "66 km/h",
+      "45 km/h",
+      "55 km/h",
+      "0.92 km/h"
+     ],
+     "correctIndex": 2,
+     "rationale": "Total distance is 25 + 30 = 55 km and total time is 60 min = 1 h, so average speed = 55 ÷ 1 = 55 km/h. The stop counts because it is part of the journey time.",
+     "phase": "observe",
+     "placement": "Station 1: displacement-time graph (the matatu from Nakuru)",
+     "check": "55/(60/60)"
+    },
+    {
+     "prompt": "An SGR train's velocity increases steadily from 0 km/h to 120 km/h in the first 10 minutes of its journey. What is its acceleration in this time?",
+     "choices": [
+      "12 km/h per minute",
+      "6 km/h per minute",
+      "120 km/h per minute",
+      "1200 km/h per minute"
+     ],
+     "correctIndex": 0,
+     "rationale": "Acceleration = change in velocity ÷ time = (120 − 0) ÷ 10 = 12 km/h per minute.",
+     "phase": "observe",
+     "placement": "Station 2: velocity-time graph (the SGR graph from Lesson 9)",
+     "check": "120/10"
+    },
+    {
+     "prompt": "An SGR train's velocity is 0, 60, 120, 120, 60 and 0 km/h at times 0, 5, 10, 15, 20 and 25 minutes, changing steadily between readings. What is the total distance travelled in the 25 minutes?",
+     "choices": [
+      "1800 km",
+      "30 km",
+      "60 km",
+      "120 km"
+     ],
+     "correctIndex": 1,
+     "rationale": "Distance is the area under the velocity-time graph. Using each 5-minute (5/60 h) interval, the sum of the average velocities is 30 + 90 + 120 + 90 + 30 = 360 km/h, and 360 × 5/60 = 30 km. Using 1800 would mean forgetting to convert minutes to hours.",
+     "phase": "observe",
+     "placement": "Station 2: velocity-time graph (the SGR graph from Lesson 9), total distance",
+     "check": "(30+90+120+90+30)*5/60"
+    },
+    {
+     "prompt": "A piki-piki travelling at 70 km/h is chased in the same direction by a police car travelling at 110 km/h. The police car starts 1.2 km behind the piki-piki. How long does the police car take to catch up?",
+     "choices": [
+      "1.8 minutes",
+      "0.65 minutes",
+      "0.03 minutes",
+      "0.4 minutes"
+     ],
+     "correctIndex": 0,
+     "rationale": "They move in the same direction, so relative speed = 110 − 70 = 40 km/h. Time = 1.2 ÷ 40 = 0.03 h = 0.03 × 60 = 1.8 minutes.",
+     "phase": "observe",
+     "placement": "Station 3: relative speed (a piki-piki chased by a police car)",
+     "check": "1.2/(110-70)*60"
+    },
+    {
+     "prompt": "On a displacement-time graph for a matatu journey, there is a horizontal line segment from 20 minutes to 30 minutes at a displacement of 25 km. What does this segment tell us?",
+     "choices": [
+      "The matatu is moving at a constant speed of 25 km/h.",
+      "The matatu is stationary, so its velocity is 0 km/h.",
+      "The matatu is accelerating steadily.",
+      "The matatu has returned to its starting point."
+     ],
+     "correctIndex": 1,
+     "rationale": "The displacement does not change for 10 minutes, so the gradient is 0 and the velocity is 0 km/h. The matatu has stopped, and this time still counts in the journey's average speed.",
+     "phase": "explain",
+     "placement": "Whole-class review of Station 1 (the stop in the matatu journey and the average speed)"
+    },
+    {
+     "prompt": "Two matatus leave Kisumu and Eldoret at the same time and travel towards each other at 80 km/h and 60 km/h. The towns are 140 km apart. How far from Kisumu do the matatus meet?",
+     "choices": [
+      "140 km",
+      "60 km",
+      "80 km",
+      "70 km"
+     ],
+     "correctIndex": 2,
+     "rationale": "They move towards each other, so relative speed = 80 + 60 = 140 km/h and they meet after 140 ÷ 140 = 1 hour. The matatu from Kisumu has then travelled 80 × 1 = 80 km.",
+     "phase": "model",
+     "placement": "Part A, Written Assessment: Q4 (two matatus from Kisumu and Eldoret)",
+     "check": "80*140/(80+60)"
+    }
+   ]
+  }
+ ]
+}

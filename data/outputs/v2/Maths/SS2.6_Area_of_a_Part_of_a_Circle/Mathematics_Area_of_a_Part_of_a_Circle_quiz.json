@@ -1,0 +1,1300 @@
+{
+ "quizSchemaVersion": "1.0.0",
+ "meta": {
+  "subject": "Mathematics",
+  "grade": 10,
+  "substrandId": "2.6",
+  "substrandName": "Area of a Part of a Circle",
+  "filePrefix": "Mathematics_Area_of_a_Part_of_a_Circle"
+ },
+ "lessons": [
+  {
+   "number": 1,
+   "title": "Anchoring Phenomenon & Area of an Annulus",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A farmer in Laikipia County uses a centre-pivot irrigation system. A long pipe rotates around a central water source. In an aerial photograph of the farm, which list correctly describes the shapes of the watered regions?",
+     "choices": [
+      "Squares, triangles and rectangles",
+      "Straight strips and parallel lines",
+      "Only one full circle and nothing else",
+      "Rings, wedge-shaped slices and overlapping patches"
+     ],
+     "correctIndex": 3,
+     "rationale": "The anchoring photograph shows ring-shaped, wedge-shaped and overlapping watered regions. Learners noticed these before any formula was taught.",
+     "phase": "predict",
+     "placement": "Predict: aerial photograph of the Laikipia centre-pivot farm, sticky note question 1 (What shapes do you see?)"
+    },
+    {
+     "prompt": "A centre-pivot farm has a full circular plot with radius 120 m. The outer pipe reaches 120 m from the centre and the inner pipe reaches 80 m from the centre. A learner says: 'I can find the area of just the ring between the two pipes by using A = πr² with r = 120 m.' What is wrong with this idea?",
+     "choices": [
+      "It gives the area of the whole circle of radius 120 m, which also includes the inner part inside the 80 m pipe",
+      "It should be used with r = 40 m, because 120 − 80 = 40",
+      "Nothing is wrong, because A = πr² works for any part of a circle",
+      "It gives the area of the ring, but the answer must be doubled"
+     ],
+     "correctIndex": 0,
+     "rationale": "A = πr² with r = 120 m gives the whole circular area, including the inner disc of radius 80 m. The ring is only the part between the two pipes. Using r = 40 m is the 'just subtract the radii' misconception.",
+     "phase": "predict",
+     "placement": "Predict: sticky note question 2 (Can you use A = πr² to find the area of just the ring?)"
+    },
+    {
+     "prompt": "In a card cut-out investigation, two concentric circles have outer radius R = 12 cm and inner radius r = 8 cm. The inner circle is cut out, leaving a ring-shaped piece. What is the area of the ring-shaped piece, to the nearest 0.1 cm²? (Use π = 3.142.)",
+     "choices": [
+      "1256.6 cm²",
+      "50.3 cm²",
+      "653.5 cm²",
+      "251.3 cm²"
+     ],
+     "correctIndex": 3,
+     "rationale": "Ring area = area of outer circle − area of inner disc = π(12² − 8²) = π × 80 ≈ 251.3 cm². Adding the two areas gives 653.5 cm², and π(R − r)² gives only 50.3 cm².",
+     "phase": "observe",
+     "placement": "Observe: concentric circular cut-out investigation, Step 3 (record Area_ring = Area_outer − Area_inner)",
+     "check": "3.14159265*(12**2-8**2)"
+    },
+    {
+     "prompt": "On a centre-pivot farm, the outer pipe sweeps a radius of 120 m and the inner pipe sweeps a radius of 80 m. What is the area of the watered ring between the two pipes in hectares? (1 ha = 10 000 m². Use π = 3.142.)",
+     "choices": [
+      "0.50 ha",
+      "2.01 ha",
+      "2.51 ha",
+      "4.52 ha"
+     ],
+     "correctIndex": 2,
+     "rationale": "A = π(R² − r²) = π(120² − 80²) = π × 8000 ≈ 25 133 m², which is about 2.51 ha. The other values come from using the whole outer circle, the inner disc only, or (R − r)².",
+     "phase": "explain",
+     "placement": "Explain: Problem 1 (Irrigation ring), outer pipe 120 m and inner pipe 80 m",
+     "check": "3.14159265*(120**2-80**2)/10000"
+    },
+    {
+     "prompt": "A chapati pan has a top with outer radius 18 cm. The inner heated ring has radius 11 cm. What is the area of the cool border (the ring between the two circles), to the nearest 0.1 cm²? (Use π = 3.142.)",
+     "choices": [
+      "153.9 cm²",
+      "1017.9 cm²",
+      "380.1 cm²",
+      "637.7 cm²"
+     ],
+     "correctIndex": 3,
+     "rationale": "Border area = π(18² − 11²) = π(324 − 121) = 203π ≈ 637.7 cm². The wrong values come from using (18 − 11)², the whole pan top, or the inner heated circle only.",
+     "phase": "explain",
+     "placement": "Explain: Problem 2 (Chapati pan offcut / cool border)",
+     "check": "3.14159265*(18**2-11**2)"
+    },
+    {
+     "prompt": "The annulus formula can be written A = π(R − r)(R + r). Using this, what is the value of 120² − 80² that is needed in the irrigation ring problem?",
+     "choices": [
+      "40",
+      "1600",
+      "20 800",
+      "8000"
+     ],
+     "correctIndex": 3,
+     "rationale": "120² − 80² = (120 − 80)(120 + 80) = 40 × 200 = 8000. The value 1600 is (120 − 80)², and 20 800 is 120² + 80².",
+     "phase": "explain",
+     "placement": "Explain: teacher factorisation π(R − r)(R + r) and mental arithmetic 120² − 80² = 40 × 200",
+     "check": "120**2-80**2"
+    },
+    {
+     "prompt": "After learning how to find the area of a ring on the Laikipia irrigation farm, which question about the farm is still unanswered and left on the Driving Question Board for later lessons?",
+     "choices": [
+      "How do we find the area of the inner disc of radius 80 m?",
+      "How do we find the area of the wedge the pivot pipe has swept when it has turned only part-way round?",
+      "How do we find the area of the ring between the outer pipe and the inner pipe?",
+      "How do we find the area of the full circle of radius 120 m?"
+     ],
+     "correctIndex": 1,
+     "rationale": "Today's lesson handled rings (annulus) and full circles. The wedge swept by the pipe and the overlapping patches are saved for later lessons.",
+     "phase": "dqb",
+     "placement": "DQB: columns 'Annulus (today)', 'Sector/Segment: coming soon' and 'Overlapping circles: coming soon'"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Area of a Sector: The Pivot's Sweep",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A centre-pivot irrigation pipe in Laikipia sweeps around a circular maize field. It has rotated through 120° from its starting position. What fraction of the whole circular field has been watered?",
+     "choices": [
+      "1/4",
+      "1/3",
+      "1/120",
+      "2/3"
+     ],
+     "correctIndex": 1,
+     "rationale": "A full turn is 360°, so 120° is 120/360 = 1/3 of the full circle. The watered area is one third of the field.",
+     "phase": "predict",
+     "placement": "Predict: Laikipia sketch with the pivot pipe frozen at 120° of rotation"
+    },
+    {
+     "prompt": "A paper circle has radius 10 cm, so its full area is 314.16 cm². A sector of angle 60° is cut from it. What is the area of the sector?",
+     "choices": [
+      "18 849.6 cm²",
+      "104.72 cm²",
+      "5.24 cm²",
+      "52.36 cm²"
+     ],
+     "correctIndex": 3,
+     "rationale": "60° is 60/360 = 1/6 of the circle, so the area is (60/360) × π × 10² = 314.16 ÷ 6 ≈ 52.36 cm². 104.72 cm² is the area for 120°.",
+     "phase": "observe",
+     "placement": "Observe: cutting 90°, 120°, 60° and 45° sectors from identical paper circles and completing the table",
+     "check": "60/360*3.14159265*10**2"
+    },
+    {
+     "prompt": "Two sectors are cut from identical paper circles. One has an angle of 45°. The other has an angle of 90°. How does the area of the 90° sector compare with the area of the 45° sector?",
+     "choices": [
+      "It is the same size",
+      "It is four times as large",
+      "It is half as large",
+      "It is twice as large"
+     ],
+     "correctIndex": 3,
+     "rationale": "Sector area is proportional to the angle at the centre when the radius is the same. Doubling the angle doubles the area.",
+     "phase": "observe",
+     "placement": "Observe: recording table comparing angle θ, θ/360 and sector area"
+    },
+    {
+     "prompt": "The pivot pipe on a Laikipia maize farm is 40 m long. It has rotated through 120°. Using A = (θ/360) × πr², what area of maize has been watered, to 2 decimal places?",
+     "choices": [
+      "5 026.55 m²",
+      "3 351.03 m²",
+      "1 675.52 m²",
+      "41.89 m²"
+     ],
+     "correctIndex": 2,
+     "rationale": "A = (120/360) × π × 40² = (1/3) × π × 1600 ≈ 1 675.52 m². 5 026.55 m² is the full circle. 41.89 m² comes from forgetting to square the radius.",
+     "phase": "explain",
+     "placement": "Explain: Problem 1, Laikipia pivot (radius 40 m, 120°)",
+     "check": "120/360*3.14159265*40**2"
+    },
+    {
+     "prompt": "A pedestrian refuge island at the Kisumu Mega roundabout is a sector of radius 6 m and angle 75°. What is its area, to 2 decimal places?",
+     "choices": [
+      "113.10 m²",
+      "3.93 m²",
+      "94.25 m²",
+      "23.56 m²"
+     ],
+     "correctIndex": 3,
+     "rationale": "A = (75/360) × π × 6² = (75/360) × 113.10 ≈ 23.56 m². 3.93 m² comes from using r instead of r². 94.25 m² comes from using the diameter 12 m as the radius.",
+     "phase": "explain",
+     "placement": "Explain: Problem 2, Kisumu roundabout refuge island (radius 6 m, angle 75°)",
+     "check": "75/360*3.14159265*6**2"
+    },
+    {
+     "prompt": "A Kericho tea plot is a sector of a circle of radius 40 m. Its area is exactly one quarter of the area of the full circle of radius 40 m. What is the angle of the sector?",
+     "choices": [
+      "45°",
+      "180°",
+      "90°",
+      "25°"
+     ],
+     "correctIndex": 2,
+     "rationale": "The sector is 1/4 of the circle, so θ/360 = 1/4. Then θ = 360 ÷ 4 = 90°.",
+     "phase": "explain",
+     "placement": "Explain: extension problem, Kericho tea plot sector (find the angle)",
+     "check": "360/4"
+    },
+    {
+     "prompt": "A learner draws a 120° sector to show the area watered by a pivot pipe. Where must the two straight sides (radii) of the sector meet?",
+     "choices": [
+      "At the midpoint of the pipe",
+      "At any point on the circumference",
+      "At the edge of the field where the pipe ends",
+      "At the centre of the circle, where the pivot is"
+     ],
+     "correctIndex": 3,
+     "rationale": "The pivot pipe rotates about the water source at the centre. The two radii of a sector therefore start at the centre, and the arc lies on the circumference.",
+     "phase": "model",
+     "placement": "Model: adding the 120° sector to the circle-decomposition diagram using a protractor"
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Consolidation: Mixed Sector and Annulus Problems in Kericho and Laikipia",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:34:56+00:00",
+   "quiz": [
+    {
+     "prompt": "A pedestrian refuge island at a roundabout is shaped like a slice of pie, with its pointed corner at the centre of the roundabout. Which formula gives its area, where R and r are radii and θ is the angle at the centre?",
+     "choices": [
+      "A = πr²",
+      "A = π(R − r)²",
+      "A = (θ/360) × πr²",
+      "A = π(R² − r²)"
+     ],
+     "correctIndex": 2,
+     "rationale": "A region shaped like a wedge cut from the centre of a circle is a sector, so its area is (θ/360) × πr². The annulus formula is for a ring with a hole in the middle.",
+     "phase": "observe",
+     "placement": "Activity A: Sort and Decide (six situation cards)"
+    },
+    {
+     "prompt": "A Kericho tea plot is a sector of a circle with radius 14 m and central angle 270°. Using π = 22/7, what is its area?",
+     "choices": [
+      "616 m²",
+      "462 m²",
+      "154 m²",
+      "147 m²"
+     ],
+     "correctIndex": 1,
+     "rationale": "A = (270/360) × (22/7) × 14² = (3/4) × 616 = 462 m². The 616 m² answer is the whole circle, and 154 m² is only one quarter of it.",
+     "phase": "observe",
+     "placement": "Activity B: Test the Prediction (Plot A, the 270° sector)",
+     "check": "(270/360)*(22/7)*14**2"
+    },
+    {
+     "prompt": "A ring-shaped tea belt has outer radius 14 m and inner radius 7 m. A sector has radius 14 m and angle 270°. Both have an area of 462 m². Which statement best explains why the two areas are equal?",
+     "choices": [
+      "Both shapes have the same perimeter, so their areas are equal.",
+      "The inner circle (radius 7 m) has one quarter of the area of the outer circle (radius 14 m), so the ring is three quarters of the outer circle, the same as 270°.",
+      "A ring and a sector always have equal areas when they are drawn on the same circle.",
+      "Both shapes have the same outer radius, so their areas must always be equal."
+     ],
+     "correctIndex": 1,
+     "rationale": "The radius 7 m is half of 14 m, so the inner circle has (1/2)² = 1/4 of the outer area. Removing it leaves 3/4 of the outer circle, and 270°/360° is also 3/4.",
+     "phase": "observe",
+     "placement": "Activity B: Test the Prediction (why the two plots have equal area)"
+    },
+    {
+     "prompt": "The outer pipe of a Laikipia pivot reaches 35 m from the centre and the inner pipe reaches 21 m. Using π = 22/7, what is the area of the ring watered between the two pipes?",
+     "choices": [
+      "5 236 m²",
+      "2 464 m²",
+      "3 850 m²",
+      "616 m²"
+     ],
+     "correctIndex": 1,
+     "rationale": "A = π(R² − r²) = (22/7) × (1225 − 441) = (22/7) × 784 = 2 464 m². Using π(R − r)² gives 616 m², which is a common mistake.",
+     "phase": "explain",
+     "placement": "Individual practice: Problem 2 (Laikipia pivot ring)",
+     "check": "(22/7)*(35**2-21**2)"
+    },
+    {
+     "prompt": "A farmer fertilises a ring-shaped field of area 2 464 m² and, beside it, a wedge-shaped bean plot of area 462 m². One bag of fertiliser covers 100 m² and bags are bought whole. How many bags must the farmer buy?",
+     "choices": [
+      "25",
+      "30",
+      "29.26",
+      "29"
+     ],
+     "correctIndex": 1,
+     "rationale": "Total area = 2 464 + 462 = 2 926 m². 2 926 ÷ 100 = 29.26, and since bags are bought whole, round up to 30 so that all the land is covered.",
+     "phase": "explain",
+     "placement": "Individual practice: Problem 3 (Laikipia farm, mixed)",
+     "check": "-(-2926//100)"
+    },
+    {
+     "prompt": "A learner calculates the area of a sector of radius 21 m and central angle 120° and gets 2 772 m². The whole circle of radius 21 m has area 1 386 m² (using π = 22/7). Which statement shows the learner's answer cannot be correct?",
+     "choices": [
+      "A sector cannot have an area bigger than the whole circle, and 2 772 m² is bigger than 1 386 m².",
+      "The answer is a whole number, and sector areas are never whole numbers.",
+      "A sector must have the same area as the whole circle.",
+      "The angle 120° is more than 90°, so the sector area must be more than 2 000 m²."
+     ],
+     "correctIndex": 0,
+     "rationale": "A sector is only part of the circle, so its area must be less than the whole circle's 1 386 m². The answer 2 772 m² is double that, which suggests the diameter was used as the radius.",
+     "phase": "explain",
+     "placement": "Individual practice: Problem 1 and the 2-minute peer check (reasonableness)"
+    },
+    {
+     "prompt": "A Kericho tea plot is a 60° sector of radius 21 m. Beside it is a ring-shaped tea belt with outer radius 14 m and inner radius 7 m. Using π = 22/7, what is the total area of the two plots?",
+     "choices": [
+      "462 m²",
+      "693 m²",
+      "847 m²",
+      "385 m²"
+     ],
+     "correctIndex": 1,
+     "rationale": "Sector = (60/360) × (22/7) × 21² = 231 m². Ring = (22/7) × (14² − 7²) = (22/7) × 147 = 462 m². Total = 231 + 462 = 693 m².",
+     "phase": "model",
+     "placement": "Model Building: Decision Rule strip and homework (60° sector plus ring-shaped belt)",
+     "check": "(60/360)*(22/7)*21**2 + (22/7)*(14**2-7**2)"
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Area of an Annular Sector: Combining the Ring and the Wedge",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A ring-shaped region between two circles with the same centre has outer radius R and inner radius r. Only the part inside an angle of θ degrees at the centre is considered. Which formula gives the area of this part (an annular sector)?",
+     "choices": [
+      "A = (θ/360) × 2π(R − r)",
+      "A = (θ/360) × π(R − r)²",
+      "A = (θ/360) × π(R² − r²)",
+      "A = (θ/360) × πR² − r²"
+     ],
+     "correctIndex": 2,
+     "rationale": "The area is the large sector (θ/360)πR² minus the small sector (θ/360)πr². Factoring out (θ/360)π gives (θ/360) × π(R² − r²).",
+     "phase": "predict",
+     "placement": "Predict: writing a prediction for the area of the shaded 120° region between r = 40 m and R = 70 m"
+    },
+    {
+     "prompt": "A small sector (radius 7 cm, angle 90°) is placed exactly on top of a large sector (radius 14 cm, angle 90°) with the vertices matching, and then removed. What is the area of the leftover annular sector? (Use π = 3.142.)",
+     "choices": [
+      "38.48 cm²",
+      "461.81 cm²",
+      "153.94 cm²",
+      "115.45 cm²"
+     ],
+     "correctIndex": 3,
+     "rationale": "Large sector = (90/360) × π × 14² ≈ 153.94 cm². Small sector = (90/360) × π × 7² ≈ 38.48 cm². Subtracting gives (1/4) × π × (196 − 49) ≈ 115.45 cm².",
+     "phase": "observe",
+     "placement": "Observe: evidence envelope, Tasks A to C (removing the 90° sector with r = 7 cm from the one with R = 14 cm)",
+     "check": "(90/360)*3.14159265*(14**2-7**2)"
+    },
+    {
+     "prompt": "A learner finds the area of an annular sector with R = 10 cm, r = 6 cm and θ = 180°. Which answer is correct? (Use π = 3.142.)",
+     "choices": [
+      "100.53 cm²",
+      "157.08 cm²",
+      "201.06 cm²",
+      "25.13 cm²"
+     ],
+     "correctIndex": 0,
+     "rationale": "Square each radius first, then subtract: (180/360) × π × (10² − 6²) = ½ × π × 64 = 32π ≈ 100.53 cm². Subtracting the radii first and then squaring gives the wrong answer of 25.13 cm².",
+     "phase": "observe",
+     "placement": "Observe: Task C and the (R − r)² misconception flagged for the Explain phase",
+     "check": "(180/360)*3.14159265*(10**2-6**2)"
+    },
+    {
+     "prompt": "In a centre-pivot irrigation system in Laikipia, the outer ring has outer radius R = 70 m and inner radius r = 40 m. The pipe arm has rotated through 120°. What area of the ring has been watered? (Use π = 3.142.)",
+     "choices": [
+      "942.48 m²",
+      "10367.26 m²",
+      "3455.75 m²",
+      "5131.27 m²"
+     ],
+     "correctIndex": 2,
+     "rationale": "A = (120/360) × π × (70² − 40²) = (1/3) × π × 3300 = 1100π ≈ 3455.75 m².",
+     "phase": "explain",
+     "placement": "Explain: Problem 1 (Laikipia), the pivot arm rotated 120°",
+     "check": "(120/360)*3.14159265*(70**2-40**2)"
+    },
+    {
+     "prompt": "A curved road-marking strip at a roundabout in Kisumu is an annular sector with outer radius R = 12 m, inner radius r = 9 m and angle θ = 60°. What area of paint is needed, to the nearest 0.1 m²?",
+     "choices": [
+      "33.0 m²",
+      "197.9 m²",
+      "75.4 m²",
+      "4.7 m²"
+     ],
+     "correctIndex": 0,
+     "rationale": "A = (60/360) × π × (12² − 9²) = (1/6) × π × 63 = 10.5π ≈ 33.0 m².",
+     "phase": "explain",
+     "placement": "Explain: Problem 2 (Kisumu road marking), R = 12 m, r = 9 m, θ = 60°",
+     "check": "round((60/360)*3.14159265*(12**2-9**2),1)"
+    },
+    {
+     "prompt": "Why does the annular sector formula A = (θ/360) × π(R² − r²) work?",
+     "choices": [
+      "It is the area of the full annulus multiplied by the radius of the sector.",
+      "It is the area of the large sector plus the area of the small sector, with the common factor taken out.",
+      "It is the area of the large sector minus the area of the small sector with the same angle, with the common factor (θ/360) × π taken out.",
+      "It is the area of the large sector multiplied by the area of the small sector."
+     ],
+     "correctIndex": 2,
+     "rationale": "The region between the two arcs is what remains when the small sector is removed from the large sector. Subtracting (θ/360)πr² from (θ/360)πR² and factoring gives the formula.",
+     "phase": "explain",
+     "placement": "Explain: whole-class guided derivation and the sentence 'The annular sector formula works because ___'"
+    },
+    {
+     "prompt": "Which of the following is an annular sector?",
+     "choices": [
+      "A curved strip lying between two concentric arcs and bounded by two straight radial lines",
+      "A complete ring between two concentric circles",
+      "A wedge-shaped slice that runs from the centre of a circle to its edge",
+      "A full circular maize plot irrigated by a rotating pipe"
+     ],
+     "correctIndex": 0,
+     "rationale": "An annular sector is part of a ring: it lies between two concentric arcs and is cut off by two radii. The other options are a circle, a sector and an annulus.",
+     "phase": "dqb",
+     "placement": "DQB: sticky note naming what the Laikipia farmer can now calculate (naming the shape)"
+    },
+    {
+     "prompt": "A curved path at Uhuru Gardens, Nairobi, is an annular sector with outer radius R = 8 m, inner radius r = 5 m and angle θ = 150°. What is its area to 2 decimal places? (Use π = 3.142.)",
+     "choices": [
+      "83.78 m²",
+      "11.78 m²",
+      "122.52 m²",
+      "51.05 m²"
+     ],
+     "correctIndex": 3,
+     "rationale": "A = (150/360) × π × (8² − 5²) = (5/12) × π × 39 = 16.25π ≈ 51.05 m².",
+     "phase": "end",
+     "placement": "Model: exit ticket on the curved path at Uhuru Gardens, Nairobi",
+     "check": "(150/360)*3.14159265*(8**2-5**2)"
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Area of a Segment of a Circle: Cutting a Sector Along Its Chord",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "On a circular field, a straight fence runs from one point on the edge of the field to another point on the edge, without passing through the centre. What is the name of the curved region between this straight fence line (the chord) and the arc of the circle?",
+     "choices": [
+      "A segment",
+      "An annulus",
+      "A sector",
+      "A semicircle"
+     ],
+     "correctIndex": 0,
+     "rationale": "A segment is the region between a chord and its arc. A sector is bounded by two radii and an arc, and an annulus is a ring between two concentric circles.",
+     "phase": "predict",
+     "placement": "Predict: sketch of the fence line (chord) cutting across one sector of the Laikipia pivot field"
+    },
+    {
+     "prompt": "A paper sector is cut out of a circular disc. A chord is then drawn joining the two ends of its arc, and the sector is cut along this chord. Which two pieces are obtained?",
+     "choices": [
+      "A rectangle and a segment",
+      "Two smaller sectors",
+      "A semicircle and a triangle",
+      "An isosceles triangle and a segment"
+     ],
+     "correctIndex": 3,
+     "rationale": "The two radii and the chord form an isosceles triangle. The curved piece left between the chord and the arc is the segment.",
+     "phase": "observe",
+     "placement": "Observe: Steps 2 to 4, cutting the 80° sector along the chord"
+    },
+    {
+     "prompt": "A disc has radius 7 cm. A sector with central angle 80° is cut from it, and a chord joins the ends of its arc. Using the formula ½r²sinθ, what is the area of the triangle formed by the two radii and the chord? (Use sin 80° = 0.9848.)",
+     "choices": [
+      "24.50 cm²",
+      "24.13 cm²",
+      "12.06 cm²",
+      "34.21 cm²"
+     ],
+     "correctIndex": 1,
+     "rationale": "Area = ½ × 7² × sin 80° = 0.5 × 49 × 0.9848 ≈ 24.13 cm². Leaving out sinθ gives 24.50 cm², and 34.21 cm² is the sector area.",
+     "phase": "observe",
+     "placement": "Observe: Step 6, triangle area by formula = ½ × 7² × sin80°",
+     "check": "0.5*7**2*sin(80)"
+    },
+    {
+     "prompt": "A disc has radius 7 cm. A sector with central angle 80° has area about 34.21 cm². The triangle formed by its two radii and the chord has area about 24.13 cm². What is the area of the segment between the chord and the arc? (Use π = 3.142 or the calculator value.)",
+     "choices": [
+      "58.34 cm²",
+      "10.08 cm²",
+      "34.21 cm²",
+      "24.13 cm²"
+     ],
+     "correctIndex": 1,
+     "rationale": "Segment = sector − triangle = 34.21 − 24.13 ≈ 10.08 cm². Adding the two areas gives 58.34 cm², which is wrong.",
+     "phase": "observe",
+     "placement": "Observe: Step 7, segment area by subtraction = Sector area − Triangle area",
+     "check": "(80/360)*pi*7**2 - 0.5*7**2*sin(80)"
+    },
+    {
+     "prompt": "A learner says: \"To find the area of a segment, we subtract the triangle from the sector.\" Why do we subtract the triangle?",
+     "choices": [
+      "The segment is the part of the circle outside the sector",
+      "The formula for a triangle is easier than the formula for a segment",
+      "The sector includes the triangle, and the triangle is not part of the segment",
+      "The triangle is always larger than the segment, so it must be removed"
+     ],
+     "correctIndex": 2,
+     "rationale": "The sector is made up of the triangle plus the segment. Removing the triangle leaves only the curved region between the chord and the arc.",
+     "phase": "explain",
+     "placement": "Explain: Formula Reasoning Statement 'We subtracted the triangle area because ______'"
+    },
+    {
+     "prompt": "A disc has radius 7 cm and a sector with central angle 120°. The sector area is about 51.31 cm² and the triangle formed by the two radii and the chord has area about 21.22 cm². What is the area of the segment, correct to 1 decimal place?",
+     "choices": [
+      "72.5 cm²",
+      "51.3 cm²",
+      "21.2 cm²",
+      "30.1 cm²"
+     ],
+     "correctIndex": 3,
+     "rationale": "Segment = (120/360)π(7²) − ½(7²)sin120° ≈ 51.31 − 21.22 ≈ 30.1 cm². Adding the two areas gives 72.5 cm², which is wrong.",
+     "phase": "explain",
+     "placement": "Explain: pairs test the formula for a second angle, θ = 120° on the r = 7 cm disc",
+     "check": "(120/360)*pi*7**2 - 0.5*7**2*sin(120)"
+    },
+    {
+     "prompt": "A farmer puts a straight fence across a circular field. The fence cuts off a curved patch between the fence and the edge of the field. Which region's area does the expression (θ/360)πr² − ½r²sinθ give, where r is the radius and θ is the central angle?",
+     "choices": [
+      "The triangle between the two radii and the fence",
+      "The curved patch between the fence and the edge of the field",
+      "The whole circular field",
+      "The whole sector, including the triangle"
+     ],
+     "correctIndex": 1,
+     "rationale": "The expression is sector area minus triangle area. This leaves the segment, which is the curved region between the chord (fence) and the arc.",
+     "phase": "model",
+     "placement": "Model Building: adding the segment and the annotation 'Segment = Sector − Triangle' with the Laikipia fence thumbnail sketch"
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "title": "Applying the Segment Formula: Borehole Hatch, Sufuria Lid and the Major Segment",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A segment of a circle is the region between a chord and its arc. Which statement gives the area of a minor segment?",
+     "choices": [
+      "Area of the sector plus the area of the triangle formed by the two radii and the chord",
+      "Area of the whole circle minus the area of the sector",
+      "Half of the area of the sector",
+      "Area of the sector minus the area of the triangle formed by the two radii and the chord"
+     ],
+     "correctIndex": 3,
+     "rationale": "The sector contains the triangle made by the two radii and the chord. Removing the triangle leaves only the segment, so segment = sector − triangle.",
+     "phase": "predict",
+     "placement": "Recap: re-displaying the Lesson 5 board 'Segment = Sector − Triangle' and saying the formula aloud in pairs"
+    },
+    {
+     "prompt": "A circular iron hatch cover has radius 35 cm. A straight bar (chord) is welded across it and subtends 110° at the centre. What is the area of the 110° SECTOR? (Use π = 3.142 or the π key on your calculator.)",
+     "choices": [
+      "1 175.9 cm²",
+      "575.6 cm²",
+      "600.4 cm²",
+      "3 848.5 cm²"
+     ],
+     "correctIndex": 0,
+     "rationale": "Sector = (110/360) × π × 35² = 0.3056 × 3 848.45 ≈ 1 175.9 cm². The value 575.6 cm² is the triangle, and 3 848.5 cm² is the whole circle.",
+     "phase": "observe",
+     "placement": "Problem 1 — Turkana Borehole Hatch: recording the sector area in the sector/triangle/segment table",
+     "check": "110/360*pi*35**2"
+    },
+    {
+     "prompt": "For the same hatch (radius 35 cm, angle 110° at the centre), the triangle area is ½r² sin 110°. Which angle has the same sine as 110°, so that the calculator value can be checked?",
+     "choices": [
+      "sin 70°",
+      "cos 70°",
+      "sin 20°",
+      "sin 220°"
+     ],
+     "correctIndex": 0,
+     "rationale": "For an obtuse angle, sin θ = sin(180° − θ). So sin 110° = sin 70° ≈ 0.9397. The value sin 20° equals cos 70°, which is a different number.",
+     "phase": "observe",
+     "placement": "Problem 1 — Turkana Borehole Hatch: teacher question 'What other angle gives the same sine, and why?'"
+    },
+    {
+     "prompt": "The minor segment of a borehole hatch has an area of 600.3 cm². Rubber sealing foam costs Ksh 12 per cm². What is the cost of sealing the segment?",
+     "choices": [
+      "Ksh 7 203.60",
+      "Ksh 50.03",
+      "Ksh 612.30",
+      "Ksh 14 110.80"
+     ],
+     "correctIndex": 0,
+     "rationale": "Cost = area × rate = 600.3 × 12 = Ksh 7 203.60. Dividing by 12 or using the sector area of 1 175.9 cm² gives the wrong answers.",
+     "phase": "observe",
+     "placement": "Problem 1 — Turkana Borehole Hatch, part (b): cost of sealing the segment at Ksh 12 per cm²",
+     "check": "600.3*12"
+    },
+    {
+     "prompt": "A circular aluminium lid from Kamukunji Jua Kali market has a diameter of 28 cm. A straight crack across it subtends 72° at the centre. What is the area of the smaller region between the crack (chord) and the rim?",
+     "choices": [
+      "119.8 cm²",
+      "123.15 cm²",
+      "93.20 cm²",
+      "29.95 cm²"
+     ],
+     "correctIndex": 3,
+     "rationale": "The radius is 28 ÷ 2 = 14 cm. Sector = (72/360)π(14²) ≈ 123.15 cm² and triangle = ½(14²)sin 72° ≈ 93.20 cm², so segment ≈ 123.15 − 93.20 = 29.95 cm². Using 28 cm as the radius gives 119.8 cm².",
+     "phase": "explain",
+     "placement": "Problem 2: Kamukunji sufuria lid (pairs calculate the area of the smaller region)",
+     "check": "72/360*pi*14**2 - 0.5*14**2*sin(72)"
+    },
+    {
+     "prompt": "On the same lid (radius 14 cm, whole area ≈ 615.75 cm²), the smaller segment cut off by the 72° chord has area ≈ 29.95 cm². What is the area of the LARGER region (the major segment)?",
+     "choices": [
+      "29.95 cm²",
+      "585.80 cm²",
+      "492.60 cm²",
+      "645.70 cm²"
+     ],
+     "correctIndex": 1,
+     "rationale": "Major segment = πr² − minor segment = 615.75 − 29.95 ≈ 585.8 cm². The value 492.60 cm² comes from using a 288° sector, which wrongly ignores the triangle.",
+     "phase": "explain",
+     "placement": "Extension: the major segment, 'Major segment = πr² − minor segment' applied to the sufuria lid",
+     "check": "pi*14**2 - (72/360*pi*14**2 - 0.5*14**2*sin(72))"
+    },
+    {
+     "prompt": "Complete this Formula Reasoning Statement: 'To find the area of a minor segment, we subtract the triangle area from the sector area because ______.'",
+     "choices": [
+      "the sector also contains the triangle made by the two radii and the chord, which is not part of the segment",
+      "the triangle is always larger than the sector",
+      "the formula for a segment says so and no reason is needed",
+      "the chord makes the circle's radius shorter"
+     ],
+     "correctIndex": 0,
+     "rationale": "The sector covers the segment plus the triangle between the radii and the chord. Subtracting the triangle leaves only the segment, so the subtraction has a geometric reason.",
+     "phase": "explain",
+     "placement": "Formula Reasoning Statement: 'We subtracted the triangle area because ______.'"
+    },
+    {
+     "prompt": "A chord cuts a circle into two unequal regions. Which statement about the minor and major segments is correct?",
+     "choices": [
+      "The major segment is found by using the sector formula with the same angle as the minor segment",
+      "The minor and major segments always have equal areas",
+      "The minor segment is the larger region, and its area is πr² minus the major segment",
+      "The major segment is the larger region, and its area is πr² minus the minor segment"
+     ],
+     "correctIndex": 3,
+     "rationale": "The major segment is the larger region cut off by the chord. Together the two segments make the whole circle, so major = πr² − minor. Using the same angle gives the minor segment, not the major one.",
+     "phase": "model",
+     "placement": "Adding the annotation 'Major segment = πr² − minor segment' to the cumulative circle-decomposition model"
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "title": "Common Region of Two Intersecting Circles: Tracing the Lens and Finding the Angles",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Two circular irrigation plots overlap. The area watered by both systems is a lens-shaped region. A learner predicts its area by working out πr₁² − πr₂² for the two circles. Which statement about the lens is correct?",
+     "choices": [
+      "The lens is found by subtracting the area of the small circle from the area of the large circle.",
+      "The lens is made of two circular segments, one from each circle, joined along the common chord.",
+      "The lens is made of two triangles joined along the common chord.",
+      "The lens is made of two sectors, one from each circle, joined at the centres."
+     ],
+     "correctIndex": 1,
+     "rationale": "The common chord splits the lens into one segment of each circle. Subtracting full circle areas does not describe the overlap, and the curved boundaries show the pieces are segments, not triangles or sectors.",
+     "phase": "predict",
+     "placement": "Predict: shared watered zone prediction (flagged misconception 'πr₁² − πr₂²')"
+    },
+    {
+     "prompt": "Two circles with centres A and B overlap and meet at points P and Q. The straight line PQ is the common chord. Which two shapes together make up the common region (the lens)?",
+     "choices": [
+      "Two triangles APQ and BPQ",
+      "Two circular segments, one from each circle",
+      "A sector of one circle and a segment of the other",
+      "Two full circles with a rectangle between them"
+     ],
+     "correctIndex": 1,
+     "rationale": "The chord PQ divides the lens into the segment cut off from circle A and the segment cut off from circle B. The boundary of the lens is made of two arcs, so it cannot be two triangles.",
+     "phase": "observe",
+     "placement": "Observe: tracing the lens with the Kericho tea-tray stencils and answering 'What two shapes make up the lens?'"
+    },
+    {
+     "prompt": "Two circles have centres A and B. They intersect at P and Q. The common chord PQ crosses the line AB at point M. What is the size of angle AMP?",
+     "choices": [
+      "60°",
+      "180°",
+      "90°",
+      "45°"
+     ],
+     "correctIndex": 2,
+     "rationale": "The common chord meets the line joining the centres at right angles. This gives right-angled triangles APM and BPM, so Pythagoras' theorem can be used.",
+     "phase": "explain",
+     "placement": "Explain: Step 2, finding where the common chord PQ crosses the line AB"
+    },
+    {
+     "prompt": "Circle A has radius 13 cm and circle B has radius 15 cm. The centres are 14 cm apart. The common chord PQ meets the line AB at M, and AM = x. Pythagoras' theorem in triangle APM gives x² + h² = 169. In triangle BPM it gives (14 − x)² + h² = 225. What is AM?",
+     "choices": [
+      "9 cm",
+      "12 cm",
+      "5 cm",
+      "7 cm"
+     ],
+     "correctIndex": 2,
+     "rationale": "Subtract the equations: x² − (14 − x)² = 169 − 225 = −56. This gives 28x − 196 = −56, so 28x = 140 and x = 5 cm.",
+     "phase": "explain",
+     "placement": "Explain: Step 2, using Pythagoras' theorem twice to find AM",
+     "check": "(14**2+13**2-15**2)/(2*14)"
+    },
+    {
+     "prompt": "Two circular plots have centres A and B, with AB = 49 m. The circles meet at P and Q, and the common chord PQ crosses AB at M. The radius of circle B is BP = 35 m, and AM = 30 m. What is the length PM, to 1 decimal place?",
+     "choices": [
+      "16.0 m",
+      "39.8 m",
+      "864.0 m",
+      "29.4 m"
+     ],
+     "correctIndex": 3,
+     "rationale": "MB = 49 − 30 = 19 m. In right-angled triangle BPM, PM² = 35² − 19² = 1225 − 361 = 864, so PM = √864 ≈ 29.4 m.",
+     "phase": "explain",
+     "placement": "Explain: Step 2, finding h = PM using Pythagoras' theorem",
+     "check": "sqrt(35**2-(49-30)**2)"
+    },
+    {
+     "prompt": "In a right-angled triangle APM, the right angle is at M. AP = 42 m is the radius of circle A, and AM = 30 m. Which value is cos of angle PAM (to 3 decimal places)?",
+     "choices": [
+      "1.400",
+      "0.714",
+      "0.612",
+      "0.700"
+     ],
+     "correctIndex": 1,
+     "rationale": "Cosine = adjacent ÷ hypotenuse = AM ÷ AP = 30 ÷ 42 ≈ 0.714. A value of 1.4 is impossible because cosine cannot be more than 1, and 0.700 would be the sine ratio (PM ÷ AP).",
+     "phase": "explain",
+     "placement": "Explain: Step 3, finding the central angles with the cosine ratio of an acute angle",
+     "check": "30/42"
+    },
+    {
+     "prompt": "In circle A, the common chord PQ crosses the line AB at M. Triangle APM is right-angled at M, and angle PAM = 44.4°. What is the central angle PAQ at the centre of circle A?",
+     "choices": [
+      "135.6°",
+      "44.4°",
+      "88.8°",
+      "22.2°"
+     ],
+     "correctIndex": 2,
+     "rationale": "AB is the line of centres, so it bisects the chord's angle at A and angle PAQ = 2 × angle PAM = 2 × 44.4° = 88.8°. Answering 44.4° forgets to double.",
+     "phase": "explain",
+     "placement": "Explain: Step 3, angle PAQ = 2α",
+     "check": "2*44.4"
+    },
+    {
+     "prompt": "A farmer wants to find the area of the lens-shaped region watered by two overlapping pivot circles. Why does the farmer first need to find the central angle at each centre?",
+     "choices": [
+      "The angles give the radius of each circle.",
+      "The angles are needed to subtract one full circle from the other.",
+      "Each angle is needed to find the area of the segment of that circle, and the lens is made of two segments.",
+      "The angles show that the common chord is parallel to the line of centres."
+     ],
+     "correctIndex": 2,
+     "rationale": "The lens is two segments, and the area of a segment depends on the central angle of its circle. The radii are already given, and the chord is perpendicular, not parallel, to the line of centres.",
+     "phase": "end",
+     "placement": "End of lesson: Model building, adding the second circle and the common chord to the field model ('Lens = two segments')"
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "title": "Common Region of Two Intersecting Circles: Computing the Lens Area",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "Two circular irrigation plots overlap. A learner estimates the shared (common) area as πr₁² − πr₂². Which statement about finding the common region is correct?",
+     "choices": [
+      "Add the areas of the two circles and divide by 2.",
+      "Subtract the area of the smaller circle from the area of the larger circle.",
+      "Find the area of one sector only and double it.",
+      "Find each segment (sector minus triangle) cut off by the common chord, then add the two segments."
+     ],
+     "correctIndex": 3,
+     "rationale": "The lens is made of two circular segments on either side of the common chord. Each segment is a sector minus a triangle, and the two are added. Subtracting full circles does not give the overlap.",
+     "phase": "predict",
+     "placement": "Predict: recap and revised estimate of the lens area (Prediction Bank)"
+    },
+    {
+     "prompt": "Two circles intersect at P and Q. Centre A is on the line of centres. The angle between radius AP and the line of centres is 44.41°. A learner places a protractor on centre A and measures the full angle PAQ. About what reading should the learner get?",
+     "choices": [
+      "About 134°",
+      "About 89°",
+      "About 44°",
+      "About 22°"
+     ],
+     "correctIndex": 1,
+     "rationale": "The protractor reads the full angle PAQ, which is twice the angle α between the radius and the line of centres: 2 × 44.41° ≈ 89°.",
+     "phase": "observe",
+     "placement": "Observe, Task A: measuring angle PAQ and PBQ with a protractor on the A3 trace"
+    },
+    {
+     "prompt": "A scale drawing uses 1 cm : 6 m. On the real plots, the distance from the centre A to the common chord is AM = 30 m. How long should AM be on the drawing?",
+     "choices": [
+      "3.2 cm",
+      "180 cm",
+      "5 cm",
+      "0.2 cm"
+     ],
+     "correctIndex": 2,
+     "rationale": "Divide the real length by the scale: 30 m ÷ 6 m per cm = 5 cm.",
+     "phase": "observe",
+     "placement": "Observe, Task B: measuring AM, MB and PM and converting with the scale 1 cm : 6 m",
+     "check": "30/6"
+    },
+    {
+     "prompt": "In a lens-shaped overlap, the sector from Circle A (radius 42 m, angle 88.83°) has area 1367.4 m². The triangle PAQ inside that sector has area 881.8 m². What is the area of the segment from Circle A?",
+     "choices": [
+      "881.8 m²",
+      "485.6 m²",
+      "2249.2 m²",
+      "1367.4 m²"
+     ],
+     "correctIndex": 1,
+     "rationale": "A segment is the sector minus the triangle: 1367.4 − 881.8 = 485.6 m².",
+     "phase": "explain",
+     "placement": "Explain, Part A: Step 4, area of segment from Circle A",
+     "check": "1367.4 - 881.8"
+    },
+    {
+     "prompt": "The two segments of a lens-shaped overlap between two Laikipia plots have areas 485.6 m² and 662.8 m². What is the total area watered by both pivots?",
+     "choices": [
+      "574.2 m²",
+      "1148.4 m²",
+      "177.2 m²",
+      "2296.8 m²"
+     ],
+     "correctIndex": 1,
+     "rationale": "The common area is the sum of the two segment areas: 485.6 + 662.8 = 1148.4 m².",
+     "phase": "explain",
+     "placement": "Explain, Part A: Step 6, total lens area",
+     "check": "485.6 + 662.8"
+    },
+    {
+     "prompt": "Two overlapping tea plots near Kericho: Plot C has radius 28 m and Plot D has radius 21 m. For Plot C, the full central angle at its centre is 73.74° (the half-angle is 36.87°). What is the area of the segment from Plot C, using (θ/360)πr² − ½r²sinθ with the correct angle θ?",
+     "choices": [
+      "504.5 m²",
+      "376.3 m²",
+      "128.2 m²",
+      "17.1 m²"
+     ],
+     "correctIndex": 2,
+     "rationale": "Use the full angle 73.74°. Sector = (73.74/360)π(28²) ≈ 504.5 m² and triangle = ½(28²)sin73.74° ≈ 376.3 m², so the segment ≈ 128.2 m². Using the half-angle gives the wrong value of about 17.1 m².",
+     "phase": "explain",
+     "placement": "Explain, Part B: peer practice on the Kericho tea-estate plots (Plot C and Plot D)",
+     "check": "(73.74/360)*3.14159265*28**2 - 0.5*28**2*sin(73.74)"
+    },
+    {
+     "prompt": "Two circles have radii r₁ and r₂. The full central angles at their centres are 2α and 2β, where α and β are the angles between each radius and the line of centres. Which expression gives the area of the common (lens) region?",
+     "choices": [
+      "[(2α/360)πr₁² − ½r₁²sin2α] + [(2β/360)πr₂² − ½r₂²sin2β]",
+      "(2α/360)πr₁² + (2β/360)πr₂²",
+      "[(α/360)πr₁² − ½r₁²sinα] + [(β/360)πr₂² − ½r₂²sinβ]",
+      "(2α/360)πr₁² − ½r₁²sin2α"
+     ],
+     "correctIndex": 0,
+     "rationale": "The lens is the sum of two segments, each a sector with the full angle minus its triangle. The other options use half-angles, add sectors only, or include just one segment.",
+     "phase": "model",
+     "placement": "Model Building: adding the lens formula label A_lens to the cumulative field model"
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "title": "Mixed Application and Problem Solving 1: Annular Sector with a Segment, and a Circle with a Segment Removed",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A section of a farmer's field has an outer radius R = 14 m and an inner radius r = 7 m. The full outer circle has area about 616 m². Using π = 22/7, what is the area of the annular sector with angle 120°?",
+     "choices": [
+      "205.3 m²",
+      "154 m²",
+      "462 m²",
+      "51.3 m²"
+     ],
+     "correctIndex": 1,
+     "rationale": "Annular sector = (120/360) × π × (R² − r²) = 1/3 × 22/7 × (196 − 49) = 1/3 × 22/7 × 147 = 154 m². The distractors come from using only the outer circle, using the whole ring, or using only the inner circle.",
+     "phase": "predict",
+     "placement": "Predict: composite diagram card (R = 14 m, r = 7 m, 120° sector)",
+     "check": "120/360*22/7*(14**2-7**2)"
+    },
+    {
+     "prompt": "In Problem 1, a straight bund is a chord of a circle of radius 28 m, and the chord is also 28 m long. What is the angle at the centre between the two radii that meet the ends of the chord?",
+     "choices": [
+      "90°",
+      "120°",
+      "30°",
+      "60°"
+     ],
+     "correctIndex": 3,
+     "rationale": "The chord and the two radii are all 28 m, so the triangle is equilateral and each angle is 60°. The angle at the centre is therefore 60°.",
+     "phase": "observe",
+     "placement": "Problem 1: Rift Valley maize plot (chord equal to the outer radius)"
+    },
+    {
+     "prompt": "A centre-pivot arm in Nakuru County sweeps through 150°. The outer pipe radius is R = 28 m and the inner pipe radius is r = 14 m. Using π = 22/7, what is the area of the annular sector watered by the arm?",
+     "choices": [
+      "256.7 m²",
+      "1 026.7 m²",
+      "770 m²",
+      "1 848 m²"
+     ],
+     "correctIndex": 2,
+     "rationale": "Annular sector = (150/360) × π × (R² − r²) = 150/360 × 22/7 × (784 − 196) = 150/360 × 22/7 × 588 = 770 m². Squaring the difference of the radii, (R − r)², is a common mistake and gives the wrong answer.",
+     "phase": "observe",
+     "placement": "Problem 1: Rift Valley maize plot (annular sector part)",
+     "check": "150/360*22/7*(28**2-14**2)"
+    },
+    {
+     "prompt": "A chord of length 28 m cuts a circle of radius 28 m, so it makes a 60° angle at the centre. Using π = 22/7 and √3 ≈ 1.732, what is the area of the minor segment cut off by the chord?",
+     "choices": [
+      "71.2 m²",
+      "750.1 m²",
+      "339.5 m²",
+      "410.7 m²"
+     ],
+     "correctIndex": 0,
+     "rationale": "Segment = sector − triangle. Sector = 60/360 × 22/7 × 28² ≈ 410.7 m². Equilateral triangle = (√3/4) × 28² ≈ 339.5 m². Segment ≈ 410.7 − 339.5 ≈ 71.2 m².",
+     "phase": "observe",
+     "placement": "Problem 1: Rift Valley maize plot (segment cut off by the bund)",
+     "check": "60/360*22/7*28**2 - 1.732/4*28**2"
+    },
+    {
+     "prompt": "A circular urban farm in Kibera has radius 21 m. A straight road cuts across it along a chord of length 21 m. Using π = 22/7 and √3 ≈ 1.732, what is the area of the larger region that remains for growing sukuma wiki? (Full circle area = 1 386 m².)",
+     "choices": [
+      "1 195 m²",
+      "1 426 m²",
+      "1 155 m²",
+      "1 346 m²"
+     ],
+     "correctIndex": 3,
+     "rationale": "The chord equals the radius, so the angle at the centre is 60°. Sector = 1 386/6 = 231 m². Triangle = (√3/4) × 21² ≈ 190.95 m². Minor segment ≈ 231 − 190.95 ≈ 40.05 m². Larger region = 1 386 − 40.05 ≈ 1 346 m².",
+     "phase": "observe",
+     "placement": "Problem 2: Nairobi urban farm (full circle minus segment)",
+     "check": "22/7*21**2 - (60/360*22/7*21**2 - 1.732/4*21**2)"
+    },
+    {
+     "prompt": "In Problem 1, a learner wrote: 'Area watered = πR² = 22/7 × 28² = 2 464 m².' Why is this solution wrong?",
+     "choices": [
+      "It gives the area of the whole outer circle, not just the part of the ring swept through 150°",
+      "It is correct, because the arm reaches the radius of 28 m",
+      "It should have used only the inner radius of 14 m",
+      "The full circle area is right, but the segment must be added to it"
+     ],
+     "correctIndex": 0,
+     "rationale": "The watered region is only a 150° part of the ring between the two pipes, minus the segment. The full-circle formula includes the inner circle and the area outside the 150° angle, so the learner chose the wrong formula.",
+     "phase": "explain",
+     "placement": "Explain: flawed solution to Problem 1 assessed with KICD rubric language"
+    },
+    {
+     "prompt": "The maize plot in Problem 1 is an annular sector of angle 150° with outer radius R and inner radius r. A segment cut off by a 60° chord of the outer circle receives no water. Which expression gives the watered area?",
+     "choices": [
+      "(150/360)π(R² − r²) − [(60/360)πR² − ½R² sin 60°]",
+      "(150/360)π(R² − r²) − [(150/360)πR² − ½R² sin 150°]",
+      "(150/360)π(R − r)² − [(60/360)πR² − ½R² sin 60°]",
+      "(150/360)π(R² − r²) + [(60/360)πR² − ½R² sin 60°]"
+     ],
+     "correctIndex": 0,
+     "rationale": "Watered area = annular sector − segment, where segment = sector (60°) − triangle. The segment is removed, not added, and it uses the 60° angle, not 150°. The radii must be squared before subtracting.",
+     "phase": "model",
+     "placement": "Model Building: 'Composite Shapes' section of the Circle Decomposition Model"
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "title": "Mixed Application and Problem Solving 2: Overlapping Ponds, a Fencing Plan and Peer Assessment",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:35:38+00:00",
+   "quiz": [
+    {
+     "prompt": "Two circular fish ponds have the same radius and overlap, with the centre of each pond lying on the edge of the other. The overlapping (common) region is shaped like a lens. Which method gives the area of the common region?",
+     "choices": [
+      "Add the areas of the two full circles",
+      "Find the area of two sectors, then subtract the area of two triangles",
+      "Add the areas of two sectors, then add the areas of two triangles",
+      "Subtract the area of one circle from the area of the other circle"
+     ],
+     "correctIndex": 1,
+     "rationale": "The lens is made of two equal segments, and each segment is a sector minus a triangle. So the common region is two sectors minus two triangles. Adding the triangles would overcount the area.",
+     "phase": "predict",
+     "placement": "Recap and prediction: A5 card predicting which formulae the two new problems need (two circular ponds of equal radius with centres a radius apart)"
+    },
+    {
+     "prompt": "Two circular fish ponds near Mtwapa each have radius 10 m, and their centres are 10 m apart. The angle at each centre is 120°. Each sector has area 100π/3 m², and each triangle has area 25√3 m². What is the area of the common region?",
+     "choices": [
+      "About 61.4 m² (100π/3 − 25√3)",
+      "About 122.8 m² (200π/3 − 50√3)",
+      "About 296.0 m² (200π/3 + 50√3)",
+      "About 166.1 m² (200π/3 − 25√3)"
+     ],
+     "correctIndex": 1,
+     "rationale": "Common region = 2 sectors − 2 triangles = 200π/3 − 50√3 ≈ 209.4 − 86.6 = 122.8 m². Subtracting only one triangle, giving only one segment, or adding the triangles are the common errors.",
+     "phase": "observe",
+     "placement": "Problem 3: Mombasa fish ponds (common region of two intersecting circles)",
+     "check": "200*3.141592653589793/3 - 50*sqrt(3)"
+    },
+    {
+     "prompt": "A Laikipia farmer fences a plot made of an annular sector (outer radius 42 m, inner radius 21 m, angle 90°) joined to a sector of radius 21 m and angle 90° that fits exactly into the inner hole of the annular sector. Using π = 22/7, what is the total area enclosed?",
+     "choices": [
+      "1 386 m²",
+      "346.5 m²",
+      "1 039.5 m²",
+      "5 544 m²"
+     ],
+     "correctIndex": 0,
+     "rationale": "The inner sector fills the hole, so the plot is a quarter of the circle of radius 42 m: 90/360 × 22/7 × 42 × 42 = 1 386 m². Using only the annular sector gives 1 039.5 m², and using only the inner sector gives 346.5 m².",
+     "phase": "observe",
+     "placement": "Problem 4: Laikipia composite fencing plan (annular sector + full sector)",
+     "check": "90/360*22/7*42*42"
+    },
+    {
+     "prompt": "A plot in Laikipia has an area of 1 386 m². One bag of fertiliser covers 120 m². What is the smallest number of whole bags needed to cover the whole plot?",
+     "choices": [
+      "9 bags",
+      "13 bags",
+      "11 bags",
+      "12 bags"
+     ],
+     "correctIndex": 3,
+     "rationale": "1 386 ÷ 120 = 11.55, so 11 bags would leave part of the plot uncovered. The farmer must round up to 12 bags. Using only the annular sector (1 039.5 m²) would wrongly give 9 bags.",
+     "phase": "observe",
+     "placement": "Problem 4: Laikipia composite fencing plan (number of fertiliser bags)",
+     "check": "-(-1386//120)"
+    },
+    {
+     "prompt": "During a gallery walk, a group wrote: 'Area of a segment = area of sector + area of triangle.' Which peer comment, written in the form 'To improve this solution, you could…', is correct and specific for formula selection?",
+     "choices": [
+      "…add the area of a second triangle, because a segment has two triangles.",
+      "…subtract the area of the triangle from the area of the sector, because a segment is the sector without the triangle.",
+      "…use the annulus formula π(R² − r²), because a segment is a ring.",
+      "…write a longer answer, because the working looks too short."
+     ],
+     "correctIndex": 1,
+     "rationale": "A segment lies between a chord and an arc, so its area is sector area minus triangle area. Adding the triangle is the group's error, and the other comments are not correct, specific feedback on formula selection.",
+     "phase": "explain",
+     "placement": "Gallery walk and peer assessment: Peer Assessment Card (formula selection)"
+    },
+    {
+     "prompt": "A learner invents a farm plot: a circle of radius r with a segment cut off by a chord. The chord makes an angle of 60° at the centre. Which expression gives the area of the remaining plot?",
+     "choices": [
+      "πr² − (60/360 × πr²)",
+      "πr² + (60/360 × πr² − ½r² sin 60°)",
+      "πr² − (60/360 × πr² − ½r² sin 60°)",
+      "πr² − ½r² sin 60°"
+     ],
+     "correctIndex": 2,
+     "rationale": "The removed segment is the sector minus the triangle, 60/360 × πr² − ½r² sin 60°. This is subtracted from the whole circle. Subtracting only the sector or only the triangle removes the wrong region.",
+     "phase": "model",
+     "placement": "Circle Decomposition Model: invented composite figure with sub-regions, formulae and combined-area expression"
+    },
+    {
+     "prompt": "Which region is found using the formula 'area of sector − area of triangle'?",
+     "choices": [
+      "The ring between two circles with the same centre",
+      "The region between a chord and the arc it cuts off",
+      "The whole area inside a circle",
+      "The wedge swept by a pipe that turns through 90° about the centre"
+     ],
+     "correctIndex": 1,
+     "rationale": "The region between a chord and its arc is a segment, whose area is the sector minus the triangle. The ring is an annulus, the wedge is a sector, and the whole area is πr².",
+     "phase": "end",
+     "placement": "End of lesson: reviewing the formulae used across Problems 1 to 4"
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "title": "Class Written Test on the Area of a Part of a Circle",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "On a Laikipia farm, a pivot arm sweeps through 135°. Compare (i) a sector of radius 45 m with (ii) an annular sector between radii 30 m and 45 m through the same 135°. Without calculating, which has the larger area and why?",
+     "choices": [
+      "The sector, because it also includes the inner part of radius 30 m that the annular sector leaves out",
+      "The annular sector, because it is a ring and a ring always covers more ground",
+      "They are equal, because both are swept through the same 135°",
+      "The annular sector, because its area depends on two radii"
+     ],
+     "correctIndex": 0,
+     "rationale": "The annular sector is the big sector (R = 45 m) minus the small sector (r = 30 m) with the same angle, so it must be smaller than the big sector.",
+     "phase": "predict",
+     "placement": "Predict: annular sector versus segment prediction (reasoning from formula structure)"
+    },
+    {
+     "prompt": "The outer irrigation pipe on a Laikipia farm has radius R = 45 m and the inner pipe has radius r = 30 m. What is the area of the full ring (annulus) between the two pipes? (Use π = 3.142 or a calculator value of π.)",
+     "choices": [
+      "3534.29 m²",
+      "6361.73 m²",
+      "2827.43 m²",
+      "706.86 m²"
+     ],
+     "correctIndex": 0,
+     "rationale": "Area of annulus = π(R² − r²) = π(45² − 30²) = π(2025 − 900) = 1125π ≈ 3534.29 m². Squaring (R − r) gives 706.86 m², which is a common error.",
+     "phase": "observe",
+     "placement": "Observe: written test Q1 (annulus, R = 45 m, r = 30 m)",
+     "check": "3.14159265358979*(45**2-30**2)"
+    },
+    {
+     "prompt": "After a morning's work, a centre-pivot arm of length 45 m has swept through 135°. What area of maize has been watered so far? (A sector of radius 45 m and angle 135°.)",
+     "choices": [
+      "4771.29 m²",
+      "106.03 m²",
+      "9542.59 m²",
+      "2385.65 m²"
+     ],
+     "correctIndex": 3,
+     "rationale": "Area of sector = (135/360) × π × 45² = (3/8) × 2025π = 759.375π ≈ 2385.65 m². 106.03 m² is the arc length, and 9542.59 m² comes from using the diameter in place of the radius.",
+     "phase": "observe",
+     "placement": "Observe: written test Q2 (sector swept through 135°, r = 45 m)",
+     "check": "135/360*3.14159265358979*45**2"
+    },
+    {
+     "prompt": "A farmer adds a second arm at r = 30 m. The region watered between r = 30 m and r = 45 m, swept through 135°, is an annular sector. What is its area?",
+     "choices": [
+      "1325.36 m²",
+      "3534.29 m²",
+      "265.07 m²",
+      "1060.29 m²"
+     ],
+     "correctIndex": 0,
+     "rationale": "Area = (135/360) × π × (45² − 30²) = (3/8) × 1125π ≈ 1325.36 m². Subtracting the radii first, (45 − 30)², gives 265.07 m², and leaving out the 135/360 fraction gives 3534.29 m².",
+     "phase": "observe",
+     "placement": "Observe: written test Q3 (annular sector between r = 30 m and r = 45 m, 135°)",
+     "check": "135/360*3.14159265358979*(45**2-30**2)"
+    },
+    {
+     "prompt": "A straight drainage ditch cuts a chord across a circular field of radius 20 m. The chord subtends a central angle of 80° at the centre. What is the area of the segment between the ditch and the arc?",
+     "choices": [
+      "196.96 m²",
+      "279.25 m²",
+      "476.21 m²",
+      "82.29 m²"
+     ],
+     "correctIndex": 3,
+     "rationale": "Segment = sector − triangle = (80/360) × π × 20² − ½ × 20² × sin 80° ≈ 279.25 − 196.96 = 82.29 m². The sector alone (279.25 m²) forgets to subtract the triangle, and adding the triangle gives 476.21 m².",
+     "phase": "observe",
+     "placement": "Observe: written test Q4 (segment cut off by a drainage ditch, r = 20 m, 80°)",
+     "check": "80/360*3.14159265358979*20**2-0.5*20**2*sin(80)"
+    },
+    {
+     "prompt": "Two circular plots in the Rift Valley each have radius 25 m, and their centres A and B are 30 m apart. The common chord PQ meets the line of centres at its midpoint M, so AM = 15 m. Let α be the angle PAM, where cos α = 15/25 = 0.6, so α = 53.13°. What angle at A should be used in the sector formula for the segment cut off by chord PQ in circle A?",
+     "choices": [
+      "36.87°",
+      "53.13°",
+      "126.87°",
+      "106.26°"
+     ],
+     "correctIndex": 3,
+     "rationale": "The chord PQ subtends angle PAQ = 2α at the centre A, so the angle is 2 × 53.13° = 106.26°. Using α alone is the common error of using the half-angle.",
+     "phase": "observe",
+     "placement": "Observe: written test Q5 (common region between two intersecting circles, choosing the angle 2α)",
+     "check": "2*53.13"
+    },
+    {
+     "prompt": "Two circular plots each have radius 25 m and their centres are 30 m apart. The common chord has half-length PM = 20 m and AM = 15 m. Each segment has sector angle 106.26°. What is the area of the overlapping common region? (Each segment = sector − triangle, where the triangle area is 20 × 15 m².)",
+     "choices": [
+      "1159.12 m²",
+      "579.56 m²",
+      "559.12 m²",
+      "279.56 m²"
+     ],
+     "correctIndex": 2,
+     "rationale": "Each segment = (106.26/360) × π × 25² − 20 × 15 ≈ 579.56 − 300 = 279.56 m². The two circles are equal, so the common region is 2 × 279.56 ≈ 559.12 m².",
+     "phase": "observe",
+     "placement": "Observe: written test Q5 (overlapping common region of two plots, centres 30 m apart)",
+     "check": "2*(106.26/360*3.14159265358979*25**2-20*15)"
+    },
+    {
+     "prompt": "A learner marks their test against the model answers. For the segment question (radius 20 m, central angle 80°) their answer was 279.25 m², but the correct answer is 82.29 m². What did the learner leave out?",
+     "choices": [
+      "Subtracting the area of the triangle, ½r² sin θ, from the sector",
+      "Multiplying the sector area by 2 for the two sides of the chord",
+      "Changing the angle from 80° to 40°",
+      "Adding the area of the triangle to the sector"
+     ],
+     "correctIndex": 0,
+     "rationale": "279.25 m² is the area of the sector alone, (80/360) × π × 20². The segment is the sector minus the triangle, so the learner needed to subtract ½ × 20² × sin 80° ≈ 196.96 m².",
+     "phase": "explain",
+     "placement": "Explain: self-marking and error tally (Q4, triangle omitted)"
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "title": "Model Revision and Consolidation: Answering the Farmer's Question",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "quiz": [
+    {
+     "prompt": "A farmer's centre-pivot pipe sweeps through an angle θ. The outer pipe ring has radius R and the inner ring has radius r. Which formula gives the area of the band (annular sector) watered between the two rings?",
+     "choices": [
+      "A = (θ/360) × 2π × (R − r)",
+      "A = (θ/360) × π × (R − r)²",
+      "A = (θ/360) × π × (R² + r²)",
+      "A = (θ/360) × π × (R² − r²)"
+     ],
+     "correctIndex": 3,
+     "rationale": "An annular sector is the fraction θ/360 of an annulus, and the annulus area is π(R² − r²), so the radii are squared separately before subtracting. Subtracting the radii first or adding the squares gives the wrong geometry.",
+     "phase": "observe",
+     "placement": "Formula Passport: writing all five formulae with a derivation rationale"
+    },
+    {
+     "prompt": "A centre-pivot arm of length 30 m on a Laikipia farm has swept through 120° so far. How much area has it watered? Use the π button on your calculator.",
+     "choices": [
+      "62.83 m²",
+      "2827.43 m²",
+      "942.48 m²",
+      "31.42 m²"
+     ],
+     "correctIndex": 2,
+     "rationale": "The swept region is a sector: A = (θ/360) × πr² = (120/360) × π × 30² = 942.48 m². The full circle (2827.43 m²) ignores the angle, and the other values use r or the arc length instead of r².",
+     "phase": "observe",
+     "placement": "Formula Passport: sector formula and its Kenyan application",
+     "check": "(120/360)*3.14159265*30**2"
+    },
+    {
+     "prompt": "A ring-shaped region is watered between an inner circle of radius r and an outer circle of radius R. If both R and r are doubled, what happens to the area of the ring?",
+     "choices": [
+      "It stays the same",
+      "It becomes four times as large",
+      "It becomes three times as large",
+      "It doubles"
+     ],
+     "correctIndex": 1,
+     "rationale": "The ring area is π(R² − r²). Doubling both gives π(4R² − 4r²) = 4 × π(R² − r²), so the area quadruples because area depends on the square of the radius, not the radius itself.",
+     "phase": "explain",
+     "placement": "Group model revision: targeted question on why R and r are squared separately before subtracting"
+    },
+    {
+     "prompt": "The pivot arm sweeps 135°. The outer pipe ring has radius 35 m and the inner pipe ring has radius 10 m. What is the area of the annular sector watered between the two rings? Use the π button on your calculator.",
+     "choices": [
+      "1325.36 m²",
+      "736.31 m²",
+      "1560.98 m²",
+      "3534.29 m²"
+     ],
+     "correctIndex": 0,
+     "rationale": "A = (135/360) × π × (35² − 10²) = 0.375 × π × 1125 = 1325.36 m². Using (R − r)² gives 736.31 m², adding the squares gives 1560.98 m², and leaving out the angle fraction gives 3534.29 m².",
+     "phase": "explain",
+     "placement": "Group model revision: annotating the annular sector with its formula and numerical answer",
+     "check": "(135/360)*3.14159265*(35**2-10**2)"
+    },
+    {
+     "prompt": "A circular plot has radius 10 m. A straight drainage ditch cuts across it so that the two radii to the ends of the ditch make an angle of 90° at the centre. What is the area of the segment between the ditch and the arc? Use the π button on your calculator.",
+     "choices": [
+      "78.54 m²",
+      "128.54 m²",
+      "28.54 m²",
+      "50.00 m²"
+     ],
+     "correctIndex": 2,
+     "rationale": "Segment = sector − triangle = (90/360) × π × 10² − ½ × 10² × sin 90° = 78.54 − 50 = 28.54 m². The value 78.54 m² forgets to subtract the triangle, and 128.54 m² adds it instead.",
+     "phase": "explain",
+     "placement": "Group model revision: question to Group 2 on which two areas are subtracted to get the segment area",
+     "check": "(90/360)*3.14159265*10**2 - 0.5*10**2*sin(90)"
+    },
+    {
+     "prompt": "Two circular plots of different radii overlap. The straight line joining the two points where the circles cross (the common chord) splits the overlap into two parts. How is the area of the common region found?",
+     "choices": [
+      "Subtract the smaller circle's area from the larger circle's area",
+      "Find the segment of the larger circle only and double it",
+      "Add the areas of the two full circles",
+      "Find the area of the segment on each side of the common chord, using each circle's own radius and angle, and add them"
+     ],
+     "correctIndex": 3,
+     "rationale": "The common region is made of two segments, one from each circle, on opposite sides of the common chord. Each segment is worked out with its own radius and centre angle (sector − triangle), then the two are added. Doubling one segment only works when the circles are equal.",
+     "phase": "explain",
+     "placement": "Group model revision: question to Group 3 on finding the angle from each centre to the common chord"
+    },
+    {
+     "prompt": "A straight drainage ditch cuts across a circular maize plot, leaving a part of the plot that is bounded by the ditch (a chord) and an arc of the circle. The farmer leaves this part unsown. What is the name of this region, and how is its area found?",
+     "choices": [
+      "Annular sector: (θ/360) × π(R² − r²)",
+      "Segment: sector area − triangle area",
+      "Annulus: π(R² − r²)",
+      "Sector: (θ/360) × πr²"
+     ],
+     "correctIndex": 1,
+     "rationale": "A region cut off by a chord and the arc is a segment. Its area is the sector area minus the triangle formed by the two radii and the chord, that is (θ/360)πr² − ½r²sinθ.",
+     "phase": "model",
+     "placement": "Final personal annotated diagram of the Laikipia farm: labelling the unsown segment beside the drainage ditch"
+    }
+   ]
+  }
+ ]
+}
