@@ -2736,3 +2736,14 @@ Still open:
 - **Schedule:** cron `0e99a957` still session-only.
 - **Recovery:** `git log --oneline -3`; `git status -sb`; `gh issue list -R markknit/cbe-coordination-system --label needs:p1`.
 - **Next action (waiting on Mark):** commit the 4 pre/post files? post pilot configuration to #15? Drive upload; plus the earlier list (CFU text #22, Drive "Grade 10" folder, 514-lesson quizzes, expansion sheet, push of the 3 STATUS commits).
+
+---
+
+## Updates — 2026-12-01 (checkpoint 6, coordination issue 20, scheduled)
+
+- **State:** branch `main`, HEAD `62fa0a50` (checkpoint 5), 4 commits ahead of `origin/main` (all STATUS-only; not pushed). No staged changes. Grade 11 quiz-deck rebuild noise still unstaged; untouched.
+- **Work since checkpoint 5:** none. The Physics Pressure pre/post files are still untracked in `data/pre_post_assessments/Physics_Pressure_v1/`; Drive upload still pending.
+- **`needs:p1` inbox (2):** #20 and #15. No new items; no issue updated since 2026-11-30 20:02 UTC (#22, `needs:mark`).
+- **Schedule:** cron `0e99a957` fired; session-only.
+- **Recovery:** `git log --oneline -3`; `git status -sb`; `gh issue list -R markknit/cbe-coordination-system --label needs:p1`.
+- **Next action (all waiting on Mark):** commit the 4 pre/post files? post configuration to #15? Drive upload; CFU text (#22); Drive "Grade 10" folder; quizzes for the 514 lessons; expansion teacher sheet; push the 4 STATUS commits.
