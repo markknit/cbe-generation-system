@@ -189,7 +189,7 @@ def icon_names():
 
 
 def art_catalogue():
-    p = os.path.join(ROOT, "data", "presentations_art", "catalogue.json")
+    p = os.path.join(ROOT, "data", "presentations_art_v5", "catalogue.json")
     if not os.path.exists(p):
         return {}
     return {k: {"scene": v.get("prompt", ""), "alt": v.get("alt", "")} for k, v in json.load(open(p)).items()}

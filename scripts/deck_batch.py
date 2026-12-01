@@ -346,7 +346,7 @@ def art_worker(run, st, lock, stop):
                 rc, out = rcs[job["key"]]
                 if rc:
                     # one failed picture fails the whole call; a lesson whose pictures all exist is still fine (the build checks)
-                    missing = [k for k in art_ids(job) if not os.path.exists(os.path.join("data/presentations_art/final", k + ".png"))]
+                    missing = [k for k in art_ids(job) if not os.path.exists(os.path.join("data/presentations_art_v5/final", k + ".png"))]
                     if missing:
                         job["stage"] = "failed"; job["error"] = "art step failed: " + out.strip()[-300:]
                     else:

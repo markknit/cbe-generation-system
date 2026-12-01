@@ -270,7 +270,7 @@ function build(dataPath, lessonNo, specPath, outPath) {
       { text: 'Call on everyone. ', options: { bold: true } }, { text: 'Choose students yourself, not only raised hands.' },
     ], { x: T.MX, y: y + 0.4, w: 7.4, h: 1.1, fontFace: CFG.font, fontSize: 16, color: T.ink, margin: 0, valign: 'top', paraSpaceAfter: 4 });
     s.addShape(pptx.ShapeType.roundRect, { x: 8.3, y: y + 0.05, w: T.W - T.MX - 8.3, h: 1.45, rectRadius: 0.1, fill: { color: T.panel }, line: { color: T.rule, width: 1 } });
-    s.addText([{ text: 'CHECK FOR UNDERSTANDING', options: { bold: true, breakLine: true } }, { text: 'A slide with this label has a quick check. Use LOOK FOR and IF… in the notes.' }], { x: 8.5, y: y + 0.1, w: T.W - T.MX - 8.7, h: 1.35, fontFace: CFG.font, fontSize: 16, color: T.ink, margin: 0, valign: 'middle' });
+    s.addText([{ text: 'CHECK FOR UNDERSTANDING', options: { bold: true, breakLine: true } }, { text: 'A slide with the purple STOP - CHECK FOR UNDERSTANDING banner is a quick whole-class check. Use LOOK FOR and IF… in the notes.' }], { x: 8.5, y: y + 0.1, w: T.W - T.MX - 8.7, h: 1.35, fontFace: CFG.font, fontSize: 16, color: T.ink, margin: 0, valign: 'middle' });
     footer(s, false, false);
     notesOf.push(['TEACHER ONLY — HIDDEN SLIDE', '', 'HOW TO USE THE NOTES', 'Every slide has notes written for you, in the same order:',
       '• TIME — how long to spend.', '• DO — what to do, step by step.', '• SAY — words you can read aloud. Change them to suit your class.', '• WAIT TIME — how long to stay silent after a question.',

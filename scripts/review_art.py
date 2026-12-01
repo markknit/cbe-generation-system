@@ -31,7 +31,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ART = os.path.join(ROOT, "data", "presentations_art")
+ART = os.path.join(ROOT, "data", "presentations_art_v5")
 CAT = os.path.join(ART, "catalogue.json")
 CAND = os.path.join(ART, "candidates")
 FINAL = os.path.join(ART, "final")
