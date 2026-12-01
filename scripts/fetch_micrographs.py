@@ -19,7 +19,10 @@ def main():
     idx = json.load(open(IDX)) if os.path.exists(IDX) else {}
     os.makedirs(os.path.join(DIR, "raw"), exist_ok=True)
     for term in a:
-        u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": term, "gsrnamespace": 6, "gsrlimit": 25, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1280})
+        q = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1280}
+        if term.startswith("Category:"): q.update({"generator": "categorymembers", "gcmtitle": term, "gcmnamespace": 6, "gcmlimit": 40})  # a Commons category
+        else: q.update({"generator": "search", "gsrsearch": term, "gsrnamespace": 6, "gsrlimit": 25})
+        u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(q)
         r = json.loads(get(u)); n = 0
         for p in sorted((r.get("query", {}).get("pages") or {}).values(), key=lambda p: p.get("index", 0)):
             ii = p["imageinfo"][0]; m = ii["extmetadata"]; lic = (m.get("LicenseShortName", {}).get("value") or "")
