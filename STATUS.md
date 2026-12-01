@@ -2714,3 +2714,11 @@ Still open:
 - **Schedule:** session cron `0e99a957` still active (session-only; expires about 2026-12-29). Restore: CronCreate `23 9,13,17 * * *`.
 - **Recovery:** `git log --oneline -3`; `git status -sb`; `gh issue list -R markknit/cbe-coordination-system --label needs:p1`.
 - **Next action (all waiting on Mark):** answer on CFU question text (issue 22); pre/post guidance (#15); check of the Drive "Grade 10" folder; decision on quizzes for the 514 lessons; send the expansion teacher sheet; say whether to push `3274431e` and this commit. Then ACK #11 once P2 fixes §4.1.
+
+## Updates — 2026-12-01 (checkpoint 4, coordination issue 20, scheduled)
+- **State:** branch `main`, HEAD `cd04e1f2` (checkpoint 3), **2 commits ahead of `origin/main` (`ab056000`), not pushed** (Mark has not said to push). Nothing staged. Nothing changed in the repo since checkpoint 3 except this entry. No batch or generation running.
+- **`needs:p1` inbox (2):** #20 (this series) and #15. **No new items and no new comments** on either since checkpoint 3. #15: P0's request for a recommended pilot configuration is still unanswered on purpose (Mark's hold on pre/post work).
+- **Other open issues, unchanged since checkpoint 3:** #22 `needs:mark` (CFU question text vs PLACEHOLDER; P0 recommends keeping the placeholder; one P0 comment, no answer from Mark yet); #21 and #14 `needs:p2` (tag `r3` confirmation; registry); #11 contract v3 ACK still withheld pending P2's §4.1 `cmath` fix.
+- **Schedule:** session cron `0e99a957` fired; still session-only (expires about 2026-12-29). Restore: CronCreate `23 9,13,17 * * *`.
+- **Recovery:** `git log --oneline -3`; `git status -sb`; `gh issue list -R markknit/cbe-coordination-system --label needs:p1`.
+- **Next action (all waiting on Mark):** CFU question text (#22); pre/post guidance (#15); Drive "Grade 10" folder check; quizzes for the 514 lessons; send the expansion teacher sheet; push `3274431e` and later checkpoint commits. Then ACK #11 once P2 fixes §4.1.
