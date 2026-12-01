@@ -55,7 +55,7 @@ BLOCK = obj(
 PHASES = ["predict", "observe", "explain", "dqb", "model"]
 SLIDE = obj(
     phase={"type": "string", "enum": PHASES},
-    title=S, subtitle=S, check_for_understanding=B, student_task=B, minutes=I, time_note=S,
+    title=S, subtitle=S, check_for_understanding=B, cfu_about=S, student_task=B, minutes=I, time_note=S,
     timers={"type": "array", "items": obj(label=S, time=S)},
     blocks={"type": "array", "items": BLOCK},
     resources=SL,
@@ -70,6 +70,7 @@ BUILD_LOG = {"type": "array", "items": obj(slide=S, type={"type": "string", "enu
 #   A: slides + the minutes of the fixed slides + build-log items found while writing them
 #   B: everything around the slides (title slide, glance, goals, safety, summary...), given A's output
 SPEC_A = obj(
+    big_ideas=SL,
     unit_map_minutes=I, goals_minutes=I, safety_minutes=I, summary_minutes=I,
     hero=obj(art_id=S, prompt=S, alt=S, icon=S),
     slides={"type": "array", "items": SLIDE},
@@ -98,6 +99,8 @@ def merge(a, b):
     """Merged spec in the shape build_deck.js and validate_deck.js read."""
     spec = {**a, **{k: v for k, v in b.items() if k != "build_log"}}
     spec.pop("$defs", None)
+    spec["glance"] = {**b["glance"], "big_ideas": list(a.get("big_ideas", []))}
+    spec.pop("big_ideas", None)
     empty = {"do": [], "say": [], "wait_time": "", "look_for": [], "if_then": [], "why_this_works": "", "answer_key": [], "science_note": ""}
     fn = {x["slide"]: {**empty, "do": x["do"], "say": x["say"], "why_this_works": x["why_this_works"]} for x in b["fixed_notes"]}
     spec.pop("fixed_notes", None)

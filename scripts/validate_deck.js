@@ -123,6 +123,10 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
   { const cf = specSlides.filter(s => s.check_for_understanding), max = len >= 60 ? 2 : 1;
     if (cf.length > max) E('C1', 0, `${cf.length} checks for understanding; a ${len}-minute lesson gets ${len >= 60 ? 'at most 2' : 'exactly 1'} (discussion questions go in the notes, not on CFU slides)`);
     { let at = 0, prev = null; for (const sl of specSlides) { if (sl.check_for_understanding) { if (prev !== null && at - prev < 15) E('C5', 0, `two checks for understanding ${at - prev} minutes apart (minimum 15)`); prev = at; } at += sl.minutes; } }
+    { const bi = (spec.glance && spec.glance.big_ideas) || [];
+      if (!bi.length || bi.length > 2 || bi.some(x => !String(x).trim())) E('C6', 0, 'glance.big_ideas must list 1 or 2 big ideas (one sentence each)');
+      else if (cf.length > bi.length) E('C6', 0, `${cf.length} checks for understanding for ${bi.length} big idea(s): one CFU per big idea`);
+      specSlides.forEach((sl, i) => { if (sl.check_for_understanding && i > 0 && /predict|partner|share|driving question|vote|claim|evidence|final explanation|write your|short .*explanation/i.test(specSlides[i - 1].title)) W('C7', 0, `check placed right after '${specSlides[i - 1].title}': predictions, partner talk, DQB and collected written work are not CFU points`); }); }
     if (!cf.length) E('C1', 0, 'no check for understanding: every lesson needs one decision-point CFU');
     cf.forEach(s => { const txt = JSON.stringify(s.blocks); if (!/PLACEHOLDER CFU/.test(txt)) E('C2', 0, `CFU '${s.title}': until the unit's pre/post and misconception list exist, the slide must be the PLACEHOLDER CFU (no question written)`);
       if (!/Misconception #/.test(JSON.stringify(s.notes))) E('C3', 0, `CFU '${s.title}': notes must tag the misconception it targets ('Targets Misconception #...')`);
