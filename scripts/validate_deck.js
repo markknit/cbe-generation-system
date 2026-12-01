@@ -126,7 +126,13 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
     { const bi = (spec.glance && spec.glance.big_ideas) || [];
       if (!bi.length || bi.length > 2 || bi.some(x => !String(x).trim())) E('C6', 0, 'glance.big_ideas must list 1 or 2 big ideas (one sentence each)');
       else if (cf.length > bi.length) E('C6', 0, `${cf.length} checks for understanding for ${bi.length} big idea(s): one CFU per big idea`);
-      specSlides.forEach((sl, i) => { if (sl.check_for_understanding && i > 0 && /predict|partner|share|driving question|vote|claim|evidence|final explanation|write your|short .*explanation/i.test(specSlides[i - 1].title)) W('C7', 0, `check placed right after '${specSlides[i - 1].title}': predictions, partner talk, DQB and collected written work are not CFU points`); }); }
+      const notPoint = /predict|partner|share|driving question|vote|final explanation|write your|short .*explanation|claim[, ]+evidence|\bcer\b/i;
+      specSlides.forEach((sl, i) => {
+        if (!sl.check_for_understanding) return;
+        if (sl.phase === 'predict' || sl.phase === 'dqb') E('C7', 0, `check for understanding in the ${sl.phase} phase: predictions, partner talk, Driving Question Board notes and votes are not CFU points`);
+        const pv = i > 0 ? specSlides[i - 1] : null;
+        if (pv && (notPoint.test(pv.title))) E('C7', 0, `check placed right after '${pv.title}': predictions, partner talk, DQB and collected written work (CER, final explanation) are not CFU points; place it after the activity that builds the big idea`);
+      }); }
     if (!cf.length) E('C1', 0, 'no check for understanding: every lesson needs one decision-point CFU');
     cf.forEach(s => { const txt = JSON.stringify(s.blocks); if (!/PLACEHOLDER CFU/.test(txt)) E('C2', 0, `CFU '${s.title}': until the unit's pre/post and misconception list exist, the slide must be the PLACEHOLDER CFU (no question written)`);
       if (!/Misconception #/.test(JSON.stringify(s.notes))) E('C3', 0, `CFU '${s.title}': notes must tag the misconception it targets ('Targets Misconception #...')`);
