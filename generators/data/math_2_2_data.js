@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-H3QM5F10",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "2.2",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-C1MXB87F",
     "number": 1,
     "title": "Symmetry All Around Us — Anchoring the Matatu Mirror Phenomenon & Lines of Symmetry",
     "duration": "40 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-5VGP52HX",
     "number": 2,
     "title": "Same Shape, Same Size — Direct and Opposite Congruence with Paper Cut-outs",
     "duration": "40 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-R2859H22",
     "number": 3,
     "title": "Reflection on the Cartesian Plane — Plotting Object and Image Coordinates",
     "duration": "40 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-R3N8F81M",
     "number": 4,
     "title": "Properties of Reflection — Discovering the Four Rules of the Mirror Line",
     "duration": "40 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-K00W9208",
     "number": 5,
     "title": "Finding the Mirror Line — Determining the Equation of the Mirror Line Given an Object and Its Image",
     "duration": "40 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-SX482TSE",
     "number": 6,
     "title": "Constructing Reflected Images — Drawing the Mirror Image of a Flag Outline on Plain Paper",
     "duration": "40 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-8227HG5V",
     "number": 7,
     "title": "Congruence Tests for Triangles — Proving the Matatu Mirror Image is Always an Exact Copy",
     "duration": "40 minutes",
@@ -459,6 +467,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-2A1HDPM0",
     "number": 8,
     "title": "Final Explanation — Unifying Reflection and Congruence to Solve the Matatu Mirror Mystery",
     "duration": "40 minutes",
@@ -631,6 +640,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

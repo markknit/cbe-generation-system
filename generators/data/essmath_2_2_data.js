@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-Y2QY5Q9C",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "2.2",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-QXT8S80W",
       "number": 1,
       "title": "Which folds establish a line of symmetry?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-PQP0580Y",
       "number": 2,
       "title": "What does a plane reflection preserve?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-D3H70T88",
       "number": 3,
       "title": "How can we draw a reflection without axes?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-DWCTGPWG",
       "number": 4,
       "title": "Which coordinate changes across x=0?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-VB8KJ7V5",
       "number": 5,
       "title": "Which coordinate changes across y=0?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HSHSVF3W",
       "number": 6,
       "title": "Why does y=x swap the coordinates?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Q2RN8FQB",
       "number": 7,
       "title": "Can we recover the missing mirror?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-PE6JJD2E",
       "number": 8,
       "title": "Do all supplied pairs fit one reflection?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4WYEHN8W",
       "number": 9,
       "title": "How does reflection help a practical design?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-GK891KMH",
       "number": 10,
       "title": "Which claims survive a construction audit?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-T35M5DFE",
       "number": 11,
       "title": "Independent reflection construction and explanation",
       "duration": "40 minutes",

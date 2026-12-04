@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-6YCGDJBM",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "2.9",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-56X4CREX",
       "number": 1,
       "title": "Can a return journey have positive distance but small displacement?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-9A2H7K7W",
       "number": 2,
       "title": "Which units belong in a velocity calculation?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-73BG1957",
       "number": 3,
       "title": "What can a safe timed activity measure?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-X68QHRRP",
       "number": 4,
       "title": "How does a displacement-time table become a graph?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-07DQCPJY",
       "number": 5,
       "title": "Is graph height the journey's displacement?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-00X94X66",
       "number": 6,
       "title": "Does negative acceleration always mean slowing?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-KBSHPF5V",
       "number": 7,
       "title": "What do slope and area mean on a velocity graph?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-RQ7X9WD6",
       "number": 8,
       "title": "How do we count area when velocity crosses zero?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2KM9AZ8W",
       "number": 9,
       "title": "Are the objects closing or separating?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4CRP6C6D",
       "number": 10,
       "title": "What does an ideal passing time leave out?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-G3AAW2JF",
       "number": 11,
       "title": "Can another learner reproduce our graph audit?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4FA32YEW",
       "number": 12,
       "title": "Independent linear-motion evidence audit",
       "duration": "40 minutes",

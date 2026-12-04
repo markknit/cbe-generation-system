@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-ZNMS2QWM",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "2.1",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-M913FP6K",
       "number": 1,
       "title": "What does atomic number count?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-AFS4H85F",
       "number": 2,
       "title": "How do the first twenty atoms arrange electrons?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-8ZZ5GCE3",
       "number": 3,
       "title": "How do groups and periods reflect structure?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-NQ2MSNZB",
       "number": 4,
       "title": "What does electron affinity measure?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SYP7QJTF",
       "number": 5,
       "title": "How do atoms become ions?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-J0MH97T2",
       "number": 6,
       "title": "What do dot and cross diagrams explain?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-CTAKJPE5",
       "number": 7,
       "title": "How do valency and oxidation number differ?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-XDH8BJRJ",
       "number": 8,
       "title": "How do polyatomic ions make neutral formulae?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-N6ZA5Z4D",
       "number": 9,
       "title": "Can a compound chart be corrected with evidence?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-52DKNTK8",
       "number": 10,
       "title": "What changes when an equation is balanced?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-5F9DPAKZ",
       "number": 11,
       "title": "How do compound groups affect atom counts?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-RJWRNQ73",
       "number": 12,
       "title": "Can five actual models show electron arrangement?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-F7505XT3",
       "number": 13,
       "title": "Can a substance chart explain formula choices?",
       "duration": "40 minutes",
@@ -812,6 +826,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-REQQJTRV",
       "number": 14,
       "title": "Which model claims survive an audit?",
       "duration": "40 minutes",
@@ -872,6 +887,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-FHZWRF9C",
       "number": 15,
       "title": "Can atomic structure support an independent explanation?",
       "duration": "40 minutes",

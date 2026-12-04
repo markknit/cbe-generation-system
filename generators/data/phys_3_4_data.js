@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-P3KAEX37",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "3.4",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-XH5WF460",
     "number": 1,
     "title": "The Mysterious Balloon: What Invisible Force Is at Work?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-1TZNKYZC",
     "number": 2,
     "title": "What Are Electric Charges? Atoms, Protons, Electrons and the Rule of Attraction and Repulsion",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-N0E2Z6XM",
     "number": 3,
     "title": "Charging by Friction: Who Wins the Electrons?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-2MRVBSSF",
     "number": 4,
     "title": "Conductors and Insulators: Why Does the Balloon Keep Its Charge While a Metal Spoon Does Not?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-EQRQ9111",
     "number": 5,
     "title": "Charging by Contact: Why Do Paper Pieces Touch the Balloon and Then Fall Off?",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-8R71KXDF",
     "number": 6,
     "title": "Charging by Induction and Earthing: Charging Without Touching",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-CCXAYBQK",
     "number": 7,
     "title": "Distribution of Charge on Conductors: Outer Surfaces, Points, Sparks and Lightning Conductors",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-5T64YS09",
     "number": 8,
     "title": "Detecting and Measuring Charge: The Gold-Leaf Electroscope",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-HANCQK2H",
     "number": 9,
     "title": "Applications and Consolidation: From the Mysterious Balloon to Lightning Conductors, and the Final Explanation",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -720,6 +730,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-PCX5Z1XC",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "1.1",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-VWGQ2VQ4",
     "number": 1,
     "title": "What Kind of Number Is That? (Predict & Classify)",
     "duration": "40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     "aresKeywords": "real numbers, number classification, rational numbers, irrational numbers, pi, terminating decimal, non-terminating decimal, repeating decimal, number line, Ugali Pot Problem, circumference, predict and classify, Driving Question Board, number system, Kenya Grade 10, Mathematics, CBE, KICD, phenomenon launch, sufuria, Gikomba Market, approximation"
   },
   {
+    "lessonId": "ARES-L-47K90K9D",
     "number": 2,
     "title": "Sorting the Number World: Classifying Real Numbers from Kenyan Contexts",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     "aresKeywords": "real numbers, rational numbers, irrational numbers, natural numbers, integers, number classification, nested Venn diagram, pi, square root, terminating decimal, repeating decimal, non-terminating decimal, number line, Kenyan contexts, ugali pot problem, circumference, card sort, driving question board, CBE Grade 10, KICD Mathematics"
   },
   {
+    "lessonId": "ARES-L-CNKEAX95",
     "number": 3,
     "title": "Lesson 3 — \"Rational or Irrational? Sorting the Number Family\"",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     "aresKeywords": "real numbers, rational numbers, irrational numbers, decimal expansion, terminating decimal, recurring decimal, non-terminating non-repeating decimal, pi, π, 22/7, classification, p/q, recurring decimal to fraction, number system, sufuria, circumference, Gikomba, Nairobi, Grade 10, Mathematics, Sub-Strand 1.1, CBE, KICD, Kenya, number line, square root, √2, √5, irrational proof, sensemaking, DQB, cumulative model"
   },
   {
+    "lessonId": "ARES-L-TFRDQQ0Y",
     "number": 4,
     "title": "Placing Numbers on the Line: Can We Always Find the Exact Spot?",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     "aresKeywords": "real numbers, number line, rational numbers, irrational numbers, surds, square roots, pi, decimal approximation, non-terminating decimals, repeating decimals, number classification, benchmarks, ordering numbers, Ugali Pot Problem, sufuria circumference, Kericho temperatures, Kenya Grade 10, CBE mathematics, Mathematics, Sub-Strand 1.1, physical number line, mathematical modelling, sensemaking, DQB, argumentation, nested sets"
   },
   {
+    "lessonId": "ARES-L-RVN7CN8M",
     "number": 5,
     "title": "Reciprocal of Real Numbers by Division: What Do We Multiply By to Get 1?",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-7D2FBEX2",
     "number": 6,
     "title": "Reciprocal of Real Numbers from Mathematical Tables: Reading the Value Instead of Dividing",
     "duration": "40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     "aresKeywords": "reciprocal, mathematical tables, reciprocal table, standard form, four-figure tables, real numbers, reading tables, accuracy, Kenya Grade 10, Mathematics, CBE, KICD, responsibility"
   },
   {
+    "lessonId": "ARES-L-RX7MNFF6",
     "number": 7,
     "title": "Reciprocal of Real Numbers Using Calculators and Digital Devices: Fast, Accurate and Checked",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-WQWDNEY4",
     "number": 8,
     "title": "Applying the Reciprocal in Everyday Computations, and the Final Explanation of the Real Number System",
     "duration": "40 minutes",
@@ -639,6 +648,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-W1NJ9WPG",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "2.7",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-QB27JT8W",
       "number": 1,
       "title": "Which faces cover a prism?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6RQ2CAH6",
       "number": 2,
       "title": "Which height belongs to a pyramid face?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-R452BQPK",
       "number": 3,
       "title": "How does a curved surface become a flat area?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-552BSTH9",
       "number": 4,
       "title": "What surface remains after a cone is cut?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-NTYA7CD5",
       "number": 5,
       "title": "Can a sphere have the same kind of net?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-QWX298TT",
       "number": 6,
       "title": "Which faces disappear inside a composite solid?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4TP8XHX6",
       "number": 7,
       "title": "What does capacity measure inside a prism?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-N3P9RRVR",
       "number": 8,
       "title": "How much does a cone or pyramid hold?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-B5PBRGF2",
       "number": 9,
       "title": "Which cone volumes make the frustum?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-X9XGN9Z4",
       "number": 10,
       "title": "How do sphere volumes scale?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-NZ3Z3PTH",
       "number": 11,
       "title": "When does a composite volume add or subtract?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-80YWRNZM",
       "number": 12,
       "title": "Does this decision need area,capacity or both?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-EVCWN722",
       "number": 13,
       "title": "Can we defend a usable solid model?",
       "duration": "40 minutes",
@@ -812,6 +826,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Y4X5H5DB",
       "number": 14,
       "title": "Independent solids commission",
       "duration": "40 minutes",

@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-VNGP9H6M",
   "subject": "Biology",
   "grade": 10,
   "substrand_id": "2.3",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-975DX380",
     "number": 1,
     "title": "Anchoring Phenomenon & Predict Phase: Where Do the Bubbles Come From?",
     "duration": "80 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     "aresKeywords": "sukuma wiki gaseous exchange, plant gas exchange Kenya, stomata leaf bubbles, anchoring phenomenon biology Grade 10, driving question board science, plant respiration prediction, leaf cross-section model, warm cold water bubble experiment, CBE Biology Grade 10, KICD 2.3 plant gaseous exchange"
   },
   {
+    "lessonId": "ARES-L-PNJYFW16",
     "number": 2,
     "title": "Sites of Gaseous Exchange in Plants",
     "duration": "40 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     "aresKeywords": "stomata, guard cells, cuticle, lenticels, pneumatophores, gaseous exchange, leaf cross-section, epidermis, mesophyll, air spaces, sukuma wiki, plant anatomy, gas exchange sites, mangrove, Mida Creek, CBC Grade 10 Biology"
   },
   {
+    "lessonId": "ARES-L-VBAQXVTK",
     "number": 3,
     "title": "Stomatal Mechanisms: How Guard Cells Control Gas Exchange",
     "duration": "40 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-GTX6XQ7N",
     "number": 4,
     "title": "Aerobic & Anaerobic Respiration — Research, Experiment & Data Analysis",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     "aresKeywords": "aerobic respiration, anaerobic respiration, limewater indicator, CO₂ production, yeast fermentation, mitochondria, cytoplasm, glucose, word equation, symbol equation, enzyme activity, temperature effect, sukuma wiki, stomata, gaseous exchange, fair test, turbidity, ATP, ethanol, controlled investigation"
   },
   {
+    "lessonId": "ARES-L-F3QENQNT",
     "number": 5,
     "title": "Importance of Anaerobic Respiration: From Busaa to Biogas",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "anaerobic respiration, fermentation, yeast, ethanol, carbon dioxide, ATP, aerobic respiration, mandazi, uji, busaa, biogas, Kisumu, KWAL, lactic acid, waterlogged roots, sukuma wiki, stomata, glucose, pyruvate, oxygen, plant respiration, Kenyan food science, economic biotechnology, driving question board, cumulative model"
   },
   {
+    "lessonId": "ARES-L-RY6XBBZY",
     "number": 6,
     "title": "Factors Affecting Respiration Rate: Temperature, Glucose, and Oxygen",
     "duration": "40 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-CTET7HMA",
     "number": 7,
     "title": "Adaptations for Gaseous Exchange in Different Environments",
     "duration": "80 minutes",
@@ -459,6 +467,7 @@ const LESSONS = [
     "aresKeywords": "xerophyte, hydrophyte, mesophyte, sunken stomata, aerenchyma, pneumatophores, cuticle, lenticels, guard cells, gaseous exchange, water hyacinth, sukuma wiki, acacia, cactus, Lake Victoria, Turkana, Rift Valley, Nairobi, stomata distribution, plant adaptation, comparative anatomy, Claim-Evidence-Reasoning, cumulative model, Kenya ecosystems, transpiration, gas diffusion"
   },
   {
+    "lessonId": "ARES-L-KYQB1CE9",
     "number": 8,
     "title": "Photosynthesis, Gaseous Exchange & Respiration Linkages: Systems Synthesis and Model Building",
     "duration": "80 minutes",
@@ -519,6 +528,7 @@ const LESSONS = [
     "aresKeywords": "plant gaseous exchange, photosynthesis respiration linkage, systems diagram, CO2 O2 cycle, stomata function, guard cells, lenticels, cellular respiration, glucose ATP, cumulative model, driving question board, sukuma wiki, Kenya Grade 10 Biology, CBE, Sub-Strand 2.3, synthesis lesson, NGSS science practices, evidence-based reasoning, model revision"
   },
   {
+    "lessonId": "ARES-L-DA39QMZG",
     "number": 9,
     "title": "Project Launch & Planning: Investigating Anaerobic Respiration with Local Kenyan Materials",
     "duration": "80 minutes",
@@ -579,6 +589,7 @@ const LESSONS = [
     "aresKeywords": "anaerobic respiration, fermentation, yeast, glucose, ethanol, carbon dioxide, ATP, aerobic vs anaerobic, sukuma wiki phenomenon, mandazi dough, uji fermentation, biogas, plant respiration, guided inquiry, experimental design, hypothesis, variables, project planning, CBE Grade 10 Biology, KICD 2.3, gaseous exchange"
   },
   {
+    "lessonId": "ARES-L-4MVEX0MG",
     "number": 10,
     "title": "Project Execution: Carrying Out Investigations on Plant Gaseous Exchange and Respiration",
     "duration": "80 minutes",
@@ -639,6 +650,7 @@ const LESSONS = [
     "aresKeywords": "plant gaseous exchange, stomata, guard cells, lenticels, cuticle, pneumatophores, cellular respiration, glucose, carbon dioxide, oxygen, sukuma wiki, temperature and gas exchange, bubble production, yeast fermentation, biogas simulation, uji fermentation, balloon gas test, CER framework, claim evidence reasoning, fair test, variable control, data collection, model revision, driving question board, NGSS science practices, Kenya Grade 10 Biology, Sub-Strand 2.3"
   },
   {
+    "lessonId": "ARES-L-R3SRED8M",
     "number": 11,
     "title": "Project Presentations and Peer Review: Communicating Evidence on Plant Gaseous Exchange and Respiration",
     "duration": "40 minutes",
@@ -699,6 +711,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-PAE04BH9",
     "number": 12,
     "title": "Consolidation, Model Finalisation & Unit Review: How Do Plants \"Breathe\" and Release Energy?",
     "duration": "80 minutes",
@@ -920,6 +933,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-HFM0YJ1E",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "4.1",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-8ZMARK7R",
     "number": 1,
     "title": "What Is the Greenhouse Effect? — Anchoring Phenomenon Introduction",
     "duration": "80 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     "aresKeywords": "greenhouse effect, climate change, Mount Kenya, Lewis Glacier, infrared radiation, solar radiation, greenhouse gases, carbon dioxide, atmospheric warming, Kenya rainfall, long rains, Embu County, Earth energy balance, PhET simulation, driving question board, anchoring phenomenon, model building, glacier retreat"
   },
   {
+    "lessonId": "ARES-L-8PXYHKV8",
     "number": 2,
     "title": "What Human Activities in Kenya Are Increasing Greenhouse Gases?",
     "duration": "40 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-Y0V6XMF0",
     "number": 3,
     "title": "How Does the Greenhouse Effect Actually Work? — Tracing Energy Through Kenya's Atmosphere",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     "aresKeywords": "greenhouse effect, infrared radiation, shortwave radiation, longwave radiation, CO2 absorption, re-emission, back-radiation, enhanced greenhouse effect, atmospheric energy balance, PhET simulation, Mount Kenya glacier, Lewis Glacier, Embu County rainfall, climate change Kenya, GHG concentration, surface temperature, Stefan-Boltzmann, molecular absorption, Mau Forest, Kenya Meteorological Department, causal chain, energy flow diagram, cumulative model"
   },
   {
+    "lessonId": "ARES-L-FXQ4FYE9",
     "number": 4,
     "title": "How Is Global Warming Changing Kenya's Environment?",
     "duration": "40 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-SM947ZC3",
     "number": 5,
     "title": "How Do Human Activities Amplify the Greenhouse Effect — and What Does This Mean for Mount Kenya and Kenyan Farmers?",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "greenhouse effect, human amplification, CO2 concentration, Keeling Curve, temperature anomaly, infrared radiation, fossil fuels, deforestation, climate change, Mount Kenya glacier, Lewis Glacier, Embu County, long rains, energy balance, atmospheric warming, Kenya Meteorological Department, PhET simulation, causal chain, climate justice, ITCZ"
   },
   {
+    "lessonId": "ARES-L-N3VVV4SC",
     "number": 6,
     "title": "The Ozone Layer: A Separate Shield — and How Its Damage Connects to Mount Kenya's Disappearing Ice",
     "duration": "80 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     "aresKeywords": "ozone layer, ozone depletion, UV-B radiation, CFCs, chlorofluorocarbons, stratosphere, troposphere, greenhouse effect, Montreal Protocol, atmospheric shield, Nairobi UV-B data, UNEP ozone data, Khan Academy ozone, climate change Kenya, Mount Kenya glaciers, atmospheric model, radiation types, infrared radiation, ultraviolet radiation, science and engineering practices, model revision, T-chart comparison, driving question board, formative assessment, CBE Grade 10 Physics, KICD 4.1"
   },
   {
+    "lessonId": "ARES-L-G04XF9B9",
     "number": 7,
     "title": "Final Model Building, Driving Question Board Closure, and Unit Synthesis: Answering the Mystery of Mount Kenya's Retreating Glaciers",
     "duration": "40 minutes",
@@ -585,6 +593,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

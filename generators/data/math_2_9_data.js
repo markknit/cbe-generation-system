@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-S0GV4AQ2",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "2.9",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-G4FRW5R5",
     "number": 1,
     "title": "Anchoring Phenomenon & Key Terms: What Is Really Happening in the Nairobi Marathon?",
     "duration": "40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     "aresKeywords": "linear motion, distance, displacement, speed, velocity, acceleration, scalar, vector, average speed, split time, Nairobi Marathon, Runner A, Runner B, driving question board, anchoring phenomenon, Uhuru Highway, Kenyan athletes, Grade 10 mathematics, CBE Kenya, KICD, sub-strand 2.9"
   },
   {
+    "lessonId": "ARES-L-XKAZWN1G",
     "number": 2,
     "title": "Key Terms in Action: A Class Race and Our First Motion Model",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     "aresKeywords": "linear motion, class race, stopwatch, tape measure, split time, average speed, accelerating, steady, decelerating, motion model, motion data, distance-time data, driving question board, digital resources, matatu, Nakuru highway, extended activity, Grade 10 mathematics, CBE Kenya, KICD, sub-strand 2.9"
   },
   {
+    "lessonId": "ARES-L-9V6HX1E3",
     "number": 3,
     "title": "Calculating Velocity and Acceleration — Making the Numbers Tell the Story",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-TNZAYFC7",
     "number": 4,
     "title": "Drawing Displacement-Time Graphs (1): Predicting the Shape and Setting Up the Graph",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     "aresKeywords": "displacement-time graph, linear motion, graph conventions, axes labelling, scale, title, constant speed, rest, slope, split-time data, Nairobi Marathon, Runner A, predict-observe-explain, cumulative model, driving question board, Kenya Grade 10, Mathematics, Sub-Strand 2.9, KICD CBE"
   },
   {
+    "lessonId": "ARES-L-5ME7PSZH",
     "number": 5,
     "title": "Drawing Displacement-Time Graphs (2): Two Runners, One Graph, and Where the Lead Changed",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     "aresKeywords": "displacement-time graph, linear motion, gradient, constant speed, rest, slope, split-time data, Nairobi Marathon, crossing point, overtaking, Runner A, Runner B, race commentary, predict-observe-explain, cumulative model, driving question board, Kenya Grade 10, Mathematics, Sub-Strand 2.9, KICD CBE"
   },
   {
+    "lessonId": "ARES-L-5HJK6G6P",
     "number": 6,
     "title": "Interpreting Displacement-Time Graphs (1): Gradient as Velocity on Three Kenyan Journeys",
     "duration": "40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     "aresKeywords": "displacement-time graph, gradient, velocity, linear motion, slope, stationary phase, return phase, constant velocity, matatu, boda-boda, Nakuru, Uhuru Highway, Nairobi Marathon, Kenyan context, KICD Grade 10, Mathematics, Sub-Strand 2.9, sensemaking, DQB, model building, CBE Senior School"
   },
   {
+    "lessonId": "ARES-L-82AQZRGN",
     "number": 7,
     "title": "Interpreting Displacement-Time Graphs (2): The SGR Journey and Why the Marathon Slowdown Decided the Race",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     "aresKeywords": "displacement-time graph, gradient, velocity, linear motion, SGR Madaraka Express, multi-segment graph, stationary phase, ranking, Nairobi Marathon, Runner A, Runner B, Kenyan context, KICD Grade 10, Mathematics, Sub-Strand 2.9, sensemaking, DQB, model building, CBE Senior School"
   },
   {
+    "lessonId": "ARES-L-1RPTGDCQ",
     "number": 8,
     "title": "Drawing Velocity-Time Graphs — Reading Acceleration in the Shape of the Race",
     "duration": "40 minutes",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-GGT52ZPM",
     "number": 9,
     "title": "Interpreting Velocity-Time Graphs (1): Drawing Real Journeys and Reading Acceleration from the Gradient",
     "duration": "40 minutes",
@@ -580,6 +590,7 @@ const LESSONS = [
     "aresKeywords": "velocity-time graph, acceleration, deceleration, constant velocity, gradient, SGR Madaraka Express, 400 m race, Nakuru High School, phases of motion, Nairobi Marathon, linear motion, Kenyan context, KICD Grade 10, Mathematics, Sub-Strand 2.9, DQB, model building, CBE Senior School"
   },
   {
+    "lessonId": "ARES-L-PVF5CWEV",
     "number": 10,
     "title": "Interpreting Velocity-Time Graphs (2): Area Under the Graph as Distance, and Why Runner A Won",
     "duration": "40 minutes",
@@ -640,6 +651,7 @@ const LESSONS = [
     "aresKeywords": "velocity-time graph, area under the graph, distance, trapezium, triangle, rectangle, square counting, SGR Madaraka Express, Nakuru High School, 400 m race, Nairobi Marathon, Runner A, Runner B, linear motion, Kenyan context, KICD Grade 10, Mathematics, Sub-Strand 2.9, DQB, model building, CBE Senior School"
   },
   {
+    "lessonId": "ARES-L-HG49HZJ8",
     "number": 11,
     "title": "Relative Speed — Who Gets There First When Everyone Is Moving?",
     "duration": "40 minutes",
@@ -700,6 +712,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-JEEQQWWZ",
     "number": 12,
     "title": "Consolidation (1): Building the Full Mathematical Explanation of the Nairobi Marathon",
     "duration": "40 minutes",
@@ -760,6 +773,7 @@ const LESSONS = [
     "aresKeywords": "linear motion, consolidation, Nairobi Marathon, Runner A, Runner B, portfolio, displacement-time graph, velocity-time graph, gradient, acceleration, area under graph, gallery walk, driving question board, model comparison, final explanation, Kenyan context, KICD Grade 10, Mathematics, Sub-Strand 2.9, CBE Senior School"
   },
   {
+    "lessonId": "ARES-L-D8Z1FKM0",
     "number": 13,
     "title": "Consolidation (2): Reviewing the Outcomes, Written Assessment and Careers that Use Linear Motion",
     "duration": "40 minutes",
@@ -974,6 +988,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

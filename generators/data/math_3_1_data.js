@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-D3NRZH7V",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "3.1",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-78601ZE1",
     "number": 1,
     "title": "Is the Road Really Well Served? The Claim, the Evidence and Where Data Come From",
     "duration": "40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-Z6KFFXJZ",
     "number": 2,
     "title": "What Are Data? What Is Statistics? Turning Our Questions into a Plan",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-P89DYJG9",
     "number": 3,
     "title": "Counting the Road: Tally Marks and the Frequency Table of the Gaps",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-DBTH6T0K",
     "number": 4,
     "title": "Pedestrians per Gap: A Second Frequency Table and Where the Large Counts Are",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-7VETVW1X",
     "number": 5,
     "title": "Mean and Mode from a Frequency Table: Is the Officer's 400 m Right?",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-5ZB2XC80",
     "number": 6,
     "title": "Median, Range and Argument: Which Measure Tells the Truth?",
     "duration": "40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-5KJKED0Q",
     "number": 7,
     "title": "Grouping the Gaps into Classes",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-4MX0S3DN",
     "number": 8,
     "title": "Estimating the Mean from Grouped Data: Class Midpoints",
     "duration": "40 minutes",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-7RT1G256",
     "number": 9,
     "title": "The Median of Grouped Data: Cumulative Frequency and the Median Class",
     "duration": "40 minutes",
@@ -580,6 +590,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-HNZKPG9Z",
     "number": 10,
     "title": "Histograms with Equal Class Widths: Seeing the Shape of the Gaps",
     "duration": "40 minutes",
@@ -640,6 +651,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-ZZAQXYD4",
     "number": 11,
     "title": "Unequal Class Widths and Frequency Density",
     "duration": "40 minutes",
@@ -700,6 +712,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-CS3JSJEQ",
     "number": 12,
     "title": "Frequency Polygons by Hand: Plotting Midpoints and Closing the Polygon",
     "duration": "40 minutes",
@@ -760,6 +773,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-ZTAFFWDK",
     "number": 13,
     "title": "Spreadsheet Polygons and Comparing Roads: Same Mean, Different Shape",
     "duration": "40 minutes",
@@ -820,6 +834,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-DYV1JN91",
     "number": 14,
     "title": "Putting the Evidence Together: Reading Tables, Measures and Graphs to Answer the Driving Question",
     "duration": "40 minutes",
@@ -880,6 +895,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-Q4FE2A23",
     "number": 15,
     "title": "Recommendations and Community Presentation: Using Statistics to Decide",
     "duration": "40 minutes",
@@ -940,6 +956,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-09X776RZ",
     "number": 16,
     "title": "Summative Assessment: A New Question for the Same Road, Pedestrians per Gap on Thika Road",
     "duration": "40 minutes",
@@ -1168,6 +1185,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

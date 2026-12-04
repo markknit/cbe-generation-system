@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-0YH16NKS",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "1.3",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-K3MRM7MR",
     "number": 1,
     "title": "Encounter and Predict: The Cracked Frozen Bottle",
     "duration": "80 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     "aresKeywords": "thermal expansion, anomalous expansion of water, particle model, states of matter, temperature, ice crystal lattice, intermolecular spacing, freezing, pressure, glass bottle, phenomenon, driving question board, baseline model, Kenya, Eldoret, Kericho, predict observe explain"
   },
   {
+    "lessonId": "ARES-L-6VST373N",
     "number": 2,
     "title": "Temperature Scales and Thermometers: Measuring the \"How Hot\"",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     "aresKeywords": "temperature scales, Celsius, Kelvin, absolute zero, thermometric property, liquid-in-glass thermometer, clinical thermometer, bimetallic strip, temperature conversion, particle kinetic energy, thermal expansion, anomalous expansion of water, ice crystal lattice, Kenyan weather data, Nairobi temperature, Marsabit temperature, freezer temperature, driving question board, model building, Grade 10 Physics Kenya"
   },
   {
+    "lessonId": "ARES-L-R6ZY7AP9",
     "number": 3,
     "title": "Linear Expansion of Solids — The Stretching Rod",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     "aresKeywords": "linear expansion, coefficient of linear expansivity, alpha, ΔL = αL₀ΔT, thermal expansion of solids, bar and gauge experiment, bridge expansion joints, Kenya Power cables, particle vibration amplitude, temperature change, solid expansion, engineering applications, Bunsen burner, dial gauge, Kisumu overhead cables, cracked bottle phenomenon, particle model"
   },
   {
+    "lessonId": "ARES-L-SGG1F2SG",
     "number": 4,
     "title": "Superficial and Volumetric Expansion — From Length to Volume",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     "aresKeywords": "thermal expansion, volumetric expansion, superficial expansion, linear expansivity, area expansivity, cubic expansivity, anomalous expansion of water, maximum density of water, 4 degrees Celsius, ice crystal lattice, hexagonal lattice, capillary tube experiment, temperature-volume graph, ΔV = γV₀ΔT, β ≈ 2α, γ ≈ 3α, cracked bottle phenomenon, water density, freezing expansion, Claim Evidence Reasoning, Driving Question Board, model building, Kenya Grade 10 Physics, CBE Physics, KICD thermal physics"
   },
   {
+    "lessonId": "ARES-L-G2NE3S2Y",
     "number": 5,
     "title": "Applications of Thermal Expansion: Engineering Solutions",
     "duration": "40 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-R95PP7EH",
     "number": 6,
     "title": "Model Revision, Synthesis, and DQB Resolution — Explaining the Crack",
     "duration": "80 minutes",
@@ -518,6 +525,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

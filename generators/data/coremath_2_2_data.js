@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-TT10ZHKE",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "2.2",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-DE9P1MSW",
       "number": 1,
       "title": "Which lines map the whole figure onto itself?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4PQSYEN1",
       "number": 2,
       "title": "Where does an ideal plane mirror place the image?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZQDV1EFA",
       "number": 3,
       "title": "Which line bisects every object-image segment?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-8JM38862",
       "number": 4,
       "title": "What remains unchanged at a horizontal or vertical mirror?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HR30NQG9",
       "number": 5,
       "title": "Why is a diagonal reflection different from a negative enlargement?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-0CVB6EQX",
       "number": 6,
       "title": "How can image pairs determine a shifted mirror equation?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-REP49GR7",
       "number": 7,
       "title": "Can the perpendicular-bisector method handle another slope?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-S2ADR66X",
       "number": 8,
       "title": "How do labels distinguish direct and opposite congruence?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HDE3G75W",
       "number": 9,
       "title": "Which given measurements establish SSS or SAS?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-234YXARW",
       "number": 10,
       "title": "Why can two angles and a matching side fix the size?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2JTM9C44",
       "number": 11,
       "title": "Why must RHS include the hypotenuse?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ANGA1PRD",
       "number": 12,
       "title": "How can a checked example promote responsible use?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-N5WWGMWV",
       "number": 13,
       "title": "Can an independent geometric audit justify a use?",
       "duration": "40 minutes",

@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-K9X64NKT",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "1.1",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-G20XZSFT",
       "number": 1,
       "title": "Which exact numbers belong together?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-STB8HRPC",
       "number": 2,
       "title": "Can a rounded display tell the whole story?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HC7QDVZ1",
       "number": 3,
       "title": "Do signs and fractions follow the same rules?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-WZ0BYE1Y",
       "number": 4,
       "title": "Which operation does the expression actually request?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Y5636JJM",
       "number": 5,
       "title": "What undoes multiplication by a nonzero number?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1AYAPXFM",
       "number": 6,
       "title": "Which signed calculation matches the situation?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-P942R4TM",
       "number": 7,
       "title": "Can we defend the number of full servings?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-3SYXS5QC",
       "number": 8,
       "title": "Independent numerical decision and explanation",
       "duration": "40 minutes",

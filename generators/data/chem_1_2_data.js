@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-7YK2GDEW",
   "subject": "Chemistry",
   "grade": 10,
   "substrand_id": "1.2",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-2WDK3N6K",
     "number": 1,
     "title": "The Mystery of Coloured Flames: Noticing and Wondering",
     "duration": "40 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-2HE19Z9C",
     "number": 2,
     "title": "What Is an Atom? Reviewing Atomic Structure — Dalton & Rutherford Models",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-SFW6AN92",
     "number": 3,
     "title": "Bohr's Model and Energy Levels",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     "aresKeywords": "Bohr model, energy levels, electron shells, ground state, excited state, photon, flame colour, electron arrangement, atomic structure, shell filling rules, sodium flame yellow, potassium flame violet, electron excitation, light emission, atomic emission, Kenya cooking hearth, Rift Valley, first 10 elements, electron configuration, discrete energy levels"
   },
   {
+    "lessonId": "ARES-L-XE7BV9D6",
     "number": 4,
     "title": "Isotopes and Relative Atomic Mass — Part 1: Meaning and Concept",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     "aresKeywords": "isotopes, atomic number, mass number, neutrons, protons, electrons, electron arrangement, flame colour, relative atomic mass, carbon-14, Olorgesailie, protium, deuterium, tritium, chlorine-35, chlorine-37, sodium isotopes, potassium isotopes, nuclear composition, Bohr model, energy levels, Kenya archaeology, Kariandusi, Rift Valley, AZX notation, isotope family, flame test, driving question board, cumulative model"
   },
   {
+    "lessonId": "ARES-L-RJ60N6QQ",
     "number": 5,
     "title": "Isotopes and Relative Atomic Mass — Part 2: Calculation and Weighted Averages",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "relative atomic mass, weighted average, isotopic abundance, chlorine isotopes, carbon isotopes, Cl-35, Cl-37, C-12, C-13, atomic number, flame colour, electron arrangement, gallery walk, DQB update, Sub-Strand 1.2, Grade 10 Chemistry, Kenya CBE, KICD, isotopes calculation, reasonableness check, atomic identity"
   },
   {
+    "lessonId": "ARES-L-25VMP3KE",
     "number": 6,
     "title": "From Energy Levels to Orbitals: Introducing s and p Orbitals",
     "duration": "80 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     "aresKeywords": "s orbital shape, p orbital shape, orbital energy levels, 1s 2s 2p 3s 3p, electron orbital capacity, orbital filling order, sodium electron configuration, potassium electron configuration, Bohr model limitations, orbital model animation, flame colour orbital explanation, s and p notation Grade 10, first 20 elements orbitals, card sort orbitals, cumulative atomic model"
   },
   {
+    "lessonId": "ARES-L-3BNHHM7X",
     "number": 7,
     "title": "Filling the Orbitals: Aufbau, Pauli, and Hund's Rules",
     "duration": "80 minutes",
@@ -459,6 +467,7 @@ const LESSONS = [
     "aresKeywords": "Aufbau principle, Pauli exclusion principle, Hund's rule, orbital box diagram, electron configuration, s and p notation, electron spin, ground state, energy levels, orbitals, sublevels, sodium flame, electron arrangement, elements 1-10, CBE Grade 10 Chemistry, Sub-Strand 1.2"
   },
   {
+    "lessonId": "ARES-L-T50DJHBH",
     "number": 8,
     "title": "Electron Configuration for Elements 1–20 (s and p Notation)",
     "duration": "80 minutes",
@@ -519,6 +528,7 @@ const LESSONS = [
     "aresKeywords": "electron configuration, s and p notation, Aufbau principle, outermost electron, energy level, subshell, Group 1 elements, sodium, potassium, flame colour, periodic table, peer teaching, elements 1–20, orbital filling, ground state"
   },
   {
+    "lessonId": "ARES-L-9WTVKN2M",
     "number": 9,
     "title": "Model Building, DQB Resolution, and Unit Consolidation: Answering the Driving Question",
     "duration": "80 minutes",
@@ -719,6 +729,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

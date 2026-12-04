@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-R4K22G5J",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "2.5",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-53Y84MM0",
     "number": 1,
     "title": "Anchoring the Phenomenon — The Kericho Land Plot: How Much Land Is There, and Can We Share It Fairly?",
     "duration": "40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     "aresKeywords": "area of polygons, triangle area formula, half base height, polygon decomposition, triangulation, irregular polygon, heptagon, Kericho land plot, perpendicular height, altitude of triangle, building block triangle, driving question board, DQB, anchoring phenomenon, CBE Grade 10, Mathematics, KICD, Kenya land, fair division, community land, food security, farming families, predict phase, model building, unit model book"
   },
   {
+    "lessonId": "ARES-L-9VNWM0FS",
     "number": 2,
     "title": "Quadrilaterals — Parallelograms, Rhombuses, Trapeziums and Kites",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     "aresKeywords": "area of parallelogram, area of rhombus, area of trapezium, area of kite, perpendicular height, diagonal, quadrilateral decomposition, polygon area toolkit, Kericho land plot, tea farm, Naivasha, hands-on measurement, geometrical set, set-square, formula derivation, CBE Grade 10, Mathematics, KICD, area of polygons"
   },
   {
+    "lessonId": "ARES-L-1RRXY996",
     "number": 3,
     "title": "Trigonometric Area of Triangles — When the Height Is Hidden",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-CX2ZZZ0N",
     "number": 4,
     "title": "Heptagons — Decomposing the Kericho Land Plot into Triangles",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     "aresKeywords": "heptagon, area of polygons, triangulation, decomposition, triangle area, base and height, perpendicular height, n-2 triangles, polygon decomposition, Kericho land plot, scale conversion, measurement error, running area model, driving question board, Grade 10 mathematics, CBE Kenya, KICD, Mathematics"
   },
   {
+    "lessonId": "ARES-L-PFPDW6BX",
     "number": 5,
     "title": "Octagons — Decomposing the Mombasa Courtyard",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     "aresKeywords": "area of octagon, regular octagon decomposition, isosceles triangles from centre, apothem, octagon formula 2(1+√2)s², polygon area, Mombasa courtyard tiling, tile calculation, cost estimation, financial literacy, Kenya Shillings, decomposition method, cumulative area model, driving question board, Kericho land plot, irregular polygon, Grade 10 Mathematics, KICD CBE, Sub-Strand 2.5"
   },
   {
+    "lessonId": "ARES-L-SXYMTK50",
     "number": 6,
     "title": "Irregular Polygons — Triangulation of the Nakuru School Shamba",
     "duration": "40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     "aresKeywords": "irregular polygon, triangulation method, area of polygon, diagonal decomposition, n minus 2 triangles, perpendicular height, scale factor area conversion, shoelace formula, surveyor method, Nakuru shamba, school kitchen garden, Kericho land plot, polygon area sum, evidence wall, driving question board, Kenya land measurement, National Land Commission, Mathematics Grade 10, CBE Kenya, KICD"
   },
   {
+    "lessonId": "ARES-L-TZXVJ5S5",
     "number": 7,
     "title": "Composite Polygons and Real-Life Application: Solving the Kericho Land-Division Problem",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     "aresKeywords": "composite polygon, area addition, area subtraction, L-shaped polygon, irregular polygon decomposition, Kericho land division, community land plot, fair division, polygon area formula, triangulation of polygons, Kenya land use, farming families, tea farming, maize farming, sub-strand 2.5, area of polygons, Grade 10 mathematics, CBE Kenya, KICD, polygon area application, real-life area problems, pentagonal area, rectangular subtraction, cumulative model, driving question board"
   },
   {
+    "lessonId": "ARES-L-ZBSZGZSM",
     "number": 8,
     "title": "Model Building, DQB Resolution & Final Assessment — Solving the Kericho Land Division Problem",
     "duration": "40 minutes",
@@ -625,6 +634,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-MEPET29M",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "2.3",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-WF20MADG",
       "number": 1,
       "title": "What must a rotation specify?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-MT7HVVZE",
       "number": 2,
       "title": "Which coordinate rule describes each quarter turn?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-3SN49QTG",
       "number": 3,
       "title": "What can an endpoint reveal about a full turn?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-PR35EHM7",
       "number": 4,
       "title": "Why must the centre be subtracted first?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-T53M2PVH",
       "number": 5,
       "title": "How do independent perpendicular bisectors locate a centre?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-BXZC4757",
       "number": 6,
       "title": "When is the midpoint itself the centre?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HSXTXAM9",
       "number": 7,
       "title": "When does the turned figure match itself?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-WK87TY9B",
       "number": 8,
       "title": "Which line is the cube rotating around?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-A33GAGMH",
       "number": 9,
       "title": "Which solids have finite or continuous symmetry?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-JTG0DJ2Y",
       "number": 10,
       "title": "Why does a rotation imply direct congruence?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-H2VPGZS4",
       "number": 11,
       "title": "How can a useful turn be checked and reproduced?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-RNYYB4PN",
       "number": 12,
       "title": "Can an independent rotation audit justify its conclusion?",
       "duration": "40 minutes",

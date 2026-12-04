@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-WMXG5N1H",
   "subject": "Chemistry",
   "grade": 10,
   "substrand_id": "3.1",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-ND8TY85N",
     "number": 1,
     "title": "Phenomenon: Why Do Lemon Juice, Vinegar, Baking Soda and Soap Behave So Differently?",
     "duration": "40 minutes (1 lesson)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-253H8AED",
     "number": 2,
     "title": "Sorting the Kitchen: Classifying Household Substances as Acids or Bases with Litmus and Red Cabbage",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-980N51VS",
     "number": 3,
     "title": "Natural and Laboratory Indicators: Building a Classification Table",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-7YDH6TYY",
     "number": 4,
     "title": "Why is Lemon Juice Sour? Acids Release H⁺ Ions in Water (Arrhenius Definition)",
     "duration": "40 minutes (one lesson)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-A59BZJFS",
     "number": 5,
     "title": "Arrhenius Definition (Bases and Alkalis): Why Does Soap Feel Slippery?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-PMN3WY2T",
     "number": 6,
     "title": "Chemical Properties I: How Acids React with Metals and Carbonates",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-2P4KXCTG",
     "number": 7,
     "title": "Chemical Properties II: Neutralisation and Antacids",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-RV5TMQW3",
     "number": 8,
     "title": "Strength of Acids and Bases and the pH Scale",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-G1TCDE3V",
     "number": 9,
     "title": "Uses of Acids and Bases and Safety: Why Vinegar Pickles, Soap Cleans, Lime Heals Soil and Antacids Soothe",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -580,6 +590,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-V7G47VC9",
     "number": 10,
     "title": "Consolidation: Answering the Driving Question – Alkalinity, Uses and Antacids",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -787,6 +798,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

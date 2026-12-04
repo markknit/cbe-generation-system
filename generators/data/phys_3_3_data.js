@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-80C56AHZ",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "3.3",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-4D1V4YZE",
     "number": 1,
     "title": "Which Materials Light the Bulb? Launching the Phenomenon",
     "duration": "80 minutes (2 x 40-minute periods): Predict 12, Observe 22, Explain 16, Driving Question Board 12, Model Building 18",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-JQA7KY7T",
     "number": 2,
     "title": "Classifying Conductors, Insulators and Semiconductors",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-D04VZHH6",
     "number": 3,
     "title": "Intrinsic Semiconductors: Silicon and Germanium",
     "duration": "40 minutes: Predict 5, Observe 14, Explain 10, Driving Question Board 3, Model Building 8",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-C5NFHZK3",
     "number": 4,
     "title": "Doping: Making n-type and p-type Semiconductors",
     "duration": "80 minutes (2 x 40-minute periods): Predict 8, Observe 22, Explain 22, Driving Question Board 8, Model Building 20",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-V12CGXAZ",
     "number": 5,
     "title": "PhET Simulation: Testing the Band Model with Digital Evidence",
     "duration": "80 minutes (2 x 40-minute periods): Predict 10, Observe 22, Explain 20, Driving Question Board 8, Model Building 20",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-G1Q4YY78",
     "number": 6,
     "title": "Superconductors and MRI Magnets: When Resistance Drops to Zero",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-Y2PDSM63",
     "number": 7,
     "title": "Case Studies and the Final Answer to the Driving Question",
     "duration": "80 minutes (double lesson)",
@@ -586,6 +594,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

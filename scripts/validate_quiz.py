@@ -235,6 +235,10 @@ def main(argv):
         data_path = re.sub(r"_quiz[^/]*\.json$", "_data.json", f)
         lessons = {L["number"]: L for L in json.load(open(data_path))["LESSONS"]} if os.path.exists(data_path) else {}
         rel = os.path.relpath(f, ROOT)
+        _plan_uid = (json.load(open(data_path)).get("META") or {}).get("unitId") if os.path.exists(data_path) else None
+        if _plan_uid and (d.get("meta") or {}).get("unitId") not in (None, _plan_uid):
+            print(f"  FAIL {rel} meta.unitId {d['meta'].get('unitId')} is not the plan's {_plan_uid}")
+            n_err += 1
         seen = set()
         for L in d.get("lessons", []):
             seen.add(L["number"])
@@ -256,6 +260,15 @@ def main(argv):
                 elif L.get("title") != plan.get("title"):
                     print(f"  FAIL {rel} L{L['number']} quiz title differs from plan title: {L.get('title')!r} vs {plan.get('title')!r}")
                     n_err += 1
+                # Permanent IDs (issue 23): a quiz names its lesson by lessonId. A wrong one fails; a missing one warns
+                # (older files gain it when regenerated or stamped with `node scripts/ids.js sync-quizzes --write`).
+                elif plan.get("lessonId") and L.get("lessonId") != plan.get("lessonId"):
+                    if L.get("lessonId"):
+                        print(f"  FAIL {rel} L{L['number']} lessonId {L.get('lessonId')} is not the plan's {plan.get('lessonId')}")
+                        n_err += 1
+                    else:
+                        print(f"  WARN {rel} L{L['number']} quiz has no lessonId (plan: {plan.get('lessonId')})")
+                        n_warn += 1
         missing = sorted(set(lessons) - seen)
         if missing:
             print(f"  WARN {rel}: no quiz for lessons {missing}")

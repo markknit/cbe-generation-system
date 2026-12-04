@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-H3E699PQ",
   "subject": "Biology",
   "grade": 10,
   "substrand_id": "2.1",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-B5HGAXZ7",
     "number": 1,
     "title": "Why Does Our Sukuma Wiki Wilt? Anchoring the Phenomenon and Opening Our Questions",
     "duration": "40 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-T796XDM9",
     "number": 2,
     "title": "Leaf Structure: The Architecture of a Photosynthetic Machine",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     "aresKeywords": "leaf structure, dicot leaf cross-section, epidermis, cuticle, palisade mesophyll, spongy mesophyll, stomata, guard cells, vascular bundle, xylem, phloem, transpiration, turgor pressure, photosynthesis, wilting, sukuma wiki, plant nutrition, gas exchange, chloroplast, adaptation, microscopy, Biology Grade 10, Kenya CBC, Sub-Strand 2.1"
   },
   {
+    "lessonId": "ARES-L-RD4WFXSZ",
     "number": 3,
     "title": "Raw Materials for Photosynthesis: What Does a Plant Actually Need?",
     "duration": "40 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-X34WRQ6V",
     "number": 4,
     "title": "Starch Test Practical: Finding Evidence That Chlorophyll and Light Are Both Needed for Photosynthesis",
     "duration": "40 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-7AQ2JXX5",
     "number": 5,
     "title": "Light-Dependent Reactions: Where the Sun's Energy Enters the Plant",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "light-dependent reactions, thylakoid membrane, chlorophyll, photolysis, ATP, NADPH, photophosphorylation, Photosystem I, Photosystem II, electron transport chain, oxygen evolution, sukuma wiki, photosynthesis rate, Elodea, chloroplast model, sensemaking, card sort, cause-and-effect chain, driving question board, Grade 10 Biology Kenya, CBE, KICD"
   },
   {
+    "lessonId": "ARES-L-3D47R89Z",
     "number": 6,
     "title": "Light-Independent Reactions: How the Calvin Cycle Builds Glucose from CO₂",
     "duration": "80 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     "aresKeywords": "Calvin cycle, light-independent reactions, stroma, RuBP, RuBisCO, CO₂ fixation, 3-PGA, G3P, glyceraldehyde-3-phosphate, ATP, NADPH, glucose synthesis, chloroplast stroma, two-stage photosynthesis, limiting factors, sukuma wiki, shade effect, plant growth, photosynthesis flow diagram, card sort, model revision"
   },
   {
+    "lessonId": "ARES-L-R85VGDGA",
     "number": 7,
     "title": "Factors Affecting the Rate of Photosynthesis — Planning & Carrying Out an Investigation",
     "duration": "80 minutes (double lesson)",
@@ -459,6 +467,7 @@ const LESSONS = [
     "aresKeywords": "photosynthesis rate, light intensity, limiting factor, oxygen bubble counting, aquatic plant, line graph, independent variable, dependent variable, controlled variable, experimental design, fair test, sukuma wiki, shade, CO2, rate ceiling, investigation planning, CER frame, Elodea, sodium bicarbonate, bubble counting, graph plotting, best-fit curve, plant nutrition, Grade 10 Biology, Kenya CBE"
   },
   {
+    "lessonId": "ARES-L-ANZJ169F",
     "number": 8,
     "title": "Factors Affecting Photosynthesis Rate — Data Analysis & Explain",
     "duration": "80 minutes",
@@ -519,6 +528,7 @@ const LESSONS = [
     "aresKeywords": "limiting factors, photosynthesis rate, CO2 concentration, temperature, light intensity, rate plateau, enzyme denaturation, Calvin cycle, data analysis, graph interpretation, CER framework, Naivasha greenhouse, sukuma wiki, Kericho tea, agricultural application, NGSS SEP 4, NGSS SEP 6, NGSS SEP 2, cumulative model, driving question board"
   },
   {
+    "lessonId": "ARES-L-MTW7ZE2K",
     "number": 9,
     "title": "Mineral Nutrition: What Does the Soil Give the Plant?",
     "duration": "80 minutes",
@@ -579,6 +589,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-GXGQ1H8A",
     "number": 10,
     "title": "Model Building, Synthesis and DQB Resolution: Putting the Sukuma Wiki Story Together",
     "duration": "40 minutes",
@@ -786,6 +797,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

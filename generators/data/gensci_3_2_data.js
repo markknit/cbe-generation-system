@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-F59Y1QEG",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "3.2",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-F5Q2ED0P",
       "number": 1,
       "title": "How do distance and displacement differ?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-57PTGCW7",
       "number": 2,
       "title": "What does a position-time graph show?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-NER43S2F",
       "number": 3,
       "title": "Does negative acceleration always mean slowing?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Z73S96Q0",
       "number": 4,
       "title": "When is v=u+at valid?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-AEHY8KP5",
       "number": 5,
       "title": "How is displacement calculated during acceleration?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-5EZ8XKHP",
       "number": 6,
       "title": "What can an equation without time determine?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2Z37ZKSC",
       "number": 7,
       "title": "How can one trip need two models?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-9ZDX7G97",
       "number": 8,
       "title": "What can a safe low-drop investigation establish?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-H54QJBKB",
       "number": 9,
       "title": "How do equal-time positions support a gravity model?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-7V2Z0K5Y",
       "number": 10,
       "title": "How are downward free-fall variables calculated?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZH0XQKES",
       "number": 11,
       "title": "What is acceleration at the highest point?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-P8B0ZX7T",
       "number": 12,
       "title": "How do motion models support safer decisions?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-X4HN7WS9",
       "number": 13,
       "title": "Can motion evidence support an independent explanation?",
       "duration": "40 minutes",

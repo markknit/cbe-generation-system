@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-X83ZZ3M6",
   "subject": "Biology",
   "grade": 10,
   "substrand_id": "3.1",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-6CZ1223Z",
     "number": 1,
     "title": "What Is Animal Nutrition and Why Does It Matter? — Launching the Anchoring Phenomenon",
     "duration": "80 minutes (2 × 40-minute lessons)",
@@ -99,6 +101,7 @@ const LESSONS = [
     "aresKeywords": "animal nutrition, feeding adaptations, mouthparts, proboscis, mandibles, stylet, filter feeding, beak structure, anchoring phenomenon, Driving Question Board, structural adaptation, Kakamega, Lake Nakuru, mosquito, grasshopper, aphid, flamingo, fish eagle, Grade 10 Biology, CBE Kenya, KICD, Sub-Strand 3.1"
   },
   {
+    "lessonId": "ARES-L-8CD139P9",
     "number": 2,
     "title": "Chewing and Biting Mouthparts: How Mandibles Enable Mechanical Breakdown of Solid Food",
     "duration": "40 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-6EGT7ZTW",
     "number": 3,
     "title": "Piercing and Sucking Mouthparts: How Does a Mosquito Drink Blood but a Grasshopper Cannot?",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-RWCBXRMP",
     "number": 4,
     "title": "Crushing and Tearing Bird Beaks: How Does a Fish Eagle Eat What a Hornbill Cannot?",
     "duration": "40 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-EP39Q0H1",
     "number": 5,
     "title": "Probing and Filtering Bird Beaks: How Beak Morphology Reveals Diet and Habitat",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "animal nutrition, beak morphology, structural adaptation, filter feeding, flamingo, Lake Nakuru, sunbird, lamellae, probing beak, diet adaptation, Kenya birds, Grade 10 Biology, CBE, Sub-Strand 3.1, Claim-Evidence-Reasoning, Driving Question Board, cumulative model, NGSS SEP, mouthparts, feeding structures"
   },
   {
+    "lessonId": "ARES-L-GNX6WYH3",
     "number": 6,
     "title": "Dentition in Mammals: Tooth Shape, Diet, and the Structure-Function Connection",
     "duration": "80 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     "aresKeywords": "dentition, dental formula, incisors, canines, premolars, molars, carnivore, herbivore, omnivore, structure-function, Maasai Mara, animal adaptation, mouthparts, mammal skulls, tooth morphology, carnassial teeth, dental pad, Kenya wildlife"
   },
   {
+    "lessonId": "ARES-L-HAGC38RN",
     "number": 7,
     "title": "The Human Digestive System: Tracing a Meal of Ugali and Sukuma Wiki",
     "duration": "80 minutes (2 lessons × 40 min)",
@@ -459,6 +467,7 @@ const LESSONS = [
     "aresKeywords": "human digestive system, digestion, absorption, alimentary canal, mouth, oesophagus, stomach, small intestine, large intestine, villi, peristalsis, mechanical digestion, chemical digestion, amylase, pepsin, bile, glucose, amino acids, ugali, sukuma wiki, starch, nutrients, nutrition, animal nutrition, mouthparts, feeding adaptations, structure and function, Kenya, Grade 10 Biology, CBE, KICD, model building, CER, driving question board"
   },
   {
+    "lessonId": "ARES-L-E7YRF105",
     "number": 8,
     "title": "Enzymes in Digestion: How Ugali and Sukuma Wiki Are Chemically Broken Down",
     "duration": "40 minutes",
@@ -519,6 +528,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-9XEESZFT",
     "number": 9,
     "title": "Absorption, Assimilation, and Malnutrition: From Villi to Village Health",
     "duration": "40 minutes",
@@ -579,6 +589,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-3BJ1ZVNS",
     "number": 10,
     "title": "Synthesis and Model Finalisation: From Aphid Stylets to Human Villi — One Purpose, Many Structures",
     "duration": "80 minutes",
@@ -786,6 +797,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

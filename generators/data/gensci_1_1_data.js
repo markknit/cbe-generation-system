@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-8P9V4DHN",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "1.1",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-X19YVWBW",
       "number": 1,
       "title": "What makes our notice-board questions scientific?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-8M1AYYXY",
       "number": 2,
       "title": "What did we observe, and what did we infer?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-AR86MX10",
       "number": 3,
       "title": "How do we collect evidence worth interpreting?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-BZEAADP6",
       "number": 4,
       "title": "When does a comparison fail to identify a cause?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-NGDS6PBG",
       "number": 5,
       "title": "Which careers use scientific evidence?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-95M1PTEA",
       "number": 6,
       "title": "Can we make our science-use message defensible?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-AP0T7HG9",
       "number": 7,
       "title": "Independent transfer: repair a new claim",
       "duration": "40 minutes",

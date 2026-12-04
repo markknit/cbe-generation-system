@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-CW66Y5EG",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "2.6",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-JPYFT0CS",
     "number": 1,
     "title": "Anchoring Phenomenon & Area of an Annulus",
     "duration": "40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     "aresKeywords": "annulus, area of a circle, concentric circles, centre-pivot irrigation, Laikipia, πr², π(R²−r²), ring area, chapati pan, subtraction of areas, CBE Grade 10, Mathematics, Strand 2.6, Kenya agriculture, driving question board, phenomenon-based learning"
   },
   {
+    "lessonId": "ARES-L-6PD604QF",
     "number": 2,
     "title": "Area of a Sector: The Pivot's Sweep",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     "aresKeywords": "sector area, centre-pivot irrigation, Laikipia, area of a part of a circle, θ/360 × πr², Kisumu roundabout, paper circle investigation, fraction of a circle, deriving sector formula, Grade 10 Mathematics, Sub-Strand 2.6, Kenya CBE, KICD, driving question board, model building, protractor, maize field, wedge-shaped region"
   },
   {
+    "lessonId": "ARES-L-816BK291",
     "number": 3,
     "title": "Consolidation: Mixed Sector and Annulus Problems in Kericho and Laikipia",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     "aresKeywords": "annulus, sector, consolidation, mixed problems, central angle, A = π(R² − r²), A = (θ/360) × πr², decision rule, Kericho, tea plot, Laikipia, pivot irrigation, fertiliser bags, circle decomposition, Grade 10 Mathematics, Sub-Strand 2.6"
   },
   {
+    "lessonId": "ARES-L-FX7VXRKP",
     "number": 4,
     "title": "Area of an Annular Sector: Combining the Ring and the Wedge",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     "aresKeywords": "annular sector, area of annular sector, circle decomposition, sector area, annulus area, A = (θ/360) × π(R² − r²), centre-pivot irrigation, Laikipia, Kisumu road markings, Kenya Grade 10 mathematics, CBE Mathematics, Sub-Strand 2.6, parts of a circle, combining formulae, derivation, algebraic factoring, NGSS SEP, formative assessment, driving question board, cumulative model"
   },
   {
+    "lessonId": "ARES-L-QT87EV5B",
     "number": 5,
     "title": "Area of a Segment of a Circle: Cutting a Sector Along Its Chord",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     "aresKeywords": "segment of a circle, chord, sector, triangle area, A = (θ/360)πr² − ½r²sinθ, minor segment, decomposition, Laikipia pivot farm, central angle, arc, area subtraction, ½r²sinθ, CBE Grade 10, Mathematics, KICD 2025, Sub-Strand 2.6"
   },
   {
+    "lessonId": "ARES-L-5XK6HDWC",
     "number": 6,
     "title": "Applying the Segment Formula: Borehole Hatch, Sufuria Lid and the Major Segment",
     "duration": "40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     "aresKeywords": "segment of a circle, minor segment, major segment, chord, sector, triangle area, A = (θ/360)πr² − ½r²sinθ, Turkana borehole, sufuria lid, Kamukunji, sin 110°, cost of sealing, CBE Grade 10, Mathematics, KICD 2025, Sub-Strand 2.6"
   },
   {
+    "lessonId": "ARES-L-VNN33DJG",
     "number": 7,
     "title": "Common Region of Two Intersecting Circles: Tracing the Lens and Finding the Angles",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     "aresKeywords": "area of common region, intersecting circles, lens shape, circular segment, Pythagoras theorem, central angle, cosine ratio, common chord, two overlapping circles, vesica, irrigation overlap, Laikipia, Kericho, tea-tray stencil, circle decomposition, Grade 10 mathematics, CBC Kenya, measurements and geometry"
   },
   {
+    "lessonId": "ARES-L-8NAP2KB8",
     "number": 8,
     "title": "Common Region of Two Intersecting Circles: Computing the Lens Area",
     "duration": "40 minutes",
@@ -520,6 +529,7 @@ const LESSONS = [
     "aresKeywords": "area of common region, intersecting circles, lens shape, circular segment, Pythagoras theorem, central angle, sector area, triangle area, two overlapping circles, vesica, irrigation overlap, Laikipia, Kericho, tea-tray stencil, circle decomposition, segment formula, Grade 10 mathematics, CBC Kenya, measurements and geometry"
   },
   {
+    "lessonId": "ARES-L-P7E1SBTA",
     "number": 9,
     "title": "Mixed Application and Problem Solving 1: Annular Sector with a Segment, and a Circle with a Segment Removed",
     "duration": "40 minutes",
@@ -580,6 +590,7 @@ const LESSONS = [
     "aresKeywords": "area of annulus, area of sector, area of segment, annular sector, composite circle shapes, circle decomposition, multi-step area problems, KICD mathematics Grade 10, centre-pivot irrigation, Nakuru, Nairobi, Rift Valley, CBE Kenya, Mathematics"
   },
   {
+    "lessonId": "ARES-L-4HMNTJM2",
     "number": 10,
     "title": "Mixed Application and Problem Solving 2: Overlapping Ponds, a Fencing Plan and Peer Assessment",
     "duration": "40 minutes",
@@ -640,6 +651,7 @@ const LESSONS = [
     "aresKeywords": "area of annulus, area of sector, area of segment, annular sector, common region of intersecting circles, composite circle shapes, circle decomposition, peer assessment, KICD mathematics Grade 10, Mombasa, Laikipia, CBE Kenya, Mathematics"
   },
   {
+    "lessonId": "ARES-L-91NA2H4Q",
     "number": 11,
     "title": "Class Written Test on the Area of a Part of a Circle",
     "duration": "40 minutes",
@@ -700,6 +712,7 @@ const LESSONS = [
     "aresKeywords": "annulus sector segment annular sector common region intersecting circles area"
   },
   {
+    "lessonId": "ARES-L-SATEZPPY",
     "number": 12,
     "title": "Model Revision and Consolidation: Answering the Farmer's Question",
     "duration": "40 minutes",
@@ -900,6 +913,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

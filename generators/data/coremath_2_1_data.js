@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-CV6558DX",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "2.1",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-9Y83M5GV",
       "number": 1,
       "title": "Which corresponding features establish similarity?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-QBAGK1SW",
       "number": 2,
       "title": "Where do corresponding vertex rays meet?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-WGX2BNS9",
       "number": 3,
       "title": "How does a centre control a positive image?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ESHEXW3D",
       "number": 4,
       "title": "What changes when the centre is not the origin?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-RKXQP2R1",
       "number": 5,
       "title": "What does a negative signed factor actually reverse?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1BPJTN06",
       "number": 6,
       "title": "Why does area square the length ratio?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1M1JDA2K",
       "number": 7,
       "title": "Why does volume cube the length ratio?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2M8DJRTG",
       "number": 8,
       "title": "How can area or volume reveal a length ratio?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-X8FXSPN0",
       "number": 9,
       "title": "How can a model area become an actual area?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SQ113SG7",
       "number": 10,
       "title": "What makes a model plan mathematically reproducible?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-K86V0HGE",
       "number": 11,
       "title": "What did the constructed models actually show?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-TJH5GMCN",
       "number": 12,
       "title": "Which scale advice survives a numerical audit?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-0QY29W21",
       "number": 13,
       "title": "Can an independent scale model justify its decision?",
       "duration": "40 minutes",

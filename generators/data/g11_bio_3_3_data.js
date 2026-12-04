@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-0ZKHB0CT",
   "subject": "Biology",
   "grade": 11,
   "substrand_id": "3.3",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-5EH3F5JN",
     "number": 1,
     "title": "Same Hot Afternoon, Different Bodies: Launching the Excretion and Homeostasis Puzzle",
     "duration": "80 minutes (double lesson)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-F4ZC5VSQ",
     "number": 2,
     "title": "Inside the Goat Kidney: Cortex, Medulla, Pelvis and Nephrons",
     "duration": "80 minutes (double lesson)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-F4TK932Q",
     "number": 3,
     "title": "Following the Fluid: How the Nephron Filters Blood and Makes Urine",
     "duration": "80 minutes (double lesson)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-E0WW0GJG",
     "number": 4,
     "title": "Liver and Skin: Hidden Waste Processors Behind the Hot Afternoon",
     "duration": "80 minutes (double lesson)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-K14SFESE",
     "number": 5,
     "title": "Feedback Loops: How the Body Keeps Water and Blood Glucose Steady",
     "duration": "80 minutes (double lesson)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-AD6YVGTR",
     "number": 6,
     "title": "Keeping Cool and Staying Warm: Thermoregulation in the Dog, the Lizard and Us",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-QFVY9YG5",
     "number": 7,
     "title": "Putting It All Together: Final Explanation of How Animals Keep a Balanced Internal Environment and Remove Toxic Wastes",
     "duration": "2 lessons of 40 minutes each (80 minutes)",
@@ -586,6 +594,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

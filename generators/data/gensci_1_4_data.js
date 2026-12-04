@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-XNSQEQEH",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "1.4",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-YW0XRNPX",
       "number": 1,
       "title": "What can an actual root observation establish?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-VNZYKAB6",
       "number": 2,
       "title": "Do water and mineral ions enter by the same mechanism?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-X9TRFAE5",
       "number": 3,
       "title": "What supports a moving water column?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-J1MK4RA7",
       "number": 4,
       "title": "Why can a source become a sink?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SGK2FHNQ",
       "number": 5,
       "title": "Does coloured water prove sugar translocation?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-5TVRYJTT",
       "number": 6,
       "title": "What will our investigation actually measure?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-52H1KZWZ",
       "number": 7,
       "title": "How does gentle airflow affect measured water loss?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-KAVEVSN2",
       "number": 8,
       "title": "Does more leaf area imply more loss per area?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-EAGR7Y2P",
       "number": 9,
       "title": "When does transpiration support or threaten plant life?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HA8BCVF3",
       "number": 10,
       "title": "Can we share a useful,qualified plant-care message?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6MEPBVA1",
       "number": 11,
       "title": "Which transport claims survive an audit?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-31RYZDT5",
       "number": 12,
       "title": "Independent plant transport evidence audit",
       "duration": "40 minutes",

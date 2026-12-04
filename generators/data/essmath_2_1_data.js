@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-3B38YBRX",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "2.1",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-YY7V0WQG",
       "number": 1,
       "title": "What makes two shapes similar?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-WS8WZ4S1",
       "number": 2,
       "title": "Where do corresponding rays meet?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-CVS88VCB",
       "number": 3,
       "title": "Can a positive enlargement make a figure smaller?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-K87SSGER",
       "number": 4,
       "title": "What changes when the centre is not the origin?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-CPTKJFMD",
       "number": 5,
       "title": "Why does tripling lengths multiply area by nine?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-MQ1JWPQ3",
       "number": 6,
       "title": "Why does a container's ideal volume scale by k cubed?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Y60J5MHH",
       "number": 7,
       "title": "Does a square or cube root prove the shapes are similar?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-WYK6S1H6",
       "number": 8,
       "title": "What does proportional resizing promise—and what does it leave open?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-5316MBC9",
       "number": 9,
       "title": "Which nets preserve all three container proportions?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2870D6P6",
       "number": 10,
       "title": "Do the made containers match the planned ratios?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-13TQ7DHD",
       "number": 11,
       "title": "Can we reproduce a digital resize and save the project evidence?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-5S88QTR0",
       "number": 12,
       "title": "Independent similarity and enlargement audit",
       "duration": "40 minutes",

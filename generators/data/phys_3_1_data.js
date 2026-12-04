@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-AG5643JF",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "3.1",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-ACZY0SKY",
     "number": 1,
     "title": "The Invisible Killer in the Rock: Nuclear Structure, Isotopes & Launching the Phenomenon",
     "duration": "80 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     "aresKeywords": "radioactivity, nuclear structure, isotopes, nuclide notation, atomic number, mass number, neutron number, belt of stability, N vs Z graph, nucleon, nuclide, stable nucleus, unstable nucleus, pitchblende, uranium, Carbon-14, Carbon-12, Potassium-40, Mrima Hill, radioactive decay, spontaneous emission, strong nuclear force, neutron-to-proton ratio, Driving Question Board, phenomenon-based learning, Grade 10 Physics Kenya, CBE, KICD"
   },
   {
+    "lessonId": "ARES-L-BEG9013D",
     "number": 2,
     "title": "Types of Radiation: Alpha, Beta, and Gamma — Penetrating Power and Nuclear Identity",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-A8K1P4YC",
     "number": 3,
     "title": "Detection of Radiation: Seeing the Invisible",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     "aresKeywords": "Geiger-Müller tube, GM counter, cloud chamber, background radiation, ionisation, radiation detection, alpha tracks, beta tracks, gamma radiation, mica window, argon gas, count rate, radiation shielding, dosimeter, KNH radiography, KNRA environmental monitoring, Mrima Hill, pitchblende, radioactive decay, potassium-40, cosmic rays, nuclear radiation, radiation safety, Kenya Nuclear Regulatory Authority, KALRO, Kenyatta National Hospital"
   },
   {
+    "lessonId": "ARES-L-QQ34AYB0",
     "number": 4,
     "title": "Half-Life and Decay Curves: How Long Before the Rock Goes Quiet?",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-V3VAE6SB",
     "number": 5,
     "title": "Nuclear Equations: Writing and Balancing Radioactive Decay",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "nuclear equations, radioactive decay, alpha decay, beta decay, gamma emission, conservation of nucleon number, conservation of proton number, daughter nucleus, parent nucleus, belt of stability, N vs Z plot, uranium-238, thorium-234, carbon-14, nitrogen-14, radium-226, cobalt-60, pitchblende, radioisotopes, decay chain, nuclear arithmetic, periodic table, proton number, mass number, nuclear stability, Kenya geology, Lukenya Hill carbon dating, Kenyatta National Hospital, radioactive ore, balanced nuclear equation"
   },
   {
+    "lessonId": "ARES-L-SKBQA516",
     "number": 6,
     "title": "Nuclear Fission and Fusion: Unlocking the Energy Inside the Rock",
     "duration": "80 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-N6K65TMM",
     "number": 7,
     "title": "Applications, Safety, and Unit Review: Closing the Case of the Invisible Killer",
     "duration": "80 minutes",
@@ -585,6 +593,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-B8G4F4X9",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "1.1",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-PC44N752",
     "number": 1,
     "title": "Anchoring Phenomenon: Why Does the Sharp Knife Cut but the Blunt Knife Only Squash?",
     "duration": "40 minutes (one lesson)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-AWDS2JHT",
     "number": 2,
     "title": "What is Pressure? Force and Area on Flour",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-4VJPM7EY",
     "number": 3,
     "title": "How Does Area Affect Pressure? Calculating Pressure for Knives, Camel Feet and Shoes",
     "duration": "40 minutes (1 lesson)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-8RA2D223",
     "number": 4,
     "title": "Pressure in Liquids and Depth: The Can with Holes and the Dam Wall",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-6F6ZKXGS",
     "number": 5,
     "title": "Factors Affecting Pressure in Liquids: Depth, Density and Direction",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-1EMN1G07",
     "number": 6,
     "title": "Applying P = ρgh: Deriving the Liquid Pressure Equation and Calculating Pressure in Lake Victoria and Dams",
     "duration": "80 minutes (double lesson)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-QQXA3ZZP",
     "number": 7,
     "title": "Atmospheric Pressure and Its Effects",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-VY3FST42",
     "number": 8,
     "title": "Transmission of Pressure in Fluids: Pascal's Principle in Syringes, Hydraulic Jacks and Brakes",
     "duration": "40 minutes (single lesson)",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-1NEMR851",
     "number": 9,
     "title": "Applications and Consolidation: Siphon, Dams, Hydraulics and the Final Explanation of the Knife Phenomenon",
     "duration": "80 minutes (double lesson)",
@@ -720,6 +730,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

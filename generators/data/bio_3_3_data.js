@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-D184MV8J",
   "subject": "Biology",
   "grade": 10,
   "substrand_id": "3.3",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-TCTDVJQX",
     "number": 1,
     "title": "Your Body Changes When You Move — Anchoring the Phenomenon",
     "duration": "80 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     "aresKeywords": "breathing rate, pulse rate, radial pulse, exercise response, oxygen demand, circulatory system, heart rate, respiration, naïve model, driving question board"
   },
   {
+    "lessonId": "ARES-L-KJFAS3C9",
     "number": 2,
     "title": "Characteristics of Respiratory Surfaces — What Makes a Good Gas Exchange Surface?",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     "aresKeywords": "gaseous exchange, respiratory surface, alveoli, gill lamellae, tracheal tubes, cutaneous respiration, diffusion, surface area, vascularity, limewater, carbon dioxide, earthworm, fish gills, insect spiracles, mammalian lung, Grade 10 Biology, CBE Kenya, Sub-Strand 3.3"
   },
   {
+    "lessonId": "ARES-L-457P6AEM",
     "number": 3,
     "title": "Structure and Adaptations of Respiratory Surfaces",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     "aresKeywords": "gaseous exchange, respiratory surfaces, alveoli adaptations, gill lamellae, tilapia, Lake Victoria, tracheal system, surface area, diffusion distance, concentration gradient, moist surface, capillary network, Fick's Law, comparative anatomy, cumulative model, CBE Biology Grade 10, Kenya, KICD"
   },
   {
+    "lessonId": "ARES-L-2X59GK3Z",
     "number": 4,
     "title": "Mechanisms of Gaseous Exchange in Humans — External Respiration",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     "aresKeywords": "diaphragm contraction, intercostal muscles, inhalation exhalation, thoracic volume, intrathoracic pressure, atmospheric pressure, pleural cavity, pleural fluid, tidal volume, bell-jar model, pressure gradient, external respiration, breathing mechanics, rib cage movement, inspiration expiration, breathing rate exercise, gaseous exchange humans, lung model plastic bottle, CER framework biology, NGSS constructing explanations"
   },
   {
+    "lessonId": "ARES-L-GH6RN3GT",
     "number": 5,
     "title": "Mechanisms of Gaseous Exchange in Humans — Alveolar & Cellular Exchange",
     "duration": "40 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "alveolar exchange, haemoglobin, oxyhaemoglobin, circulatory system, diffusion gradient, pulmonary capillaries, oxygen transport, red blood cells, concentration gradient, cellular oxygen delivery, heart pump, deoxygenated blood, oxygenated blood, gas exchange surfaces, exercise physiology, breathing rate, pulse rate, step-up phenomenon, muscle cell respiration, circulatory-respiratory link"
   },
   {
+    "lessonId": "ARES-L-K3ZPCP3Y",
     "number": 6,
     "title": "Aerobic Respiration: Unlocking Energy from Ugali Inside Your Cells",
     "duration": "80 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-KB48PGDG",
     "number": 7,
     "title": "Anaerobic Respiration: Yeast Balloons, Burning Legs, and Oxygen Debt",
     "duration": "80 minutes",
@@ -459,6 +467,7 @@ const LESSONS = [
     "aresKeywords": "anaerobic respiration, lactic acid, oxygen debt, yeast fermentation, ethanol, aerobic vs anaerobic, muscle fatigue, cellular respiration, CO2 production, glucose breakdown, ATP, Kenyan athletics, step-ups phenomenon, burning sensation, respiration equations, fermentation practical"
   },
   {
+    "lessonId": "ARES-L-3V9TSRF3",
     "number": 8,
     "title": "Respiratory Quotient (RQ): What Fuel Is Your Body Burning?",
     "duration": "80 minutes",
@@ -519,6 +528,7 @@ const LESSONS = [
     "aresKeywords": "respiratory quotient, RQ calculation, CO₂ produced, O₂ consumed, carbohydrate respiration, fat respiration, protein respiration, ugali maize starch, nyama choma fat, githeri protein, aerobic cellular respiration, fuel substrate, glucose equation, tripalmitin, marathon fuel switch, Iten runners, Nairobi Marathon, metabolic fuel, mitochondria, muscle cells, gas exchange ratio, Kenya biology Grade 10, CBE Biology, Sub-Strand 3.3"
   },
   {
+    "lessonId": "ARES-L-12D6H3YH",
     "number": 9,
     "title": "Practical & Data Analysis: Factors Affecting the Rate of Respiration",
     "duration": "80 minutes",
@@ -579,6 +589,7 @@ const LESSONS = [
     "aresKeywords": "cellular respiration, enzyme, optimum temperature, denaturation, yeast, CO₂ production, temperature and respiration rate, metabolic heat, body temperature, controlled investigation, independent variable, dependent variable, graph interpretation, enzyme kinetics, aerobic respiration, mitochondria"
   },
   {
+    "lessonId": "ARES-L-P0QP49ZW",
     "number": 10,
     "title": "Factors Affecting Rate of Respiration (continued) & Importance of Gaseous Exchange",
     "duration": "80 minutes",
@@ -639,6 +650,7 @@ const LESSONS = [
     "aresKeywords": "cellular respiration, substrate concentration, oxygen availability, surface area, Fick's Law, aerobic respiration, anaerobic respiration, lactic acid, concept map, importance of respiration, active transport, heat regulation, Kenyan athletes, altitude, Rift Valley, Eldoret, CER framework, driving question board, cumulative model, gaseous exchange, enzyme saturation, limiting factors, glucose, ATP, mitochondrion, alveoli"
   },
   {
+    "lessonId": "ARES-L-T3ATJ62Z",
     "number": 11,
     "title": "Model Building and Driving Question Board Consolidation",
     "duration": "40 minutes",
@@ -699,6 +711,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-90YJ63PX",
     "number": 12,
     "title": "Summative Review & Transfer: Explaining the Body's Response to Exercise",
     "duration": "80 minutes",
@@ -920,6 +933,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-05N00KRY",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "3.4",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-QBWW6K41",
       "number": 1,
       "title": "What changes when soft iron is magnetised?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-NQ36SKCT",
       "number": 2,
       "title": "Which magnetisation method suits a stated purpose?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SCD2BM2J",
       "number": 3,
       "title": "How can net magnetisation be reduced?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Y0H4X2TN",
       "number": 4,
       "title": "What does a magnetic field-line pattern represent?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HD2TFDRH",
       "number": 5,
       "title": "When is e.m.f. induced?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-3S3JYJAM",
       "number": 6,
       "title": "Why must conductor geometry be specified?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-NE71VPWH",
       "number": 7,
       "title": "Can the four source movements be investigated?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-CJ1Z5HNH",
       "number": 8,
       "title": "Which direction claims survive a controlled reversal?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-23PPY84C",
       "number": 9,
       "title": "What factors can increase induced magnitude?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-9QZ9AHVH",
       "number": 10,
       "title": "Which daily devices use induction?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-A6QK54D4",
       "number": 11,
       "title": "Can magnetisation and induction claims be audited?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-QTGM9QRZ",
       "number": 12,
       "title": "How can a simple bell be designed correctly?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-WR33XFRP",
       "number": 13,
       "title": "What counts as making and testing the project?",
       "duration": "40 minutes",
@@ -812,6 +826,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-REKWBQPS",
       "number": 14,
       "title": "What exactly did the evidence establish?",
       "duration": "40 minutes",
@@ -872,6 +887,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-FY1AV9DA",
       "number": 15,
       "title": "Can magnetic evidence support an independent explanation?",
       "duration": "40 minutes",

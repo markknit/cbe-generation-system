@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-6JF5ECVY",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "3.2",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-NCAZBPA0",
       "number": 1,
       "title": "What probabilities can a model assign?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-72Y3EQKN",
       "number": 2,
       "title": "What does an honest coin experiment show?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-AHRD63X8",
       "number": 3,
       "title": "Do die frequencies prove a model fair?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-BYSBQMM4",
       "number": 4,
       "title": "How can a complete sample space prevent double counting?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-TN0V62M8",
       "number": 5,
       "title": "When does the addition law need overlap?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YNHXPEAK",
       "number": 6,
       "title": "Are independent events the same as exclusive events?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-WRNHV864",
       "number": 7,
       "title": "Which multiplication rule fits replacement?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZRM6K60V",
       "number": 8,
       "title": "Why do paths multiply and terminal alternatives add?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4519SAM5",
       "number": 9,
       "title": "How do unequal branch weights change a tree?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-69PC87GS",
       "number": 10,
       "title": "Can we make and play an honest modelled game?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-J6EKZ5QV",
       "number": 11,
       "title": "Which probability applications respect their limits?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-34QQ1920",
       "number": 12,
       "title": "Independent probability model and evidence",
       "duration": "40 minutes",

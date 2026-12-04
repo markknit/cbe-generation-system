@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-4JK52F6R",
   "subject": "Chemistry",
   "grade": 10,
   "substrand_id": "2.1",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-QZMWX9CB",
     "number": 1,
     "title": "What Is a Salt? Classification and Types",
     "duration": "80 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     "aresKeywords": "salts classification, normal salt, acidic salt, basic salt, double salt, CAN fertiliser, washing soda, sodium carbonate, copper sulphate, table salt, NaCl, anchoring phenomenon, Driving Question Board, salt definition, acid-base neutralisation, Kenya agriculture, Rift Valley, ion replacement, card sort, model building, KICD Grade 10 Chemistry, CBE Kenya, hygroscopic, deliquescent, efflorescent"
   },
   {
+    "lessonId": "ARES-L-F77T2SCM",
     "number": 2,
     "title": "Solubility of Salts — Experiment 1",
     "duration": "40 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-W3SPK5TW",
     "number": 3,
     "title": "Preparing Soluble Salts I — Acid + Metal and Acid + Metal Oxide (Experiment 2a)",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     "aresKeywords": "zinc sulphate preparation, copper sulphate preparation, acid metal reaction, acid metal oxide reaction, hydrogen gas pop test, balanced chemical equations, state symbols, soluble salts, excess reagent technique, salt preparation methods, dilute sulphuric acid, ZnSO4, CuSO4, CuO, zinc granules, filtration, evaporation, CAN fertiliser, hygroscopic salts, driving question board, cumulative model, NGSS constructing explanations, Kenya Grade 10 Chemistry"
   },
   {
+    "lessonId": "ARES-L-E5D5ZQ5G",
     "number": 4,
     "title": "Preparing Soluble Salts II — Acid + Base and Acid + Carbonate/Hydrogen Carbonate",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     "aresKeywords": "soluble salts, neutralisation, acid base reaction, acid carbonate reaction, balanced equations, CO2 gas test, limewater, NaCl preparation, CaCl2 preparation, universal indicator, pH endpoint, state symbols, salt preparation methods, flow chart, hygroscopic salts, CAN fertiliser, washing soda, mandazi, baking soda, Kenya agriculture, laboratory safety, PPE, waste disposal, driving question board, cumulative model"
   },
   {
+    "lessonId": "ARES-L-XJVD6M5X",
     "number": 5,
     "title": "Preparing Insoluble Salts — Double Decomposition and Precipitation",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "precipitation reaction, double decomposition, insoluble salts, barium sulphate, lead(II) iodide, net ionic equation, spectator ions, solubility rules, preparation of salts, salt preparation methods, ionic equations, filtration, Kenya chemistry Grade 10, CBE chemistry, KICD salts"
   },
   {
+    "lessonId": "ARES-L-KR8EHKHG",
     "number": 6,
     "title": "Behaviour of Salts in Air: Hygroscopic, Deliquescent and Efflorescent Salts",
     "duration": "80 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     "aresKeywords": "hygroscopic salts, deliquescent salts, efflorescent salts, behaviour of salts in air, anhydrous calcium chloride, sodium carbonate decahydrate, water of crystallisation, efflorescence equation, CAN fertiliser Kenya, salt storage, mass change experiment, particle model salts, Frayer Model, driving question board, Grade 10 Chemistry Kenya, Sub-Strand 2.1 Introduction to Salts, KICD CBE Chemistry"
   },
   {
+    "lessonId": "ARES-L-BG2Z1C5X",
     "number": 7,
     "title": "Applications of Salts in Daily Life in Kenya",
     "duration": "80 minutes",
@@ -459,6 +467,7 @@ const LESSONS = [
     "aresKeywords": "salts applications Kenya, CAN fertiliser Rift Valley, sodium chloride fish preservation Lake Victoria, oral rehydration salts ORS, washing soda laundry efflorescence, barium sulphate paint pigment, sodium carbonate Lake Magadi glass, deliquescent hygroscopic efflorescent salts, salt properties uses Kenya, Grade 10 Chemistry CBE salts"
   },
   {
+    "lessonId": "ARES-L-P3XXQWFT",
     "number": 8,
     "title": "Unit Synthesis, Model Revision and Summative Assessment",
     "duration": "80 minutes",
@@ -652,6 +661,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

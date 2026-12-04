@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-K4W5CRC0",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "2.2",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-V0Z9TDJ5",
       "number": 1,
       "title": "Which family definition fits the evidence?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Y2P5RHME",
       "number": 2,
       "title": "Where do all first twenty elements belong?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-VZS0YRD9",
       "number": 3,
       "title": "What physical properties can be investigated safely?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-EBJ5N8NV",
       "number": 4,
       "title": "What do sodium records establish?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-24BQS2QX",
       "number": 5,
       "title": "How do magnesium conditions change a record?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-WSPKS5E9",
       "number": 6,
       "title": "When is a reaction comparison not applicable?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-GB9X1FF2",
       "number": 7,
       "title": "How can records be compared fairly?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-A2A5BTR5",
       "number": 8,
       "title": "How do named metals relate to uses?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SSMWMWZ7",
       "number": 9,
       "title": "How can unreactive gases be useful?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-BKT9SXFF",
       "number": 10,
       "title": "Why distinguish an element from its compounds?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6R0GCV6Y",
       "number": 11,
       "title": "What evidence supports road-lighting decisions?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-PJR5VX3N",
       "number": 12,
       "title": "Can family,property and use claims be defended?",
       "duration": "40 minutes",

@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-8PZ18J0K",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "2.7",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-HP2AJCB6",
       "number": 1,
       "title": "Does exterior volume equal usable capacity?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1YZ8NQZJ",
       "number": 2,
       "title": "When is a cone one-third of a cylinder?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-JW9VRAAK",
       "number": 3,
       "title": "Which height belongs in a pyramid volume?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SM258HQY",
       "number": 4,
       "title": "Why does a cone frustum need similar-cone geometry?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-29J7MHN8",
       "number": 5,
       "title": "Can a measured tapered object be treated as a frustum?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6RADSM89",
       "number": 6,
       "title": "Which pyramid-frustum ends belong together?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-14KNCCAG",
       "number": 7,
       "title": "Can different-size models preserve the intended shape?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4FMENGNH",
       "number": 8,
       "title": "Can different-size frustums keep matching ends?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-E5YNHGXV",
       "number": 9,
       "title": "What documentation proves an actual process step?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZVMHYPJQ",
       "number": 10,
       "title": "How does usable fill affect a capacity plan?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4Q6YHQTQ",
       "number": 11,
       "title": "Which capacity claims survive a dimension audit?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-902TAT07",
       "number": 12,
       "title": "Independent volume and capacity evidence",
       "duration": "40 minutes",

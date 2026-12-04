@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-1WHZAW8J",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "2.4",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-3J9W9V7Z",
       "number": 1,
       "title": "Why must the two sides enclose the angle?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-8ZEDTD15",
       "number": 2,
       "title": "Can actual measurements check the sine-area method?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YV19GK05",
       "number": 3,
       "title": "How does Heron use three sides?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HWRHY6VR",
       "number": 4,
       "title": "Can every three lengths form a triangle?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6FXACP1B",
       "number": 5,
       "title": "Which height belongs to a parallelogram base?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-KCBV1QQY",
       "number": 6,
       "title": "When do two rhombus area methods agree?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-DEVW9JET",
       "number": 7,
       "title": "How does regularity determine a pentagon area?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-3G0W68R5",
       "number": 8,
       "title": "Why does a regular hexagon split into equilateral triangles?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4RKM2HJB",
       "number": 9,
       "title": "What can a measured design area actually predict?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-J39MR45K",
       "number": 10,
       "title": "Which area claims survive a formula audit?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-XEX3WX6E",
       "number": 11,
       "title": "Independent polygon area and application",
       "duration": "40 minutes",

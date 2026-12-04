@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-37TGK7PA",
   "subject": "Chemistry",
   "grade": 10,
   "substrand_id": "1.1",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-4QD7E8DA",
     "number": 1,
     "title": "The Kisumu Tray: Eight Substances, Many Puzzles",
     "duration": "40 minutes (1 lesson)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-EH2YT1KB",
     "number": 2,
     "title": "Matter: Mixing, Separating and Heating the Kisumu Tray",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-T4EGBD01",
     "number": 3,
     "title": "Matter Continued: Classifying Substances and Building Class Model v1",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-NM6MR5HQ",
     "number": 4,
     "title": "Meaning of Chemistry as a Field of Science: Defining Chemistry from the Tray Evidence",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-DC60BBBA",
     "number": 5,
     "title": "Branches of Chemistry: Matching the Five Branches to the Kisumu Tray",
     "duration": "40 minutes (one lesson)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-47FCDSBD",
     "number": 6,
     "title": "Importance of Chemistry in Kenya: From the Kisumu Tray to Our Industries (Model v2)",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-RBGWJQYT",
     "number": 7,
     "title": "Careers in Chemistry: Who Works with the Kisumu Tray Substances, and Who Gets to Choose?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-1CEZZF1W",
     "number": 8,
     "title": "Consumer Protection and Product Labels: Reading the Story a Label Tells",
     "duration": "40 minutes",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-HDH6V1MZ",
     "number": 9,
     "title": "Drugs and Substance Abuse: Why the Dose Makes the Difference",
     "duration": "40 minutes (1 lesson)",
@@ -580,6 +590,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-V5Y9ME89",
     "number": 10,
     "title": "Safe and Healthy Learning Environment and the Final Model: How Properties of Substances Shape the Products and Medicines We Use",
     "duration": "80 minutes (double lesson)",
@@ -787,6 +798,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

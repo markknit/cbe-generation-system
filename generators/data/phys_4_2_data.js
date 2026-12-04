@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-0GB9AHMN",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "4.2",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-TGYSB6G3",
     "number": 1,
     "title": "The Big Bang Theory: Launching the Phenomenon",
     "duration": "80 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     "aresKeywords": "Big Bang Theory, universe origin, 13.8 billion years, singularity, expansion of the universe, Cosmic Microwave Background Radiation, Milky Way, Rift Valley night sky, Nairobi night sky, Kurzgesagt animation, Khan Academy Big Bang, Driving Question Board, Claim Evidence Reasoning, scientific model timeline, NGSS asking questions, NGSS obtaining information, NGSS constructing explanations, celestial bodies, space physics Grade 10, Kenya CBE Physics, anchoring phenomenon, cosmic history, scientific inference"
   },
   {
+    "lessonId": "ARES-L-DZ17NDKX",
     "number": 2,
     "title": "Evolution of the Universe: From the Big Bang to the Structured Night Sky",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     "aresKeywords": "Big Bang, cosmic timeline, universe evolution, subatomic particles, first atoms, hydrogen, helium, first stars, galaxy formation, Milky Way, barred spiral galaxy, galaxy classification, elliptical galaxy, spiral galaxy, irregular galaxy, Cosmic Microwave Background, CMB, universe expansion, 13.8 billion years, space physics, NASA galaxy zoo, night sky Nairobi, Rift Valley astronomy, Lake Victoria sky, Kenya astronomy, cosmic scale, cumulative model, driving question board, evidence gathering, NGSS constructing explanations"
   },
   {
+    "lessonId": "ARES-L-8F5ESBFC",
     "number": 3,
     "title": "Classification of Celestial Bodies: Reading the Kenyan Night Sky",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     "aresKeywords": "space physics, celestial bodies, classification, stars, planets, moons, comets, asteroids, galaxies, Stellarium, Nairobi night sky, cosmic timeline, Big Bang, Milky Way, Kenya, observable universe, evidence gathering, driving question board, model building, NGSS science practices"
   },
   {
+    "lessonId": "ARES-L-KTWBKFRT",
     "number": 4,
     "title": "The Solar System: Structure and Scale",
     "duration": "40 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-HG0HWH6J",
     "number": 5,
     "title": "Planetary Motion and Kepler's Laws",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "Kepler's Laws, planetary motion, elliptical orbits, orbital period, semi-major axis, T squared r cubed, PhET simulation, Gravity and Orbits, perihelion, aphelion, equal areas equal times, Solar System data, orbital speed, Kenya Space Agency, Claim Evidence Reasoning, model revision, space physics, Grade 10 Physics, CBE Kenya, KICD"
   },
   {
+    "lessonId": "ARES-L-3RJN5X1C",
     "number": 6,
     "title": "Gravitational Forces in Space",
     "duration": "40 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-1JPAX95J",
     "number": 7,
     "title": "Telescopes: Windows to the Universe",
     "duration": "40 minutes",
@@ -459,6 +467,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-JFDH9C3H",
     "number": 8,
     "title": "History of Space Exploration: From Sputnik to the James Webb Telescope — and Kenya's Place in the Cosmos",
     "duration": "80 minutes",
@@ -519,6 +528,7 @@ const LESSONS = [
     "aresKeywords": "space exploration history, Sputnik, Apollo Moon landing, Hubble Space Telescope, James Webb Space Telescope, Mars rovers, Voyager, Kenya Space Agency, KSA, Square Kilometre Array, SKA, 1KUNS-PF, indirect evidence, space instruments, radio telescope, infrared imaging, NGSS obtaining evaluating communicating information, cumulative model, evidence layer, driving question board, Nairobi night sky, Africa space science, cosmic expansion evidence, Big Bang evidence, space mission timeline"
   },
   {
+    "lessonId": "ARES-L-AW0RGZJG",
     "number": 9,
     "title": "Space Phenomena and Effects on Earth: Solar Flares, Geomagnetic Storms, Eclipses, and Tidal Forces",
     "duration": "40 minutes",
@@ -579,6 +589,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-S73VC5V2",
     "number": 10,
     "title": "Careers in Space Physics: African and Kenyan Voices in the Cosmos",
     "duration": "80 minutes",
@@ -639,6 +650,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-0P30Y4G3",
     "number": 11,
     "title": "Consolidation and Evidence Review: Building a Coherent Narrative of the Universe",
     "duration": "80 minutes",
@@ -699,6 +711,7 @@ const LESSONS = [
     "aresKeywords": "Big Bang synthesis, evidence consolidation, driving question board review, cumulative model revision, universe narrative, cosmic expansion evidence, stellar formation, Solar System formation, planetary motion, indirect evidence methods, space physics capstone, Nairobi night sky, Milky Way, scientific argumentation, knowledge gain reflection, WWW EBI peer review, Stellarium, NASA visualisations, Khan Academy cosmology, PhET gravity orbits, DQB traffic light, three-column synthesis template, NGSS model revision, Kenya CBE Grade 10 Physics"
   },
   {
+    "lessonId": "ARES-L-HZWAF4CJ",
     "number": 12,
     "title": "Model Building and Final Presentation: From the Big Bang to the Night Sky Above Nairobi",
     "duration": "80 minutes",
@@ -920,6 +933,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

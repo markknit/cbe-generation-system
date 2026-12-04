@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-QFS7SY7H",
   "subject": "Chemistry",
   "grade": 10,
   "substrand_id": "1.4",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-3K7MCY7C",
     "number": 1,
     "title": "The Carbon Paradox: Launching the Phenomenon",
     "duration": "80 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     "aresKeywords": "chemical bonding, allotropes of carbon, diamond, graphite, physical properties, conductivity, hardness, anchoring phenomenon, driving question board, initial model, predict-observe-explain, valence electrons, atomic structure, Grade 10 Chemistry, Kenya CBC, KICD, covalent bonding, carbon paradox"
   },
   {
+    "lessonId": "ARES-L-KRFYGYA0",
     "number": 2,
     "title": "Valence Electrons & the Octet Rule: The Electron Bookkeeping Behind the Carbon Paradox",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     "aresKeywords": "valence electrons, octet rule, duplet rule, electron configuration, Lewis dot diagram, Period 1–3 elements, atomic stability, noble gas configuration, carbon bonding, chemical bonding, diamond, graphite, carbon paradox, Periods and Groups, Kenyan context, KICD Grade 10 Chemistry, Sub-Strand 1.4"
   },
   {
+    "lessonId": "ARES-L-PDQ36S5K",
     "number": 3,
     "title": "Ionic Bonding: Electron Transfer and the Giant Ionic Structure",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     "aresKeywords": "ionic bonding, electron transfer, dot-and-cross diagram, Na⁺ Cl⁻ ions, octet rule, giant ionic structure, lattice energy, electrostatic attraction, valence electrons, NaCl properties, ion formation, cation, anion, melting point, electrical conductivity, brittleness, solubility, chemical bonding Grade 10, Kenya CBC Chemistry, sub-strand 1.4"
   },
   {
+    "lessonId": "ARES-L-KS91738S",
     "number": 4,
     "title": "Covalent & Dative Covalent Bonding: Drawing Lewis Structures and Exploring Electron Sharing",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     "aresKeywords": "covalent bond, dative covalent bond, Lewis structure, dot-and-cross diagram, lone pair, bonding pair, single bond, double bond, triple bond, octet rule, delocalised electron, graphite, diamond, NH4+, H3O+, CH4, CO2, H2O, valence electrons, electron sharing, noble gas configuration, molecular structure, Carbon Paradox, coordinate bond, electron donation"
   },
   {
+    "lessonId": "ARES-L-YW067KKQ",
     "number": 5,
     "title": "Hydrogen Bonding & Van der Waals Forces: Why Water Defies Expectation",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "hydrogen bonding, Van der Waals forces, London dispersion forces, dipole-dipole forces, intermolecular forces, water anomaly, boiling point trend, Group VI hydrides, iodine sublimation, temporary dipole, induced dipole, electronegativity, partial charge, delta positive, delta negative, graphite layers, weak forces, polarisability, noble gas boiling points, Lewis structure water, lone pairs"
   },
   {
+    "lessonId": "ARES-L-EN3KQXH2",
     "number": 6,
     "title": "Metallic Bonding: The Sea of Electrons — From Copper Wire to Aluminium Foil",
     "duration": "80 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-YKWJBWET",
     "number": 7,
     "title": "Physical Properties Investigation — Part 1: Setup & Prediction",
     "duration": "80 minutes",
@@ -459,6 +467,7 @@ const LESSONS = [
     "aresKeywords": "chemical bonding, giant ionic structure, simple molecular structure, giant covalent structure, giant metallic structure, solubility, electrical conductivity, melting point, NaCl, sugar, sand, SiO2, aluminium, diamond, graphite, carbon paradox, delocalised electrons, intermolecular forces, particle level, Lewis structures, valence electrons, octet rule, prediction table, CER framework, bond type properties, Kenya Grade 10 Chemistry, CBE, KICD"
   },
   {
+    "lessonId": "ARES-L-RXWP751R",
     "number": 8,
     "title": "Physical Properties Investigation — Part 2: Data Collection (Solubility, Conductivity & Melting Point)",
     "duration": "80 minutes",
@@ -519,6 +528,7 @@ const LESSONS = [
     "aresKeywords": "chemical bonding, physical properties investigation, solubility testing, conductivity testing, melting point, ionic compounds, giant covalent, simple molecular, metallic bonding, NaCl, graphite, diamond, carbon paradox, bond type, Grade 10 Chemistry, Kenya CBC, KICD, data collection, pattern recognition, evidence gathering, driving question board, cumulative model"
   },
   {
+    "lessonId": "ARES-L-CXW840CG",
     "number": 9,
     "title": "Physical Properties Investigation Part 3: Analysis, Explanation and DQB Update",
     "duration": "40 minutes",
@@ -579,6 +589,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-XXM49Y9R",
     "number": 10,
     "title": "Resultant Structures & Uses: From Bond Type to Real-World Application",
     "duration": "80 minutes",
@@ -639,6 +650,7 @@ const LESSONS = [
     "aresKeywords": "chemical bonding, resultant structures, giant covalent, metallic bonding, ionic bonding, diamond, graphite, NaCl, aluminium, SiO2, silicon carbide, physical properties, Kenyan uses, dry-cell battery, jua-kali, CER, claim evidence reasoning, model building, DQB, delocalised electrons, tetrahedral network, layered structure, conductivity, hardness, melting point, Grade 10, CBC, KICD, Chemistry"
   },
   {
+    "lessonId": "ARES-L-EHDM1YHN",
     "number": 11,
     "title": "Animations, Simulations & Digital Literacy: Seeing Chemical Bonding in Motion",
     "duration": "80 minutes",
@@ -699,6 +711,7 @@ const LESSONS = [
     "aresKeywords": "chemical bonding simulation, ionic bonding animation, covalent bonding 3D model, giant covalent structure, diamond structure, graphite structure, NaCl lattice, metallic bonding electron sea, Lewis diagram, delocalised electrons, PhET simulation, digital literacy chemistry, Carbon Paradox, KICD Grade 10 chemistry, CBE Kenya chemistry, Van der Waals forces, conductivity simulation, model limitations science"
   },
   {
+    "lessonId": "ARES-L-DPP0GARJ",
     "number": 12,
     "title": "Project Lesson — 3-D Model Building: Bonding Structures with Locally Available Materials",
     "duration": "80 minutes",
@@ -759,6 +772,7 @@ const LESSONS = [
     "aresKeywords": "chemical bonding, 3D model, ionic lattice, NaCl, graphite structure, diamond tetrahedral, SiO2 giant covalent, bond angle, coordination number, delocalised electrons, Van der Waals forces, tetrahedral geometry, covalent network, locally available materials, environmental conservation, creativity, PCI integration, carbon paradox, Kenya Grade 10 chemistry, CBE, KICD, model building project"
   },
   {
+    "lessonId": "ARES-L-BMX63R83",
     "number": 13,
     "title": "Model Presentations, Driving Question Board Final Revision and Unit Consolidation",
     "duration": "40 minutes",
@@ -987,6 +1001,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

@@ -441,6 +441,18 @@ If the file needs to be regenerated (see `scripts/gen_bio33_fe.py` as a template
 
 ---
 
+## Permanent unit / lesson IDs (contract R2, issue 23)
+
+Every module has `META.unitId` and every lesson `lessonId`, minted once by `scripts/ids.js` and recorded in
+`data/id_ledger.json`. They are written into the `generators/data/*_data.js` source and never changed or reused.
+- **New module or new lesson:** after the data file is written, run `node scripts/ids.js mint <stem> --write`
+  (mints missing IDs only), then `node scripts/validate_corpus.js` and, for the output JSON, a normal `generate.js` run.
+- **Regenerating a module (e.g. 7 lessons to 34):** `unitId` is kept automatically. For each new lesson that continues an
+  old one, carry the ID forward explicitly: `node scripts/ids.js assign <stem> <n>=<lessonId>`. Old lessons that go away:
+  `node scripts/ids.js retire <lessonId> --reason "..." [--into <survivor>]`. `validate_corpus.js` fails while a known
+  lesson is missing or a lesson has no ID. Name the IDs in the change-notice.
+- **Never** edit an ID by hand or re-mint one to make a check pass. `node scripts/ids.js check` is the whole check.
+
 ## Adding a New Sub-Strand Manually
 
 For cases where the pipeline needs custom handling:
@@ -451,6 +463,7 @@ cp generators/data/bio_1_4_data.js generators/data/chem_1_4_data.js
 ```
 
 2. Edit META, UNIT, LESSONS in the new file
+   (a copied template carries the OLD `META.unitId` and `lessonId` values: delete them, then mint new ones with `node scripts/ids.js mint <stem> --write`; `validate_corpus.js` fails on a duplicate)
 
 3. Run the generator:
 ```bash

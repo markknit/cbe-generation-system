@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-RMM3PZ0P",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "1.2",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-PQFPGF3V",
     "number": 1,
     "title": "Index Notation and Powers: Launching the Tea Farm Phenomenon",
     "duration": "40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     "aresKeywords": "indices, index notation, powers of 2, base and exponent, repeated multiplication, logarithm tables, Kericho tea farm, exponential growth, doubling pattern, four-figure tables, KICD Grade 10, Mathematics, CBE Kenya, Driving Question Board, model building, phenomenon-based learning"
   },
   {
+    "lessonId": "ARES-L-7GX0Q8M7",
     "number": 2,
     "title": "Deriving the Laws of Indices — Part 1: Product Rule, Quotient Rule, and Zero Index Law",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     "aresKeywords": "indices laws, product rule indices, quotient rule indices, zero index law, index notation, exponent rules, laws of indices Kenya, Grade 10 mathematics indices, Kericho tea farm mathematics, index expressions simplification, repeated multiplication, pattern discovery mathematics, CBE mathematics Grade 10, KICD indices logarithms, driving question board mathematics"
   },
   {
+    "lessonId": "ARES-L-CR95F2ZQ",
     "number": 3,
     "title": "Deriving the Laws of Indices — Part 2: Power, Negative, and Fractional Indices",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     "aresKeywords": "indices, laws of indices, power rule, negative index, fractional index, roots, surds, index notation, Kericho tea farm, repeated multiplication, reciprocal, square root, cube root, a^(m/n), Kenya CBE Grade 10, Mathematics, Strand 1, Sub-Strand 1.2, derive index laws, Driving Question Board, cumulative model, NGSS practices, competency-based curriculum"
   },
   {
+    "lessonId": "ARES-L-CPHBVR9N",
     "number": 4,
     "title": "Introduction to Common Logarithms: Definition, Characteristic, Mantissa, and Reading Four-Figure Tables",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     "aresKeywords": "common logarithm definition, log base 10, characteristic of a logarithm, mantissa of a logarithm, four-figure logarithm tables, exponential form to logarithmic form, pH scale Kenya, negative exponents, indices and logarithms Grade 10, Kericho tea farm, KICD Mathematics Senior School, CBE Kenya mathematics"
   },
   {
+    "lessonId": "ARES-L-XRTE62V4",
     "number": 5,
     "title": "Using Mathematical Tables and Calculators for Logarithms and Antilogarithms",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-2J6WJWMP",
     "number": 6,
     "title": "Applying Logarithms to Multiplication and Division",
     "duration": "40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     "aresKeywords": "logarithms, product law, quotient law, four-figure tables, antilogarithm, multiplication by logarithms, division by logarithms, indices, Kericho tea, Wakulima Market, Nakuru fertiliser, KTDA, Kenya CBE Grade 10, Mathematics, indices and logarithms, log working table, characteristic, mantissa"
   },
   {
+    "lessonId": "ARES-L-NZQBEC4X",
     "number": 7,
     "title": "Applying Logarithms to Powers and Roots — Unlocking the Exponent and the Square Plot",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-GXGH072H",
     "number": 8,
     "title": "Consolidation, Combined Operations, and Model Revision: Answering the Driving Question",
     "duration": "40 minutes",
@@ -639,6 +648,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

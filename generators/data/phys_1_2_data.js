@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-TSC48A4C",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "1.2",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-RJWHD923",
     "number": 1,
     "title": "Predict and Observe: Elastic vs Plastic Behaviour — The Kericho Bridge Rope Mystery",
     "duration": "40 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-R8H3E77N",
     "number": 2,
     "title": "Stretching the Truth: Elastic vs. Plastic Behaviour in Real Materials",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     "aresKeywords": "elasticity, plasticity, elastic limit, deformation, extension, load, rubber band, sisal twine, copper wire, particle model, inter-particle bonds, restoring force, Kericho, suspension bridge, mechanical properties, Claim-Evidence-Reasoning, Driving Question Board, Hooke's Law precursor, Grade 10 Physics Kenya, CBE, KICD"
   },
   {
+    "lessonId": "ARES-L-W4K6RA73",
     "number": 3,
     "title": "Elastic Potential Energy and the Elastic Limit: How Much Can a Material Store Before It Fails?",
     "duration": "40 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-GMPMZ5VP",
     "number": 4,
     "title": "Hooke's Law — Measuring Spring Constant and Finding the Elastic Limit",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     "aresKeywords": "Hooke's Law, spring constant, elastic limit, force-extension graph, extension, proportionality limit, stiffness, retort stand, slotted masses, gradient, mechanical properties, elastic deformation, plastic deformation, Kericho bridge ropes, structural safety, Kenya engineering"
   },
   {
+    "lessonId": "ARES-L-1WC7YP9N",
     "number": 5,
     "title": "Stress, Strain, and the Young's Modulus: Predicting Which Rope Will Snap",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "Young's Modulus, stress, strain, stress-strain graph, elastic limit, yield point, ultimate tensile strength, fracture point, mechanical properties, Hooke's Law, elastic deformation, plastic deformation, cross-sectional area, extension, force, Pascals, material stiffness, sisal rope, bridge safety, Kericho, Kenya engineering, Claim-Evidence-Reasoning, Driving Question Board, cumulative model, NGSS Science and Engineering Practices"
   },
   {
+    "lessonId": "ARES-L-Z8NXE60Y",
     "number": 6,
     "title": "Final Explanation: Elastic Potential Energy, Elastic Limits, and Choosing the Right Material for a Safe Structure",
     "duration": "80 minutes",
@@ -518,6 +525,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

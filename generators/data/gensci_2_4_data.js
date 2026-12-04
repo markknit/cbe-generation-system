@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-CRRFYMVB",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "2.4",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-G26V3CJJ",
       "number": 1,
       "title": "Classify safe aqueous samples",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-21DT9DJH",
       "number": 2,
       "title": "Acids and bases in familiar processes",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1KW862AM",
       "number": 3,
       "title": "Observe neutralisation",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YF47F0D2",
       "number": 4,
       "title": "Explain bubbling with a carbonate",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-H1S5T2JR",
       "number": 5,
       "title": "Explain an acid–metal reaction",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-XZD5RG53",
       "number": 6,
       "title": "Classify water gain and loss",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-EFXPKX7E",
       "number": 7,
       "title": "Plan a fair salt-exposure comparison",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-GDZJCG2K",
       "number": 8,
       "title": "Use salts without ignoring consequences",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-44ZDK2VW",
       "number": 9,
       "title": "Explain the cupboard and communicate safely",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Y2FW8YJ4",
       "number": 10,
       "title": "Independent evidence-based explanation",
       "duration": "40 minutes",

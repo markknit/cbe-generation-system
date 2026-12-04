@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-9V0NX787",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "1.7",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-BZ9HAM07",
       "number": 1,
       "title": "Which microorganism groups affect people?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SJGZYNXH",
       "number": 2,
       "title": "Are all microorganisms harmful?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YWNEC2PD",
       "number": 3,
       "title": "How can microorganisms reach a person?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6R7RXFDB",
       "number": 4,
       "title": "Which infections are fungal, bacterial or viral?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-FGACT0ZF",
       "number": 5,
       "title": "Does each prevention measure match the route?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-7147076P",
       "number": 6,
       "title": "How are prevention and control connected?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-GQF6RS4C",
       "number": 7,
       "title": "How can microorganisms affect livelihoods?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-114FXS4N",
       "number": 8,
       "title": "Which food-preservation choice fits the evidence?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-F7NSP39G",
       "number": 9,
       "title": "How could a mould-growth investigation be made safe?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-D7BWV00R",
       "number": 10,
       "title": "What do sealed observations establish?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SAA8VK2M",
       "number": 11,
       "title": "How can a preservation message stay accurate?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-J8VTEZZX",
       "number": 12,
       "title": "How do route, prevention and daily life connect?",
       "duration": "40 minutes",

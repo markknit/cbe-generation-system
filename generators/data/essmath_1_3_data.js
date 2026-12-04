@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-BRYNC4W6",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "1.3",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-JRY7Q2DA",
       "number": 1,
       "title": "What does the letter measure?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-8HYXJDS0",
       "number": 2,
       "title": "Which condition makes an equation?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-GB8QSXSN",
       "number": 3,
       "title": "Can multiplication be undone?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-69VNAJA5",
       "number": 4,
       "title": "Which pair has both the right sum and product?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-QEAY8NMT",
       "number": 5,
       "title": "How does a non-unit leading coefficient change factoring?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2155S1E0",
       "number": 6,
       "title": "Which roots does zero product permit?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-FG1XS28W",
       "number": 7,
       "title": "Which algebraic roots describe possible designs?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-JVD1H2B4",
       "number": 8,
       "title": "Can another team reproduce our model audit?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2ECH03Z4",
       "number": 9,
       "title": "Independent quadratic design audit",
       "duration": "40 minutes",

@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-HN7PGAX8",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "3.2",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-ED5NEF7V",
     "number": 1,
     "title": "The Blown Tube and the Dim Bulbs: Anchoring Phenomenon",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-7X9968CH",
     "number": 2,
     "title": "Circuit Components and Symbols: What Does a Bulb Need to Light?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-SXTYTMHN",
     "number": 3,
     "title": "Electric Current: Charge Flow and the Ammeter in Series",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-4GSDYPWQ",
     "number": 4,
     "title": "Potential Difference and e.m.f.: Energy Per Charge in the Dim and Bright Bulbs",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-AA0PSENP",
     "number": 5,
     "title": "Ohm's Law: How Much Current Does a Resistor Allow for Each Volt?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-4MM5WMAD",
     "number": 6,
     "title": "Factors Affecting Resistance: Why Long Thin Extension Cables Heat Up",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-D5X6RQRW",
     "number": 7,
     "title": "Resistors in Series: Why Three Bulbs Share the Battery and Glow Dim",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-HCW5ZXF6",
     "number": 8,
     "title": "Resistors in Parallel: Why One Failed Tube Does Not Darken the Others",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-8553PSCC",
     "number": 9,
     "title": "Combined Circuits and Cells: Reducing a Mixed Circuit and Powering Homes from Kisumu to Kericho",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -580,6 +590,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-Z7QQSZZH",
     "number": 10,
     "title": "Electrical Energy and Power: Why Series Bulbs Glow Dim and What the Tubes Cost",
     "duration": "40 minutes (single period; the cost task is paper-based, see the pacing note in the Predict phase)",
@@ -640,6 +651,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-X8SJQWQD",
     "number": 11,
     "title": "Domestic Wiring and Safety: Why the Fuse Blows When a Socket Is Overloaded",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -700,6 +712,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-QASQMAAB",
     "number": 12,
     "title": "Model Revision and Application: Why the Other Tubes Stay Lit and Why Series Bulbs Glow Dim",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -921,6 +934,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

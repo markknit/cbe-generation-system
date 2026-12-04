@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-Y7JKY2B9",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "2.3",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-NF4XYY3W",
       "number": 1,
       "title": "Which angle gives a side its name?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SKKHQ6S4",
       "number": 2,
       "title": "Why do similar triangles give the same ratios?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-PDQXM1TR",
       "number": 3,
       "title": "What changes when a calculator uses degrees?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1QX1JM5N",
       "number": 4,
       "title": "Why does sine match complementary cosine?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-DKJFH2N8",
       "number": 5,
       "title": "Which ratio connects the known and needed lengths?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-B61XAPYA",
       "number": 6,
       "title": "Where does an elevation angle begin?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-9PGAYHKD",
       "number": 7,
       "title": "How does depression relate to elevation?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-S227AYK3",
       "number": 8,
       "title": "Can we build and calibrate a working clinometer?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-DKPV5J5J",
       "number": 9,
       "title": "What do repeated elevation and depression readings show?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-BYHW4ARF",
       "number": 10,
       "title": "What makes a real-life ratio claim useful?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-3QX73PXD",
       "number": 11,
       "title": "Which trigonometry claims survive a labelled diagram?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-D57Z72YG",
       "number": 12,
       "title": "Independent trigonometry model and application",
       "duration": "40 minutes",

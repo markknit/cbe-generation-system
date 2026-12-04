@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-23FDVSVG",
   "subject": "Biology",
   "grade": 10,
   "substrand_id": "3.2",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-5F1EE75R",
     "number": 1,
     "title": "Anchoring Phenomenon: Why Does Kipchoge Recover So Fast?",
     "duration": "40 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-FBYVN9B9",
     "number": 2,
     "title": "Why Can't Large Animals Just Use Diffusion? — The Importance of Transport Systems",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     "aresKeywords": "animal transport, surface area to volume ratio, SA:V ratio, diffusion limitations, importance of transport, circulatory system functions, pulse rate, heart rate recovery, Eliud Kipchoge, breathing rate, oxygen delivery, waste removal, CER framework, driving question board, Grade 10 Biology Kenya, CBE, KICD, open circulatory system, closed circulatory system, SA:V calculation, metabolic needs, large organisms, simple organisms, amoeba, grasshopper, tilapia, mammalian heart"
   },
   {
+    "lessonId": "ARES-L-42QXZGXK",
     "number": 3,
     "title": "Transport in Insects: The Open Circulatory System of the Grasshopper",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     "aresKeywords": "open circulatory system, closed circulatory system, haemolymph, dorsal vessel, ostia, haemocoel, insect transport, grasshopper dissection, Eliud Kipchoge, animal transport, heart rate, oxygen transport, haemoglobin, tracheal system, transport system complexity, CER framework, cumulative model, Driving Question Board, Kenya Grade 10 Biology, CBE Biology"
   },
   {
+    "lessonId": "ARES-L-J0R7H5S5",
     "number": 4,
     "title": "Transport in Fish — The Single Circulatory System of the Tilapia",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     "aresKeywords": "single circulatory system, fish heart, two-chambered heart, atrium, ventricle, gill capillaries, dorsal aorta, oxygenation, blood pressure, tilapia, Lake Victoria, open vs closed circulatory system, comparative transport systems, animal complexity, double circulatory system, haemolymph, Eliud Kipchoge, oxygen delivery, venous return, sinus venosus, bulbus arteriosus"
   },
   {
+    "lessonId": "ARES-L-VPAD30A4",
     "number": 5,
     "title": "Transport in Amphibians and Reptiles — The Trade-Off Heart",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "three-chambered heart, amphibian circulation, reptile heart, partial septum, mixed blood, oxygenated blood, deoxygenated blood, double circulation, incomplete double circulation, ectotherm, pulmonary circuit, systemic circuit, circulatory efficiency, frog heart diagram, Rift Valley frog, Nile monitor lizard, trade-off, Eliud Kipchoge, animal transport, Grade 10 Biology Kenya, CBE Biology, KICD Biology"
   },
   {
+    "lessonId": "ARES-L-838MRNF8",
     "number": 6,
     "title": "Transport in Mammals — The Four-Chambered Heart (Heart Dissection and Circuit Mapping)",
     "duration": "40 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-HE3CA623",
     "number": 7,
     "title": "Pumping Mechanism of the Mammalian Heart: The Cardiac Cycle, Heart Sounds, and the SAN",
     "duration": "2 lessons (80 minutes)",
@@ -459,6 +467,7 @@ const LESSONS = [
     "aresKeywords": "cardiac cycle, systole, diastole, sino-atrial node, SAN, pacemaker, heart sounds, lub-dub, bicuspid valve, tricuspid valve, semi-lunar valves, cardiac output, stroke volume, heart rate, pulse rate, ventricular systole, atrial systole, mammalian heart, Eliud Kipchoge, pulse rate investigation, recovery curve, double circulation, transport system, NGSS science practices, computational thinking, model building"
   },
   {
+    "lessonId": "ARES-L-WK3ARWZ2",
     "number": 8,
     "title": "The Lymphatic System: The Hidden Highway of Animal Transport",
     "duration": "2 lessons (80 minutes)",
@@ -519,6 +528,7 @@ const LESSONS = [
     "aresKeywords": "lymphatic system, lymph, tissue fluid, oedema, lymph capillaries, lymph vessels, lymph nodes, thoracic duct, right lymphatic duct, subclavian vein, plasma, filariasis, elephantiasis, fluid balance, open circulatory system, closed circulatory system, Eliud Kipchoge, marathon, Kilifi, Coast General Hospital, grasshopper, haemolymph, capillary pressure, valve, one-way flow, animal transport, Grade 10 Biology, CBE Kenya"
   },
   {
+    "lessonId": "ARES-L-ERAP9JWD",
     "number": 9,
     "title": "The Immune System and Blood Clotting: The Body's Defence and Repair Network",
     "duration": "2 lessons (80 minutes total)",
@@ -579,6 +589,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-F23G0E0E",
     "number": 10,
     "title": "ABO and Rhesus Factor Blood Grouping",
     "duration": "2 lessons (80 minutes)",
@@ -639,6 +650,7 @@ const LESSONS = [
     "aresKeywords": "ABO blood group, Rhesus factor, antigen, antibody, agglutination, blood transfusion compatibility, universal donor, universal recipient, Kenya National Blood Transfusion Service, KNBTS, blood typing simulation, red blood cells, plasma, haemolymph, Eliud Kipchoge, mammalian transport system, closed circulatory system, blood composition, Nairobi Marathon, Kenyan blood group distribution"
   },
   {
+    "lessonId": "ARES-L-62HA4KTW",
     "number": 11,
     "title": "Diversity of Transport Systems: Comparative Overview",
     "duration": "40 minutes",
@@ -699,6 +711,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-9J6D777R",
     "number": 12,
     "title": "Final Model Presentations & Celebratory Sensemaking: Answering the Driving Question",
     "duration": "80 minutes",
@@ -932,6 +945,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

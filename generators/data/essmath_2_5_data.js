@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-NBGMVY5B",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "2.5",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-Q7HXCXZS",
       "number": 1,
       "title": "Which boundary makes a sector or a segment?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-P5XCKHVV",
       "number": 2,
       "title": "How does central angle determine a sector fraction?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2GZACPCC",
       "number": 3,
       "title": "Can we make and measure a genuine sector?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZF04GXA2",
       "number": 4,
       "title": "Why is a minor segment smaller than its sector?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-AVBG5YEC",
       "number": 5,
       "title": "How does the major segment differ from the major sector?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-NYP938BW",
       "number": 6,
       "title": "What does a measured segment model establish?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-RVVF5ZD6",
       "number": 7,
       "title": "What does a door-sweep sector represent?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-DJERANP2",
       "number": 8,
       "title": "Which area remains after removing a cap?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-E72X2B9R",
       "number": 9,
       "title": "Which curved-area claims survive an audit?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-5JQBDN6R",
       "number": 10,
       "title": "Independent circle-part area and application",
       "duration": "40 minutes",

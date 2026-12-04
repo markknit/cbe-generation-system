@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-CS59YKEN",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "3.1",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-AQNJ7CT4",
       "number": 1,
       "title": "What data would support a local decision?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-BR5F94W9",
       "number": 2,
       "title": "Can we collect an auditable real record?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-5VDKK94P",
       "number": 3,
       "title": "How does a frequency table preserve a count?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-XXW85HR3",
       "number": 4,
       "title": "Where do class-boundary values belong?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-282D0MN1",
       "number": 5,
       "title": "How sensitive is the mean to one value?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-RWRYSNCX",
       "number": 6,
       "title": "When do median and mode answer different questions?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-K66F3KC3",
       "number": 7,
       "title": "Is a grouped mean exact?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-XQNZNN4V",
       "number": 8,
       "title": "What can grouped counts tell us about the median?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-DB94VKKF",
       "number": 9,
       "title": "What does a modal class establish?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2RJ8Y4BC",
       "number": 10,
       "title": "Why do histogram areas represent counts?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4JX9J2QK",
       "number": 11,
       "title": "Why can the tallest bar contain fewer observations?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-V2Y7VJXS",
       "number": 12,
       "title": "What can a frequency polygon support?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YJVVXD9V",
       "number": 13,
       "title": "Can our actual data become a checked digital graph?",
       "duration": "40 minutes",
@@ -812,6 +826,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-P4PJGWF0",
       "number": 14,
       "title": "What recommendation does our evidence warrant?",
       "duration": "40 minutes",
@@ -872,6 +887,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SVTGSRK6",
       "number": 15,
       "title": "Which data claims survive an audit?",
       "duration": "40 minutes",
@@ -932,6 +948,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-JE3CBDHT",
       "number": 16,
       "title": "Independent statistics evidence and representation",
       "duration": "40 minutes",

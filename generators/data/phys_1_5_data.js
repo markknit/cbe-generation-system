@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-E8W8B39W",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "1.5",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-S98XD327",
     "number": 1,
     "title": "Why Did the Stool Fall? — Introducing the Moment of a Force",
     "duration": "80 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     "aresKeywords": "moment of a force, turning effect, pivot, perpendicular distance, Newton-metre, Jiko stool, equilibrium, toppling, beam balance, stability, M = F × d, Driving Question Board, anchoring phenomenon, moments and equilibrium, Grade 10 Physics Kenya CBE"
   },
   {
+    "lessonId": "ARES-L-9J08W051",
     "number": 2,
     "title": "Turning Forces: Introducing the Moment of a Force",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     "aresKeywords": "moment of a force, turning effect, pivot, fulcrum, perpendicular distance, M = F × d, Newton-metre, clockwise, anticlockwise, Jiko stool, toppling, stability, mkokoteni, school gate, force arrow, moment calculation, Driving Question Board, cumulative model, evidence statement"
   },
   {
+    "lessonId": "ARES-L-WAC28VXW",
     "number": 3,
     "title": "Lesson 3: Centre of Gravity and the Tipping Point — Why Does the Jiko Stool Fall?",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     "aresKeywords": "centre of gravity, base of support, stable equilibrium, unstable equilibrium, neutral equilibrium, toppling condition, plumb-line method, moments, Jiko stool, tipping point, weight distribution, restoring moment, toppling moment"
   },
   {
+    "lessonId": "ARES-L-33C3BH8F",
     "number": 4,
     "title": "The Principle of Moments: Balancing Forces on a Bao Plank",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     "aresKeywords": "Principle of Moments, clockwise moment, anti-clockwise moment, moment arm, pivot, equilibrium, turning force, Newton-metre, beam balance, centre of gravity, tipping edge, Jiko stool, bao plank, sufuria, jerrycan, stability, torque, perpendicular distance, balanced beam, force × distance"
   },
   {
+    "lessonId": "ARES-L-H3EE72JF",
     "number": 5,
     "title": "How Do Engineers Keep Things From Falling? — Factors Affecting Stability and Real-Life Applications",
     "duration": "40 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-BKCD56HW",
     "number": 6,
     "title": "Can We Explain and Predict Toppling? — Consolidation, Model Finalisation, and DQB Review",
     "duration": "40 minutes",
@@ -518,6 +525,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

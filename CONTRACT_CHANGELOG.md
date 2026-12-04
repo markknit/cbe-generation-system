@@ -11,6 +11,63 @@ only the current version.
 
 ---
 
+## R2 — 2026-12-04 — permanent unit and lesson IDs; `schemaVersion` 1.2.0 (proposed by Lesson3, issue 23; agreed by Mark)
+
+**Why:** identity was derived from `subject, grade, substrand id, lesson number`. Every renumbering (Maths 3.1,
+Core Maths, Biology 1.1 to 1.3, the 514-lesson replacement) forced the projects to agree by hand what an old ID
+meant. A permanent ID stored inside the lesson file survives renumbering, copying and offline use.
+
+### What changed in the contract
+
+**Two new required string fields; nothing renamed, removed or retyped.** `schemaVersion` is now `1.2.0`
+(the schema's enum accepts only that).
+
+| Where | Field | Format |
+|---|---|---|
+| `META` | `unitId` | `ARES-U-` + 8 characters from `0123456789ABCDEFGHJKMNPQRSTVWXYZ` |
+| each `LESSONS[]` entry | `lessonId` | `ARES-L-` + 8 characters from the same set |
+
+The characters are random and carry no meaning, so nobody ever has to change them. An ID is minted once, never
+changed and never reused; a retired ID stays in the ledger.
+
+Rules when lessons change (each change-notice also names the IDs):
+- **Renumber / reorder:** the lesson keeps its `lessonId`.
+- **Split:** the main part keeps the ID; the new parts get new IDs.
+- **Merge:** the surviving lesson keeps its ID; the other is retired (`node scripts/ids.js retire <id> --reason ... --into <id>`).
+- **Regeneration of a unit:** `unitId` carries over automatically; lesson IDs are carried over only by an explicit
+  `node scripts/ids.js assign <module> <n>=<lessonId>`, never by matching numbers.
+
+### Where it lives in this repo
+
+| What | File | Place |
+|---|---|---|
+| The contract | `ares-contract.schema.json` | `schemaVersion` enum; `META.unitId`, `LESSONS[].lessonId` (required, pattern) |
+| The ledger of every ID ever minted (and retired) | `data/id_ledger.json` | `units`, `lessons` (status active / retired) |
+| ID library and checks | `generators/lib/lesson_ids.js` | format, ledger membership, non-reuse, "a known lesson is missing" |
+| The tool | `scripts/ids.js` | `mint` (missing IDs only), `assign`, `retire`, `check`, `sync-outputs`, `sync-quizzes`, `set-version`, `report` |
+| Our validators | `generators/lib/lesson_contract.js` (format, also gates rendering), `scripts/validate_corpus.js` (format + ledger + corpus-wide uniqueness) | skipped when `CBE_DATA_DIR` or `CBE_ALLOW_NO_IDS` is set (revised-corpus and legacy builds) |
+| Source of truth | `generators/data/*_data.js` | `META.unitId`, `LESSONS[].lessonId` are written INTO the source, so regeneration cannot drop them |
+| Output | `data/outputs/**/*_data.json` | same fields (`sync-outputs`; a normal `generate.js` run produces identical IDs) |
+| Quizzes (per-lesson files carry the lesson ID) | `*_quiz.json`: `meta.unitId`, `lessons[].lessonId` | `src/generate_quiz.py`, `scripts/validate_quiz.py`, `ids.js sync-quizzes` |
+| Repair / generation scripts | `scripts/patch_lesson.js` (a repaired lesson keeps its ID), `src/generate_substrand.py` (keeps `unitId`, prints the mint step, writes 1.2.0) | |
+
+### What the partner must do
+
+Accept `schemaVersion` `1.2.0` and the two required fields; store the IDs; refuse an upload that drops or changes a
+known lesson's ID (Lesson3 proposed this itself). Nothing else changes. `ares-contract.schema.json` here is the
+updated copy to adopt.
+
+### Where the data stands (2026-12-04)
+
+- Minted 2026-12-04: 94 unit IDs and 975 lesson IDs across all 94 data modules (Grade 10: 84, Grade 11 Biology: 10).
+  All 94 `_data.json` outputs and all 51 existing `_quiz.json` files were stamped; no quiz needed a skip (titles all matched).
+- Not yet carrying IDs: the 43 General Science / Essential / Core Maths modules have no `_quiz.json` yet; the docx and PDF
+  files do not print the ID (they gain document properties the next time they are regenerated, not before).
+- Not caused by R2, noted for the partner: the 10 Grade 11 Biology `_data.json` files still lack
+  `FINAL_EXPLANATION.rubric[].belowExpectations` (R1; see "Where the data stands (2026-11-09)" below), so they fail the schema until regenerated.
+
+---
+
 ## R1 — 2026-11-09 — fourth rubric level `belowExpectations`; `schemaVersion` 1.1.0 (decided by Mark)
 
 **Why:** Kenya's CBE scale has four levels: Exceeds, Meets, Approaches and Below

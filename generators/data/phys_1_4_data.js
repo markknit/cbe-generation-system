@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-HRG76MSH",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "1.4",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-CPAKW21W",
     "number": 1,
     "title": "Kinetic and Potential Energy: The Bucket in the Well",
     "duration": "40 minutes (one lesson; the five phases are timed within it)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-P5V74C62",
     "number": 2,
     "title": "Energy Transformations and the Formulas KE = ½mv² and PE = mgh",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-37YFW6ZQ",
     "number": 3,
     "title": "Conservation of Energy: Does the Total Stay the Same? Pendulum and the Falling Bucket",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-AS5TPH48",
     "number": 4,
     "title": "Conservation of Energy in Applications: Where Does the Bucket's Energy Go in a Real Fall?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-0MVQQ3N1",
     "number": 5,
     "title": "Work: W = Fd – What Does Mama Kavata's Lift Really Do?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-E3P7TR2R",
     "number": 6,
     "title": "Work and Energy: Hand Lift versus Pulley System at the Kitui Well",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-P0RQWMPG",
     "number": 7,
     "title": "Work Against Friction and Power: Dragging the Maize Sack and Lifting Water",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-HRX8J2D1",
     "number": 8,
     "title": "Simple Machines, MA, VR, Efficiency and the Final Model: Why the Pulley Makes the Bucket Feel Light",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -653,6 +662,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

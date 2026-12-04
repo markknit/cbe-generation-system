@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-FXSZEXTM",
   "subject": "Chemistry",
   "grade": 10,
   "substrand_id": "1.5",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-V9ZV0AEC",
     "number": 1,
     "title": "Something Strange at the Water Plant",
     "duration": "80 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     "aresKeywords": "periodicity, Group I trends, alkali metals, sodium reaction with water, Lake Victoria phenomenon, anchoring phenomenon, periodic table, reactivity trends, atomic radius, melting point, Driving Question Board, Notice Wonder, particle model, predict observe explain, Kenya chemistry, Kisumu, electron configuration preview, ionisation energy introduction, NGSS model building, CBE Grade 10 chemistry"
   },
   {
+    "lessonId": "ARES-L-CHD3NRKZ",
     "number": 2,
     "title": "Mapping the Group I Family",
     "duration": "40 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-C7EZSATQ",
     "number": 3,
     "title": "Magnesium, Calcium and the Stubborn Metals",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-MA168PAW",
     "number": 4,
     "title": "The Halogen Family: From Gas to Solid",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-XHN37966",
     "number": 5,
     "title": "The Nobles and the Patterns of Eight",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "periodicity, Group VIII, noble gases, inert gases, electron configuration, full outer shell, octet rule, first ionisation energy, atomic radius, electronegativity, melting point, boiling point, Period 3, sodium, magnesium, aluminium, silicon, phosphorus, sulfur, chlorine, argon, shielding effect, nuclear charge, sub-shell, 3p electron, London dispersion forces, electrical conductivity, malleability, ductility, delocalised electrons, anomaly, stability scale, Lake Victoria, Kisumu, graph plotting, data analysis, periodic trends"
   },
   {
+    "lessonId": "ARES-L-HH06XKEB",
     "number": 6,
     "title": "Period 3 Reacts: Metals, Non-Metals and the Chlorine Test",
     "duration": "40 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-HTWQ0GEE",
     "number": 7,
     "title": "What Are These Elements Good For? — Uses, Applications & Final Explanation",
     "duration": "80 minutes",
@@ -585,6 +593,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

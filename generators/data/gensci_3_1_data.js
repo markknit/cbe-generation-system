@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-9TQCRW8B",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "3.1",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-MWKCC36C",
       "number": 1,
       "title": "Which distance gives a moment?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HNZKW9K4",
       "number": 2,
       "title": "How do units and unknown forces connect?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1DMMVHN5",
       "number": 3,
       "title": "How do force direction and position set turning sense?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-CC8C0631",
       "number": 4,
       "title": "What conditions balance an ideal bar?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-KZ3W0W4X",
       "number": 5,
       "title": "Can an actual metre rule demonstrate the principle?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2WGSGX69",
       "number": 6,
       "title": "How should a small balance mismatch be interpreted?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-D9D4H9TA",
       "number": 7,
       "title": "Why can equal opposite forces still turn a body?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1HZQ0CN7",
       "number": 8,
       "title": "When are anti-parallel forces not a couple?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZW7P6Z9E",
       "number": 9,
       "title": "How can a turning model support a practical choice?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-C8EX6T2A",
       "number": 10,
       "title": "Where are moments used around the school?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-XSS1DG6E",
       "number": 11,
       "title": "Which moment claims withstand an audit?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-VERE0E5S",
       "number": 12,
       "title": "Can turning-effect evidence support an independent explanation?",
       "duration": "40 minutes",

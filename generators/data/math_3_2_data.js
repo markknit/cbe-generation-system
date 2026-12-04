@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-A9KYGQBQ",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "3.2",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-MRC7EQ1G",
     "number": 1,
     "title": "Anchoring the Phenomenon: Why Can't Kamau Predict His Full Bus?",
     "duration": "40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     "aresKeywords": "experimental probability, relative frequency, tally table, matatu, Kamau, Machakos Bus Station, Nairobi–Kitengela, frequency, trial, outcome, number line, probability scale, impossible, certain, even chance, driving question board, DQB, passenger data, uncertainty, prediction, sensemaking, anchoring phenomenon"
   },
   {
+    "lessonId": "ARES-L-8E045KXB",
     "number": 2,
     "title": "Experimental Probability: Tossing a 10-Shilling Coin and Pooling the Class Data",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     "aresKeywords": "experimental probability, relative frequency, coin toss, heads, tails, 10-shilling coin, tally table, class data, pooled results, trials, convergence, law of large numbers, outcome, frequency, matatu, Kamau, driving question board, DQB, probability scale, number line"
   },
   {
+    "lessonId": "ARES-L-RYFB8JQD",
     "number": 3,
     "title": "The Probability Scale — Placing Kamau's World on a Number Line from 0 to 1",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-8WX8EZ65",
     "number": 4,
     "title": "Probability Space (Sample Space): Listing Every Possibility for Kamau's Route",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     "aresKeywords": "sample space, probability space, theoretical probability, two-way table, outcomes, enumeration, equally likely, experimental vs theoretical, two-stage experiment, matatu, Kamau, Mlolongo, Athi River, dice grid, favourable outcomes, set notation, multiplication principle, Gikomba, fundi fair, Kenya Grade 10, Mathematics, CBE, KICD, Probability I"
   },
   {
+    "lessonId": "ARES-L-5WNN07P3",
     "number": 5,
     "title": "Theoretical Probability and Single Events: What Should Kamau Expect?",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     "aresKeywords": "theoretical probability, experimental probability, sample space, favourable outcomes, equally likely outcomes, Law of Large Numbers, convergence, single events, probability formula, matatu, seat occupancy, Kamau, Machakos, dice sum, mandazi, Kenya Grade 10, CBE, KICD, Mathematics, Probability I, Sub-Strand 3.2"
   },
   {
+    "lessonId": "ARES-L-7WWXG56G",
     "number": 6,
     "title": "Mutually Exclusive Events and the Addition Law",
     "duration": "40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     "aresKeywords": "mutually exclusive events, addition law, probability, P(A or B), sample space, Kamau matatu, prize draw, Kisumu, experimental probability, Kenya Grade 10, CBE mathematics, equally likely outcomes, combined events, coin toss, dice, mandazi"
   },
   {
+    "lessonId": "ARES-L-6MEE899K",
     "number": 7,
     "title": "Independent Events: Does the First Toss Change the Second?",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     "aresKeywords": "independent events, dependent events, coin toss experiment, double toss, sample space, sample space grid, 2x2 grid, experimental probability, pooled data, multiplication law, P(A and B), gambler's fallacy, Kericho tea farmer, Kamau matatu, tally table, Probability I Grade 10 Kenya"
   },
   {
+    "lessonId": "ARES-L-X40J63KV",
     "number": 8,
     "title": "The Multiplication Law: Can Kamau Count on Both Trips?",
     "duration": "40 minutes",
@@ -520,6 +529,7 @@ const LESSONS = [
     "aresKeywords": "multiplication law, P(A and B), independent events, dependent events, tree diagram, Kericho tea farmer, Kamau matatu, morning and afternoon trip, without replacement, conditional probability preview, combined probability, probability branches, experimental probability, Probability I Grade 10 Kenya"
   },
   {
+    "lessonId": "ARES-L-9CWABZ5B",
     "number": 9,
     "title": "Probability Tree Diagrams (1): Building Kamau's Two-Stop Tree",
     "duration": "40 minutes",
@@ -580,6 +590,7 @@ const LESSONS = [
     "aresKeywords": "probability tree diagram, two-stage independent events, multiplication rule, branch probability, terminal node, sample space, independent events, compound probability, Kamau matatu, Mlolongo, Athi River, sum-to-one verification, Probability I, Mathematics Grade 10, KICD CBE"
   },
   {
+    "lessonId": "ARES-L-ETQ46SV1",
     "number": 10,
     "title": "Probability Tree Diagrams (2): Adding Across Branches and the Road-Safety Tree",
     "duration": "40 minutes",
@@ -640,6 +651,7 @@ const LESSONS = [
     "aresKeywords": "probability tree diagram, addition rule, multiplication rule, mutually exclusive outcomes, at least one, exactly one, terminal node, branch probability, road safety probability, Nairobi pedestrian safety, civic responsibility, Kamau matatu, Probability I, Mathematics Grade 10, KICD CBE"
   },
   {
+    "lessonId": "ARES-L-WNJ6D75X",
     "number": 11,
     "title": "Application: Kamau's Probability Report, When the Data and the Model Disagree",
     "duration": "40 minutes",
@@ -700,6 +712,7 @@ const LESSONS = [
     "aresKeywords": "experimental probability, theoretical probability, independent seats model, probability report, model versus data, clustering, probability framework, Kamau matatu, staffing decision, real-life application, uncertainty, driving question board, DQB, Probability I, Mathematics Grade 10, KICD CBE"
   },
   {
+    "lessonId": "ARES-L-T96KHMM5",
     "number": 12,
     "title": "Games and Unit Synthesis: Design, Exchange, Play, and Advise Kamau",
     "duration": "40 minutes",
@@ -907,6 +920,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

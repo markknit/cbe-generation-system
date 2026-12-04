@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-XNDT377D",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "1.2",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-VBS7R8P2",
       "number": 1,
       "title": "How can repeated factors be written compactly?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-X0AB006K",
       "number": 2,
       "title": "Which factor patterns justify the laws?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-KQX11ZTW",
       "number": 3,
       "title": "Why is a negative index a reciprocal?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-E9FX13NH",
       "number": 4,
       "title": "What does the denominator of a fractional index mean?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-80PE0CS7",
       "number": 5,
       "title": "When do similar-looking expressions need different rules?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Y88DMZ99",
       "number": 6,
       "title": "Which exponent does a common logarithm name?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YM5BDR07",
       "number": 7,
       "title": "How do common-log tables handle small numbers?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4N2H4144",
       "number": 8,
       "title": "What did the calculator actually do?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HDWZJBTS",
       "number": 9,
       "title": "Why can multiplication become addition?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-JKZ7X74Y",
       "number": 10,
       "title": "What happens when a negative logarithm is subtracted?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6MQF38MZ",
       "number": 11,
       "title": "How can a root be found through its logarithm?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-NM87KZGW",
       "number": 12,
       "title": "Can one logarithm expression preserve a whole computation?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-N3K0P8EW",
       "number": 13,
       "title": "Which rule-chart claims survive a counterexample?",
       "duration": "40 minutes",
@@ -812,6 +826,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-PMFQMFY3",
       "number": 14,
       "title": "Can an independent law audit produce a reliable calculation?",
       "duration": "40 minutes",

@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-AMR2VCEA",
   "subject": "Biology",
   "grade": 10,
   "substrand_id": "1.2",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-7ZV45D2C",
     "number": 1,
     "title": "The Blood Glucose Puzzle: Why Does Glucose Rise and Fall After Eating Ugali?",
     "duration": "80 minutes (double lesson: 2 x 40 minutes)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-BWRA2FA0",
     "number": 2,
     "title": "Elements and Compounds of Life: What Is Wanjiru's Lunch Made Of?",
     "duration": "80 minutes (double lesson: 2 x 40 minutes)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-AZFRNF7S",
     "number": 3,
     "title": "Carbohydrates: Starch and Sugars",
     "duration": "80 minutes (double lesson)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-TNRYQ8RX",
     "number": 4,
     "title": "Proteins and Lipids: Do They Cause the Glucose Spike?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-1H3M7V0T",
     "number": 5,
     "title": "Water, Mineral Salts and Enzymes in Digestion",
     "duration": "80 minutes (double lesson)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-89GBBHJA",
     "number": 6,
     "title": "Absorption, Respiration and Regulation: Explaining the Fall Back to 4.5 mmol/L",
     "duration": "80 minutes (double lesson)",
@@ -519,6 +526,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

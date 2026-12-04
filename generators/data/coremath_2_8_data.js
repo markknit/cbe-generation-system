@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-NDRWYTSW",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "2.8",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-5H9X8WSY",
       "number": 1,
       "title": "When is a number without direction insufficient?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-8BCGKJJH",
       "number": 2,
       "title": "How can the same vector be named three ways?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZEP68D64",
       "number": 3,
       "title": "Can an arrow move without changing its vector?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-FPQS3XVN",
       "number": 4,
       "title": "Where does a head-to-tail route end?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-RXNS48F3",
       "number": 5,
       "title": "Can signed columns check a route drawing?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-R8EKXZP5",
       "number": 6,
       "title": "What do positive,negative and zero scalars do?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-DXYNCZHD",
       "number": 7,
       "title": "Which vectors change when the origin changes?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-EQ4RDY5P",
       "number": 8,
       "title": "How can signed components give a nonnegative magnitude?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HM1GSMR1",
       "number": 9,
       "title": "Is half a displacement the midpoint's position?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-F7M80GJ6",
       "number": 10,
       "title": "What makes a whole-shape translation consistent?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-PKRTKAD0",
       "number": 11,
       "title": "What can a scaled campus route model establish?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-TGDBSQ4N",
       "number": 12,
       "title": "Can another team reproduce our vector audit?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-5RMJ2H14",
       "number": 13,
       "title": "Independent vector model audit",
       "duration": "40 minutes",

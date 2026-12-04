@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-XK78A8Y5",
   "subject": "Biology",
   "grade": 10,
   "substrand_id": "1.3",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-E99PX400",
     "number": 1,
     "title": "The Healing Cut: Launching Our Investigation Into Why Cells Look Different",
     "duration": "40 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-RXSCXG5G",
     "number": 2,
     "title": "What Is a Cell? Introduction to Cell Theory",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     "aresKeywords": "cell theory, prokaryotic cell, eukaryotic cell, Schleiden, Schwann, Virchow, cell membrane, nucleus, cytoplasm, mitochondria, ribosomes, cell wall, vacuole, endoplasmic reticulum, generalised cell, cell structure, basic unit of life, ugali kitchen analogy, healing phenomenon, Version 1 model, CER paragraph, card sort, analogy mapping"
   },
   {
+    "lessonId": "ARES-L-CG7TJTH7",
     "number": 3,
     "title": "Prokaryotic vs. Eukaryotic Cells: Two Worlds Inside One Body",
     "duration": "40 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-GT12PPKE",
     "number": 4,
     "title": "Plant Cell Ultrastructure — Every Organelle Has a Farming Job",
     "duration": "80 minutes",
@@ -279,6 +284,7 @@ const LESSONS = [
     "aresKeywords": "plant cell ultrastructure, cell wall, cell membrane, nucleus, chloroplast, central vacuole, mitochondria, endoplasmic reticulum, ribosomes, Golgi apparatus, organelle function, plant vs animal cell, cell specialisation, maize farm metaphor, electron micrograph, diagram analysis, cumulative model, Rift Valley, wound healing, cell structure Grade 10"
   },
   {
+    "lessonId": "ARES-L-44ZYCKNT",
     "number": 5,
     "title": "Animal Cell Ultrastructure — Comparing Plant and Animal Cells",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     "aresKeywords": "animal cell ultrastructure, lysosomes, centrioles, plant vs animal cell comparison, cell wall, chloroplasts, large vacuole, shared organelles, cell diagram annotation, cumulative model Version 3, wound healing cells, neutrophils, epidermal cells, fibroblasts, cell specialisation foundation, Comparison Table, colour-code annotation, peer presentation, DQB update, Grade 10 Biology Kenya, CBE Cell Structure"
   },
   {
+    "lessonId": "ARES-L-GWA9XE7P",
     "number": 6,
     "title": "Microscopy Practical 1 — Observing Onion Epidermal Cells",
     "duration": "80 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     "aresKeywords": "cell structure, plant cell, onion epidermal cells, microscopy, temporary wet mount, iodine stain, cell wall, vacuole, nucleus, chloroplast, cell specialisation, biological drawing, magnification, low power, high power, compound microscope, Allium cepa, anchoring phenomenon, wound healing, driving question board, CER writing, model revision"
   },
   {
+    "lessonId": "ARES-L-P29Q4YNM",
     "number": 7,
     "title": "Microscopy Practical 2 — Human Cheek Cells: Observing Animal Cell Structure",
     "duration": "80 minutes",
@@ -459,6 +467,7 @@ const LESSONS = [
     "aresKeywords": "cheek cells, buccal cells, methylene blue, animal cell structure, cell membrane, cytoplasm, nucleus, cell wall absent, plant vs animal cell comparison, biological drawing, microscopy practical, wet mount, temporary slide preparation, cell specialisation, wound healing, platelets, Grade 10 Biology Kenya, CBE Biology, KICD cell structure"
   },
   {
+    "lessonId": "ARES-L-3SGMFB8T",
     "number": 8,
     "title": "Cell Specialisation: Meaning, Significance, and Specialised Animal Cells",
     "duration": "80 minutes",
@@ -519,6 +528,7 @@ const LESSONS = [
     "aresKeywords": "cell specialisation, specialised animal cells, red blood cell, biconcave disc, no nucleus, haemoglobin, white blood cell, neutrophil, lysosomes, phagocytosis, nerve cell, neuron, axon, myelin sheath, dendrites, sperm cell, flagellum, mitochondria, muscle cell, myofilaments, structure-function relationship, sickle-cell anaemia, supporting phenomenon, wound healing, cell adaptation, NGSS SEP, Claim-Evidence-Reasoning, CER, cumulative model, Driving Question Board, DQB, Grade 10 Biology, KICD CBE, Kenya"
   },
   {
+    "lessonId": "ARES-L-TEBJZSHF",
     "number": 9,
     "title": "Specialised Plant Cells: Form Meets Function in the Bean Seedling",
     "duration": "80 minutes",
@@ -579,6 +589,7 @@ const LESSONS = [
     "aresKeywords": "specialised plant cells, root hair cell, guard cells, stomata, xylem vessel, phloem sieve tube, palisade mesophyll, cell specialisation, plant cell structure, form and function, lignin, chloroplasts, water transport, sugar transport, absorption, transpiration, Turkana drought adaptation, Kericho humid climate, bean seedling, Match-the-Card, CER frame, cumulative model, driving question board, cell biology Grade 10, KICD CBC Biology"
   },
   {
+    "lessonId": "ARES-L-SW294ZHP",
     "number": 10,
     "title": "Cell Organisation: Cells → Tissues → Organs → Organ Systems → Organism",
     "duration": "80 minutes",
@@ -639,6 +650,7 @@ const LESSONS = [
     "aresKeywords": "cell organisation, tissue, organ, organ system, organism, epithelial tissue, integumentary system, wound healing, hierarchy, cell specialisation, epidermal cell, fibroblast, platelet, neutrophil, Kenyan school analogy, cumulative model Version 4, biology Grade 10 Kenya, CBE Biology, KICD cell structure"
   },
   {
+    "lessonId": "ARES-L-1Q1D0EKE",
     "number": 11,
     "title": "Synthesis and Model Revision: Putting the Cell Story Together",
     "duration": "40 minutes",
@@ -699,6 +711,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-V8V84WJW",
     "number": 12,
     "title": "Consolidation, DQB Closure, and Final Explanation — The Healing Cut Fully Explained",
     "duration": "80 minutes",
@@ -920,6 +933,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

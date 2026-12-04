@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-6XXYYCT1",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "1.1",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-P6YREXA8",
       "number": 1,
       "title": "Can zero be even without being prime?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-VCVQDZ0K",
       "number": 2,
       "title": "Does a decimal display classify the exact number?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6ZG812ZP",
       "number": 3,
       "title": "What does one divided by a number undo?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-W27MM82M",
       "number": 4,
       "title": "Can mixed-number digits simply be swapped?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-0Y53PX99",
       "number": 5,
       "title": "How does a reciprocal table scale?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-DEAC4GJR",
       "number": 6,
       "title": "What evidence shows actual calculator use?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-S9402SYV",
       "number": 7,
       "title": "Why can multiplying by an inverse count portions?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-AM6C7FSC",
       "number": 8,
       "title": "How can evidence make useful advice persuasive?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4316A34T",
       "number": 9,
       "title": "Which shortcuts survive a counterexample?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-VW0AVSW6",
       "number": 10,
       "title": "Can an independent number audit support a decision?",
       "duration": "40 minutes",

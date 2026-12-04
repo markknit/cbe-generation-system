@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-3G9WY9XM",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "3.1",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-PFZAPQM4",
       "number": 1,
       "title": "Which actual data would support a stock decision?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ADJN50ZZ",
       "number": 2,
       "title": "Can a table preserve all observations?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SCMHK26F",
       "number": 3,
       "title": "How sensitive is an ungrouped mean?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-99JTZRFK",
       "number": 4,
       "title": "When do median and mode differ?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6772MZXG",
       "number": 5,
       "title": "What makes a category bar graph readable?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-62XFV8SX",
       "number": 6,
       "title": "Why does a line graph need ordered times?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-NMSY8YF8",
       "number": 7,
       "title": "Which whole does a pie chart represent?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-QEMXNW75",
       "number": 8,
       "title": "Which graph reports overstate their evidence?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-BMKWRD2J",
       "number": 9,
       "title": "Can we construct all three actual digital graphs?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SW1RWSKZ",
       "number": 10,
       "title": "What decision does the actual project support?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-GTXPA6AF",
       "number": 11,
       "title": "Independent ungrouped statistics and graph decisions",
       "duration": "40 minutes",

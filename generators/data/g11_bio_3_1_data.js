@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-MJYNJ8PD",
   "subject": "Biology",
   "grade": 11,
   "substrand_id": "3.1",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-HBH9PWH0",
     "number": 1,
     "title": "Frogs, Hens and Cows: Many Ways to One Goal – How Do Animals Reproduce?",
     "duration": "80 minutes (double lesson)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-KVB5A7JR",
     "number": 2,
     "title": "Built for Reproduction: Dissecting Mammalian Reproductive Structures",
     "duration": "80 minutes (double lesson)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-RDSYRK82",
     "number": 3,
     "title": "Built for the Journey: Structure of Sperm and Ovum",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-5WP43D91",
     "number": 4,
     "title": "Hormonal Conductors: How Pituitary and Ovarian Hormones Regulate the Menstrual Cycle and Egg Release",
     "duration": "80 minutes (double lesson)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-TYN1F4NX",
     "number": 5,
     "title": "From Fertilisation to Birth: How Hormones and the Placenta Sustain Pregnancy",
     "duration": "80 minutes (double lesson)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-HE12R8NS",
     "number": 6,
     "title": "Helping Where Nature Needs a Hand: Debating IVF, Surrogacy and Sperm Banking",
     "duration": "80 minutes (double lesson)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-BH3SSMFE",
     "number": 7,
     "title": "Shared Decisions, Hormonal Health and Biotechnology: Our Final Explanation of How Animals Reproduce",
     "duration": "2 lessons of 40 minutes each (80 minutes)",
@@ -586,6 +594,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

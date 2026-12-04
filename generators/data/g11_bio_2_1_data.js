@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-SWFY1E7C",
   "subject": "Biology",
   "grade": 11,
   "substrand_id": "2.1",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-DEX6NKXB",
     "number": 1,
     "title": "Cuttings, Tubers and Lonely Trees: Why Do Plants Reproduce So Differently?",
     "duration": "80 minutes (double lesson: 2 x 40 minutes)",
@@ -99,6 +101,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-1GQDEK25",
     "number": 2,
     "title": "Flower Detectives: Classifying Flowers by Ovary Position, Symmetry, Inflorescence and Sex",
     "duration": "80 minutes (double lesson)",
@@ -159,6 +162,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-3GJ9MB21",
     "number": 3,
     "title": "Why Can a Lone Pawpaw Tree Flower Heavily but Never Set Fruit? Adaptations That Prevent Self-Pollination",
     "duration": "80 minutes (double lesson)",
@@ -219,6 +223,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-0V017Z3Z",
     "number": 4,
     "title": "Following the Pollen Tube: How Double Fertilisation Explains Why a Lone Pawpaw Flowers but Sets No Fruit",
     "duration": "80 minutes (double lesson)",
@@ -279,6 +284,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-BYFWQ111",
     "number": 5,
     "title": "Inside the Fruit: Placentation as Evidence of Post-Fertilisation Development",
     "duration": "80 minutes (double lesson)",
@@ -339,6 +345,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-ZV8J2G44",
     "number": 6,
     "title": "Variation or Copies? Debating the Trade-offs of Sexual and Asexual Reproduction in Kenyan Crops",
     "duration": "80 minutes (double lesson)",
@@ -399,6 +406,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-8ENQRJY2",
     "number": 7,
     "title": "Putting the Evidence Together: Why Cassava Cuttings Need No Seeds but Lone Pawpaw and Avocado Trees Need a Partner",
     "duration": "80 minutes (double lesson)",
@@ -459,6 +467,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-MV48YXEJ",
     "number": 8,
     "title": "Final Explanation: Why Cassava Cuttings Grow Without Seeds but a Lone Pawpaw Needs a Partner Tree",
     "duration": "80 minutes (double lesson)",
@@ -652,6 +661,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

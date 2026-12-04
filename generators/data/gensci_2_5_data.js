@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-GC8VVAG0",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "2.5",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-KPFTGM2A",
       "number": 1,
       "title": "What does reaction rate measure?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZVYNYTZX",
       "number": 2,
       "title": "How does a graph describe change through time?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZE9B6T0K",
       "number": 3,
       "title": "What would count as an actual approved experiment?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2C0Q8893",
       "number": 4,
       "title": "How do repeats change a comparison?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-RS7NT5PJ",
       "number": 5,
       "title": "Does higher temperature always help?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2X39J8DH",
       "number": 6,
       "title": "When does concentration affect rate?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YV5C3V0R",
       "number": 7,
       "title": "How can the same amount expose more surface?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6S1TK2QW",
       "number": 8,
       "title": "Which pressure change is relevant?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-EC5ACYGJ",
       "number": 9,
       "title": "How do catalysts change a pathway?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-JJD6SWZF",
       "number": 10,
       "title": "When can light influence a process?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-G1YZD6T0",
       "number": 11,
       "title": "What makes a condition appropriate?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-0WPPAFMY",
       "number": 12,
       "title": "Can six factor claims survive an audit?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-VMJ8C4FA",
       "number": 13,
       "title": "Can rate evidence support an independent decision?",
       "duration": "40 minutes",

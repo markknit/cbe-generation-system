@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-7PSVF3C2",
   "subject": "Chemistry",
   "grade": 10,
   "substrand_id": "1.3",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-HBF7HWMN",
     "number": 1,
     "title": "Sorting the Element Cards and Launching the DQB",
     "duration": "40 minutes (Predict 5 min, Observe 16 min, Explain 7 min, Driving Question Board 6 min, Model Building 6 min)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-BH6YE3A3",
     "number": 2,
     "title": "From Mendeleev's Gaps to Moseley's Atomic Number: Building Groups and Periods",
     "duration": "40 minutes (Predict 6 min, Observe 15 min, Explain 10 min, Driving Question Board 4 min, Model Building 5 min)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-7M1ZARV7",
     "number": 3,
     "title": "Writing Electron Arrangements: Reading Group and Period from s and p Notation",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-NPJWGM7M",
     "number": 4,
     "title": "Chemical Families and Reactivity Patterns: Why Li, Na and K Behave Alike",
     "duration": "40 minutes (one lesson; Predict 5 min, Observe 12 min, Explain 10 min, DQB 5 min, Model 8 min)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-Y6P64A4A",
     "number": 5,
     "title": "Stability of Atoms: Why Atoms Lose or Gain Electrons",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-876VMNEK",
     "number": 6,
     "title": "Ion Formation: Predicting Cations and Anions and Drawing Dot-and-Cross Diagrams",
     "duration": "40 minutes (Predict 5 min, Observe 14 min, Explain 9 min, Driving Question Board 4 min, Model Building 8 min)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-DFPAPM4Y",
     "number": 7,
     "title": "Valency and Oxidation Numbers: What Do Electron Arrangements Tell Us About Charge?",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-PZ0DX3JK",
     "number": 8,
     "title": "Radicals and Deriving Formulae: Predicting the Compounds Elements Form",
     "duration": "40 minutes (Predict 5 min, Observe 15 min, Explain 10 min, Driving Question Board 4 min, Model Building 6 min)",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-JBKN86TR",
     "number": 9,
     "title": "Writing and Balancing Chemical Equations: What Happens When Sodium Meets Water?",
     "duration": "40 minutes (Predict 5 min, Observe 10 min, Explain 15 min, Driving Question Board 4 min, Model Building 6 min)",
@@ -580,6 +590,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-6YYK7WJ7",
     "number": 10,
     "title": "Final Model Revision and Presentation: Using Electron Arrangement to Explain the Periodic Table and Predict Strontium",
     "duration": "80 minutes (double lesson; Predict 7 min, Observe 13 min, Explain 35 min, Driving Question Board 10 min, Model Building 15 min)",
@@ -787,6 +798,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

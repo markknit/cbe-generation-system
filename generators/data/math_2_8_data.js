@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-CQBCJ5SQ",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "2.8",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-DG56V78R",
     "number": 1,
     "title": "Why Does 8 km Take You to Westlands or South B? Launching the Matatu Phenomenon",
     "duration": "40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     "aresKeywords": "vectors, scalars, magnitude, direction, displacement, matatu routes, Nairobi CBD, Kencom Bus Stop, Westlands, South B, Likoni Ferry, Kisumu Airport, Eliud Kipchoge, vector notation, Driving Question Board, initial model, CER frame, classify quantities, Grade 10 Mathematics, KICD CBE, Sub-Strand 2.8"
   },
   {
+    "lessonId": "ARES-L-9TVHTGQ1",
     "number": 2,
     "title": "Observe + Represent — Drawing the Matatu Journey as an Arrow",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-RJ9VDQ7F",
     "number": 3,
     "title": "Adding Vectors: Finding the Resultant of a Two-Leg Matatu Journey",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     "aresKeywords": "vector addition, triangle law, parallelogram law, resultant vector, column vectors, displacement, tip-to-tail, Nairobi grid, Kencom, University of Nairobi, GPO, matatu journey, component addition, directed line segment, scalar vs vector, Kenya Grade 10, Mathematics, Sub-Strand 2.8"
   },
   {
+    "lessonId": "ARES-L-A2QAFXHY",
     "number": 4,
     "title": "Scaling the Journey: Scalar Multiplication and Subtraction of Vectors",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     "aresKeywords": "scalar multiplication, vector subtraction, negative vector, magnitude, column vector, line of action, direction, boda-boda, Kencom, Nairobi grid, displacement, kd, vector scaling, Grade 10 Mathematics, CBC Kenya, Sub-Strand 2.8"
   },
   {
+    "lessonId": "ARES-L-RCGSRT0H",
     "number": 5,
     "title": "Column Vectors & Position Vectors — Giving Every Nairobi Landmark an Address",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     "aresKeywords": "column vector, position vector, origin, Cartesian plane, displacement vector, AB = OB − OA, vector notation, horizontal component, vertical component, Nairobi coordinate grid, Kencom, KICC, Uhuru Park, Nairobi Railway Station, vector subtraction, geometric representation, algebraic representation, vectors sub-strand, Grade 10 Mathematics, KICD CBE"
   },
   {
+    "lessonId": "ARES-L-NKYSFBC4",
     "number": 6,
     "title": "Magnitude & Midpoint — How Far Is the Fishing Ground, and Where Is the Halfway Mark?",
     "duration": "40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-57YTPT6J",
     "number": 7,
     "title": "Translation Vector as a Transformation: Moving Shapes the Matatu Way",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     "aresKeywords": "translation vector, transformation geometry, column vector, Cartesian plane, object and image, reverse-engineer translation vector, isometric transformation, position vector, road arrows, Nairobi street grid, matatu journey, direction and magnitude, KICD Mathematics Grade 10, Sub-Strand 2.8 Vectors, CBE Senior School"
   },
   {
+    "lessonId": "ARES-L-W6KGTC06",
     "number": 8,
     "title": "Model Build, Consolidation & Final Explanation — Vectors in Nakuru: Synthesising the Complete Journey",
     "duration": "40 minutes",
@@ -632,6 +641,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-421W4A98",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "1.5",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-FCAYC453",
       "number": 1,
       "title": "Is respiration the same as breathing?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-DP5VTFVN",
       "number": 2,
       "title": "What does an aerobic equation establish?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-E7Q1PBAH",
       "number": 3,
       "title": "Do all anaerobic processes make the same products?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-TZA1TE8M",
       "number": 4,
       "title": "Can RQ identify a substrate uniquely?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-3HN90V2R",
       "number": 5,
       "title": "Why does warming not always increase respiration?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-7CQNHMFA",
       "number": 6,
       "title": "What do yeast gas and acidity records support?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-A65SZG3M",
       "number": 7,
       "title": "What must an approved lactic project record?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-JQBTB6AE",
       "number": 8,
       "title": "Can we start an actual approved project honestly?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1R7ECNFN",
       "number": 9,
       "title": "What does the follow-up batch actually show?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-F1R987M5",
       "number": 10,
       "title": "What economic value can controlled fermentation provide?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-7SJBS132",
       "number": 11,
       "title": "Which respiration claims survive an evidence audit?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4AMJMM5S",
       "number": 12,
       "title": "Independent respiration evidence and application",
       "duration": "40 minutes",

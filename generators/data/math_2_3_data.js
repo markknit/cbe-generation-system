@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-EW9VN9TM",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "2.3",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-BK5EVGVB",
     "number": 1,
     "title": "The Spinning Hands of Nairobi's Clock Tower: What Is Really Happening?",
     "duration": "40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     "aresKeywords": "rotation, centre of rotation, angle of rotation, clockwise, anticlockwise, properties of rotation, geometric transformation, University of Nairobi clock, anchoring phenomenon, driving question board, model journal, Kenya Grade 10, Mathematics, KICD, CBE, Sub-Strand 2.3, predict-observe-explain, hands-on investigation, card arrow clock, distance preserved, fixed centre, turning motion, translation vs rotation, reflection vs rotation"
   },
   {
+    "lessonId": "ARES-L-J5N0G1QW",
     "number": 2,
     "title": "Discovering the Properties of Rotation",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     "aresKeywords": "rotation, properties of rotation, congruence, invariant point, centre of rotation, angle of rotation, clockwise, anticlockwise, plane figures, triangle, quadrilateral, paper cutout, protractor, angular displacement, image, object, transformation, University of Nairobi clock, posho mill, Kericho, Driving Question Board, model building, CBC Grade 10, Mathematics, Sub-Strand 2.3"
   },
   {
+    "lessonId": "ARES-L-2JGJM8FK",
     "number": 3,
     "title": "Rotating Objects on a Plane Surface — Constructing Images with a Geometrical Set",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-R0BQWMHJ",
     "number": 4,
     "title": "Rotation on the Cartesian Plane — Discovering and Applying Coordinate Rules",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-WK3ZRQZX",
     "number": 5,
     "title": "INVESTIGATE: Finding the Centre and Angle of Rotation",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     "aresKeywords": "rotation, centre of rotation, angle of rotation, perpendicular bisector, compass construction, object and image, geometric transformation, reverse engineering rotation, Cartesian plane rotation, congruence, protractor measurement, KICD Grade 10, Mathematics, Sub-Strand 2.3, University of Nairobi clock, CBE Kenya, verification of rotation"
   },
   {
+    "lessonId": "ARES-L-YRZHC9VE",
     "number": 6,
     "title": "Rotational Symmetry of Plane Figures and Solids",
     "duration": "40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     "aresKeywords": "rotational symmetry, order of rotational symmetry, plane figures, regular polygon, equilateral triangle, square, regular hexagon, axis of rotational symmetry, solids, pyramid, triangular prism, cone, tetrahedron, centre of rotation, angle of rotation, Maasai kiondo, Rift Valley windmill, Nairobi clock tower, 360 degrees, mapping onto itself, CBC Grade 10, Mathematics, Sub-Strand 2.3"
   },
   {
+    "lessonId": "ARES-L-5T8QN7NM",
     "number": 7,
     "title": "Rotation and Congruence: Same Shape, Different Story",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     "aresKeywords": "rotation, congruence, direct congruence, opposite congruence, translation, reflection, superimposition, cyclic vertex order, orientation, transformation, University of Nairobi clock, Cartesian plane, geometric transformation, plane figures, cutout activity"
   },
   {
+    "lessonId": "ARES-L-0ART10XR",
     "number": 8,
     "title": "Model Building, Application & Assessment: \"Putting It All Together\"",
     "duration": "40 minutes",
@@ -632,6 +641,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

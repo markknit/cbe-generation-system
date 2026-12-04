@@ -26,7 +26,7 @@ module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMAR
 
 | Member | Type | Notes |
 |---|---|---|
-| `schemaVersion` | string | Semver (`^\d+\.\d+\.\d+$`) of the contract this file conforms to. Currently `'1.1.0'` (contract revision R1; see `CONTRACT_CHANGELOG.md`). |
+| `schemaVersion` | string | Semver (`^\d+\.\d+\.\d+$`) of the contract this file conforms to. Currently `'1.2.0'` (contract revision R2: permanent IDs; see `CONTRACT_CHANGELOG.md`). |
 | `META` | object | Output config + document titles. |
 | `UNIT` | object | Sub-strand overview. |
 | `LESSONS` | array | One object per lesson. |
@@ -44,7 +44,7 @@ Field *names* and *style* are governed by this document. Machine-validated
 (raw: `https://raw.githubusercontent.com/james-beep-boop/Lesson3/main/app/src/ingest/ares-contract.schema.json`).
 Validate with `npx tsx scripts/contract-drift.ts -- generators/data` (run from the colleague's `app/`).
 
-Current contract version: **1.1.0** (R1, 2026-11-09; 1.0.0 = R0), declared per file via the top-level `schemaVersion`.
+Current contract version: **1.2.0** (R2, 2026-12-04; 1.1.0 = R1, 1.0.0 = R0), declared per file via the top-level `schemaVersion`.
 
 Required fields (everything else is optional):
 
@@ -59,7 +59,7 @@ Required fields (everything else is optional):
 > absent. If present they must be complete.
 
 - **Top-level:** `schemaVersion`, `META`, `UNIT`, `LESSONS`, `FINAL_EXPLANATION`, `SUMMARY_TABLE` — the last two may be `null`.
-- **META:** `subject`, `grade`, `substrand_id`, `substrand_name`, `titleDoc`.
+- **META:** `unitId`, `subject`, `grade`, `substrand_id`, `substrand_name`, `titleDoc`.
 - **UNIT:** `gradeLevel`, `subject`, `strand`, `substrand`, `totalDuration`, `content`, `learningOutcomes`, `coreCompetencies`.
 
 ---
@@ -68,6 +68,7 @@ Required fields (everything else is optional):
 
 | Field | Type | Description |
 |---|---|---|
+| `unitId` | string | **Required (R2).** Permanent unit ID, `ARES-U-` + 8 characters from `0123456789ABCDEFGHJKMNPQRSTVWXYZ`. Minted once by `scripts/ids.js`, never changed or reused. |
 | `subject` | string | e.g. `'Biology'` |
 | `grade` | number | e.g. `10` |
 | `substrand_id` | string | e.g. `'1.4'` |
@@ -107,7 +108,7 @@ Required fields (everything else is optional):
 
 ## LESSON fields
 
-Each element of the `LESSONS` array:
+Each element of the `LESSONS` array. **`lessonId` (required, R2)** is the lesson's permanent ID, `ARES-L-` + 8 characters, minted once and never changed or reused; `number` says where the lesson sits today and may change, `lessonId` does not. See `CONTRACT_CHANGELOG.md` R2 for the renumber / split / merge rules.
 
 | Field | Type | Canonical name | Notes |
 |---|---|---|---|
@@ -267,6 +268,7 @@ resourceLinks: {
 ## Quick Check quiz file — `<filePrefix>_quiz.json` (added 2026-09-29)
 
 Sits next to `<filePrefix>_data.json` in the sub-strand's output directory.
+**Permanent IDs (issue 23):** `meta.unitId` and each lesson's `lessonId` are copied from the lesson plan (`scripts/ids.js sync-quizzes`, and `src/generate_quiz.py` for new quizzes); `validate_quiz.py` fails a wrong ID and warns on a missing one.
 **It is a separate file on purpose:** the partner contract
 (`ares-contract.schema.json`) is `additionalProperties: false` throughout, so a
 `quiz` field inside `_data.json` would be rejected. `_data.json` is unchanged.

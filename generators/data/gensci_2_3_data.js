@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-E25SQRYB",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "2.3",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-A5200PN8",
       "number": 1,
       "title": "What does a bond description explain?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-M5HXBD9W",
       "number": 2,
       "title": "How does electron transfer relate to an ionic lattice?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HE8MYA5C",
       "number": 3,
       "title": "How do shared pairs make molecular bonds?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-XJWA86MF",
       "number": 4,
       "title": "Can one atom donate a whole bonding pair?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-CD6M9Y43",
       "number": 5,
       "title": "Which attractions act between molecules?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-P6XV36NP",
       "number": 6,
       "title": "How does a metal conduct while solid?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-GMT42AGK",
       "number": 7,
       "title": "Which structures explain the supplied properties?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-KEX0V9NK",
       "number": 8,
       "title": "What would count as a property investigation?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-E2GATR9A",
       "number": 9,
       "title": "How can the same element have different uses?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6MHABGFX",
       "number": 10,
       "title": "What does a bond model tell us about cookware?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-NVRN1EYV",
       "number": 11,
       "title": "Which material fits the stated job?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-0ZV9ABSG",
       "number": 12,
       "title": "Can models distinguish molecules from ionic structures?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-PSRX0TW7",
       "number": 13,
       "title": "How can a community message remain accurate?",
       "duration": "40 minutes",
@@ -812,6 +826,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-JEKXVADM",
       "number": 14,
       "title": "Can bonding evidence support an independent material choice?",
       "duration": "40 minutes",

@@ -87,7 +87,15 @@ if (old.overview && old.overview.length > 50) {
             + `(${old.overview.length} chars of overview)`);
 }
 
-lessons[idx] = lessonData;
+// Permanent lesson ID (contract R2, issue 23): the repaired lesson KEEPS the ID of the lesson it replaces.
+if (old.lessonId) {
+  if (lessonData.lessonId && lessonData.lessonId !== old.lessonId) {
+    console.error(`Lesson ${lessonNum}: the replacement carries lessonId ${lessonData.lessonId}, but the lesson it replaces is ${old.lessonId}. An ID is never changed. Nothing was written.`);
+    process.exit(1);
+  }
+  lessonData.lessonId = old.lessonId;
+}
+lessons[idx] = { ...(old.lessonId ? { lessonId: old.lessonId } : {}), ...lessonData };
 
 // Serialize the modified data back to JS
 const meta  = JSON.stringify(mod.META,              null, 2);

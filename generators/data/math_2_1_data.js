@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-B9J93CZA",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "2.1",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-PVKQN0W0",
     "number": 1,
     "title": "Anchoring Phenomenon & Properties of Similar Figures",
     "duration": "40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     "aresKeywords": "similarity, similar figures, Linear Scale Factor, LSF, corresponding angles, proportional sides, architectural plan, scale, enlargement, water tank, Kisumu, Kenya, CBC Grade 10, measurements and geometry, Sub-Strand 2.1, driving question board, DQB, predict observe explain, phenomenon, cognitive conflict, area scale factor, volume scale factor, Kimbo tin, exercise book, school compound, Scale 1:200"
   },
   {
+    "lessonId": "ARES-L-Z8RZ0DXB",
     "number": 2,
     "title": "Centre of Enlargement and Linear Scale Factor — Finding the Fixed Point",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-1QGPJR2H",
     "number": 3,
     "title": "Constructing Images under Enlargement on a Plane Surface",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     "aresKeywords": "enlargement construction, centre of enlargement, linear scale factor, positive scale factor, negative scale factor, image of a polygon, plain paper construction, geometrical set, ray method, ratio of corresponding sides, architectural plan, scale drawing, Kisumu school plan, similarity, KICD Grade 10, Mathematics, CBE Kenya, measurements and geometry"
   },
   {
+    "lessonId": "ARES-L-C5QMAJ6R",
     "number": 4,
     "title": "Enlargement on the Cartesian Plane: Positive and Negative Linear Scale Factors",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     "aresKeywords": "Cartesian plane enlargement, linear scale factor, positive LSF, negative LSF, centre of enlargement, coordinate grid, image coordinates, vector formula, GPS grid references, Kisumu school plan, Kenya land surveying, similarity, KICD Grade 10, Mathematics, transformations"
   },
   {
+    "lessonId": "ARES-L-7NKK62XM",
     "number": 5,
     "title": "Area Scale Factor: Discovering How Area Grows When You Enlarge a Shape",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     "aresKeywords": "area scale factor, linear scale factor, similar figures, enlargement, ASF, LSF, ratio of areas, similar rectangles, similar triangles, Unga Pembe, flour packet, school plan, Kisumu, scale drawing, squared scale factor, Grade 10 mathematics, KICD, similarity and enlargement, CBC Kenya, Mathematics"
   },
   {
+    "lessonId": "ARES-L-ECZFT9DY",
     "number": 6,
     "title": "Volume Scale Factor and the LSF–ASF–VSF Relationship",
     "duration": "40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     "aresKeywords": "volume scale factor, VSF, LSF, ASF, similar solids, enlargement, scale factor law, k cubed, sufuria, water tank, Kisumu, grain silo, Kibera, cylindrical tank, cone volume, cuboid volume, three-way relationship, similarity, Grade 10, Mathematics, KICD, Kenya, CBE, competency based curriculum, measurements and geometry, sub-strand 2.1"
   },
   {
+    "lessonId": "ARES-L-AV38V1P8",
     "number": 7,
     "title": "Application to Real-Life Situations & Model-Building Project Launch",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     "aresKeywords": "similarity, enlargement, linear scale factor, area scale factor, volume scale factor, LSF, ASF, VSF, scale drawing, map scale, Survey of Kenya, architectural plan, real-life application, model building, project launch, similar solids, Kisumu, Eldoret, mandazi, water tank, cardboard models, Kenya Grade 10, Mathematics, CBE, KICD, Strand 2.1"
   },
   {
+    "lessonId": "ARES-L-AEDVKQJW",
     "number": 8,
     "title": "Project Presentations, Model Exhibition & Unit Consolidation — Final Explanation",
     "duration": "40 minutes",
@@ -653,6 +662,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

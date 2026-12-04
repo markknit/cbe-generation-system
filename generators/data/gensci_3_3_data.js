@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-RVZAHKQ2",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "3.3",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-GBW52DRJ",
       "number": 1,
       "title": "Which graph gives which wave quantity?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-T8PDDGC0",
       "number": 2,
       "title": "What relationship does the wave equation express?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-N5ANATHC",
       "number": 3,
       "title": "Can units check a wave calculation?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-X8DKQZXX",
       "number": 4,
       "title": "What changes across a stationary boundary?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-RF8G5NP1",
       "number": 5,
       "title": "How is reflection represented?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-D00NNPQN",
       "number": 6,
       "title": "What would demonstrate an echo safely?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-MWNE7V2D",
       "number": 7,
       "title": "How can a temperature gradient bend sound?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ND1VWATG",
       "number": 8,
       "title": "When is diffraction most obvious?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-H8XF898G",
       "number": 9,
       "title": "What does hearing around a corner establish?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YHXF4T0E",
       "number": 10,
       "title": "How can different waves affect environments?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZFYGAVEC",
       "number": 11,
       "title": "What makes a mitigation proposal defensible?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Q014J8F6",
       "number": 12,
       "title": "How can wave knowledge support road-use reasoning?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-DRRGTQY5",
       "number": 13,
       "title": "Can wave evidence support an independent application?",
       "duration": "40 minutes",

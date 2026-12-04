@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-CGR9QGN3",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "1.3",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-2NT8491D",
       "number": 1,
       "title": "What exactly makes an expression quadratic?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SMJZPT4J",
       "number": 2,
       "title": "How do four regions derive a square identity?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-A1PT48Q1",
       "number": 3,
       "title": "Why must an overlap be added back?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-TRYBT7YC",
       "number": 4,
       "title": "How can an identity simplify a numerical calculation?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-BRBMKCJ4",
       "number": 5,
       "title": "Can a common x factor be discarded?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-5MZ79KH9",
       "number": 6,
       "title": "Which constant pairs reproduce a quadratic?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1K8XVTN8",
       "number": 7,
       "title": "How do two leading coefficients change factoring?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-3DMSK1YS",
       "number": 8,
       "title": "How can roots or a context determine an equation?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Y2FTNGAD",
       "number": 9,
       "title": "Why does a zero product require separate cases?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-VRBC9CT1",
       "number": 10,
       "title": "How can rearrangement reveal every distinct root?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HZ2X7WRS",
       "number": 11,
       "title": "Which roots describe a positive length or count?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-H70MWAP7",
       "number": 12,
       "title": "Does every area problem produce a quadratic?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-CAYFB9P2",
       "number": 13,
       "title": "Can correct algebra still give an unusable dimension?",
       "duration": "40 minutes",
@@ -812,6 +826,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-8Y2JKZVC",
       "number": 14,
       "title": "Can an independent quadratic model survive every check?",
       "duration": "40 minutes",

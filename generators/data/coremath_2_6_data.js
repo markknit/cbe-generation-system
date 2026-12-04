@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-CA3B7VGT",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "2.6",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-NY6GT8F4",
       "number": 1,
       "title": "Which part of the circle is the ring?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-QBCFJ42V",
       "number": 2,
       "title": "Can the given dimensions really be used as radii?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-B8W7NT2C",
       "number": 3,
       "title": "How much of the disk does a sector occupy?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-K0T2H8MF",
       "number": 4,
       "title": "Can an area determine the angle?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-51JGTPRF",
       "number": 5,
       "title": "What if the sector has a circular hole?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-G3JVV0WQ",
       "number": 6,
       "title": "What lies between a chord and its arc?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1NTP58J8",
       "number": 7,
       "title": "How does the major segment differ?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-MGQNR7G0",
       "number": 8,
       "title": "Why does an overlap contain two segments?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-P29HHY2C",
       "number": 9,
       "title": "What changes when the circle radii differ?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-GP07C90Q",
       "number": 10,
       "title": "Can we make a useful and safe circular design?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YWV8KN73",
       "number": 11,
       "title": "Which decomposition deserves our confidence?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZXJ5WCNA",
       "number": 12,
       "title": "Independent part-circle design commission",
       "duration": "40 minutes",

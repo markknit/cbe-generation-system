@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-X474VD19",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "3.2",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-G0DEJJWY",
       "number": 1,
       "title": "Which weights belong to two outcomes?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YRRH7DE3",
       "number": 2,
       "title": "Can we perform an honest single coin chance?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YYC2QDE8",
       "number": 3,
       "title": "Can a different binary draw be equally likely?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-0F3DJHRY",
       "number": 4,
       "title": "Are exclusive events independent?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-FQ7CYE5H",
       "number": 5,
       "title": "How can two binary components be independent?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-69PHR3ZN",
       "number": 6,
       "title": "Can we perform the same two components in paired trials?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-0A0Z511W",
       "number": 7,
       "title": "Which selected joint events should add?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-TYY9C79D",
       "number": 8,
       "title": "How can probability help without promising a win?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-S9A87CEZ",
       "number": 9,
       "title": "Which claims survive a binary-evidence audit?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-0PTRHCWB",
       "number": 10,
       "title": "Independent binary probability and evidence",
       "duration": "40 minutes",

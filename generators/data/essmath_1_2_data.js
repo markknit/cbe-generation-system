@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-C1DF7840",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "1.2",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-RFYA4QWB",
       "number": 1,
       "title": "What is being multiplied repeatedly?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HSBVDEMX",
       "number": 2,
       "title": "Why do exponents add in a same-base product?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-MDQKS971",
       "number": 3,
       "title": "Why do exponents subtract in a quotient?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-AD3Y18WF",
       "number": 4,
       "title": "How many groups of factors does a power contain?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-JGPXZRBH",
       "number": 5,
       "title": "What value keeps the zero-exponent pattern consistent?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-TW6GY9WB",
       "number": 6,
       "title": "Which count model actually uses a power?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-CJ2G7T54",
       "number": 7,
       "title": "Can we audit and source-check our four-law sheet?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-BR8W70X9",
       "number": 8,
       "title": "Independent index-model audit",
       "duration": "40 minutes",

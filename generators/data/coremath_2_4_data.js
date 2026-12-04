@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-CBM9JVPN",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "2.4",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-C027DWAY",
       "number": 1,
       "title": "Which angle gives a side its role?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-DKZZ7RKR",
       "number": 2,
       "title": "What does a rounded ratio table actually supply?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-APKJ56WP",
       "number": 3,
       "title": "Did the calculator evaluate the intended angle?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-AFNXPMK6",
       "number": 4,
       "title": "Why do complementary sines and cosines agree?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-CVCHZY5X",
       "number": 5,
       "title": "How is tangent related to sine and cosine?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-XZBDPYS3",
       "number": 6,
       "title": "How does an isosceles right triangle give45°ratios?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2J8RTA7V",
       "number": 7,
       "title": "How does halving an equilateral triangle give30°and60°?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-N5WKZ5K1",
       "number": 8,
       "title": "Why is90°not another ordinary acute triangle?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-P3SDG45Q",
       "number": 9,
       "title": "Which ratio fits the missing quantity?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-P2M2G5FS",
       "number": 10,
       "title": "Where does an elevation triangle begin?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-QG9CFZKG",
       "number": 11,
       "title": "Why does a depression angle match an elevation angle?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SQ2YCMVD",
       "number": 12,
       "title": "Can a simple clinometer be made and calibrated reproducibly?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-WAMWQ37N",
       "number": 13,
       "title": "What did a real observation establish?",
       "duration": "40 minutes",
@@ -812,6 +826,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-KX1Z773P",
       "number": 14,
       "title": "Which use survives a domain and evidence audit?",
       "duration": "40 minutes",
@@ -872,6 +887,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-1NF3BKVR",
       "number": 15,
       "title": "Can an independent ratio model support a reliable decision?",
       "duration": "40 minutes",

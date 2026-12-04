@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-QC2PHNRP",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "1.3",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-93T9MM6S",
       "number": 1,
       "title": "Where does food travel and where do secretions enter?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-FNME3JEV",
       "number": 2,
       "title": "Does breaking food into pieces change its molecules?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-40244469",
       "number": 3,
       "title": "Is the stomach the end of protein digestion?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-JP7T86HZ",
       "number": 4,
       "title": "How do emulsification and absorption differ from digestion?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-KJBEPPXC",
       "number": 5,
       "title": "When is a food-test inference trustworthy?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-GKZEGTDD",
       "number": 6,
       "title": "What does the controlled iodine test show?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZF5MH34A",
       "number": 7,
       "title": "Does a negative Benedict test mean no sugar?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6WZVMC0F",
       "number": 8,
       "title": "Which controls support a protein inference?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-QE6S66F0",
       "number": 9,
       "title": "When is a cloudy lipid result inconclusive?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-PM38KDNS",
       "number": 10,
       "title": "Can a constructed model explain an adaptation?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-VWSRCBQ3",
       "number": 11,
       "title": "Can we retrieve,save and share a checked enzyme claim?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HBPA4QB3",
       "number": 12,
       "title": "Which conclusions survive a control-and-mechanism audit?",
       "duration": "40 minutes",
@@ -752,6 +765,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-E7XTB8S2",
       "number": 13,
       "title": "Independent digestive-system evidence audit",
       "duration": "40 minutes",

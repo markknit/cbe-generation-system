@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-N3CEVNH9",
     "subject": "Core Mathematics",
     "grade": 10,
     "substrand_id": "2.5",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-H54YZS3J",
       "number": 1,
       "title": "A sloping side is not a height",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-9TMYHRXR",
       "number": 2,
       "title": "Derive and use the sine area rule",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-2V38PVCW",
       "number": 3,
       "title": "Heron’s formula and valid triangles",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-19RXQ754",
       "number": 4,
       "title": "Scale and measurement precision",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-3AKJ0HCS",
       "number": 5,
       "title": "Parallelograms and trapezia",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Y0HC9503",
       "number": 6,
       "title": "Diagonals with and without right angles",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-JB6ENN9J",
       "number": 7,
       "title": "Regular polygons as congruent triangles",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-B7AX5PS1",
       "number": 8,
       "title": "Calculate the heptagon and octagon",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-EYTJW4EV",
       "number": 9,
       "title": "Decompose an irregular region",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-CKRQZ8GP",
       "number": 10,
       "title": "Read an irregular polygon from coordinates",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-HWP4SD6W",
       "number": 11,
       "title": "Defend a real-life estimate",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-FQ66B7PY",
       "number": 12,
       "title": "Independent polygon-area assessment",
       "duration": "40 minutes",

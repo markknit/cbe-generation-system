@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-1NH66YKF",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "1.6",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-4AJNF0EH",
       "number": 1,
       "title": "Is every increase in size new growth?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-TACF5H4P",
       "number": 2,
       "title": "Does failure to germinate prove dormancy?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6KPW3C9C",
       "number": 3,
       "title": "Which conditions can our actual experiment isolate?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-PVGYNQ0A",
       "number": 4,
       "title": "Can we establish a traceable germination trial?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-CF9EYMDK",
       "number": 5,
       "title": "What do the actual records support?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-S7TWMNY3",
       "number": 6,
       "title": "Which part lifts the cotyledons?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-F0B8A510",
       "number": 7,
       "title": "Does secondary growth replace primary growth?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-RDJ4VXRP",
       "number": 8,
       "title": "Do germination and later growth need identical inputs?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4YHDGX3J",
       "number": 9,
       "title": "Does every hormone always increase growth?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-6126MVB2",
       "number": 10,
       "title": "Can we check three growth claims safely?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZQK6CBN2",
       "number": 11,
       "title": "Which growth claims survive an evidence audit?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-RVAC45PN",
       "number": 12,
       "title": "Independent plant growth and development audit",
       "duration": "40 minutes",

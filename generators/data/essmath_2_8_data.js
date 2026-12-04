@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-R7M0R665",
     "subject": "Essential Mathematics",
     "grade": 10,
     "substrand_id": "2.8",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-6Z0AXQM4",
       "number": 1,
       "title": "Can the club afford its plan?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-XKCFQZX3",
       "number": 2,
       "title": "Which discount saves the most?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-4AZBZA7X",
       "number": 3,
       "title": "Who receives commission?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-TE48F132",
       "number": 4,
       "title": "Profit and loss: percentage of what?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-YRHFVAEC",
       "number": 5,
       "title": "Read the exchange board",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-QM4Z2E4J",
       "number": 6,
       "title": "Reverse conversion and the round trip",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ZCMHQS2C",
       "number": 7,
       "title": "Defend a revised club budget",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-B7JMHB4F",
       "number": 8,
       "title": "Communicate a fair financial decision",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-9B941ES2",
       "number": 9,
       "title": "Independent application and reflection",
       "duration": "40 minutes",

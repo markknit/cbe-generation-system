@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-4N5BAVVW",
   "subject": "Biology",
   "grade": 11,
   "substrand_id": "2.2",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-KNFJRB8S",
     "number": 1,
     "title": "Meeting the Phenomenon: Mr. Wafula's Maize and Beans",
     "duration": "80 minutes (double lesson); can be split into 2 x 40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-WRNH42BM",
     "number": 2,
     "title": "Growth vs Development and Inside the Seed: Maize H614 and Rosecoco Beans",
     "duration": "40 minutes (single lesson; if double period available, extend the Observe Phase)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-0ZW96JXY",
     "number": 3,
     "title": "Seed Dormancy: Why Do Healthy-Looking Seeds Not Germinate?",
     "duration": "40 minutes (one single period; Part B scarification and soaking set-up runs in the same period, with germination checked in Lesson 4 or as a take-home observation)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-YNTB27B7",
     "number": 4,
     "title": "Germination: Conditions Necessary and Types (Hypogeal vs Epigeal) in Maize H614 and Rosecoco Beans",
     "duration": "80 minutes (double period); jars set up earlier in the week so Day 5 results are ready",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-JXF67Y7D",
     "number": 5,
     "title": "Primary and Secondary Growth: Why Does Maize Thicken but Not Make Wood?",
     "duration": "40 minutes (single period; the stem-section drawing can be finished as homework)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-99SP7M4M",
     "number": 6,
     "title": "Measuring Growth: Regions of Growth and Growth Curves of Maize H614 and Bean Rosecoco",
     "duration": "80 minutes (double period) or 2 x 40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-8KDTV46F",
     "number": 7,
     "title": "Plant Hormones and Apical Dominance: What Coordinates Growth in Maize and Beans?",
     "duration": "80 minutes (double period)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-GNV93Z37",
     "number": 8,
     "title": "Applying Hormones: Rooting Cuttings for the School Tree Nursery",
     "duration": "80 minutes (double period) plus 5 minutes of daily observation over 21 days",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-5X3JJ3D1",
     "number": 9,
     "title": "Consolidating the Evidence and Building the Final Model: Why Did Mr. Wafula's Maize and Beans Behave So Differently?",
     "duration": "80 minutes (double period)",
@@ -580,6 +590,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-379W4NMV",
     "number": 10,
     "title": "Presenting Our Final Explanation and Sharing Seedlings with Kitale",
     "duration": "80 minutes (double period)",
@@ -787,6 +798,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

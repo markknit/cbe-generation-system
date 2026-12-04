@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-B2QMTTJD",
   "subject": "Physics",
   "grade": 10,
   "substrand_id": "2.1",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-SV7PMJTH",
     "number": 1,
     "title": "Anchoring Phenomenon: Echoes at Hell's Gate, Ngong, Kisumu and Nairobi",
     "duration": "40 minutes (single lesson: Predict 6, Observe 14 [Part A shouting outside 8, Part B Echo Table 6], Explain 7, Driving Question Board 5, Model Building 8)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-AR5ZH9B7",
     "number": 2,
     "title": "Rectilinear Propagation: Light and Wave Paths from Source to Cliff and Back",
     "duration": "80 minutes (double period: Predict 8, Observe 28, Explain 20, Driving Question Board 8, Model Building 16)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-3T9BVQC6",
     "number": 3,
     "title": "Reflection of Waves: The Laws of Reflection",
     "duration": "40 minutes (one lesson)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-KPXXGCSF",
     "number": 4,
     "title": "Reflection of Sound: Echo Measurement and Surfaces",
     "duration": "80 minutes (double lesson: Predict 8, Observe 47 [classroom table 12, field 30, surfaces 5], Explain 10, Driving Question Board 5, Model Building 10)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-S3MHH2F9",
     "number": 5,
     "title": "Refraction of Waves: Why Waves Change Direction When Their Speed Changes",
     "duration": "40 minutes (one single lesson; a double period can be used if the practical is done in full)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-Q8DMHK7Z",
     "number": 6,
     "title": "Snell's Law, Refractive Index and Lenses: Bending Waves in Our Echo Model",
     "duration": "80 minutes (double period: Predict 7, Observe 26, Explain 24, Driving Question Board 8, Model Building 15)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-NHHTBZ8D",
     "number": 7,
     "title": "Diffraction of Waves: Why Sound Turns Corners but Light Does Not",
     "duration": "40 minutes (single lesson: Predict 6, Observe 14, Explain 9, Driving Question Board 5, Model Building 6)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-66FY8E0R",
     "number": 8,
     "title": "Interference of Waves: When Sound Waves Meet in the Kisumu Hall",
     "duration": "80 minutes (double period: Predict 8, Observe 25, Explain 22, Driving Question Board 8, Model Building 17)",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-M020SB94",
     "number": 9,
     "title": "Stationary Waves and Resonance: Nodes, Antinodes and the Pitch of the Nyatiti and Flute",
     "duration": "80 minutes (double period: Predict 8, Observe 28, Explain 25, Driving Question Board 7, Model Building 12)",
@@ -580,6 +590,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-GTAB0S53",
     "number": 10,
     "title": "Doppler Effect: Why the Ambulance Siren Changes Pitch as It Passes",
     "duration": "40 minutes (single lesson: Predict 5, Observe 8, Explain 15, Driving Question Board 4, Model Building 8)",
@@ -640,6 +651,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-ZRHG4AMD",
     "number": 11,
     "title": "Waves in Communication and Medicine: FM Radio and Ultrasound as Echo Applications",
     "duration": "80 minutes (double period: Predict 10, Observe 20, Explain 25, Driving Question Board 10, Model Building 15)",
@@ -700,6 +712,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-XA13HYGM",
     "number": 12,
     "title": "Noise Pollution and the Final Model: Why Do Some Places Echo and Others Do Not?",
     "duration": "80 minutes (double period: Predict 7, Observe 22, Explain 20, Driving Question Board 9, Model Building 22)",
@@ -921,6 +934,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

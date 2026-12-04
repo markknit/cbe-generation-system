@@ -1,7 +1,8 @@
 'use strict';
 module.exports = {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "META": {
+    "unitId": "ARES-U-F70TQH4K",
     "subject": "General Science",
     "grade": 10,
     "substrand_id": "1.2",
@@ -32,6 +33,7 @@ module.exports = {
   },
   "LESSONS": [
     {
+      "lessonId": "ARES-L-M345B493",
       "number": 1,
       "title": "Does a bigger image always reveal more detail?",
       "duration": "40 minutes",
@@ -92,6 +94,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-VDFEYR8S",
       "number": 2,
       "title": "What can we actually see in an onion root light image?",
       "duration": "40 minutes",
@@ -152,6 +155,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Y3C3QS4M",
       "number": 3,
       "title": "Which cheek-cell labels are supported by a light image?",
       "duration": "40 minutes",
@@ -212,6 +216,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-922TX4QM",
       "number": 4,
       "title": "What does a genuine plant TEMsection show?",
       "duration": "40 minutes",
@@ -272,6 +277,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-SKYBHW5B",
       "number": 5,
       "title": "Is the animal TEMa whole generic cell?",
       "duration": "40 minutes",
@@ -332,6 +338,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-ENCQNV6M",
       "number": 6,
       "title": "Which component functions support a cell?",
       "duration": "40 minutes",
@@ -392,6 +399,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-GQHBXPDB",
       "number": 7,
       "title": "Can generalised plant and animal models allow exceptions?",
       "duration": "40 minutes",
@@ -452,6 +460,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-M7FT2995",
       "number": 8,
       "title": "How do cells connect to tissues,organs and organisms?",
       "duration": "40 minutes",
@@ -512,6 +521,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-V2GJC0WV",
       "number": 9,
       "title": "Can a made cell model explain a function and its limits?",
       "duration": "40 minutes",
@@ -572,6 +582,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-Z4S9YPYD",
       "number": 10,
       "title": "Can we retrieve and credit an electron-cell claim?",
       "duration": "40 minutes",
@@ -632,6 +643,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-AVVVBF9A",
       "number": 11,
       "title": "Which cell-poster claims go beyond the evidence?",
       "duration": "40 minutes",
@@ -692,6 +704,7 @@ module.exports = {
       }
     },
     {
+      "lessonId": "ARES-L-BRH800PW",
       "number": 12,
       "title": "Independent cell-image and organisation audit",
       "duration": "40 minutes",

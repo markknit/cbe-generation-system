@@ -5,6 +5,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-VYKTWJN3",
   "subject": "Biology",
   "grade": 10,
   "substrand_id": "2.2",
@@ -39,6 +40,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-JHPXG7FB",
     "number": 1,
     "title": "The Wilting Maize of Kibwezi: Encountering the Phenomenon",
     "duration": "40 minutes",
@@ -99,6 +101,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-QJVP5FDX",
     "number": 2,
     "title": "What Do Plants Need to Survive? — Mapping the Case for a Transport System",
     "duration": "80 minutes",
@@ -159,6 +162,7 @@ const LESSONS = [
     "aresKeywords": "plant transport system, plant needs, water uptake, mineral salts, carbon dioxide, sunlight, root entry point, leaf use point, wilting maize, Kibwezi, resource flow diagram, annotated plant model, entry point vs use point, driving question board, xylem phloem preview, sukuma wiki, maize, semi-arid Kenya, transport necessity, NGSS constructing explanations, NGSS developing models"
   },
   {
+    "lessonId": "ARES-L-13Y1XT2J",
     "number": 3,
     "title": "The Big Picture: Overview of the Plant Transport System (Xylem and Phloem)",
     "duration": "80 minutes",
@@ -219,6 +223,7 @@ const LESSONS = [
     "aresKeywords": "xylem, phloem, vascular tissue, plant transport, water transport, mineral salts, food transport, translocation, bidirectional flow, unidirectional flow, turgor pressure, wilting, maize, Kibwezi, whole-plant diagram, cumulative model, colour-coded annotation, Venn diagram, jigsaw strategy, driving question board, Grade 10 Biology, CBE Kenya, KICD 2.2"
   },
   {
+    "lessonId": "ARES-L-HHV4PK3G",
     "number": 4,
     "title": "The Entry Point: Root Structure and Water Absorption",
     "duration": "80 minutes (double lesson)",
@@ -279,6 +284,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-35SMBCZQ",
     "number": 5,
     "title": "The Highway: Stem Structure and Vascular Bundles",
     "duration": "80 minutes",
@@ -339,6 +345,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-MHM7DETV",
     "number": 6,
     "title": "The Destination: Leaf Structure and Transpiration",
     "duration": "80 minutes",
@@ -399,6 +406,7 @@ const LESSONS = [
     "aresKeywords": "transpiration, stomata, guard cells, leaf anatomy, xylem, cuticle, epidermis, mesophyll, transpiration rate, water loss, wilting, vascular bundle, stomatal impression, plant transport, sukuma wiki, Kibwezi, maize, water vapour, factors affecting transpiration, CER framework"
   },
   {
+    "lessonId": "ARES-L-FA7SQAQ1",
     "number": 7,
     "title": "The Engine: Transpiration Pull, Cohesion-Tension, and Root Pressure",
     "duration": "80 minutes",
@@ -459,6 +467,7 @@ const LESSONS = [
     "aresKeywords": "cohesion-tension mechanism, transpiration pull, root pressure, water potential, potometer, xylem, wilting, water uptake rate, stomata, semi-arid, Kibwezi, maize, CER framework, bar graph, water column, turgor, evaporation, hydrogen bonds, absorption rate, driving question board"
   },
   {
+    "lessonId": "ARES-L-E9E9CRQ0",
     "number": 8,
     "title": "The Return Journey: Translocation and Final Model Build",
     "duration": "80 minutes",
@@ -652,6 +661,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-38N2HYA8",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "1.3",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-Q3FVJEWE",
     "number": 1,
     "title": "Forming Quadratic Expressions from Areas: Mama Wanjiru's Kericho Garden",
     "duration": "40 minutes (one lesson; Predict 5, Observe 10, Explain 12, DQB 5, Model 8)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-84XCR7C8",
     "number": 2,
     "title": "Deriving the Squares Identities from Area: Why 12² = (10 + 2)² and 8² = (10 − 2)²",
     "duration": "40 minutes (one lesson; Predict 5, Observe 12, Explain 10, DQB 5, Model 8; tile packs pre-cut before the lesson)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-EKEXWHK7",
     "number": 3,
     "title": "Cutting a Small Square from a Large Square: Difference of Two Squares",
     "duration": "40 minutes (one lesson; Predict 5, Observe 12, Explain 10, DQB 5, Model 8)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-SFZCVQCK",
     "number": 4,
     "title": "Factorising x² + bx + c: Running the Expansion Backwards to Find the Garden",
     "duration": "40 minutes (one lesson; Predict 6 min, Observe 12 min, Explain 10 min, DQB 5 min, Model 7 min)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-67PJPW40",
     "number": 5,
     "title": "Factorising ax² + bx + c (a ≠ 1) and Special Cases: Which Method Works Best?",
     "duration": "40 minutes (one lesson; Predict 5, Observe 14, Explain 9, DQB 5, Model 7)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-14MVT2X0",
     "number": 6,
     "title": "One Equation, One Garden: Solving Quadratic Equations by Factorisation",
     "duration": "40 minutes (one lesson; Predict 5, Observe 12, Explain 10, DQB 5, Model 8)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-K73J4TVR",
     "number": 7,
     "title": "Forming and Solving Quadratic Equations from Real-Life Situations: Mandazi Tray, Path Around the Shamba and Thrown Ball",
     "duration": "40 minutes (one lesson; Predict 5, Observe 14, Explain 11, DQB 4, Model 6; the ball is done as a table and sketch in the classroom)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-PVADMKM1",
     "number": 8,
     "title": "Applying and Synthesising: Design a School-Garden Plot for a Target Area",
     "duration": "80 minutes taught as two separate 40-minute periods (no double period). Period 1: Predict 6, Observe 22, Explain 12 = 40. Period 2: Driving Question Board 12, Model Building 28 = 40.",
@@ -646,6 +655,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

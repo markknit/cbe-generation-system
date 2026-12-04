@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-N7JQB6TV",
   "subject": "Mathematics",
   "grade": 10,
   "substrand_id": "2.4",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-P47R2M8S",
     "number": 1,
     "title": "Noticing the Phenomenon & Building the Need: What Tool Is Missing?",
     "duration": "40 minutes",
@@ -100,6 +102,7 @@ const LESSONS = [
     "aresKeywords": "trigonometry, right-angled triangle, opposite side, adjacent side, hypotenuse, sine, cosine, tangent, trigonometric ratios, angle of elevation, Kenya Power mast, Nakuru, knowledge gap, ratio constancy, driving question board, phenomenon launch, productive struggle, side-pair ratios, acute angle, measurement activity"
   },
   {
+    "lessonId": "ARES-L-FQHXXKXR",
     "number": 2,
     "title": "Defining Sine, Cosine, and Tangent — Naming the Ratios That Unlock the Mast",
     "duration": "40 minutes",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-PP78NYWN",
     "number": 3,
     "title": "Sines and Cosines of Complementary Angles: sin θ = cos(90° − θ)",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     "aresKeywords": "trigonometry, complementary angles, sine, cosine, sin theta equals cos 90 minus theta, right-angled triangle, mathematical tables, angle of elevation, angle of depression, Nakuru mast, Kenya Power, geometric proof, simplifying trigonometric expressions, solving for unknown angles, Grade 10 Mathematics, KICD, CBE, Kenya"
   },
   {
+    "lessonId": "ARES-L-8FRPQ35J",
     "number": 4,
     "title": "The Hidden Link: Discovering tan θ = sin θ / cos θ",
     "duration": "40 minutes",
@@ -280,6 +285,7 @@ const LESSONS = [
     "aresKeywords": "trigonometry, tan identity, sin cos tan relationship, trigonometric identity, right-angled triangle, acute angles, Pythagorean triple, 3-4-5 triangle, angle of elevation, Nakuru mast, Kenya Power, mast height, missing trigonometric ratio, calculator verification, Grade 10 mathematics, Mathematics, CBE Kenya, KICD, Sub-Strand 2.4"
   },
   {
+    "lessonId": "ARES-L-W6XRBX0Q",
     "number": 5,
     "title": "Trigonometric Ratios of Special Angles (45°, 30°, 60°, 0°, and 90°)",
     "duration": "40 minutes",
@@ -340,6 +346,7 @@ const LESSONS = [
     "aresKeywords": "trigonometry special angles, sin cos tan exact values, 45 degrees isosceles right triangle, 30 60 90 triangle derivation, equilateral triangle bisection, surd form trigonometry, Nakuru mast height calculation, Kenya Power transmission tower, special angles reference card, angle of elevation Kenya, Pythagoras exact side lengths, tan 60 equals root 3, sin 30 equals half, complementary angles trigonometry, KICD Grade 10 Mathematics, CBE Kenya trigonometry, construction surveying Kenya trigonometry, Kenya flag colours maths activity"
   },
   {
+    "lessonId": "ARES-L-68N104W3",
     "number": 6,
     "title": "Solving Right-Angled Triangles Using Trigonometric Ratios",
     "duration": "40 minutes",
@@ -400,6 +407,7 @@ const LESSONS = [
     "aresKeywords": "trigonometric ratios, SOH-CAH-TOA, right-angled triangle, sine, cosine, tangent, solving triangles, unknown sides, unknown angles, angle of elevation, inverse tangent, special angles, Kenyan contexts, Kisumu ramp, Kericho tea plantation, Garissa telecom mast, Nakuru transmission tower, problem-solving, ratio selection, rearrangement, mathematical tables, calculator, contextual interpretation, Mathematics Grade 10, KICD, CBE, Sub-Strand 2.4"
   },
   {
+    "lessonId": "ARES-L-RMNGNEXX",
     "number": 7,
     "title": "Angles of Elevation and Depression: Solving Real Height-and-Distance Problems Across Kenya",
     "duration": "40 minutes",
@@ -460,6 +468,7 @@ const LESSONS = [
     "aresKeywords": "trigonometry, angle of elevation, angle of depression, tangent ratio, right-angled triangle, horizontal line of sight, Kenya Power mast, Nakuru, coastal cliff, Kisumu building, Nairobi flagpole, opposite side, adjacent side, hypotenuse, four-step method, alternate interior angles, surveying, construction, KICD Grade 10, Mathematics, Sub-Strand 2.4, CBE Kenya"
   },
   {
+    "lessonId": "ARES-L-7TKBDA0Y",
     "number": 8,
     "title": "Synthesis, Real-Life Applications, and DQB Review — Solving the Nakuru Mast at Last",
     "duration": "40 minutes",
@@ -646,6 +655,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };
