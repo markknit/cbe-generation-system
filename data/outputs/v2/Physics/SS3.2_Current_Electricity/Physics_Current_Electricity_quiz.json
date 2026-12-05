@@ -533,18 +533,18 @@
      "placement": "DQB: sorting questions into the 'partly answered' zone using V = IR"
     },
     {
-     "prompt": "A resistor has three colour bands: brown, black, red. In the colour code, brown = 1, black = 0 and red = 2. The first two bands are digits and the third band is the number of zeros (the multiplier). What is its resistance?",
+     "prompt": "A resistor has three colour bands: green, blue, orange. In the colour code, green = 5, blue = 6 and orange = 3. The first two bands are digits and the third band is the number of zeros (the multiplier). What is its resistance?",
      "choices": [
-      "100 Ω",
-      "10 Ω",
-      "1000 Ω (1 kΩ)",
-      "102 Ω"
+      "56 Ω",
+      "563 Ω",
+      "56000 Ω (56 kΩ)",
+      "5.6 kΩ"
      ],
      "correctIndex": 2,
-     "rationale": "The digits are 1 and 0, giving 10. The red band means a multiplier of 10 × 10 (two zeros), so the value is 10 × 100 = 1000 Ω = 1 kΩ.",
+     "rationale": "The digits are 5 and 6, giving 56. The orange band means three zeros, so the value is 56 × 1000 = 56000 Ω = 56 kΩ.",
      "phase": "end",
      "placement": "Explain: resistor colour code homework worksheet (band cards, checked in the Lesson 6 starter)",
-     "check": "10*100"
+     "check": "56*1000"
     }
    ]
   },
@@ -889,18 +889,18 @@
      "placement": "DQB: making sure Kipchirchir's battery question is linked to the 0.90 A vs 0.10 A readings"
     },
     {
-     "prompt": "In a metre-bridge experiment, a known resistor R = 10 Ω is in one gap and the unknown resistor X is in the other gap. The galvanometer reads zero when the jockey touches the wire at l = 60 cm from the X end. Using X = R × l/(100 − l), what is X?",
+     "prompt": "In a metre-bridge experiment, a known resistor R = 15 Ω is in one gap and the unknown resistor X is in the other gap. The galvanometer reads zero when the jockey touches the wire at l = 40 cm from the X end. Using X = R × l/(100 − l), what is X?",
      "choices": [
-      "60 Ω",
-      "15 Ω",
-      "6.7 Ω",
+      "22.5 Ω",
+      "10 Ω",
+      "40 Ω",
       "6.0 Ω"
      ],
      "correctIndex": 1,
-     "rationale": "X = R × l/(100 − l) = 10 × 60/40 = 15 Ω. The answer 6.7 Ω comes from turning the ratio upside down.",
+     "rationale": "X = R × l/(100 − l) = 15 × 40/60 = 10 Ω. The answer 22.5 Ω comes from turning the ratio upside down.",
      "phase": "explain",
      "placement": "Explain phase, bridge demonstration: finding X from R and the balance length l",
-     "check": "10*60/(100-60)"
+     "check": "15*40/(100-40)"
     },
     {
      "prompt": "In a balanced Wheatstone bridge (or metre bridge) the galvanometer reads zero. What does this tell you about the two middle junctions it is connected between?",
@@ -940,18 +940,18 @@
      "check": "30+1/(1/30+1/30)"
     },
     {
-     "prompt": "A 9 V battery is connected to a mixed circuit with a total resistance of 45 Ω (one 30 Ω bulb in series with two 30 Ω bulbs in parallel). What current does the battery supply?",
+     "prompt": "A 9 V battery is connected across a circuit with a total resistance of 36 Ω. What current does the battery supply?",
      "choices": [
-      "0.45 A",
       "0.20 A",
-      "0.30 A",
-      "0.10 A"
+      "0.25 A",
+      "0.40 A",
+      "4.0 A"
      ],
      "correctIndex": 1,
-     "rationale": "I = V/R = 9/45 = 0.20 A. The value 0.30 A comes from wrongly using only one 30 Ω bulb.",
+     "rationale": "I = V/R = 9/36 = 0.25 A. The value 4.0 A comes from turning the formula upside down (36 ÷ 9).",
      "phase": "explain",
      "placement": "Explain: STEP 3, finding the main current I = V/R",
-     "check": "9/45"
+     "check": "9/36"
     },
     {
      "prompt": "In a mixed circuit, a 30 Ω bulb A is in series with two 30 Ω bulbs in parallel, all on a 9 V battery. The main current is 0.20 A. What is the p.d. across bulb A?",
