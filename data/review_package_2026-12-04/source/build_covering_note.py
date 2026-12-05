@@ -71,8 +71,7 @@ Q=[
  ('Q6','Physics 3.2 L6 and Mathematics 2.3 L5','L6 now plans 13/28/22/6/11 = 80 minutes with 5 minutes per station; the 8-minute extension is the first thing to drop. Does it fit? In Maths 2.3 L5, do you prefer the take-home sheet or the questions in class?'),
  ('Q7','Items we did not change because they are your choice','(a) Physics: per-phase minutes for about 59 lessons that have none (teacher stopwatch needed). (b) Mathematics 2.4, 2.5, 2.6: pacing sentence only after you check the numbers. (c) Physics 3.2 L5, L9: the "typical" lamp and internal-resistance readings are invented teaching data; supply your own trial-run readings or keep them labelled as examples. (d) Biology 3.3 L2: limewater alternative, if slaked lime is not available or not safe.'),
  ('Q8','Chemistry 1.4 L1','Can your school supply a diamond-tipped cutter or tile blade for the teacher demonstration, or should the photograph or video be the main route?'),
- ('Q9','Pre-post paper assessments','Each set has three parts per question: true/false lines, a best answer, and a best reason. Statements in one part can hint at a later part (the Physics Pressure set you approved works the same way). Keep this design, or make the parts independent (about 20 wording edits per batch of five sets)?'),
- ('Q10','Two figures to check','(a) Physics 4.2 L6 Q4 uses two Kenya Space Agency facts (founding year 2017; a satellite launched from the International Space Station in 2018). Are they right? (b) Physics 3.2: the list says the KICD sub-strand has 22 lessons and we have 12; our unit text also says 22 periods. Which is correct?'),
+ ('Q9','Two figures to check','(a) Physics 4.2 L6 Q4 uses two Kenya Space Agency facts (founding year 2017; a satellite launched from the International Space Station in 2018). Are they right? (b) Physics 3.2: the list says the KICD sub-strand has 22 lessons and we have 12; our unit text also says 22 periods. Which is correct?'),
 ]
 t=d.add_table(rows=1,cols=4); t.style='Table Grid'; t.autofit=False
 for i,h in enumerate(['#','Topic','Question','Your answer']):
@@ -90,6 +89,7 @@ d.add_paragraph()
 P('5. Paper pre/post assessments',True,12)
 B('22 sub-strand sets are built (Biology, Chemistry and Physics). All pass our format checks.')
 B('The five newest sets (Physics 1.2, 1.3, 1.4 and 3.1; Biology 3.3) were read independently for keys, science and match with the lessons: every key was worked by hand, none was wrong.')
+B('Design decision (Mark, 6 December): the three-part question form is kept as in the approved Physics Pressure set.')
 B('No set has yet been reviewed by a teacher. We need that before any school uses one. Mathematics sets wait for the Mathematics instructions; General Science, Essential Mathematics and Core Mathematics are not started.')
 
 P('6. How to reply',True,12)

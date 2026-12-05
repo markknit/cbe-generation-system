@@ -2981,3 +2981,7 @@ report.js: P1 context 23%, 5h 100%, weekly (Claude) 17%; Codex weekly window 3% 
 - **Covering note:** drafted, not sent; Mark decides when and how (Drive/email). Its 10 questions are the open teacher items.
 - **Lesson (process):** the drafting agents' own reports flagged assumptions (chem_1_3 L10 '5 min', 9 unchecked timing guides). Carried into the covering note and Open list rather than silently accepted.
 - **Still open:** (1) send the covering note; (2) teacher answers to the 46-page letter, Chemistry structural questions and the 10 note questions; (3) Chemistry not applied: structure-dependent and teacher-choice rows; (4) pre/post: teacher review of all sets, design question (Q9), Bio Animal Transport and Chemicals of Life science read, optional nits; (5) teacher index not rebuilt; (6) partner adoption of schema 1.2.0; (7) presentations held until the revision is final.
+
+## Updates — 2026-12-06 (later) — pre/post design question decided
+
+- **Mark: 'keep the design'.** The three-part form (T/F lines, best answer, best reason) stays, including its cross-part hints, consistent with the approved Physics Pressure v1. No pre/post edits. Removed from the covering note (now 9 questions; note rebuilt, not sent). Closes open item (4) 'design question' in the /update checkpoint entry above; teacher review of the sets and the two unread Biology sets remain open. Not yet recorded on coordination issue 15 (P1 owns the assessment definition; post only on Mark's say-so).
