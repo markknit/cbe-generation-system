@@ -2971,3 +2971,5 @@ report.js: P1 context 23%, 5h 100%, weekly (Claude) 17%; Codex weekly window 3% 
 - **Pre/post:** 5 read-only reviewers; nits left (phys_1_2 Q3a iii 'ductile'; bio_3_3 Q3a ii 'most of the oxygen', 4a i code M6; phys_3_1 BuildLog Q6 note says lesson names the Sun, TeacherGuide cites Pressure not Moments, Q5 'Lesson 5 cards' unconfirmed; phys_1_3 double spaces; phys_1_4 3a ii). Bio Animal Transport and Chemicals of Life still have had no science read.
 - **Covering note:** `Covering_Note_to_Teachers_2026-12-05.docx` (3 pages, 10 questions; builder `source/build_covering_note.py`). Not sent. Supersedes `COVERING_NOTE_ITEMS.md` as the draft; the items file is kept as the source list.
 - Not pushed. Teacher index not rebuilt.
+
+- **Pushed 2026-12-06 (Mark: 'yes'):** `origin/main` now `e335f9b5` (Chemistry safe fixes `a3d7a9f9` + covering note/STATUS); tag `backup/pre-chem-safe-2026-12-05` pushed. Status comment posted on coordination issue #23 (no interface change, no lessonId change). The 'Not pushed' statements in the 2026-12-06 entry above are superseded.
