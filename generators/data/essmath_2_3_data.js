@@ -134,7 +134,7 @@ module.exports = {
         },
         {
           "phase": "Driving Question Board (DQB) Creation",
-          "learnerExperience": "Ask how a calculator describes acute angles beyond this triangle.",
+          "learnerExperience": "Ask how a calculator or the table of sines,cosines and tangents describes acute angles beyond this triangle.",
           "teacherMoves": "4 minutes. Use4minutes to identify a relevant next question or limit.",
           "sensemakingStrategy": "Identify a warranted question or measurement limit.",
           "formativeAssessment": "Question/limit follows from the evidence."
@@ -174,21 +174,21 @@ module.exports = {
       "framework": [
         {
           "phase": "Predict Phase",
-          "learnerExperience": "Predict whether entering30without checking mode is sufficient.",
+          "learnerExperience": "Predict whether entering30without checking mode is sufficient,and whether the mathematical tables need a mode check.",
           "teacherMoves": "4 minutes. Elicit an individual prediction with a stated reference angle/assumption.",
           "sensemakingStrategy": "Commit a justified prediction.",
           "formativeAssessment": "Prediction identifies a reference/condition."
         },
         {
           "phase": "Observe Phase",
-          "learnerExperience": "Complete TR3 benchmarks and two leg calculations.",
+          "learnerExperience": "Complete TR3 benchmarks and two leg calculations,using both the calculator in degree mode and the mathematical tables (read the ratio for a given acute angle,read the angle for a given ratio) and check each calculator answer against the table.",
           "teacherMoves": "16 minutes. Use16minutes on the supplied task;check tool access without doing the learner’s construction/calculation.",
           "sensemakingStrategy": "Retain actual task/construction evidence.",
           "formativeAssessment": "Named work distinguishes actual and supplied evidence."
         },
         {
           "phase": "Explain Phase",
-          "learnerExperience": "Explain the degree symbol and a longest-side reasonableness check.",
+          "learnerExperience": "Explain the degree symbol,a longest-side reasonableness check and why the calculator and table values agree to the table's decimal places.",
           "teacherMoves": "10 minutes. Use10minutes to compare labelled evidence,mode,units and assumptions.",
           "sensemakingStrategy": "Connect the conclusion to its labelled model and conditions.",
           "formativeAssessment": "Sides,ratios,units and stated assumptions agree."
@@ -202,7 +202,7 @@ module.exports = {
         },
         {
           "phase": "Model Building Phase",
-          "learnerExperience": "Give an individual ratio/length calculation with mode stated.",
+          "learnerExperience": "Give an individual ratio/length calculation with mode stated and the same ratio read from the mathematical tables.",
           "teacherMoves": "6 minutes. Use6minutes to retain an individual explanation or named action record.",
           "sensemakingStrategy": "Explain one individual supported result/action.",
           "formativeAssessment": "Individual response/action record is retained with honest scope."
@@ -211,8 +211,8 @@ module.exports = {
       "teacherReflection": "Check individual labelled reasoning and actual making/calibration/use in both directions. Confirm tool/target access,degree mode,reading spread,40minute pacing and opportunities for unobserved actions;writing alone cannot certify instrument performance.",
       "summaryTablePrompt": {
         "observed": "Calculate acute-angle ratios in degree mode and find corresponding lengths.",
-        "learned": "Mode and angle units determine what a numerical input means.",
-        "explained": "Check a benchmark,select a ratio and retain units."
+        "learned": "Mode and angle units determine what a numerical input means;mathematical tables give the same ratios as the calculator.",
+        "explained": "Check a benchmark with calculator and tables,select a ratio and retain units."
       }
     },
     {
@@ -242,7 +242,7 @@ module.exports = {
         },
         {
           "phase": "Observe Phase",
-          "learnerExperience": "Complete TR4 table using approved calculator or supplied rounded values.",
+          "learnerExperience": "Complete TR4 table using the calculator and the mathematical tables (sines,cosines and tangents) or supplied rounded values,and check each calculator entry against the table.",
           "teacherMoves": "16 minutes. Use16minutes on the supplied task;check tool access without doing the learner’s construction/calculation.",
           "sensemakingStrategy": "Retain actual task/construction evidence.",
           "formativeAssessment": "Named work distinguishes actual and supplied evidence."
@@ -273,7 +273,7 @@ module.exports = {
       "summaryTablePrompt": {
         "observed": "Relate sine/cosine of complementary acute angles geometrically and numerically.",
         "learned": "The same leg is opposite one acute angle and adjacent to its complement.",
-        "explained": "Build a complementary table and justify the exact identity."
+        "explained": "Build a complementary table using calculator and mathematical tables and justify the exact identity."
       }
     },
     {
@@ -723,7 +723,7 @@ module.exports = {
       "framework": [
         {
           "phase": "Predict Phase",
-          "learnerExperience": "Read independent final instructions and arrange TR12sheet,calculator and blank paper.",
+          "learnerExperience": "Read independent final instructions and arrange TR12sheet,calculator,mathematical tables and blank paper.",
           "teacherMoves": "4 minutes. 4minutes procedure only;no ratio reteaching or worked final example.",
           "sensemakingStrategy": "Work independently without hints or peer comparison.",
           "formativeAssessment": "Prediction identifies a reference/condition."
@@ -767,7 +767,7 @@ module.exports = {
   ],
   "FINAL_EXPLANATION": {
     "subjectLabel": "TRIGONOMETRY",
-    "instructions": "Lesson12,40minutes:4procedure,16sections1–2,12section3,4section4,4checking/collection. Work independently with TR12only,calculator in degree mode and blank paper. No teaching cards,peers,hints or media. Use supplied fictional data,not an actual survey claim;show labelled diagrams,ratios and units. Round final lengths to2decimalplaces where needed.",
+    "instructions": "Lesson12,40minutes:4procedure,16sections1–2,12section3,4section4,4checking/collection. Work independently with TR12only,calculator in degree mode,mathematical tables and blank paper. No teaching cards,peers,hints or media. Use supplied fictional data,not an actual survey claim;show labelled diagrams,ratios and units. Round final lengths to2decimalplaces where needed.",
     "sections": [
       {
         "title": "1. Side names and ratios",
@@ -776,8 +776,8 @@ module.exports = {
       },
       {
         "title": "2. Complementary relations and degree mode",
-        "prompt": "Use the triangle to explain sinX=cosZ and cosX=sinZ. State what complementary means. Calculate sin30°,cos60°andtan45°in degree mode and distinguish the exact geometric relation from rounded calculator evidence.",
-        "exemplar": "X+Z=90degrees;oppositelegforoneisadjacentfortheotherwithsamehypotenuse. sin30=cos60=1/2,tan45=1. Relationexactfromrighttrianglegeometry;roundedmatchingnumbersalonearenotaproof;modeinterpretationmatters."
+        "prompt": "Use the triangle to explain sinX=cosZ and cosX=sinZ. State what complementary means. Calculate sin30°,cos60°andtan45°in degree mode and check each against the mathematical tables,and distinguish the exact geometric relation from rounded calculator and table evidence.",
+        "exemplar": "X+Z=90degrees;oppositelegforoneisadjacentfortheotherwithsamehypotenuse. sin30=cos60=1/2,tan45=1. Relationexactfromrighttrianglegeometry;roundedmatchingnumbersalonearenotaproof;modeinterpretationmatters. Calculator values agree with the table readings to the table's decimal places."
       },
       {
         "title": "3. Elevation and depression models",
@@ -843,15 +843,15 @@ module.exports = {
         "number": 3,
         "title": "What changes when a calculator uses degrees?",
         "observed": "Calculate acute-angle ratios in degree mode and find corresponding lengths.",
-        "learned": "Mode and angle units determine what a numerical input means.",
-        "explained": "Check a benchmark,select a ratio and retain units."
+        "learned": "Mode and angle units determine what a numerical input means;mathematical tables give the same ratios as the calculator.",
+        "explained": "Check a benchmark with calculator and tables,select a ratio and retain units."
       },
       {
         "number": 4,
         "title": "Why does sine match complementary cosine?",
         "observed": "Relate sine/cosine of complementary acute angles geometrically and numerically.",
         "learned": "The same leg is opposite one acute angle and adjacent to its complement.",
-        "explained": "Build a complementary table and justify the exact identity."
+        "explained": "Build a complementary table using calculator and mathematical tables and justify the exact identity."
       },
       {
         "number": 5,
