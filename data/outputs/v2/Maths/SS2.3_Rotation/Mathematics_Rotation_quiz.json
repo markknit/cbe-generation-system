@@ -758,114 +758,124 @@
    "number": 8,
    "title": "Model Building, Application & Assessment: \"Putting It All Together\"",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T21:34:13+00:00",
    "quiz": [
     {
-     "prompt": "The minute hand of a clock moves from 12:00 to 12:15. Through what angle, and in which direction, does it turn about the centre of the clock?",
+     "prompt": "The minute hand of a clock is 5 units long. It turns about the centre of the clock from the 12:00 position to the 12:15 position. Which statement correctly describes what stays the same and what changes?",
      "choices": [
-      "90° clockwise",
-      "180° clockwise",
-      "90° anticlockwise",
-      "15° clockwise"
+      "The length and shape of the hand stay the same, and only its direction changes",
+      "The hand slides sideways without turning, and its direction stays the same",
+      "The hand gets shorter as it turns, and its direction stays the same",
+      "The hand flips over like a mirror image, and its length stays the same"
      ],
      "correctIndex": 0,
-     "rationale": "The hand makes a full 360° turn in 60 minutes, so in 15 minutes it turns 15/60 × 360 = 90°. Clock hands move clockwise.",
+     "rationale": "In a rotation every point stays the same distance from the centre, so length and shape are invariant. Only the direction changes. Flipping describes a reflection and sliding describes a translation.",
      "phase": "observe",
-     "placement": "Observe: teacher asks 'What is the angle the minute hand turns through every 15 minutes?'",
-     "check": "15/60*360"
+     "placement": "Observe: replay of the Nairobi clock clip and 'what stays the same / what changes' recording"
     },
     {
-     "prompt": "A minute hand turns about the centre of a clock from 12:00 to 12:30. Which statement about the hand is true?",
+     "prompt": "The centre of a clock is at the origin (0, 0). At 12:00 the tip of the minute hand is at A(0, 5). By 12:15 the hand has turned 90° clockwise about the origin. Using the rule (x, y) → (y, −x), what are the coordinates of the tip at 12:15?",
      "choices": [
-      "The hand slides sideways to a new position without turning.",
-      "The hand flips over like a mirror image and its length changes.",
-      "The hand stays the same length and every point on it stays the same distance from the centre.",
-      "The hand becomes longer because it has moved further round."
-     ],
-     "correctIndex": 2,
-     "rationale": "Rotation keeps the shape and size of an object, so distances from the fixed centre do not change. Only the direction changes. Flipping is reflection and sliding is translation.",
-     "phase": "observe",
-     "placement": "Observe: 'What stays the same across all four images? What changes?'"
-    },
-    {
-     "prompt": "The tip of a clock's minute hand is at A(0, 5) at 12:00. The centre of the clock is the origin (0, 0). Using the rule (x, y) → (y, −x), where is the tip at 12:15, after a 90° clockwise rotation?",
-     "choices": [
-      "(−5, 0)",
-      "(0, −5)",
       "(5, 5)",
+      "(0, −5)",
+      "(−5, 0)",
       "(5, 0)"
      ],
      "correctIndex": 3,
-     "rationale": "Apply (x, y) → (y, −x) to (0, 5): the new point is (5, −0) = (5, 0). This is the 3 o'clock position. (−5, 0) is the anticlockwise answer.",
+     "rationale": "Apply (x, y) → (y, −x) to (0, 5): the new point is (5, −0) = (5, 0). This is the 3 o'clock position. (−5, 0) is the 90° anticlockwise answer.",
      "phase": "explain",
-     "placement": "Part A: rotate A(0,5), B(0,3), C(0,1) to the 12:15 position"
+     "placement": "Part A: rotating A(0,5) and B(0,3) on the Cartesian plane, cold check on A' at 12:15"
     },
     {
-     "prompt": "At 12:00 a point C(0, 1) lies on a clock's minute hand, with the centre at the origin. At 12:45 the hand has turned 270° clockwise, which is the same as 90° anticlockwise, with the rule (x, y) → (−y, x). Where is the image of C?",
+     "prompt": "The shaft of a clock's minute hand has a point B(0, 3) at 12:00. By 12:30 the hand has turned 180° about the origin. Which rule gives the position of B at 12:30, and what are its coordinates?",
      "choices": [
-      "(0, −1)",
-      "(−1, 0)",
-      "(1, 0)",
-      "(0, 1)"
+      "(x, y) → (y, −x), so B is at (3, 0)",
+      "(x, y) → (−x, −y), so B is at (0, −3)",
+      "(x, y) → (−y, x), so B is at (−3, 0)",
+      "(x, y) → (x, y), so B is at (0, 3)"
      ],
      "correctIndex": 1,
-     "rationale": "Apply (x, y) → (−y, x) to (0, 1): the new point is (−1, 0). This is the 9 o'clock position. (1, 0) comes from using the clockwise rule by mistake.",
+     "rationale": "A 180° rotation about the origin uses (x, y) → (−x, −y). So B(0, 3) goes to (0, −3), directly opposite its starting position.",
      "phase": "explain",
-     "placement": "Part A: rotate the hand to the 12:45 position (270° clockwise = 90° anticlockwise)"
+     "placement": "Part A: rotating A(0,5) and B(0,3) to the 12:30 position using the 180° rule"
     },
     {
-     "prompt": "Triangle PQR is rotated to give image P'Q'R'. You want to find the centre of rotation by construction. Which method is correct?",
+     "prompt": "The tip of a minute hand is at A(0, 5) at 12:00. By 12:45 it has turned 270° clockwise about the origin (0, 0). This is the same as a 90° anticlockwise turn. Using the rule (x, y) → (−y, x), what are the coordinates of the tip at 12:45?",
      "choices": [
-      "Draw the angle bisector at P. The centre is where it meets the side QR.",
-      "Join P to P' and Q to Q'. The centre is where the two lines meet.",
-      "Find the midpoint of PP'. That midpoint is the centre.",
-      "Draw the perpendicular bisectors of PP' and QQ'. The centre is where they meet."
+      "(0, −5)",
+      "(5, 0)",
+      "(−5, 0)",
+      "(0, 5)"
+     ],
+     "correctIndex": 2,
+     "rationale": "Apply (x, y) → (−y, x) to (0, 5): the new point is (−5, 0), the 9 o'clock position. (5, 0) comes from using the clockwise rule by mistake. (0, 5) is the full 360° turn.",
+     "phase": "explain",
+     "placement": "Part A: rotating A(0,5) and B(0,3) to the 12:45 position using the 270° clockwise rule"
+    },
+    {
+     "prompt": "Triangle PQR is rotated to give its image P'Q'R'. The segments PP' and QQ' are joined. How do you find the centre of rotation?",
+     "choices": [
+      "Draw the angle bisectors of angle P and angle P'; the centre is where they meet",
+      "Draw the perpendicular bisectors of PP' and QQ'; the centre is where they meet",
+      "Join P to Q' and Q to P'; the centre is where these lines cross",
+      "Find the midpoints of PP' and QQ' and join them; the middle of that line is the centre"
+     ],
+     "correctIndex": 1,
+     "rationale": "The centre of rotation is the same distance from a point and from its image, so it lies on the perpendicular bisector of each joining segment. Two such bisectors meet at the centre.",
+     "phase": "explain",
+     "placement": "Part B: constructing the centre of rotation with perpendicular bisectors of PP' and QQ'"
+    },
+    {
+     "prompt": "What is the order of rotational symmetry of the letter 'S', and why is it not 4?",
+     "choices": [
+      "Order 2, because the letter S has two lines of reflection symmetry",
+      "Order 1, because the letter S looks different when turned",
+      "Order 4, because the letter S has four curved parts",
+      "Order 2, because it fits onto itself only after a half-turn (180°) and a full turn (360°)"
      ],
      "correctIndex": 3,
-     "rationale": "The centre is the same distance from a point and its image, so it lies on the perpendicular bisector of each pair PP' and QQ'. The centre is where the bisectors intersect.",
+     "rationale": "The letter S looks the same after a 180° turn about its centre and again after 360°, so its order is 2. A 90° turn gives a sideways S, which does not fit the original, so the order cannot be 4.",
      "phase": "explain",
-     "placement": "Part B: determine centre and angle of rotation using perpendicular bisectors of PP' and QQ'"
+     "placement": "Part C: order of rotational symmetry of the regular hexagon, rectangle and the letter 'S'"
     },
     {
-     "prompt": "What is the order of rotational symmetry of the letter 'S' (drawn in its usual shape)?",
+     "prompt": "A triangular prism has two equilateral triangle ends joined by three rectangular faces. Which statement about its axis of rotational symmetry is correct?",
      "choices": [
-      "6",
-      "1",
-      "2",
-      "4"
+      "It has an axis through the centres of the two triangular ends, and the order is 2",
+      "It has no axis of rotational symmetry, so the order is 1",
+      "It has an axis through the centres of the two triangular ends, and the order is 3",
+      "It has an axis through the centres of the two triangular ends, and the order is 6"
      ],
      "correctIndex": 2,
-     "rationale": "The letter S looks exactly the same after a half-turn (180°) about its centre and again after a full turn, so its order is 2. A quarter-turn (90°) does not fit it back onto itself, so it cannot be order 4.",
+     "rationale": "Turning the prism about the line joining the centres of the two equilateral ends, it fits onto itself 3 times in one full turn (every 120°). So the order is 3.",
      "phase": "explain",
-     "placement": "Part C: order of rotational symmetry of the regular hexagon, rectangle and letter 'S'",
-     "check": "2"
+     "placement": "Part D: axis and order of rotational symmetry of the triangular prism"
     },
     {
-     "prompt": "A triangular prism has two equilateral triangle ends. It is turned about the axis that joins the centres of the two ends. What is the order of rotational symmetry about this axis?",
+     "prompt": "A triangle with sides 6 cm, 8 cm and 10 cm is rotated 90° about a point to give an image. Which statement is correct?",
      "choices": [
-      "2",
-      "6",
-      "3",
-      "4"
+      "The image has the same angles but different side lengths, so the triangles are similar but not congruent",
+      "The image is a mirror image, so the two triangles are not congruent",
+      "The image is smaller because rotation reduces the lengths of the sides",
+      "The image has the same side lengths and angles, so the object and image are congruent"
      ],
-     "correctIndex": 2,
-     "rationale": "An equilateral triangle fits onto itself every 120°. So the prism fits onto itself 360 ÷ 120 = 3 times in one full turn about this axis.",
+     "correctIndex": 3,
+     "rationale": "A rotation preserves lengths and angles, so the image has sides 6 cm, 8 cm and 10 cm. Object and image are therefore congruent (directly congruent, since there is no flip).",
      "phase": "explain",
-     "placement": "Part D: axis and order of rotational symmetry of a triangular prism",
-     "check": "360/120"
+     "placement": "Part E: congruence from rotation, four pairs of triangles on a grid"
     },
     {
-     "prompt": "Triangle ABC is rotated 90° about a point to give triangle A'B'C'. Which statement is correct?",
+     "prompt": "Which answer best explains where every point on the minute hand of the University of Nairobi clock ends up as it turns?",
      "choices": [
-      "Triangle A'B'C' is a mirror image of triangle ABC.",
-      "Only the angles stay equal, while the side lengths change.",
-      "The two triangles are congruent: all sides and angles are equal.",
-      "Triangle A'B'C' is larger because it has turned."
+      "Every point slides the same distance in a straight line, so the hand keeps its direction",
+      "Every point is reflected in a mirror line through the centre, so the hand is flipped and its size changes",
+      "Every point turns about a fixed centre through the same angle, keeping its distance from the centre. A coordinate rule such as (x, y) → (y, −x) for 90° clockwise gives its new position, and the image is congruent to the object",
+      "Every point moves to a new position chosen by estimating by eye, and the image may change size"
      ],
      "correctIndex": 2,
-     "rationale": "Rotation preserves lengths and angles, so the image is congruent to the object. It is a direct congruence with the same orientation type, not a mirror image like a reflection.",
-     "phase": "explain",
-     "placement": "Part E: congruence from rotation (pairs of triangles on a grid)"
+     "rationale": "A complete answer names the fixed centre, the angle, a coordinate rule and congruence (invariant length and shape). The other choices describe translation, reflection or guessing, which are not rotation.",
+     "phase": "model",
+     "placement": "Model Comparison Card, prompt (2): 'I now know that the mathematical rule governing every point on the hand is…' and Part G written answer"
     }
    ]
   }

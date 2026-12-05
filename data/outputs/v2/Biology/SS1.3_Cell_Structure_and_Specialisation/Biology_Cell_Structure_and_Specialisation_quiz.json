@@ -661,102 +661,142 @@
    "number": 7,
    "title": "Microscopy Practical 2 — Plant Tissue Slides, Estimating Cell Size, and Animal Cells from Photomicrographs",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "generatedAt": "2026-12-05T21:34:14+00:00",
    "quiz": [
     {
-     "prompt": "A student peels a thin strip of leaf epidermis, makes a wet mount and views it under the microscope. Which statement correctly describes the two kinds of cells around a pore?",
+     "prompt": "Before the practical, a learner predicts which structure an animal cell seen in a photomicrograph will NOT have, compared with an onion cell. Which prediction is correct?",
      "choices": [
-      "Guard cells are paired and contain chloroplasts, while ordinary epidermal cells usually do not",
-      "Guard cells have no chloroplasts, while ordinary epidermal cells usually have many chloroplasts",
-      "Guard cells and ordinary epidermal cells both have many chloroplasts",
-      "Guard cells have no nucleus, while ordinary epidermal cells have a nucleus"
+      "A cell wall",
+      "A nucleus",
+      "A cell membrane",
+      "Cytoplasm"
      ],
      "correctIndex": 0,
-     "rationale": "Guard cells are smaller, occur in pairs around a pore and contain chloroplasts. The ordinary epidermal cells usually have none.",
+     "rationale": "Animal cells have a cell membrane, cytoplasm and nucleus, but no rigid cell wall, no chloroplasts and no large central vacuole. Onion cells do have a cell wall.",
+     "phase": "predict",
+     "placement": "Prediction Card: 'I predict the animal cell will NOT have ___'"
+    },
+    {
+     "prompt": "A student looks at a leaf epidermis wet mount under high power. Which statement correctly describes the paired guard cells compared with the ordinary epidermal cells?",
+     "choices": [
+      "Guard cells are larger than ordinary epidermal cells and contain no chloroplasts",
+      "Guard cells have no cell wall, but ordinary epidermal cells do",
+      "Guard cells have no nucleus, but ordinary epidermal cells do",
+      "Guard cells contain chloroplasts, but ordinary epidermal cells usually do not"
+     ],
+     "correctIndex": 3,
+     "rationale": "Guard cells are smaller, occur in pairs around a pore and contain chloroplasts. Ordinary epidermal cells usually have none.",
      "phase": "observe",
      "placement": "Part A: leaf epidermis slide (guard cells and ordinary epidermal cells)"
     },
     {
-     "prompt": "At low power (x40) a student measures the diameter of the field of view as 4.5 mm. What is the diameter of the field of view at x400?",
+     "prompt": "A plant cell is measured as 0.45 mm long. What is this length in micrometres? (1 mm = 1000 micrometres)",
      "choices": [
-      "0.045 mm",
-      "45 mm",
-      "0.45 mm",
-      "4.5 mm"
-     ],
-     "correctIndex": 2,
-     "rationale": "Field at higher power = field at low power x (low magnification / high magnification) = 4.5 x 40/400 = 0.45 mm. A higher magnification shows a smaller field.",
-     "phase": "observe",
-     "placement": "Part B: Estimating cell size, Step 1 field of view (Practice Card Q4)",
-     "check": "4.5*40/400"
-    },
-    {
-     "prompt": "A student measures one onion epidermal cell as 0.45 mm long. What is this length in micrometres? (1 mm = 1000 micrometres)",
-     "choices": [
-      "4500 micrometres",
-      "45 micrometres",
       "450 micrometres",
-      "0.00045 micrometres"
+      "4500 micrometres",
+      "0.00045 micrometres",
+      "45 micrometres"
      ],
-     "correctIndex": 2,
+     "correctIndex": 0,
      "rationale": "To change mm to micrometres, multiply by 1000: 0.45 x 1000 = 450 micrometres.",
      "phase": "observe",
-     "placement": "Part B: Estimating cell size, mm to micrometres conversion (Practice Card Q1)",
+     "placement": "Part B: Practice Card Q1 (unit conversion, mm to micrometres)",
      "check": "0.45*1000"
     },
     {
-     "prompt": "At x400 the field of view is 0.45 mm across and 5 leaf epidermal cells fit in a row across it. What is the approximate length of one cell?",
+     "prompt": "Under a microscope the field of view is 2.0 mm across. A row of 8 identical cells fits exactly across the diameter of the field. What is the length of one cell in micrometres?",
      "choices": [
-      "9 micrometres",
-      "900 micrometres",
-      "90 micrometres",
-      "2250 micrometres"
+      "250 micrometres",
+      "16 micrometres",
+      "25 micrometres",
+      "4000 micrometres"
      ],
-     "correctIndex": 2,
-     "rationale": "Cell length = field diameter / number of cells = 0.45 / 5 = 0.09 mm. Then 0.09 x 1000 = 90 micrometres.",
+     "correctIndex": 0,
+     "rationale": "Cell length = field diameter / number of cells = 2.0 / 8 = 0.25 mm. Then 0.25 x 1000 = 250 micrometres.",
      "phase": "observe",
-     "placement": "Part B: Estimating cell size, Steps 2 and 3 (Practice Card Q3)",
-     "check": "0.45/5*1000"
+     "placement": "Part B: Step 3, cell length = field diameter divided by number of cells (worked example and Practice Card Q2)",
+     "check": "2.0/8*1000"
     },
     {
-     "prompt": "A photomicrograph taken at a magnification of x400 shows an animal epithelial cell that measures 24 mm wide on the printed photo. What is the real width of the cell?",
+     "prompt": "At x40 magnification the field of view of a microscope is 5 mm across. What is the field of view at x100 magnification?",
      "choices": [
-      "9600 micrometres",
-      "6 micrometres",
+      "12.5 mm",
+      "0.5 mm",
+      "2 mm",
+      "5 mm"
+     ],
+     "correctIndex": 2,
+     "rationale": "Field at higher power = field at low power x (low magnification / high magnification) = 5 x 40/100 = 2 mm. The field gets smaller as magnification increases.",
+     "phase": "observe",
+     "placement": "Part B: Step 1, calculating the field of view at a higher power (Practice Card Q4)",
+     "check": "5*40/100"
+    },
+    {
+     "prompt": "A photomicrograph shows an animal epithelial cell that is 30 mm wide on the printed photograph. The magnification is x500. What is the real width of the cell in micrometres?",
+     "choices": [
       "60 micrometres",
+      "15000 micrometres",
+      "6 micrometres",
       "600 micrometres"
      ],
-     "correctIndex": 2,
-     "rationale": "Real size = image size / magnification = 24 / 400 = 0.06 mm. Then 0.06 x 1000 = 60 micrometres.",
+     "correctIndex": 0,
+     "rationale": "Real size = image size / magnification = 30 / 500 = 0.06 mm. Then 0.06 x 1000 = 60 micrometres.",
      "phase": "observe",
-     "placement": "Part B: practice questions on photomicrograph magnification (Practice Card Q5)",
-     "check": "24/400*1000"
+     "placement": "Part B: Practice Card Q5 (photomicrograph magnification)",
+     "check": "30/500*1000"
     },
     {
-     "prompt": "A student studies a labelled photomicrograph of animal epithelial cells and compares it with onion and leaf cells. Which list shows what the animal cells have?",
+     "prompt": "A pair of learners studies a labelled photomicrograph of animal epithelial cells. Which list shows structures they should be able to point to in the animal cell?",
      "choices": [
-      "Cytoplasm and nucleus only, with no cell membrane",
-      "Cell membrane, cytoplasm, nucleus and a cell wall",
-      "Cell membrane, cytoplasm, nucleus and chloroplasts",
-      "Cell membrane, cytoplasm and nucleus, but no cell wall, chloroplasts or large central vacuole"
+      "Cell membrane, chloroplasts and nucleus",
+      "Cell wall, cytoplasm and nucleus",
+      "Cell wall, large vacuole and cytoplasm",
+      "Cell membrane, cytoplasm and nucleus"
      ],
      "correctIndex": 3,
-     "rationale": "Animal cells have a cell membrane, cytoplasm and nucleus. They lack a cell wall, chloroplasts and a large central vacuole, which are found in plant cells.",
+     "rationale": "Animal cells in photomicrographs show a cell membrane, cytoplasm and nucleus. A cell wall, chloroplasts and a large central vacuole are not present.",
      "phase": "observe",
-     "placement": "Part C: animal cells from a photomicrograph (evidence table of plant cells and animal cells)"
+     "placement": "Part C: animal cells from a photomicrograph (evidence table)"
     },
     {
-     "prompt": "Platelets are cell fragments that change shape and put out projections to plug a cut. Which statement best explains why animal cells can change shape like this?",
+     "prompt": "Why can an animal cell such as an epidermal cell or a platelet change shape more easily than an onion cell?",
      "choices": [
-      "They contain chloroplasts that supply the energy for changing shape",
-      "They have a large central vacuole that pushes the cell into new shapes",
-      "They have a thick cell wall that stretches easily",
-      "They have no rigid cell wall, so their shape can change"
+      "Animal cells have a large central vacuole that pushes the cell into new shapes",
+      "Animal cells contain chloroplasts that make them flexible",
+      "Animal cells have a larger nucleus than plant cells",
+      "Animal cells have no rigid cell wall around the cell membrane"
      ],
      "correctIndex": 3,
-     "rationale": "Animal cells have only a flexible cell membrane and no rigid cell wall. This lets them change shape, as platelets and wound-closing epidermal cells do.",
+     "rationale": "Plant cells are held in a fixed shape by a rigid cell wall. Animal cells lack this wall, so their shape can be flexible and irregular, for example when platelets flatten to form a clot.",
      "phase": "explain",
-     "placement": "Evidence Harvest T-chart and the phenomenon sentence stem about platelets in Amina's cut finger"
+     "placement": "Evidence Harvest T-chart and phenomenon sentence stem about Amina's platelets"
+    },
+    {
+     "prompt": "Which statement about the Evidence Card 'We observed that animal cells have no cell wall, so this tells us...' makes the best inference?",
+     "choices": [
+      "Animal cells can be more flexible in shape than plant cells",
+      "Animal cells make their own food using chloroplasts",
+      "Animal cells cannot have a nucleus",
+      "Animal cells are always larger than plant cells"
+     ],
+     "correctIndex": 0,
+     "rationale": "A cell with no rigid wall can change shape, which is a valid inference from the evidence. The other statements are not supported by the observation or are incorrect.",
+     "phase": "dqb",
+     "placement": "Driving Question Board: Lesson 7 Evidence Card"
+    },
+    {
+     "prompt": "A learner redraws a cell for a model and finds that it is 250 micrometres long. What size label should be written in millimetres?",
+     "choices": [
+      "0.025 mm",
+      "250 mm",
+      "0.25 mm",
+      "25 mm"
+     ],
+     "correctIndex": 2,
+     "rationale": "To change micrometres to mm, divide by 1000: 250 / 1000 = 0.25 mm.",
+     "phase": "model",
+     "placement": "Model revision: size label and scale bar in micrometres (Practice Card Q7 conversion)",
+     "check": "250/1000"
     }
    ]
   },
