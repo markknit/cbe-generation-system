@@ -2985,3 +2985,7 @@ report.js: P1 context 23%, 5h 100%, weekly (Claude) 17%; Codex weekly window 3% 
 ## Updates — 2026-12-06 (later) — pre/post design question decided
 
 - **Mark: 'keep the design'.** The three-part form (T/F lines, best answer, best reason) stays, including its cross-part hints, consistent with the approved Physics Pressure v1. No pre/post edits. Removed from the covering note (now 9 questions; note rebuilt, not sent). Closes open item (4) 'design question' in the /update checkpoint entry above; teacher review of the sets and the two unread Biology sets remain open. Posted on coordination issue 15 on Mark's instruction (2026-12-06); pushed.
+
+## Updates — 2026-12-06 (later still) — covering email + attachment for review
+
+- Gmail draft could not be created (Gmail connector auth error: 'does not support dynamic client registration'); the attachment would also have needed ~54,000 characters of pasted base64. Mark: 'skip that'. Instead: `data/review_package_2026-12-04/Covering_Email_and_Note_FOR_REVIEW_2026-12-06.docx` (4 pages: email text, then the covering note as the attachment content; builder `source/build_email_and_note_for_review.py`). Standalone note `Covering_Note_to_Teachers_2026-12-05.docx` unchanged. Nothing sent; recipients not set; Mark reviews and sends. Pushed.
