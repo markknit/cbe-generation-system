@@ -217,112 +217,99 @@
    "number": 3,
    "title": "Cell Types and Seeing Cells: Prokaryotes vs. Eukaryotes, and Light vs. Electron Microscopes",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "generatedAt": "2026-12-05T22:14:09+00:00",
    "quiz": [
     {
-     "prompt": "E. coli is a bacterium (a prokaryote). Which statement correctly describes where its DNA is found?",
+     "prompt": "Bacteria such as E. coli can cause food poisoning from nyama choma left out too long. Which statement about the structure of an E. coli cell is correct?",
      "choices": [
-      "The DNA is found only inside its mitochondria",
-      "The DNA is inside a nucleus surrounded by a nuclear membrane",
-      "The DNA is circular and lies in a nucleoid region with no nuclear membrane around it",
-      "The bacterium has no DNA, only ribosomes"
+      "It has a cell wall made of cellulose, like a plant cell",
+      "It has no cell wall, only a plasma membrane, like an animal cell",
+      "It has a cell wall made of peptidoglycan outside its plasma membrane",
+      "It has a cell wall only when it is inside a human body"
      ],
      "correctIndex": 2,
-     "rationale": "A prokaryote keeps its circular DNA in the cytoplasm in a nucleoid region. There is no membrane-bound nucleus. Bacteria do have DNA, so the idea that they have none is wrong.",
+     "rationale": "Bacteria do have a cell wall, but it is made of peptidoglycan, not cellulose. Animal cells have no cell wall.",
      "phase": "observe",
-     "placement": "Part A: prokaryote versus eukaryote (comparison table, row: location of genetic material)"
+     "placement": "Part A: prokaryote versus eukaryote comparison table (cell wall row)"
     },
     {
-     "prompt": "A learner is filling in a table comparing E. coli with a generalised animal cell. For ribosomes, what should the learner write?",
+     "prompt": "Where is the genetic material (DNA) found in an E. coli cell?",
      "choices": [
-      "Absent from both cell types, because they are too small to be part of a cell",
-      "Present in animal cells only, because they are membrane-bound organelles",
-      "Present in E. coli only, because bacteria are simple cells that make proteins",
-      "Present in both cell types, and not surrounded by a membrane"
+      "As circular DNA in a nucleoid region with no nuclear membrane",
+      "Inside mitochondria",
+      "Inside a nucleus surrounded by a nuclear membrane",
+      "E. coli has no DNA, only ribosomes"
+     ],
+     "correctIndex": 0,
+     "rationale": "E. coli is a prokaryote. Its circular DNA lies free in the nucleoid region of the cytoplasm and is not enclosed by a nuclear membrane.",
+     "phase": "observe",
+     "placement": "Part A: prokaryote versus eukaryote comparison table (location of genetic material row)"
+    },
+    {
+     "prompt": "A learner completes a table comparing E. coli with a generalised animal cell. Which entry for ribosomes is correct?",
+     "choices": [
+      "Present only in E. coli, because it is simpler",
+      "Present in both cells and surrounded by a membrane",
+      "Present only in the animal cell, because it is a eukaryote",
+      "Present in both cells and not surrounded by a membrane"
      ],
      "correctIndex": 3,
-     "rationale": "Ribosomes are found in both prokaryotic and eukaryotic cells and are not membrane-bound. They make proteins in both cell types.",
+     "rationale": "Ribosomes are found in both prokaryotic and eukaryotic cells. They are not membrane-bound organelles.",
      "phase": "observe",
-     "placement": "Part A: prokaryote versus eukaryote (class review of the ribosome row)"
+     "placement": "Part A: class review of the comparison table (ribosome row)"
     },
     {
-     "prompt": "Which statement about cell walls is correct?",
+     "prompt": "The school light microscope can only separate two points that are more than about 0.2 micrometres apart. Which of these structures is too small to be seen in detail with it? Nucleus: about 5 to 10 micrometres. Bacterium (E. coli): about 2 micrometres. Mitochondrion: about 1 micrometre. Ribosome: about 0.02 micrometres.",
      "choices": [
-      "Bacteria have a cell wall made of cellulose, and animal cells have none",
-      "Neither bacteria nor animal cells have a cell wall",
-      "Bacteria have a cell wall made of peptidoglycan, and animal cells have no cell wall",
-      "Bacteria such as E. coli have no cell wall, but animal cells do"
+      "Ribosome",
+      "Bacterium (E. coli)",
+      "Nucleus",
+      "Mitochondrion"
      ],
-     "correctIndex": 2,
-     "rationale": "E. coli has a cell wall made of peptidoglycan, not cellulose. A generalised animal cell has only a cell membrane and no cell wall.",
+     "correctIndex": 0,
+     "rationale": "A ribosome (0.02 micrometres) is ten times smaller than 0.2 micrometres, the limit of the light microscope. The other structures are larger than this limit.",
      "phase": "observe",
-     "placement": "Part A: prokaryote versus eukaryote (comparison table, row: cell wall)"
+     "placement": "Part B: Same cell, two microscopes (size ladder card)"
     },
     {
-     "prompt": "The school light microscope can only separate details that are more than about 0.2 micrometres apart. A ribosome is about 0.02 micrometres across and a nucleus is about 5 to 10 micrometres across. Which statement is correct?",
-     "choices": [
-      "Neither can be seen, because only electron microscopes show cell structures",
-      "Both the nucleus and the ribosome can be seen if the magnification is high enough",
-      "The nucleus can be seen with the school light microscope, but a ribosome is too small to be resolved",
-      "The ribosome can be seen but the nucleus is too big to see"
-     ],
-     "correctIndex": 2,
-     "rationale": "The nucleus (5 to 10 micrometres) is much larger than 0.2 micrometres, so it can be resolved. The ribosome (0.02 micrometres) is smaller than the limit, so it cannot be resolved however much the image is enlarged.",
-     "phase": "observe",
-     "placement": "Part B: same cell, two microscopes (ticking the size ladder against the 0.2 micrometre limit)"
-    },
-    {
-     "prompt": "A learner uses a school light microscope with an eyepiece lens of x10 and an objective lens of x40. What is the total magnification?",
+     "prompt": "A learner uses a light microscope with a x10 eyepiece lens and a x40 objective lens. What is the total magnification?",
      "choices": [
       "x400",
+      "x30",
       "x4000",
-      "x4",
       "x50"
      ],
      "correctIndex": 0,
      "rationale": "Total magnification = eyepiece x objective = 10 x 40 = x400.",
      "phase": "explain",
-     "placement": "Part C: direct instruction (magnification and resolving power)",
+     "placement": "Part C: direct instruction on magnification and resolving power",
      "check": "10*40"
     },
     {
-     "prompt": "A learner enlarges a blurred photograph of a cell many times and says, \"Now I can see more detail.\" What is the best response?",
+     "prompt": "A learner says: 'If I keep enlarging a blurred photograph, I will eventually see more detail.' Which statement best corrects this idea?",
      "choices": [
-      "Incorrect, because magnification and resolving power mean the same thing",
-      "Incorrect, because enlarging a blurred image only gives a bigger blur, since resolving power has not improved",
-      "Correct, because more magnification always reveals smaller structures",
-      "Correct, but only if the photograph is enlarged by more than x1000"
+      "Magnification means how close two points can be and still be seen as separate",
+      "Resolving power means how many times bigger the image is",
+      "Enlarging a blurred picture gives only a bigger blur, because detail depends on resolving power, not magnification alone",
+      "Enlarging always shows more detail, as long as the picture is made big enough"
      ],
-     "correctIndex": 1,
-     "rationale": "Magnification is how many times bigger the image is. Resolving power is how close two points can be and still be seen as two. Enlarging without better resolving power is 'empty magnification'.",
+     "correctIndex": 2,
+     "rationale": "Magnification only makes the image bigger. Resolving power is the smallest distance between two points that can still be seen as separate, so it controls how clear the detail is. Enlarging without better resolving power is 'empty magnification'.",
      "phase": "explain",
-     "placement": "Part C: direct instruction (empty magnification example)"
+     "placement": "Part C: resolution demonstration with the dot card and direct instruction"
     },
     {
-     "prompt": "Why can an electron microscope show ribosomes, while a school light microscope cannot?",
+     "prompt": "Why can an electron microscope show ribosomes, which are about 0.02 micrometres across, while a school light microscope cannot?",
      "choices": [
-      "The electron microscope shows living cells in colour, so ribosomes are easier to notice",
-      "The electron microscope has a much smaller resolving power distance (about 1 nanometre), so it can separate points that are closer together than ribosomes",
-      "The electron microscope is only bigger and more expensive, and nothing else is different",
-      "The electron microscope uses brighter light, which makes the ribosomes glow"
-     ],
-     "correctIndex": 1,
-     "rationale": "Ribosomes (about 0.02 micrometres) are smaller than the light microscope's limit of about 0.2 micrometres. The electron microscope can separate points about 1 nanometre apart, so it can show them. It uses electrons, not light, and its images are black and white.",
-     "phase": "explain",
-     "placement": "Part C: Claim-Evidence-Reasoning on why ribosomes can be seen with an electron microscope"
-    },
-    {
-     "prompt": "Which statement correctly compares the light microscope and the electron microscope?",
-     "choices": [
-      "Both use a beam of electrons, but the electron microscope has glass lenses",
-      "The electron microscope uses light and shows living cells in colour",
-      "The light microscope uses a beam of electrons and shows only dead specimens",
-      "The electron microscope uses a beam of electrons and electromagnets, and needs very thin, dead specimens in a vacuum"
+      "The electron microscope simply zooms in more, so ribosomes look larger",
+      "The electron microscope uses a coloured image, which makes small structures easier to see",
+      "The electron microscope can look at living specimens, so ribosomes are easier to find",
+      "The electron microscope has a resolving power small enough (about 0.001 micrometres) to separate points that the light microscope (about 0.2 micrometres) cannot"
      ],
      "correctIndex": 3,
-     "rationale": "The electron microscope uses a beam of electrons focused by electromagnets. Its specimens must be very thin, dead and specially prepared, and they are placed in a vacuum. The light microscope uses light and glass lenses.",
+     "rationale": "Ribosomes are smaller than the 0.2 micrometre resolving power of a light microscope. The electron microscope can separate points about 0.001 micrometres apart, so it can show them. Zooming more alone does not give clearer detail.",
      "phase": "explain",
-     "placement": "Part C: completing the Light microscope | Electron microscope table"
+     "placement": "Part C: Claim-Evidence-Reasoning on why we can see ribosomes with an electron microscope"
     }
    ]
   },

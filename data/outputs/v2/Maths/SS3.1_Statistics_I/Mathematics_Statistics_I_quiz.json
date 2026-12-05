@@ -1609,127 +1609,127 @@
    "number": 16,
    "title": "Summative Assessment: A New Question for the Same Road, Pedestrians per Gap on Thika Road",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-30T01:30:53+00:00",
+   "generatedAt": "2026-12-05T22:15:04+00:00",
    "quiz": [
     {
-     "prompt": "Learners counted pedestrians crossing at undesignated spots along an 8,000 m stretch of Thika Road on a Tuesday morning from 6:30 to 7:30 am. They now want to repeat the count on another day. Which is the safest plan?",
+     "prompt": "Learners stood at the roadside on a Tuesday morning and counted the pedestrians crossing at undesignated spots in each of 20 gaps along Thika Road. What type of data source is this?",
      "choices": [
-      "Stand on the edge of the carriageway so every pedestrian is seen clearly",
-      "Ask a few learners to cross the road repeatedly so the count can be tested",
-      "Count from a safe footpath, with a teacher or another adult present",
-      "Stand in the middle of the road between the vehicles to count both directions"
+      "Observation",
+      "A questionnaire survey of pedestrians",
+      "Records kept by the county office",
+      "An interview with one matatu driver"
      ],
-     "correctIndex": 2,
-     "rationale": "A safe repeat count is done from a safe footpath with an adult present and never on the carriageway. The other plans put learners in danger.",
+     "correctIndex": 0,
+     "rationale": "The learners watched and counted the pedestrians themselves, so the source is observation. A survey would ask people questions, and records would come from stored documents.",
      "phase": "observe",
-     "placement": "Item 1: the source and a safe repeat plan (outcome a)"
+     "placement": "Item 1: name the source (survey, observation or records) that gave these counts"
     },
     {
-     "prompt": "The pedestrian counts in 20 gaps were: 3, 2, 4, 1, 5, 3, 2, 4, 18, 26, 31, 22, 28, 15, 4, 2, 1, 3, 5, 3. A learner makes a grouped frequency table with classes of width 10 starting at 0. How many gaps fall in the class 0 to <10?",
+     "prompt": "The pedestrian counts for 20 gaps are: 3, 2, 4, 1, 5, 3, 2, 4, 18, 26, 31, 22, 28, 15, 4, 2, 1, 3, 5, 3. They are grouped into classes of width 10: 0 to <10, 10 to <20, 20 to <30 and 30 to <40. How many gaps fall in the class 0 to <10?",
      "choices": [
+      "16",
       "6",
-      "8",
-      "20",
-      "14"
-     ],
-     "correctIndex": 3,
-     "rationale": "Counts below 10 are the first eight values (3, 2, 4, 1, 5, 3, 2, 4) and the last six values (4, 2, 1, 3, 5, 3), so 8 + 6 = 14 gaps. The other classes hold 2, 3 and 1, and 14 + 2 + 3 + 1 = 20.",
-     "phase": "observe",
-     "placement": "Item 2: grouped frequency table with classes of width 10 (outcome b)",
-     "check": "8 + 6"
-    },
-    {
-     "prompt": "A grouped table of pedestrians per gap has these classes, frequencies and midpoints: 0 to <10 (frequency 14, midpoint 5); 10 to <20 (frequency 2, midpoint 15); 20 to <30 (frequency 3, midpoint 25); 30 to <40 (frequency 1, midpoint 35). What is the estimated mean number of pedestrians per gap?",
-     "choices": [
-      "20",
       "14",
-      "10.5",
-      "52.5"
+      "2"
      ],
      "correctIndex": 2,
-     "rationale": "Sum of f x midpoint = 70 + 30 + 75 + 35 = 210. Divide by the total frequency 20 to get 210 / 20 = 10.5.",
+     "rationale": "Counts below 10 are 3, 2, 4, 1, 5, 3, 2, 4, 4, 2, 1, 3, 5 and 3, which is 14 gaps. This is also the modal class.",
      "phase": "observe",
-     "placement": "Item 3(a): estimate the mean from the grouped table using class midpoints (outcome c)",
-     "check": "(5*14 + 15*2 + 25*3 + 35*1)/20"
+     "placement": "Item 2: complete the grouped frequency table (tally all 20 counts)",
+     "check": "14"
     },
     {
-     "prompt": "A grouped table of pedestrians per gap has 20 gaps in total. The classes are 0 to <10 (frequency 14), 10 to <20 (frequency 2), 20 to <30 (frequency 3) and 30 to <40 (frequency 1). Using median = L + ((n/2 - cumulative frequency before the class) / class frequency) x class width, what is the estimated median to 1 decimal place?",
+     "prompt": "A grouped frequency table of pedestrians per gap has these classes and frequencies: 0 to <10: 14 gaps; 10 to <20: 2 gaps; 20 to <30: 3 gaps; 30 to <40: 1 gap. Using class midpoints, what is the estimated mean number of pedestrians per gap?",
      "choices": [
-      "14.3",
+      "52.5",
+      "9.1",
+      "10.5",
+      "5.5"
+     ],
+     "correctIndex": 2,
+     "rationale": "Midpoints are 5, 15, 25 and 35. Sum of f x midpoint = 70 + 30 + 75 + 35 = 210, and 210 divided by the total frequency 20 gives 10.5.",
+     "phase": "observe",
+     "placement": "Item 3(a): estimate the mean from the grouped table using class midpoints",
+     "check": "(14*5+2*15+3*25+1*35)/20"
+    },
+    {
+     "prompt": "Using the same table (0 to <10: 14 gaps; 10 to <20: 2 gaps; 20 to <30: 3 gaps; 30 to <40: 1 gap; total 20 gaps), the median class is 0 to <10. What is the estimated median, using median = L + ((n/2 - cumulative frequency before the class) / f) x class width?",
+     "choices": [
       "5.0",
+      "10.0",
       "10.5",
       "7.1"
      ],
      "correctIndex": 3,
-     "rationale": "n/2 = 10, and the cumulative frequency reaches 14 in the first class, so the median class is 0 to <10. Median = 0 + ((10 - 0)/14) x 10 = 7.1. Using n = 20 instead of n/2 gives the wrong value 14.3.",
+     "rationale": "n/2 = 10, L = 0, cumulative frequency before the class = 0, f = 14 and width = 10. Median = 0 + (10/14) x 10 = 7.1 (to 1 decimal place).",
      "phase": "observe",
-     "placement": "Item 3(b): median class and estimated median using the median formula (outcome c)",
-     "check": "round((10-0)/14*10, 1)"
+     "placement": "Item 3(b): state the median class and estimate the median using the median formula",
+     "check": "(10-0)/14*10"
     },
     {
-     "prompt": "From the ungrouped counts, the mean is 9.1 and the median is 4 pedestrians per gap. From the grouped table, the estimated mean is 10.5 and the estimated median is 7.1. Why are the grouped values only estimates?",
+     "prompt": "Learners compare the grouped estimates (mean 10.5, median 7.1) with the values from the ungrouped counts (mean 9.1, median 4). Why are the grouped values only estimates?",
      "choices": [
-      "Because each class midpoint stands in for the real counts, and the formula assumes the counts are spread evenly in the class",
-      "Because the grouped values were found by adding the class boundaries",
-      "Because the grouped table has a different number of gaps from the raw data",
-      "Because a calculator cannot work with grouped data"
-     ],
-     "correctIndex": 0,
-     "rationale": "Grouping hides the exact values. Midpoints replace the real counts and the median formula assumes an even spread in the class, whereas most counts are small. The total number of gaps stays 20.",
-     "phase": "observe",
-     "placement": "Item 3(c): compare the grouped estimates with the ungrouped mean (9.1) and median (4)"
-    },
-    {
-     "prompt": "A learner draws a frequency polygon for a grouped table with classes 0 to <10 (frequency 14), 10 to <20 (frequency 2), 20 to <30 (frequency 3) and 30 to <40 (frequency 1). The horizontal axis is pedestrians per gap, from -5 to 45. Which set of points should the polygon join?",
-     "choices": [
-      "(0,14), (10,2), (20,3), (30,1), (40,0)",
-      "(10,14), (20,2), (30,3), (40,1)",
-      "(-5,0), (5,14), (15,2), (25,3), (35,1), (45,0)",
-      "(5,0), (15,0), (25,0), (35,0), then the bar heights"
-     ],
-     "correctIndex": 2,
-     "rationale": "A frequency polygon joins the points at the class midpoints (5, 15, 25, 35) at the top of each bar. It is closed on the axis at -5 and 45, one class width beyond the first and last classes. Plotting at class boundaries is a common error.",
-     "phase": "explain",
-     "placement": "Item 4: histogram and frequency polygon on the pre-labelled axes (outcome d)"
-    },
-    {
-     "prompt": "A histogram of pedestrians per gap (classes of width 10) has a very tall bar at 0 to <10 (14 gaps) and much shorter bars at 10 to <20 (2 gaps), 20 to <30 (3 gaps) and 30 to <40 (1 gap). Which description of the shape is best?",
-     "choices": [
-      "It has a long tail to the left: most gaps have many pedestrians",
-      "It is symmetrical, with the tallest bar in the middle",
-      "It is flat, so all gaps have about the same number of pedestrians",
-      "It has a long tail to the right: most gaps have few pedestrians and a few gaps have many"
+      "The data were collected wrongly on that morning",
+      "The median is always larger than the mean for grouped data",
+      "The calculator gives different answers each time",
+      "Grouped values use class midpoints instead of the real counts and assume an even spread within each class"
      ],
      "correctIndex": 3,
-     "rationale": "Most gaps (14 of 20) have fewer than 10 pedestrians, and a few gaps have much larger counts. This gives a tall bar on the left and a tail stretching to the right.",
-     "phase": "explain",
-     "placement": "Item 5(a): describe the shape of the graph (outcome e)"
+     "rationale": "Once data are put into classes, the real values are replaced by midpoints and the formula assumes an even spread in the class. Most counts here are small, so the estimates come out higher than the true values.",
+     "phase": "observe",
+     "placement": "Item 3(c): compare your two estimates with the ungrouped mean (9.1) and median (4)"
     },
     {
-     "prompt": "For the pedestrian counts in 20 gaps, the estimated mean is 10.5 and the estimated median is 7.1. Which statement best explains why the mean is higher than the median?",
+     "prompt": "A histogram shows pedestrians per gap with touching bars over the classes 0 to <10, 10 to <20, 20 to <30 and 30 to <40, with heights 14, 2, 3 and 1. How should the frequency polygon be drawn on the same axes?",
      "choices": [
-      "A few very large counts pull the mean up, while most gaps have small counts",
-      "The mean is always bigger than the median for any data",
-      "The median is calculated from only half of the gaps, so it must be smaller",
-      "Most gaps have large counts, which pushes the median down"
+      "Plot points at the class midpoints (5, 15, 25, 35) at the bar heights, join them with straight lines and close the line at -5 and 45 on the horizontal axis",
+      "Put the frequencies on the horizontal axis and the class midpoints on the vertical axis",
+      "Plot points at the upper class boundaries (10, 20, 30, 40) and leave the ends open",
+      "Plot points at the lower class boundaries (0, 10, 20, 30) and join them to the top of the tallest bar only"
      ],
      "correctIndex": 0,
-     "rationale": "The mean uses every value, so the few gaps with large counts (such as 26 and 31) raise it. The median depends on the middle position, and most counts are small. The mean is not always bigger than the median.",
+     "rationale": "A frequency polygon uses class midpoints at the top of each bar and is closed at both ends with zero-frequency classes (-5 and 45). Plotting at boundaries or leaving it unclosed are the common errors.",
      "phase": "explain",
-     "placement": "Item 5(c): explain why the estimated mean is higher than the estimated median, using the graph (outcome e)"
+     "placement": "Item 4: draw the histogram and frequency polygon on the pre-labelled axes"
     },
     {
-     "prompt": "The officer says the average gap is 400 m so the road is well served. A learner's count shows 182 pedestrians in 20 gaps on one morning, with 140 of them in just six gaps (G9 to G14). The learner writes a recommendation to the principal and the area chief. Which recommendation is best?",
+     "prompt": "Pedestrian counts in 20 gaps give a histogram with a very tall bar for 0 to <10 (14 gaps) and small bars for 10 to <20 (2 gaps), 20 to <30 (3 gaps) and 30 to <40 (1 gap). The estimated mean is 10.5 and the estimated median is 7.1. Why is the mean higher than the median?",
      "choices": [
-      "The mean is 9.1 pedestrians per gap, so the road is fine and no action is needed",
-      "The officer's figure is wrong and she should not be trusted",
-      "140 of the 182 pedestrians (about 77%) crossed in six gaps, G9 to G14, so crossings should be added there first; the count was taken on only one morning, so it should be repeated",
-      "Many pedestrians cross in the long gaps G9 to G14, so more crossings should be considered there"
+      "The median is always smaller than the mean in every data set",
+      "The tall bar at 0 to <10 pulls the mean upwards",
+      "The mean and median should be equal, so there is a mistake in the calculation",
+      "A few gaps with very large counts pull the mean up, while most gaps have small counts and keep the median low"
+     ],
+     "correctIndex": 3,
+     "rationale": "The graph has a long right tail. A few very large counts raise the mean, but the median depends only on the middle position, where counts are small.",
+     "phase": "explain",
+     "placement": "Item 5(c): explain why the estimated mean (10.5) is higher than the estimated median (7.1), using the graph"
+    },
+    {
+     "prompt": "On Thika Road, 182 pedestrians were counted crossing at undesignated spots in 20 gaps in one morning. The mean is 9.1 per gap. Six long gaps (G9 to G14) carried 140 of the 182 pedestrians. Which recommendation to the school principal and area chief is best supported by the data and states a limit?",
+     "choices": [
+      "The road is safe everywhere because the mean is only 9.1 pedestrians per gap",
+      "Put the same number of crossings in every gap, because the count was perfectly accurate",
+      "Action is needed on the long gaps, because six gaps (G9 to G14) carried 140 of 182 pedestrians; the count was taken on one morning only, so it may not show the usual pattern",
+      "The long gaps are dangerous, although no number from the data is needed to say so"
      ],
      "correctIndex": 2,
-     "rationale": "A good recommendation names where action is needed, uses at least two numbers (140 of 182), states a limit (one morning only) and is respectful of the officer. The other options give no evidence or no limit, or ignore the clustering of pedestrians in a few gaps.",
+     "rationale": "A good recommendation uses at least two numbers (140 of 182) to say where action is needed and states a limit (one morning only). The mean alone hides the concentration of pedestrians in a few gaps.",
      "phase": "model",
-     "placement": "Item 6: recommendation to the school principal and area chief, with one limit of the data (outcome f)"
+     "placement": "Item 6: write a recommendation with at least two numbers and one limit of the data"
+    },
+    {
+     "prompt": "Learners want to repeat the pedestrian count on a different day to check whether the Tuesday pattern is usual. Which is the safest plan?",
+     "choices": [
+      "Stand on the edge of the carriageway so every pedestrian can be seen clearly",
+      "Count from a safe footpath with an adult present, on a different day, and never on the carriageway",
+      "Ask a few learners to guess the numbers from memory instead of counting",
+      "Count alone from the middle of the road during the busiest 10 minutes"
+     ],
+     "correctIndex": 1,
+     "rationale": "A safe repeat count is planned with adults and done from a safe footpath, never on the carriageway, on a different day to test whether one morning was typical.",
+     "phase": "model",
+     "placement": "Item 1 (finished in Model Building): one safe way to repeat the count on a different day"
     }
    ]
   }

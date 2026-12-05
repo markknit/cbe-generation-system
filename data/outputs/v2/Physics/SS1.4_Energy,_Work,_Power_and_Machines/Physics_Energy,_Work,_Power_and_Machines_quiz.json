@@ -786,126 +786,102 @@
    "number": 8,
    "title": "Simple Machines I: Levers, Pulleys, Wheel and Axle and the Inclined Plane",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-12-05T19:43:46+00:00",
+   "generatedAt": "2026-12-05T22:14:10+00:00",
    "quiz": [
     {
-     "prompt": "Mama Kavata lifts a bucket from the well using a pulley system, and she needs a smaller effort than when she lifts it by hand. What is the price she pays for the smaller effort?",
+     "prompt": "A woman uses a crowbar to lift a heavy stone by pushing down with a small effort. What do you pay for the smaller effort?",
      "choices": [
-      "Nothing, because the machine supplies the missing energy for free",
-      "The bucket gains less energy than when lifted by hand",
-      "She must pull the rope a longer distance than the bucket rises",
-      "The bucket must be lighter than before"
+      "The crowbar gives extra energy, so nothing is paid",
+      "The stone becomes lighter while it is being lifted",
+      "Her hand moves a longer distance than the stone moves",
+      "Her hand moves a shorter distance than the stone moves"
      ],
      "correctIndex": 2,
-     "rationale": "A machine trades a smaller effort for a longer effort distance. The bucket still gains the same energy and the machine does not create energy.",
+     "rationale": "A machine trades a smaller effort for a longer effort distance. It does not create energy or change the weight of the load.",
      "phase": "predict",
-     "placement": "Predict: sorting the six objects and predicting what you pay for a smaller effort"
+     "placement": "Predict: sort the six objects into four families and predict what you pay for the smaller effort"
     },
     {
-     "prompt": "At a windlass model, the load is 300 N and the effort needed is 60 N. What is the mechanical advantage (MA = load/effort)?",
+     "prompt": "A metre rule is balanced on a stone. A 2.0 N load is 10 cm from the fulcrum. The effort is applied 40 cm from the fulcrum. What is the velocity ratio (VR = effort distance / load distance) of this lever?",
      "choices": [
-      "240",
-      "0.2",
-      "6",
-      "5"
-     ],
-     "correctIndex": 3,
-     "rationale": "MA = load ÷ effort = 300 ÷ 60 = 5. Dividing effort by load (0.2) is the wrong way round.",
-     "phase": "observe",
-     "placement": "Observe: Station 3 Wheel and axle",
-     "check": "300/60"
-    },
-    {
-     "prompt": "A 1.0 m plank is raised 0.2 m at one end to make a ramp. A trolley is pulled the whole 1.0 m along the plank while it rises 0.2 m. What is the velocity ratio (VR = effort distance/load distance)?",
-     "choices": [
-      "0.2",
+      "30",
       "4",
-      "0.8",
+      "0.25",
       "5"
      ],
-     "correctIndex": 3,
-     "rationale": "The effort moves 1.0 m along the plank and the load rises 0.2 m, so VR = 1.0 ÷ 0.2 = 5. A value of 4 is the MA from the measurements, not the VR.",
+     "correctIndex": 1,
+     "rationale": "The effort moves in proportion to its distance from the fulcrum, so VR = 40 cm / 10 cm = 4.",
      "phase": "observe",
-     "placement": "Observe: Station 4 Inclined plane",
-     "check": "1.0/0.2"
+     "placement": "Station 1 Lever: metre rule balanced on a pencil or stone",
+     "check": "40/10"
     },
     {
-     "prompt": "A single fixed pulley lifts a 6 N load through 0.5 m. The effort needed is 6.2 N and it is pulled through 0.5 m. What does the single fixed pulley do?",
+     "prompt": "A pulley system has three rope sections supporting a 6.0 N load. The effort needed is 2.4 N. What is the mechanical advantage (MA = load / effort)?",
      "choices": [
-      "It halves the effort needed",
-      "It makes the load rise further than the rope is pulled",
-      "It gives the load extra energy",
-      "It only changes the direction of the effort"
-     ],
-     "correctIndex": 3,
-     "rationale": "The effort (6.2 N) is about equal to the load (6 N) and the distances are equal, so VR is 1. The fixed pulley only changes the direction of the pull.",
-     "phase": "observe",
-     "placement": "Observe: Station 2 Pulleys (single fixed pulley)"
-    },
-    {
-     "prompt": "For a pulley system, a group finds VR = 3 but MA = 2.5. Why is the MA a little less than the VR?",
-     "choices": [
-      "Friction in the pulleys and rope means more effort is needed",
-      "The spring balance always reads too high",
-      "The load is lighter than the group measured",
-      "The machine has created extra energy"
-     ],
-     "correctIndex": 0,
-     "rationale": "Friction in the pulleys and rope increases the effort needed. So MA is always a little less than VR in a real machine.",
-     "phase": "observe",
-     "placement": "Observe: Station 2 Pulleys (pulley system with three rope sections)"
-    },
-    {
-     "prompt": "A learner pulls a 2 N trolley up a 1.0 m plank with an effort of 0.5 N. The trolley rises 0.2 m. Which statement is correct?",
-     "choices": [
-      "The ramp reduced the work, because 0.5 N is much smaller than 2 N",
-      "The ramp created extra energy so the load gained more energy than was put in",
-      "The work done by the effort (0.5 J) is a little more than the work done on the load (0.4 J), so the ramp did not reduce the work; the difference is lost as heat by friction",
-      "The work done by the effort (0.5 J) equals the work done on the load, because no energy is lost"
+      "0.4",
+      "3.6",
+      "2.5",
+      "3"
      ],
      "correctIndex": 2,
-     "rationale": "Work by effort = 0.5 N × 1.0 m = 0.5 J. Work on load = 2 N × 0.2 m = 0.4 J. The machine does not reduce work or create energy, and the extra 0.1 J becomes heat through friction.",
+     "rationale": "MA = load / effort = 6.0 N / 2.4 N = 2.5. Dividing effort by load gives 0.4, which is the wrong way round.",
+     "phase": "observe",
+     "placement": "Station 2 Pulleys: pulley system with three rope sections",
+     "check": "6.0/2.4"
+    },
+    {
+     "prompt": "A windlass at a well has a wheel (crank) of radius 30 cm and an axle (drum) of radius 5 cm. What is its velocity ratio, VR = wheel radius / axle radius?",
+     "choices": [
+      "0.17",
+      "35",
+      "6",
+      "25"
+     ],
+     "correctIndex": 2,
+     "rationale": "VR = wheel radius / axle radius = 30 cm / 5 cm = 6. One turn of the handle moves the drum rope by only one sixth as far as the handle moves.",
+     "phase": "observe",
+     "placement": "Station 3 Wheel and axle: windlass model or data card",
+     "check": "30/5"
+    },
+    {
+     "prompt": "A 2 N block is pulled up a plank ramp. The effort needed is 0.5 N. What is the mechanical advantage (MA = load / effort) of the ramp?",
+     "choices": [
+      "1.5",
+      "4",
+      "0.25",
+      "2.5"
+     ],
+     "correctIndex": 1,
+     "rationale": "MA = load / effort = 2 N / 0.5 N = 4.",
+     "phase": "observe",
+     "placement": "Station 4 Inclined plane: 1.0 m plank raised 0.2 m",
+     "check": "2/0.5"
+    },
+    {
+     "prompt": "A 2 N trolley is pulled 1.0 m along a plank with an effort of 0.5 N. This raises the trolley by 0.2 m. Which statement is correct?",
+     "choices": [
+      "The ramp reduces the work, so the effort does only 0.4 J of work",
+      "The effort does less work than the load gains, because the ramp creates extra energy",
+      "The effort does 0.5 J of work, which is more than the 0.4 J the load gains. The difference is lost mainly as heat due to friction",
+      "The effort and the load gain both equal 0.5 J, because machines never lose any energy"
+     ],
+     "correctIndex": 2,
+     "rationale": "Work by effort = 0.5 N × 1.0 m = 0.5 J. Energy gained by the load = 2 N × 0.2 m = 0.4 J. The ramp does not reduce work or create energy, and the extra 0.1 J is lost as heat through friction.",
      "phase": "explain",
-     "placement": "Explain: Claim-Evidence-Reasoning 'Does a machine reduce the work you must do?'"
+     "placement": "Claim-Evidence-Reasoning: 'Does a machine reduce the work you must do?'"
     },
     {
-     "prompt": "The two-pulley system at the Kitui well has a velocity ratio (VR) of 2. What does this tell us?",
+     "prompt": "A group builds a lever from a ruler and a stone. The effort stays at the same place on the ruler, and they slide the load closer to the fulcrum. What happens to the effort needed to lift the load?",
      "choices": [
-      "The effort needed is twice the weight of the bucket",
-      "The bucket rises twice as far as the rope is pulled",
-      "The rope is pulled twice as far as the bucket rises",
-      "The bucket gains twice as much energy as it would by hand"
-     ],
-     "correctIndex": 2,
-     "rationale": "VR = effort distance ÷ load distance = 2, so the rope is pulled twice as far as the bucket rises. This is how the smaller effort is paid for.",
-     "phase": "dqb",
-     "placement": "DQB: sticky note answering 'Which family does the well pulley belong to?'"
-    },
-    {
-     "prompt": "A group builds a lever from a ruler and a stone and lifts the same load each time. They move the fulcrum closer to the load. What happens?",
-     "choices": [
-      "The effort needed is smaller and the hand moves less far",
-      "The effort and the distance the hand moves both stay the same",
-      "The effort needed is larger and the hand moves further",
-      "The effort needed is smaller and the hand moves further"
-     ],
-     "correctIndex": 3,
-     "rationale": "Moving the fulcrum closer to the load makes the effort arm longer compared with the load arm. The effort is smaller, but the hand moves further, so force is traded for distance.",
-     "phase": "model",
-     "placement": "Model: mini-project build and test (move the fulcrum)"
-    },
-    {
-     "prompt": "Which pairing of a simple machine and an everyday Kenyan example is correct?",
-     "choices": [
-      "Wheelbarrow: lever",
-      "Ramp onto a lorry: wheel and axle",
-      "Windlass at a well: inclined plane",
-      "Crowbar lifting a stone: pulley"
+      "It becomes smaller, but the effort must move further compared with the load",
+      "It stays the same, because the load has not changed",
+      "It becomes larger, because the load is closer to the effort",
+      "It becomes zero, because the load is near the fulcrum"
      ],
      "correctIndex": 0,
-     "rationale": "A wheelbarrow is a lever with the wheel as the fulcrum. A crowbar is a lever, a ramp is an inclined plane and a windlass is a wheel and axle.",
-     "phase": "end",
-     "placement": "End of lesson: four families of simple machines (lever, pulley, wheel and axle, inclined plane)"
+     "rationale": "Moving the load closer to the fulcrum increases VR and MA, so a smaller effort is needed. The price is that the effort moves further than the load.",
+     "phase": "model",
+     "placement": "Mini-project: build and test a simple machine (change one thing at a time, e.g. move the fulcrum)"
     }
    ]
   },
