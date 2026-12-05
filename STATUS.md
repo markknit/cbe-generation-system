@@ -1,6 +1,6 @@
 # Generation Status — Kenya CBE Grade 10 Lesson Plans
 
-*Last updated: 2026-12-05 (end of day: retimings, Quick Checks, retime3, Biology provisional time plans applied; 22 pre/post sets; ledger built; see the last entries at the bottom)*
+*Last updated: 2026-12-06 (Chemistry safe fixes applied, 5 pre/post sets reviewed, covering note drafted; pushed; see the last entries at the bottom)*
 
 ---
 
@@ -2973,3 +2973,11 @@ report.js: P1 context 23%, 5h 100%, weekly (Claude) 17%; Codex weekly window 3% 
 - Not pushed. Teacher index not rebuilt.
 
 - **Pushed 2026-12-06 (Mark: 'yes'):** `origin/main` now `e335f9b5` (Chemistry safe fixes `a3d7a9f9` + covering note/STATUS); tag `backup/pre-chem-safe-2026-12-05` pushed. Status comment posted on coordination issue #23 (no interface change, no lessonId change). The 'Not pushed' statements in the 2026-12-06 entry above are superseded.
+
+## Updates — 2026-12-06 — /update checkpoint
+
+- **State (from git, re-derived):** HEAD = `origin/main` = `377e25dc`, branch `main`, nothing ahead or behind. Tracked tree clean except the ledger edit below (committed with this entry). Untracked, deliberately left: `data/backup_pre_wording_fixes_2026-12-05/`, `CBE_Curriculums/Grade 10/STEM.zip`, `data/CBE Grade10 Templates.zip`. Re-run now: `validate_corpus.js` PASS (94 files / 1004 lessons), `ids.js check` 0 errors, usage guard 97% remaining, no pause latch.
+- **Ledger corrected:** `LEDGER_2026-12-05.md` Chemistry row now 10 applied / 2 partly (TIMING-05, REAGENT-11) / 18 not applied (was 3/4/23). The Active Threads row's 'Chemistry untouched' wording is superseded by the 2026-12-06 headline in that row.
+- **Covering note:** drafted, not sent; Mark decides when and how (Drive/email). Its 10 questions are the open teacher items.
+- **Lesson (process):** the drafting agents' own reports flagged assumptions (chem_1_3 L10 '5 min', 9 unchecked timing guides). Carried into the covering note and Open list rather than silently accepted.
+- **Still open:** (1) send the covering note; (2) teacher answers to the 46-page letter, Chemistry structural questions and the 10 note questions; (3) Chemistry not applied: structure-dependent and teacher-choice rows; (4) pre/post: teacher review of all sets, design question (Q9), Bio Animal Transport and Chemicals of Life science read, optional nits; (5) teacher index not rebuilt; (6) partner adoption of schema 1.2.0; (7) presentations held until the revision is final.
