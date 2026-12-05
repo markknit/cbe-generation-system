@@ -2772,3 +2772,18 @@ Still open:
 - **Found, not caused:** 10 Grade 11 Biology `_data.json` fail the schema (`belowExpectations`, R1); `run_lesson3_checks.sh` fails because the Lesson3 checkout allows only schema 1.0.0 (log not committed).
 - **Don't redo:** mint (idempotent; a second run mints nothing), the output/quiz stamping, and the negative tests.
 - **Still open:** push; partner and P2 adoption; sync script currency and P0 release tracking; the earlier list (review-plan decisions, pre/post hold, Pressure re-check against v2.0, #15/#20, 312 Grade 11 files).
+
+## Updates — 2026-12-04 (checkpoint: 5-hour usage 100%, rule 2)
+
+report.js: P1 context 23%, 5h 100%, weekly (Claude) 17%; Codex weekly window 3% used.
+
+**Task:** teacher review round 2 (change-notice #24) plus permanent IDs (#23). Mark's instruction: make the lesson plans final first; pre/post builds and presentations stay on hold.
+
+**Done (all uncommitted in the working tree except where noted):**
+- 28 modules edited in `generators/data/` (bio 1.2-3.3, chem 1.1-1.5, 2.1, 3.1, essmath 2.3, phys 1.1-1.5, 2.1, 3.1-3.4, 4.1, 4.2). Chem 1.5 rebuilt to 34 lessons.
+- 13 merged or removed lesson IDs retired in `data/id_ledger.json`; IDs minted for 42 new lessons. `validate_corpus.js` PASS (94 files, 1004 lessons); `ids.js check` 0 errors.
+- `generate.js` re-run for all 28 modules: docx and `_data.json` regenerated; link check and consistency check PASS for all 28.
+
+**Next:** regenerate quizzes for changed, new and removed lessons (`src/generate_quiz.py`, Sonnet 5.5; chem_1_5 L9/L16/L22 content changed); `ids.js sync-quizzes`; `build_quiz.js`; `generate_pdfs.js`; `generate_teacher_index.js`; run `validate_quiz.py`, `check_resource_links.py`, `validate_consistency.py`; comment final counts and ID mapping on #24; commit locally (push only on Mark's say-so).
+
+**For teachers / Mark:** Chem 1.4 "resultant structures" (ask teachers); Essential Maths re-review; invented illustrative data and reagent availability; tightly packed lesson timings (phys 3.2 L5/8/9, phys 1.4 L8, bio 1.3 L3/L7, phys 4.2 L3/4/6); chem 1.5 overlaps (L9 and L11 both Mg in cold water; L22 and L28 conductivity circuit; L16 and L18 bleaching).
