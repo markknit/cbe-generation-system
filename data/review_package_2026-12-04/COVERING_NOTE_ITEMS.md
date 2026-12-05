@@ -21,3 +21,6 @@ The recommended retimings are applied in six modules: bio_1_3 (L3, L7), phys_3_2
 
 ## 4. Pre/post assessments (design question, one question for all sets)
 In the three-part design (T/F lines, a BEST item, a BEST-reason item), statements in one part hint at the answers to later parts of the same question. The teacher-approved Physics Pressure v1 has the same property, so it is the design, not the individual sets. Ask whether to keep the design or make the parts independent (about 20 wording edits across the five reviewed sets, two of which flip T/F keys, and Pressure would need the same).
+
+## 5. Added 2026-12-05 (late night): second round of safe edits (retime3), applied
+Also revised, beyond section 1: bio_1_2 (L9 minutes, iodine fallback in L3/L5), bio_2_3 (L6 retimed, one CER per group, collision explanation now a teacher prompt), phys_3_2 (KSh 25 labelled an assumed teaching figure in L10/L12; L7 safety fallback), math_3_2 (M4-3.2L5 seat value labelled an estimate; M5-2 retimed), math_2_6 (L11 retimed). Not applied, teacher choice: phase minutes in lessons that have none (BIO-05b/c, PHYS-09, M6-1), invented lamp readings (PHYS-17), limewater alternative (BIO-14). Full list: `LEDGER_2026-12-05.md`.
