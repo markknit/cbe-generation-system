@@ -11,6 +11,7 @@
  "lessons": [
   {
    "lessonId": "ARES-L-SV7PMJTH",
+   "quizId": "ARES-Q-SV7PMJTH",
    "number": 1,
    "title": "Anchoring Phenomenon: Echoes at Hell's Gate, Ngong, Kisumu and Nairobi",
    "model": "claude-sonnet-5-5",
@@ -111,6 +112,7 @@
   },
   {
    "lessonId": "ARES-L-AR5ZH9B7",
+   "quizId": "ARES-Q-AR5ZH9B7",
    "number": 2,
    "title": "Rectilinear Propagation: Light and Wave Paths from Source to Cliff and Back",
    "model": "claude-sonnet-5-5",
@@ -214,6 +216,7 @@
   },
   {
    "lessonId": "ARES-L-3T9BVQC6",
+   "quizId": "ARES-Q-3T9BVQC6",
    "number": 3,
    "title": "Reflection of Waves: The Laws of Reflection",
    "model": "claude-sonnet-5-5",
@@ -316,6 +319,7 @@
   },
   {
    "lessonId": "ARES-L-KPXXGCSF",
+   "quizId": "ARES-Q-KPXXGCSF",
    "number": 4,
    "title": "Reflection of Sound: Echo Measurement and Surfaces",
    "model": "claude-sonnet-5-5",
@@ -431,6 +435,7 @@
   },
   {
    "lessonId": "ARES-L-S3MHH2F9",
+   "quizId": "ARES-Q-S3MHH2F9",
    "number": 5,
    "title": "Refraction of Waves: Why Waves Change Direction When Their Speed Changes",
    "model": "claude-sonnet-5-5",
@@ -532,6 +537,7 @@
   },
   {
    "lessonId": "ARES-L-Q8DMHK7Z",
+   "quizId": "ARES-Q-Q8DMHK7Z",
    "number": 6,
    "title": "Refraction of Light, Refractive Index and Lenses: Bending Waves in Our Echo Model",
    "model": "claude-sonnet-5-5",
@@ -645,6 +651,7 @@
   },
   {
    "lessonId": "ARES-L-NHHTBZ8D",
+   "quizId": "ARES-Q-NHHTBZ8D",
    "number": 7,
    "title": "Diffraction of Waves: Why Sound Turns Corners but Light Does Not",
    "model": "claude-sonnet-5-5",
@@ -747,6 +754,7 @@
   },
   {
    "lessonId": "ARES-L-66FY8E0R",
+   "quizId": "ARES-Q-66FY8E0R",
    "number": 8,
    "title": "Interference of Waves: When Sound Waves Meet in the Kisumu Hall",
    "model": "claude-sonnet-5-5",
@@ -863,108 +871,123 @@
   },
   {
    "lessonId": "ARES-L-M020SB94",
+   "quizId": "ARES-Q-M020SB94",
    "number": 9,
    "title": "Stationary Waves and Resonance: Nodes, Antinodes and the Pitch of the Nyatiti and Flute",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T19:43:46+00:00",
    "quiz": [
     {
-     "prompt": "A nyatiti string is fixed at both ends. A wave travelling along the string reaches one fixed end. What does the wave do there?",
+     "prompt": "A nyatiti string is fixed at both ends. When it is plucked, a stationary wave forms on it. What causes a stationary wave to form?",
      "choices": [
-      "It stops and stays at the end of the string",
-      "It speeds up and leaves the string",
-      "It is reflected and travels back along the string",
-      "It disappears at the end and is lost"
-     ],
-     "correctIndex": 2,
-     "rationale": "As with an echo from a cliff, a wave reaching a fixed end is reflected and travels back. This reflected wave later meets the incoming wave.",
-     "phase": "predict",
-     "placement": "Predict: learners sketch the plucked nyatiti string and complete 'When a wave reaches the fixed end of the string, I think it ...'"
-    },
-    {
-     "prompt": "A 0.60 m nyatiti string vibrates in its second harmonic (two loops). How many nodes (counting both fixed ends) and how many antinodes does the stationary wave have?",
-     "choices": [
-      "2 nodes and 2 antinodes",
-      "2 nodes and 3 antinodes",
-      "3 nodes and 2 antinodes",
-      "4 nodes and 3 antinodes"
-     ],
-     "correctIndex": 2,
-     "rationale": "Two loops give 2 antinodes, one in the middle of each loop. The nodes are at the two ends and in the middle, giving 3 nodes. A node is a point of zero amplitude and an antinode is a point of maximum amplitude.",
-     "phase": "observe",
-     "placement": "Observe, Station A and Station B: recording loops, nodes (including ends) and antinodes for the fundamental and second harmonic"
-    },
-    {
-     "prompt": "Why does a vibrating string show a stationary wave pattern that stays in place instead of a wave that travels along it?",
-     "choices": [
-      "Two waves travelling in the same direction add up to give a bigger wave",
-      "The string stops the wave from moving when it is plucked",
-      "Plucking the string harder makes the wave stay in one place",
-      "The wave and its reflection travel in opposite directions and superpose, adding at antinodes and cancelling at nodes"
+      "The string vibrates with the same amount of swing at every point along its length",
+      "Two waves of different speeds travel in the same direction and add up",
+      "A wave travelling along the string is lost at the fixed end, so only the vibration near the end remains",
+      "A wave and its reflection travel in opposite directions along the string and interfere (superpose)"
      ],
      "correctIndex": 3,
-     "rationale": "The incident wave and the wave reflected from the fixed end travel in opposite directions and interfere. They add (constructive) at antinodes and cancel (destructive) at nodes, so the pattern stays in place.",
+     "rationale": "The wave reflects at the fixed end and meets the incoming wave. Their superposition gives a pattern that stays in place instead of travelling along the string.",
      "phase": "explain",
-     "placement": "Explain, Step 1: why a pattern forms (reflection at the fixed end plus superposition)"
+     "placement": "Step 1 (Why a pattern forms): reflection at the fixed end and superposition"
     },
     {
-     "prompt": "A nyatiti string has a vibrating length of 0.60 m. The wave speed on the string is 120 m/s. What is the frequency of the fundamental (one loop)?",
+     "prompt": "A group watches a stationary wave on a string in the PhET Standing Waves on a String simulation. Which description of a node and an antinode is correct?",
      "choices": [
-      "100 Hz",
-      "200 Hz",
-      "50 Hz",
-      "144 Hz"
+      "A node is any point where the wave is completely absent from the string, and an antinode is the fixed end",
+      "A node is a point of maximum amplitude and an antinode is a point of zero amplitude",
+      "A node is a point of zero amplitude and an antinode is a point of maximum amplitude",
+      "A node and an antinode both have the same amplitude but different frequencies"
+     ],
+     "correctIndex": 2,
+     "rationale": "At a node the incoming and reflected waves cancel (destructive interference), so the amplitude is zero. At an antinode they add up (constructive interference), giving maximum amplitude.",
+     "phase": "observe",
+     "placement": "Station A: PhET Standing Waves on a String (recording nodes and antinodes)"
+    },
+    {
+     "prompt": "A string is fixed at both ends and vibrates in its second harmonic (2 loops). How many nodes (counting the two fixed ends) and how many antinodes does it have?",
+     "choices": [
+      "3 nodes and 2 antinodes",
+      "2 nodes and 1 antinode",
+      "4 nodes and 2 antinodes",
+      "3 nodes and 3 antinodes"
      ],
      "correctIndex": 0,
-     "rationale": "For the fundamental, wavelength = 2L = 2 x 0.60 = 1.20 m. Then f = v/wavelength = 120/1.20 = 100 Hz. Using L instead of 2L as the wavelength gives the wrong value of 200 Hz.",
+     "rationale": "The fundamental has 2 nodes and 1 antinode. Each extra loop adds one node and one antinode, so the second harmonic has 3 nodes (including the ends) and 2 antinodes.",
+     "phase": "observe",
+     "placement": "Station A and Station B: class chart of fundamental and second harmonic patterns"
+    },
+    {
+     "prompt": "The vibrating length of a nyatiti string is 0.60 m and waves travel along it at 120 m/s. For the fundamental, the wavelength is 2L. What is the fundamental frequency?",
+     "choices": [
+      "50 Hz",
+      "200 Hz",
+      "100 Hz",
+      "72 Hz"
+     ],
+     "correctIndex": 2,
+     "rationale": "Wavelength = 2L = 2 x 0.60 = 1.20 m. Then f = v / wavelength = 120 / 1.20 = 100 Hz. Using L as the wavelength would wrongly give 200 Hz.",
      "phase": "explain",
-     "placement": "Explain, Step 3: nyatiti calculation (L = 0.60 m, v = 120 m/s)",
+     "placement": "Step 3 (Calculations and pitch): nyatiti fundamental, L = 0.60 m, v = 120 m/s",
      "check": "120/(2*0.60)"
     },
     {
-     "prompt": "A flute is modelled as an open tube of length 0.34 m. The speed of sound in air is 340 m/s. What is the frequency of its fundamental note?",
+     "prompt": "A flute is modelled as a tube open at both ends with length 0.34 m. The speed of sound in air is 340 m/s. What is the fundamental frequency of the note it produces?",
      "choices": [
       "250 Hz",
       "1000 Hz",
       "500 Hz",
-      "116 Hz"
+      "115.6 Hz"
      ],
      "correctIndex": 2,
-     "rationale": "For the fundamental in an open tube, wavelength = 2L = 2 x 0.34 = 0.68 m. Then f = v/wavelength = 340/0.68 = 500 Hz. Taking the wavelength as L gives the wrong value of 1000 Hz.",
+     "rationale": "Wavelength = 2L = 2 x 0.34 = 0.68 m. Then f = v / wavelength = 340 / 0.68 = 500 Hz.",
      "phase": "explain",
-     "placement": "Explain, Step 3: flute calculation (open tube L = 0.34 m, v = 340 m/s)",
+     "placement": "Step 3 (Calculations and pitch): flute modelled as an open tube, L = 0.34 m",
      "check": "340/(2*0.34)"
     },
     {
-     "prompt": "A nyatiti player presses a string against the neck so that the vibrating length becomes shorter. What happens to the note?",
+     "prompt": "A nyatiti player presses a string at its middle, making the vibrating length shorter. The string tension and wave speed stay the same. What happens to the sound?",
      "choices": [
-      "The pitch stays the same but the note is louder",
-      "The pitch depends only on how hard the string is plucked",
-      "The frequency is lower, so the pitch is lower",
-      "The frequency is higher, so the pitch is higher"
-     ],
-     "correctIndex": 3,
-     "rationale": "A shorter string has a shorter wavelength (wavelength = 2L), so with the same wave speed the frequency f = v/2L is higher. Pitch depends on frequency, while loudness depends on amplitude.",
-     "phase": "explain",
-     "placement": "Explain: pitch depends on frequency, and a shorter string or tube gives a higher pitch"
-    },
-    {
-     "prompt": "In a school hall in Kisumu with hard walls, some notes sound extra loud and boom, while others do not. Which explanation fits best?",
-     "choices": [
-      "The echo of those notes takes longer to come back",
-      "Louder notes always have a higher frequency",
-      "The frequency of those notes matches a natural frequency of the hall, so the vibration grows large (resonance)",
-      "Sound waves stop completely at nodes, so the other notes are lost"
+      "The frequency decreases, so the pitch is lower",
+      "The pitch stays the same because pitch depends only on how hard the string is plucked",
+      "The frequency increases, so the pitch is higher",
+      "The sound becomes louder but the pitch stays the same"
      ],
      "correctIndex": 2,
-     "rationale": "Resonance happens when a driving frequency matches a natural frequency of the system. The reflections in the hall then reinforce that note and the amplitude becomes large. Loudness depends on amplitude, not on frequency.",
-     "phase": "dqb",
-     "placement": "DQB: 'Which of our earlier questions about the muddy Kisumu hall does resonance help with?'"
+     "rationale": "Since f = v/2L, a smaller L gives a larger f. Pitch depends on frequency, so a shorter string gives a higher pitch. Loudness depends on amplitude, not frequency.",
+     "phase": "explain",
+     "placement": "Step 3 (Calculations and pitch): the nyatiti player presses the string, L becomes 0.30 m"
+    },
+    {
+     "prompt": "A tuning fork is held above a tube of air and the water level is adjusted until the sound suddenly becomes much louder. What is this effect called and why does it happen?",
+     "choices": [
+      "Interference, because the fork makes the air column vibrate at a frequency different from its own",
+      "Echo, because the sound reflects from the water surface and returns after a delay",
+      "Resonance, because a louder fork makes the wave travel faster in the tube",
+      "Resonance, because the driving frequency of the fork matches a natural frequency of the air column"
+     ],
+     "correctIndex": 3,
+     "rationale": "Resonance is a large-amplitude vibration that happens when a driving frequency matches a natural frequency of the system. The air column then vibrates strongly and the sound is loud.",
+     "phase": "explain",
+     "placement": "Step 3: defining resonance (tuning fork and air column, Station B (ii))"
+    },
+    {
+     "prompt": "A string of length 0.60 m fixed at both ends makes a steady stationary wave only at certain frequencies, such as 100 Hz and 200 Hz, and not at frequencies in between. Which statement best explains this?",
+     "choices": [
+      "The reflected wave is absorbed at the fixed ends unless the frequency is very high",
+      "The wave speed on the string changes to a different value at every frequency",
+      "A stable pattern forms only when a whole number of half-wavelengths fits exactly into the length of the string",
+      "The string can only vibrate at frequencies that the player plucks hardest"
+     ],
+     "correctIndex": 2,
+     "rationale": "The incident and reflected waves reinforce into a steady pattern, with nodes at both fixed ends, only if a whole number of half-wavelengths fits the string. Other frequencies give a small, messy vibration.",
+     "phase": "model",
+     "placement": "Step 2 (Why only certain frequencies) and the class model panel on a wave trapped between two fixed ends"
     }
    ]
   },
   {
    "lessonId": "ARES-L-GTAB0S53",
+   "quizId": "ARES-Q-GTAB0S53",
    "number": 10,
    "title": "Doppler Effect: Why the Ambulance Siren Changes Pitch as It Passes",
    "model": "claude-sonnet-5-5",
@@ -1080,6 +1103,7 @@
   },
   {
    "lessonId": "ARES-L-ZRHG4AMD",
+   "quizId": "ARES-Q-ZRHG4AMD",
    "number": 11,
    "title": "Waves in Communication and Medicine: FM Radio and Ultrasound as Echo Applications",
    "model": "claude-sonnet-5-5",
@@ -1182,6 +1206,7 @@
   },
   {
    "lessonId": "ARES-L-XA13HYGM",
+   "quizId": "ARES-Q-XA13HYGM",
    "number": 12,
    "title": "Noise Pollution and the Final Model: Why Do Some Places Echo and Others Do Not?",
    "model": "claude-sonnet-5-5",

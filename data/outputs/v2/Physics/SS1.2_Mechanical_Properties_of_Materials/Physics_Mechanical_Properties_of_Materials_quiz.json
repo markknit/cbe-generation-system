@@ -11,6 +11,7 @@
  "lessons": [
   {
    "lessonId": "ARES-L-RJWHD923",
+   "quizId": "ARES-Q-RJWHD923",
    "number": 1,
    "title": "Predict and Observe: Elastic vs Plastic Behaviour — The Kericho Bridge Rope Mystery",
    "model": "claude-sonnet-5-5",
@@ -112,6 +113,7 @@
   },
   {
    "lessonId": "ARES-L-R8H3E77N",
+   "quizId": "ARES-Q-R8H3E77N",
    "number": 2,
    "title": "Stretching the Truth: Elastic vs. Plastic Behaviour in Real Materials",
    "model": "claude-sonnet-5-5",
@@ -213,6 +215,7 @@
   },
   {
    "lessonId": "ARES-L-W4K6RA73",
+   "quizId": "ARES-Q-W4K6RA73",
    "number": 3,
    "title": "Elastic Potential Energy and the Elastic Limit: How Much Can a Material Store Before It Fails?",
    "model": "claude-sonnet-5-5",
@@ -329,124 +332,125 @@
   },
   {
    "lessonId": "ARES-L-GMPMZ5VP",
+   "quizId": "ARES-Q-GMPMZ5VP",
    "number": 4,
    "title": "Hooke's Law — Measuring Spring Constant and Finding the Elastic Limit",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T19:43:45+00:00",
    "quiz": [
     {
-     "prompt": "A steel spring stretches by 4 cm when a 1 N load hangs from it. The spring obeys Hooke's Law. What extension do you expect when a 4 N load hangs from the same spring?",
+     "prompt": "A spring stretches by 4 cm when a 1 N load hangs from it. The spring stays within its elastic limit. What extension do you expect when a 4 N load hangs from the same spring?",
      "choices": [
       "8 cm",
       "4 cm",
       "16 cm",
-      "5 cm"
+      "20 cm"
      ],
      "correctIndex": 2,
-     "rationale": "Extension is directly proportional to force. 4 N is 4 times 1 N, so the extension is 4 × 4 cm = 16 cm. An answer of 8 cm comes from doubling instead of quadrupling.",
+     "rationale": "Within the elastic limit, extension is proportional to force. 4 N is 4 times 1 N, so the extension is 4 × 4 cm = 16 cm. Doubling to 8 cm is the common error.",
      "phase": "predict",
-     "placement": "Prediction Slip: predicted extension for the 4 N load (diagram B)",
+     "placement": "Prediction Slip: predicting the extension for the 4 N load (diagram B)",
      "check": "4*4"
     },
     {
-     "prompt": "A group measures the natural length of a spring as 20.0 cm. After adding a 2 N load, the spring's new length is 26.5 cm. What is the extension of the spring?",
+     "prompt": "In a Hooke's Law investigation, a spring has a natural length of 20.0 cm. With a 2.0 N load its length is 26.5 cm. What is the extension of the spring?",
      "choices": [
-      "13.25 cm",
       "6.5 cm",
+      "20.0 cm",
       "26.5 cm",
       "46.5 cm"
      ],
-     "correctIndex": 1,
-     "rationale": "Extension = new length − natural length = 26.5 − 20.0 = 6.5 cm. Recording the total length (26.5 cm) is the common error the teacher checks for in the results table.",
+     "correctIndex": 0,
+     "rationale": "Extension = new length − natural length = 26.5 − 20.0 = 6.5 cm. Recording the total length (26.5 cm) is the error the teacher checks for in the results table.",
      "phase": "observe",
-     "placement": "Observe: spring and slotted masses investigation, results table (Force (N) | Extension (cm))",
+     "placement": "Observe: recording length and calculating extension in the Force (N) | Extension (cm) results table",
      "check": "26.5-20.0"
     },
     {
-     "prompt": "When reading the length of a spring against a metre rule, why should your eye be level with the bottom of the spring coil?",
+     "prompt": "A group plots Force (N) on the y-axis against Extension (m) on the x-axis. The straight line passes through the origin and the point where a force of 2 N gives an extension of 0.08 m (8 cm). What is the spring constant k from the gradient?",
      "choices": [
-      "To make the load heavier",
-      "To avoid parallax error in the reading",
-      "To make the spring stop stretching",
-      "To increase the spring constant"
-     ],
-     "correctIndex": 1,
-     "rationale": "Reading from above or below the mark gives a wrong value because of parallax error. Keeping the eye level with the coil gives an accurate length.",
-     "phase": "observe",
-     "placement": "Observe: teacher demonstration of the setup at the front bench (reading the ruler)"
-    },
-    {
-     "prompt": "In a Hooke's Law investigation, a steel spring is stretched by 0.12 m when a 3 N force is applied. It is still within its elastic limit. What is the spring constant k?",
-     "choices": [
+      "10 N/m",
+      "0.04 N/m",
       "25 N/m",
-      "4 N/m",
-      "0.25 N/m",
-      "36 N/m"
-     ],
-     "correctIndex": 0,
-     "rationale": "k = F ÷ x = 3 N ÷ 0.12 m = 25 N/m. Using 12 cm without converting to metres gives 0.25 N/m, which is wrong.",
-     "phase": "explain",
-     "placement": "Explain: calculating k from the force-extension graph and the F/x ratio check",
-     "check": "3/0.12"
-    },
-    {
-     "prompt": "A spring has a spring constant k = 20 N/m. A force of 5 N is applied to it, within its elastic limit. What is the extension of the spring?",
-     "choices": [
-      "100 m",
-      "4 m",
-      "0.25 m",
-      "25 m"
+      "0.16 N/m"
      ],
      "correctIndex": 2,
-     "rationale": "Using F = kx, x = F ÷ k = 5 N ÷ 20 N/m = 0.25 m. Multiplying F by k gives 100, and inverting the ratio gives 4; both are wrong.",
-     "phase": "explain",
-     "placement": "Explain: worked example using F = kx (spring with k = 20 N/m)",
-     "check": "5/20"
+     "rationale": "k is the gradient = force ÷ extension = 2 ÷ 0.08 = 25 N/m. 0.04 comes from dividing extension by force the wrong way round.",
+     "phase": "observe",
+     "placement": "Observe: plotting the force-extension graph and calculating the gradient of the line of best fit",
+     "check": "2/0.08"
     },
     {
-     "prompt": "A spring is loaded with more and more mass until the force-extension graph starts to curve away from a straight line. What does this point on the graph tell you about the spring?",
+     "prompt": "Group A used a stiff spring with k = 25 N/m. Group B used a soft spring with k = 10 N/m. Which statement is correct?",
      "choices": [
-      "The spring has become full and will not stretch any more",
-      "The spring constant k has doubled",
-      "The spring has returned to its natural length",
-      "The spring has reached its elastic limit, and beyond it the spring will not return to its natural length"
-     ],
-     "correctIndex": 3,
-     "rationale": "The point where the graph curves away from linearity marks the elastic limit. Beyond it the spring is permanently deformed and stays longer than its natural length. The spring keeps stretching; it does not stop.",
-     "phase": "explain",
-     "placement": "Explain: introducing the elastic limit and annotating graphs (revisiting the prediction slips)"
-    },
-    {
-     "prompt": "Two ropes of similar appearance carry the same heavy load. One rope returns to its original length. The other stretches and then snaps. Using what you learnt about springs, which statement is the best explanation for the rope that snapped?",
-     "choices": [
-      "It probably had a lower spring constant k and a lower elastic limit, so the load took it past its elastic limit into permanent deformation",
-      "It had a higher elastic limit than the other rope, so it deformed permanently",
-      "The ropes look alike, so they must have the same k and the same elastic limit",
-      "Elastic limit has nothing to do with whether a rope snaps"
-     ],
-     "correctIndex": 0,
-     "rationale": "A material with a lower k and a lower elastic limit is more likely to be taken past its elastic limit by the same load. This leads to permanent deformation and failure. Looks alone do not tell us a material's k or elastic limit.",
-     "phase": "dqb",
-     "placement": "Driving Question Board: PARTIAL ANSWER linking k and elastic limit to the Kericho rope that snapped"
-    },
-    {
-     "prompt": "A sack of tea leaves has a mass of 80 kg. Taking g = 10 N/kg, what is the downward force (weight) the sack exerts on a bridge rope?",
-     "choices": [
-      "8000 N",
-      "800 N",
-      "8 N",
-      "80 N"
+      "The stiff spring stretches more than the soft spring under the same load.",
+      "The stiff spring needs more force for each extra centimetre of stretch.",
+      "Both springs stretch by the same amount for the same force, because both obey Hooke's Law.",
+      "The soft spring needs more force for each extra centimetre of stretch."
      ],
      "correctIndex": 1,
-     "rationale": "Weight = mass × g = 80 kg × 10 N/kg = 800 N. This is the force drawn as the vertical dashed line on the rope force-extension graphs.",
+     "rationale": "A larger k means more force is needed per unit extension, so the stiff spring (k = 25 N/m) stretches less than the soft spring under the same load. Both springs obey F = kx but have different k values.",
+     "phase": "explain",
+     "placement": "Explain: class data wall comparing 'Stiff Spring' and 'Soft Spring' k values"
+    },
+    {
+     "prompt": "A spring has a spring constant k = 25 N/m. A load of 3 N hangs from it and the spring stays within its elastic limit. Using F = kx, what is the extension in metres?",
+     "choices": [
+      "75 m",
+      "8.33 m",
+      "28 m",
+      "0.12 m"
+     ],
+     "correctIndex": 3,
+     "rationale": "x = F ÷ k = 3 ÷ 25 = 0.12 m (12 cm). Dividing k by F gives 8.33, and multiplying gives 75, which is not sensible for a small spring.",
+     "phase": "explain",
+     "placement": "Explain: worked example using F = kx and sense-checking the size of the answer",
+     "check": "3/25"
+    },
+    {
+     "prompt": "A spring is loaded beyond its elastic limit and then the load is removed. What happens?",
+     "choices": [
+      "The spring returns exactly to its original natural length.",
+      "The spring does not return to its original length because it has deformed permanently.",
+      "The spring constant k becomes larger, so the spring becomes stiffer.",
+      "The spring stops stretching because it is full."
+     ],
+     "correctIndex": 1,
+     "rationale": "Beyond the elastic limit the deformation is permanent, so the spring stays longer than its natural length. Springs do not simply stop stretching, and the graph curves away from the straight line.",
+     "phase": "explain",
+     "placement": "Explain: introducing the vocabulary Hooke's Law, spring constant and elastic limit, and the overstretched-spring demonstration"
+    },
+    {
+     "prompt": "A matatu has a coil spring and a shock absorber at each wheel. After the wheel hits a bump, what is the main job of the shock absorber?",
+     "choices": [
+      "It stores energy and returns it to push the body back up.",
+      "It carries the weight of the vehicle with a restoring force F = −kx.",
+      "It resists the motion and turns the bouncing energy into heat, so the bouncing dies away.",
+      "It makes the spring constant of the coil spring larger."
+     ],
+     "correctIndex": 2,
+     "rationale": "A shock absorber (a piston moving in oil) resists motion and turns bouncing energy into heat. The coil spring carries the weight and gives the restoring force.",
+     "phase": "explain",
+     "placement": "Explain: suspension segment (spring in a bottle of water demonstration and the 'The spring ___, and the shock absorber ___' sentence frame)"
+    },
+    {
+     "prompt": "Two bridge ropes carry the same 800 N load (an 80 kg sack of tea leaves). Rope A survives and returns to its original length. Rope B stretches and snaps. Which description fits the model of the two ropes best?",
+     "choices": [
+      "Rope A has a lower force at its elastic limit than 800 N but still survived.",
+      "Rope A and Rope B have the same k and the same elastic limit, but Rope B was older.",
+      "Rope B has a higher k than Rope A, so it snapped.",
+      "Rope B has a lower k, and the force at its elastic limit is lower than 800 N, so the load was beyond it."
+     ],
+     "correctIndex": 3,
+     "rationale": "Rope B is the softer rope, with a shallower gradient (lower k). Its elastic limit force is below 800 N, so the load took it into permanent deformation and it snapped. Rope A's elastic limit is above 800 N, so it recovered.",
      "phase": "model",
-     "placement": "Model Building: Rope Model revision, dashed line at F = 80 kg × 10 m/s² on the force-extension graphs",
-     "check": "80*10"
+     "placement": "Model Building: revising the Rope Model page with force-extension graphs and the 800 N line"
     }
    ]
   },
   {
    "lessonId": "ARES-L-1WC7YP9N",
+   "quizId": "ARES-Q-1WC7YP9N",
    "number": 5,
    "title": "Stress, Strain, and the Young's Modulus: Predicting Which Rope Will Snap",
    "model": "claude-sonnet-5-5",
@@ -564,6 +568,7 @@
   },
   {
    "lessonId": "ARES-L-Z8NXE60Y",
+   "quizId": "ARES-Q-Z8NXE60Y",
    "number": 6,
    "title": "Final Explanation: Elastic Potential Energy, Elastic Limits, and Choosing the Right Material for a Safe Structure",
    "model": "claude-sonnet-5-5",

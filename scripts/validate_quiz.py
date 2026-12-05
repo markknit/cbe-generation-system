@@ -269,6 +269,15 @@ def main(argv):
                     else:
                         print(f"  WARN {rel} L{L['number']} quiz has no lessonId (plan: {plan.get('lessonId')})")
                         n_warn += 1
+                # Quiz IDs: quizId = ARES-Q- + the lessonId suffix (one Quick Check per lesson; presentations and response capture key on it).
+                if L.get("lessonId"):
+                    want = "ARES-Q-" + L["lessonId"].split("ARES-L-", 1)[1]
+                    if L.get("quizId") and L["quizId"] != want:
+                        print(f"  FAIL {rel} L{L['number']} quizId {L['quizId']} should be {want}")
+                        n_err += 1
+                    elif not L.get("quizId"):
+                        print(f"  WARN {rel} L{L['number']} quiz has no quizId (should be {want}); run python3 scripts/backfill_quiz_ids.py --write")
+                        n_warn += 1
         missing = sorted(set(lessons) - seen)
         if missing:
             print(f"  WARN {rel}: no quiz for lessons {missing}")

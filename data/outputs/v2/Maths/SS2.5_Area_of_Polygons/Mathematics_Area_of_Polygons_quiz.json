@@ -11,6 +11,7 @@
  "lessons": [
   {
    "lessonId": "ARES-L-53Y84MM0",
+   "quizId": "ARES-Q-53Y84MM0",
    "number": 1,
    "title": "Anchoring the Phenomenon — The Kericho Land Plot: How Much Land Is There, and Can We Share It Fairly?",
    "model": "claude-sonnet-5-5",
@@ -101,6 +102,7 @@
   },
   {
    "lessonId": "ARES-L-9VNWM0FS",
+   "quizId": "ARES-Q-9VNWM0FS",
    "number": 2,
    "title": "Quadrilaterals — Parallelograms, Rhombuses, Trapeziums and Kites",
    "model": "claude-sonnet-5-5",
@@ -205,6 +207,7 @@
   },
   {
    "lessonId": "ARES-L-1RRXY996",
+   "quizId": "ARES-Q-1RRXY996",
    "number": 3,
    "title": "Trigonometric Area of Triangles — When the Height Is Hidden",
    "model": "claude-sonnet-5-5",
@@ -308,6 +311,7 @@
   },
   {
    "lessonId": "ARES-L-CX2ZZZ0N",
+   "quizId": "ARES-Q-CX2ZZZ0N",
    "number": 4,
    "title": "Heptagons — Decomposing the Kericho Land Plot into Triangles",
    "model": "claude-sonnet-5-5",
@@ -412,112 +416,128 @@
   },
   {
    "lessonId": "ARES-L-PFPDW6BX",
+   "quizId": "ARES-Q-PFPDW6BX",
    "number": 5,
    "title": "Octagons — Decomposing the Mombasa Courtyard",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-12-05T18:42:17+00:00",
+   "generatedAt": "2026-12-05T19:43:43+00:00",
    "quiz": [
     {
-     "prompt": "A regular octagon has its centre joined to all eight vertices, dividing it into eight identical isosceles triangles. What is the angle of each triangle at the centre?",
+     "prompt": "A regular octagon is divided into 8 identical triangles by drawing straight lines from its centre O to every vertex. What is the angle at O in each triangle?",
      "choices": [
-      "135°",
       "45°",
-      "90°",
-      "60°"
+      "135°",
+      "22.5°",
+      "90°"
      ],
-     "correctIndex": 1,
-     "rationale": "The angles at the centre make a full turn of 360°, shared equally by 8 triangles: 360° ÷ 8 = 45°. The 135° is the interior angle of the octagon, not the central angle.",
+     "correctIndex": 0,
+     "rationale": "The angles around the centre add up to 360°, and they are shared equally among 8 triangles, so each is 360° ÷ 8 = 45°. The 135° is the interior angle of the octagon, not the central angle.",
      "phase": "observe",
-     "placement": "Task 1: Decomposition Observation (drawing lines from centre O to each vertex and measuring the central angle)",
+     "placement": "Task 1: Decomposition Observation (drawing lines from O to each vertex and measuring the central angle)",
      "check": "360/8"
     },
     {
-     "prompt": "One isosceles triangle in a regular octagon has base 3 m (the side of the octagon) and height 3.62 m (the apothem). What is the area of this one triangle?",
+     "prompt": "A regular octagon is split from its centre into 8 congruent isosceles triangles. Each triangle has a 45° angle at the centre. What is the size of each of the two equal base angles of one triangle?",
      "choices": [
-      "43.4 m²",
-      "5.43 m²",
-      "6.62 m²",
-      "10.86 m²"
+      "90°",
+      "67.5°",
+      "135°",
+      "45°"
      ],
      "correctIndex": 1,
-     "rationale": "Area of a triangle = ½ × base × height = ½ × 3 × 3.62 = 5.43 m². Forgetting the ½ gives 10.86 m², and 43.4 m² is the area of all eight triangles.",
+     "rationale": "Angles in a triangle add up to 180°. The two equal base angles share 180° − 45° = 135°, so each is 135° ÷ 2 = 67.5°. Two of these base angles together make the 135° interior angle of the octagon.",
+     "phase": "observe",
+     "placement": "Task 1: Decomposition Observation (confirming the central angle and identifying the triangle type)",
+     "check": "(180-45)/2"
+    },
+    {
+     "prompt": "One of the eight isosceles triangles in the Mombasa courtyard has a base (the side of the octagon) of 3 m and a height (the apothem) of 3.62 m. What is the area of this one triangle?",
+     "choices": [
+      "43.44 m²",
+      "10.86 m²",
+      "6.62 m²",
+      "5.43 m²"
+     ],
+     "correctIndex": 3,
+     "rationale": "Area of a triangle = ½ × base × height = ½ × 3 × 3.62 = 5.43 m². 10.86 m² forgets the ½, 6.62 m² adds the base and height, and 43.44 m² is the area of all 8 triangles together.",
      "phase": "explain",
      "placement": "Part A: Decomposition Method (area of one isosceles triangle from the measured apothem)",
      "check": "0.5*3*3.62"
     },
     {
-     "prompt": "The area of a regular octagon with side s is A = 2(1 + √2)s². Find the area of a courtyard shaped like a regular octagon with side 3 m, to 1 decimal place.",
+     "prompt": "The area of a regular octagon with side length s is A = 2(1 + √2)s². Use this formula to find the area of the Mombasa courtyard, which has s = 3 m.",
      "choices": [
-      "43.5 m²",
-      "14.5 m²",
-      "21.7 m²",
-      "28.9 m²"
+      "14.49 m²",
+      "43.46 m²",
+      "21.73 m²",
+      "86.91 m²"
      ],
-     "correctIndex": 0,
-     "rationale": "A = 2(1 + √2) × 3² = 2 × 2.414 × 9 ≈ 43.5 m². Using s instead of s² gives 14.5 m², and leaving out the factor 2 gives 21.7 m².",
+     "correctIndex": 1,
+     "rationale": "A = 2(1 + √2) × 3² = 2 × 2.414 × 9 ≈ 43.46 m². 14.49 m² uses s instead of s², and 21.73 m² leaves out the factor 2.",
      "phase": "explain",
      "placement": "Part B: Formula Method (substituting s = 3 m into A = 2(1 + √2)s²)",
      "check": "2*(1+sqrt(2))*3**2"
     },
     {
-     "prompt": "A regular octagonal courtyard has an area of 43.45 m². It is tiled with square tiles measuring 0.25 m × 0.25 m. How many tiles are needed (rounded up to a whole tile, with no wastage added)?",
+     "prompt": "A courtyard has an area of 43.45 m². It is to be tiled with square tiles measuring 0.25 m by 0.25 m. How many tiles are needed to cover it completely, before any extra is added for wastage?",
      "choices": [
-      "174",
-      "43",
-      "695",
-      "696"
-     ],
-     "correctIndex": 3,
-     "rationale": "One tile has area 0.25 × 0.25 = 0.0625 m². Tiles needed = 43.45 ÷ 0.0625 = 695.2, which must be rounded up to 696 because part of a tile still needs a whole tile. Dividing by 0.25 instead of 0.0625 gives 174.",
-     "phase": "explain",
-     "placement": "Part D: Tile and Cost Calculation (number of tiles = area ÷ area of one tile)",
-     "check": "-(-43.45//0.0625)"
-    },
-    {
-     "prompt": "A contractor calculates that 696 tiles cover a courtyard. In Kenyan construction practice, 10% extra is added for wastage, and the result is rounded up to a whole tile. Each tile costs Ksh 85. What is the total cost of the tiles?",
-     "choices": [
-      "Ksh 65,110",
-      "Ksh 60,010",
-      "Ksh 59,160",
-      "Ksh 696,085"
+      "696 tiles",
+      "695 tiles",
+      "174 tiles",
+      "43 tiles"
      ],
      "correctIndex": 0,
-     "rationale": "With 10% wastage: 696 × 1.10 = 765.6, rounded up to 766 tiles. Total cost = 766 × 85 = Ksh 65,110. Ksh 59,160 ignores wastage, and Ksh 60,010 adds 10 tiles instead of 10%.",
+     "rationale": "One tile has area 0.25 × 0.25 = 0.0625 m². Number of tiles = 43.45 ÷ 0.0625 = 695.2, which must be rounded up to 696 so that the whole floor is covered. 174 comes from dividing by 0.25 instead of 0.0625.",
      "phase": "explain",
-     "placement": "Part D: Tile and Cost Calculation (adding 10% wastage and finding the total cost in Ksh)",
+     "placement": "Part D: Tile and Cost Calculation (number of tiles = area ÷ area of one tile)",
+     "check": "696"
+    },
+    {
+     "prompt": "A contractor orders 766 tiles for the Mombasa courtyard. This number includes 10% extra for wastage. Each tile costs Ksh 85. What is the total cost of the tiles?",
+     "choices": [
+      "Ksh 71,621",
+      "Ksh 65,110",
+      "Ksh 6,511",
+      "Ksh 59,160"
+     ],
+     "correctIndex": 1,
+     "rationale": "Total cost = number of tiles × price of one tile = 766 × 85 = Ksh 65,110. Ksh 59,160 uses 696 tiles and ignores wastage, and Ksh 71,621 adds the 10% wastage a second time.",
+     "phase": "explain",
+     "placement": "Part D: Tile and Cost Calculation (total cost in Kenya Shillings)",
      "check": "766*85"
     },
     {
-     "prompt": "A regular nonagon (9 sides) has side 4 m and apothem 5.49 m. It is decomposed from the centre into 9 congruent isosceles triangles. What is its area, to 1 decimal place?",
+     "prompt": "A regular decagon has 10 sides, each 4 m long. It is split from its centre into 10 congruent isosceles triangles, and the apothem (height of each triangle) is 6.16 m. What is the area of the decagon?",
      "choices": [
-      "11.0 m²",
-      "98.8 m²",
-      "24.7 m²",
-      "197.6 m²"
+      "123.2 m²",
+      "24.64 m²",
+      "246.4 m²",
+      "12.32 m²"
      ],
-     "correctIndex": 1,
-     "rationale": "Each triangle has area ½ × 4 × 5.49 = 10.98 m². Nine triangles give 9 × 10.98 ≈ 98.8 m². Forgetting the ½ gives 197.6 m², and 11.0 m² is the area of only one triangle.",
+     "correctIndex": 0,
+     "rationale": "Area = 10 × ½ × 4 × 6.16 = 123.2 m². 246.4 m² forgets the ½, and 12.32 m² is the area of only one triangle.",
      "phase": "explain",
-     "placement": "Part F: Regular heptagon, nonagon and decagon (decomposition from the centre)",
-     "check": "9*0.5*4*5.49"
+     "placement": "Part F: Regular heptagon, nonagon and decagon (decomposition into n triangles)",
+     "check": "10*0.5*4*6.16"
     },
     {
-     "prompt": "A village near Kericho has a plot of land with seven sides of different lengths and angles. No single area formula fits it. Based on what you have learned about polygons, which strategy would work for finding its total area?",
+     "prompt": "A village plot has an unusual shape that matches no single area formula. Based on how we found the area of triangles, quadrilaterals, heptagons and octagons, which strategy is most likely to work?",
      "choices": [
-      "Find the area of the largest triangle only and double it",
-      "Divide the plot into triangles, find each area and add them",
-      "Use the octagon formula 2(1 + √2)s² with the longest side as s",
-      "Measure one side and multiply it by seven"
+      "Split the plot into triangles, find the area of each using ½ × base × height, then add the areas",
+      "Multiply the number of sides by the length of the longest side",
+      "Find a separate special formula for that exact shape and use only that formula",
+      "Measure only the perimeter, because the area is always found from the perimeter"
      ],
-     "correctIndex": 1,
-     "rationale": "Any polygon, regular or irregular, can be split into triangles whose areas can be found and then added. The octagon formula only works for regular octagons, and multiplying a side by seven does not give an area.",
-     "phase": "dqb",
-     "placement": "Driving Question Board update (linking octagon decomposition to the Kericho seven-sided plot)"
+     "correctIndex": 0,
+     "rationale": "Every polygon studied so far was found by decomposing it into triangles and adding their areas. This is the main idea that links the octagon to the Kericho plot.",
+     "phase": "model",
+     "placement": "Cumulative area model: timeline from Triangle (L1) to Octagon (L5) and the note under the Kericho Plot"
     }
    ]
   },
   {
    "lessonId": "ARES-L-SXYMTK50",
+   "quizId": "ARES-Q-SXYMTK50",
    "number": 6,
    "title": "Irregular Polygons — Triangulation of the Nakuru School Shamba",
    "model": "claude-sonnet-5-5",
@@ -635,6 +655,7 @@
   },
   {
    "lessonId": "ARES-L-TZXVJ5S5",
+   "quizId": "ARES-Q-TZXVJ5S5",
    "number": 7,
    "title": "Composite Polygons and Real-Life Application: Solving the Kericho Land-Division Problem",
    "model": "claude-sonnet-5-5",
@@ -738,107 +759,134 @@
   },
   {
    "lessonId": "ARES-L-ZBSZGZSM",
+   "quizId": "ARES-Q-ZBSZGZSM",
    "number": 8,
    "title": "Model Building, DQB Resolution & Final Assessment — Solving the Kericho Land Division Problem",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T19:43:43+00:00",
    "quiz": [
-    {
-     "prompt": "Two groups find the area of the same seven-sided plot near Kericho. Group 2 splits it into five triangles. Group 4 splits it into two triangles and one trapezium. Both groups measure and calculate carefully. What should be true about their total areas?",
-     "choices": [
-      "Group 2's total should be larger because it used more shapes",
-      "The two totals should be almost the same, because the area of the plot does not depend on how it is split",
-      "The totals must be different, because different formulae were used",
-      "Group 4's total should be larger because a trapezium covers more land than triangles"
-     ],
-     "correctIndex": 1,
-     "rationale": "Area is a property of the plot itself. Any correct decomposition into triangles and quadrilaterals gives the same total, apart from small rounding or measuring differences.",
-     "phase": "observe",
-     "placement": "Group presentations: comparing totals from different decompositions of the Kericho heptagonal plot"
-    },
-    {
-     "prompt": "The total area of the Kericho plot is 1 260 m². It must be divided into three sections of equal area for three farming families. What area should each family receive?",
-     "choices": [
-      "1 257 m²",
-      "630 m²",
-      "3 780 m²",
-      "420 m²"
-     ],
-     "correctIndex": 3,
-     "rationale": "Equal division among three families means total ÷ 3, so 1 260 ÷ 3 = 420 m². Dividing by 2 would only suit two owners.",
-     "phase": "observe",
-     "placement": "Group presentations: dividing the total area equally among the three farming families",
-     "check": "1260/3"
-    },
     {
      "prompt": "A triangular maize plot near Eldoret has a base of 48 m and a perpendicular height of 35 m. What is its area?",
      "choices": [
+      "1 680 m²",
       "420 m²",
       "83 m²",
-      "840 m²",
-      "1 680 m²"
+      "840 m²"
      ],
-     "correctIndex": 2,
-     "rationale": "Area of a triangle = ½ × base × height = ½ × 48 × 35 = 840 m². Choosing 1 680 m² forgets the ½.",
+     "correctIndex": 3,
+     "rationale": "Area of a triangle = ½ × base × height = ½ × 48 × 35 = 840 m². Forgetting the ½ gives 1 680 m².",
      "phase": "model",
      "placement": "Individual written assessment, Q1: triangular maize plot near Eldoret",
      "check": "0.5*48*35"
     },
     {
-     "prompt": "A tea-drying platform in Kericho is a trapezium. Its parallel sides are 22 m and 14 m long, and the perpendicular distance between them is 9 m. What is its area?",
+     "prompt": "A tea-drying platform in Kericho is a trapezium. Its parallel sides are 22 m and 14 m long and the distance between them is 9 m. What is its area?",
      "choices": [
-      "324 m²",
-      "277 m²",
       "162 m²",
+      "324 m²",
+      "308 m²",
       "198 m²"
      ],
-     "correctIndex": 2,
-     "rationale": "Area = ½ × (sum of parallel sides) × height = ½ × (22 + 14) × 9 = 162 m². Leaving out the ½ gives 324 m².",
+     "correctIndex": 0,
+     "rationale": "Area of a trapezium = ½ × (sum of parallel sides) × height = ½ × (22 + 14) × 9 = 18 × 9 = 162 m². Leaving out the ½ gives 324 m².",
      "phase": "model",
-     "placement": "Individual written assessment, Q2: tea-drying platform in Kericho (trapezium)",
-     "check": "0.5*(22+14)*9"
+     "placement": "Individual written assessment, Q2: tea-drying platform in Kericho",
+     "check": "(22+14)/2*9"
     },
     {
-     "prompt": "A community centre floor in Kisumu is a regular octagon with side 6 m and apothem 7.24 m. Using area = ½ × perimeter × apothem, what is the area of the floor?",
+     "prompt": "A community centre floor in Kisumu is a regular octagon with each side 6 m and an apothem of 7.24 m. Using area = ½ × perimeter × apothem, what is the area of the floor?",
      "choices": [
       "21.72 m²",
       "43.44 m²",
-      "347.52 m²",
-      "173.76 m²"
-     ],
-     "correctIndex": 3,
-     "rationale": "The perimeter is 8 × 6 = 48 m. Area = ½ × 48 × 7.24 = 173.76 m². Using 6 × 7.24 × ½ only covers one side, and skipping the ½ doubles the answer.",
-     "phase": "model",
-     "placement": "Individual written assessment, Q3(a): regular octagon community centre floor in Kisumu",
-     "check": "0.5*48*7.24"
-    },
-    {
-     "prompt": "A garden in the shape of a regular heptagon has side 4 m and apothem 4.15 m. Using area = ½ × perimeter × apothem, what is the area of the garden?",
-     "choices": [
-      "8.3 m²",
-      "58.1 m²",
-      "116.2 m²",
-      "29.05 m²"
-     ],
-     "correctIndex": 1,
-     "rationale": "A heptagon has 7 sides, so the perimeter is 7 × 4 = 28 m. Area = ½ × 28 × 4.15 = 58.1 m². Forgetting the ½ gives 116.2 m².",
-     "phase": "model",
-     "placement": "Individual written assessment, Q3(b): regular heptagon garden",
-     "check": "0.5*28*4.15"
-    },
-    {
-     "prompt": "A school roof in Mombasa is a rectangle 30 m long and 20 m wide. Inside it, solar panels cover a parallelogram with base 18 m, perpendicular height 20 m and slanted side 22 m. What is the area of the roof NOT covered by solar panels?",
-     "choices": [
-      "204 m²",
-      "960 m²",
-      "240 m²",
-      "360 m²"
+      "173.76 m²",
+      "347.52 m²"
      ],
      "correctIndex": 2,
-     "rationale": "Rectangle = 30 × 20 = 600 m². Parallelogram = base × perpendicular height = 18 × 20 = 360 m². Area not covered = 600 − 360 = 240 m². Using the slanted side gives 204 m², which is wrong.",
+     "rationale": "Perimeter = 8 × 6 = 48 m. Area = ½ × 48 × 7.24 = 173.76 m². Using 48 × 7.24 forgets the ½.",
      "phase": "model",
-     "placement": "Individual written assessment, Q5: solar panel parallelogram inside a rectangular roof in Mombasa",
-     "check": "30*20-18*20"
+     "placement": "Individual written assessment, Q3(a): regular octagon community centre floor in Kisumu",
+     "check": "0.5*8*6*7.24"
+    },
+    {
+     "prompt": "A regular heptagon-shaped garden has each side 4 m and an apothem of 4.15 m. Using area = ½ × perimeter × apothem, what is its area?",
+     "choices": [
+      "16.6 m²",
+      "58.1 m²",
+      "8.3 m²",
+      "116.2 m²"
+     ],
+     "correctIndex": 1,
+     "rationale": "Perimeter = 7 × 4 = 28 m. Area = ½ × 28 × 4.15 = 58.1 m². Using only one side instead of the whole perimeter gives the wrong answers.",
+     "phase": "model",
+     "placement": "Individual written assessment, Q3(b): regular heptagon garden",
+     "check": "0.5*7*4*4.15"
+    },
+    {
+     "prompt": "Which statement correctly describes the decomposition principle used to find the area of the irregular Kericho plot?",
+     "choices": [
+      "The area of any polygon equals the sum of the areas of the triangles and/or quadrilaterals it is divided into.",
+      "The area of any polygon is found by multiplying its longest side by its shortest side.",
+      "The area of an irregular polygon equals the area of its largest triangle.",
+      "The area of an irregular polygon cannot be found unless it matches a single standard formula."
+     ],
+     "correctIndex": 0,
+     "rationale": "Any polygon, however irregular, can be split into triangles and/or quadrilaterals whose areas are found with known formulae. The total area is the sum of the parts.",
+     "phase": "explain",
+     "placement": "Finalising the 'Area of Polygons Toolkit' poster: reading the decomposition principle aloud"
+    },
+    {
+     "prompt": "Group A splits an irregular seven-sided plot into five triangles. Group B splits the same plot into two triangles and a trapezium. Both groups measure carefully. What should be true about their total areas?",
+     "choices": [
+      "Group B's total will be larger because a trapezium covers more area than triangles.",
+      "Both totals should be the same, apart from small rounding differences.",
+      "Group A's total will be larger because it used more pieces.",
+      "Only one group can be correct, since a plot has just one correct way to be split."
+     ],
+     "correctIndex": 1,
+     "rationale": "The area is a property of the plot, not the method. Different correct decompositions give the same total, within rounding.",
+     "phase": "observe",
+     "placement": "Group presentations of the Kericho plot solutions: comparing totals from different decompositions"
+    },
+    {
+     "prompt": "A group splits the Kericho plot into two triangles of areas 150 m² and 210 m², and a trapezium of area 240 m². The land is shared equally in area among three farming families. How much land should each family get?",
+     "choices": [
+      "600 m²",
+      "150 m²",
+      "200 m²",
+      "300 m²"
+     ],
+     "correctIndex": 2,
+     "rationale": "Total area = 150 + 210 + 240 = 600 m². Each family gets 600 ÷ 3 = 200 m². Dividing by 2 or 4 gives the wrong shares.",
+     "phase": "observe",
+     "placement": "Group presentations: dividing the total area equally among the three farming families",
+     "check": "(150+210+240)/3"
+    },
+    {
+     "prompt": "A rectangular school roof in Mombasa measures 30 m by 20 m. A solar panel array shaped like a parallelogram, with base 12 m and perpendicular height 10 m, sits inside it. What is the area of the roof that is NOT covered by solar panels?",
+     "choices": [
+      "540 m²",
+      "120 m²",
+      "480 m²",
+      "600 m²"
+     ],
+     "correctIndex": 2,
+     "rationale": "Rectangle = 30 × 20 = 600 m². Parallelogram = 12 × 10 = 120 m². Non-solar area = 600 − 120 = 480 m².",
+     "phase": "model",
+     "placement": "Individual written assessment, Q5: solar panel array on a school roof in Mombasa (composite shapes, subtraction)",
+     "check": "30*20-12*10"
+    },
+    {
+     "prompt": "When the class revisited the Driving Question Board, some cards asked about farm boundaries that are curved. Which of these questions is NOT yet answered by the polygon area methods learned in this sub-strand?",
+     "choices": [
+      "How do we find the area of a plot with seven straight sides?",
+      "How do we find the area of a circular or sector-shaped plot with a curved edge?",
+      "How do we find the area of a regular octagon using its perimeter and apothem?",
+      "How can an irregular polygon be split into shapes we know?"
+     ],
+     "correctIndex": 1,
+     "rationale": "Polygon methods only apply to shapes with straight sides. Circles and sectors with curved boundaries are left for Sub-Strand 2.6, shown as 'WONDER' cards.",
+     "phase": "dqb",
+     "placement": "Driving Question Board resolution: 'Coming Soon: Sub-Strand 2.6' WONDER cards"
     }
    ]
   }

@@ -11,209 +11,226 @@
  "lessons": [
   {
    "lessonId": "ARES-L-5F1EE75R",
+   "quizId": "ARES-Q-5F1EE75R",
    "number": 1,
    "title": "Anchoring Phenomenon: Why Does Kipchoge Recover So Fast?",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T19:43:39+00:00",
    "quiz": [
     {
-     "prompt": "A data sheet shows the heart-rate recovery of an elite marathon runner (illustrative curve). His heart rate was 172 beats per minute (bpm) at the finish and about 100 bpm roughly 4 minutes later. By about how many bpm did it fall in those 4 minutes?",
+     "prompt": "Learners studied heart-rate data for an elite marathon runner and for a teenager after jogging 400 m. Which of these statements is an OBSERVATION (something seen in the data) and not a prediction?",
      "choices": [
-      "100 bpm",
-      "82 bpm",
-      "72 bpm",
-      "62 bpm"
+      "The runner has better blood, so his heart rate falls faster.",
+      "The teenager recovers slowly because he does not practise enough.",
+      "The runner recovers faster because he has a bigger heart.",
+      "The runner's heart rate fell from 172 bpm to about 100 bpm in about 4 minutes."
      ],
-     "correctIndex": 2,
-     "rationale": "Reading the data: 172 - 100 = 72 bpm. This checks that learners can read values from the recovery data before predicting.",
+     "correctIndex": 3,
+     "rationale": "Only the first statement reports what the data show. The others suggest causes, so they are predictions that still need testing.",
      "phase": "predict",
-     "placement": "Predict: half-page data sheet with Curve A (elite marathon runner) and Curve B (average healthy teenager)",
-     "check": "172-100"
+     "placement": "Predict: half-page data sheet with Curve A and Curve B ('I notice...' and 'I predict...')"
     },
     {
-     "prompt": "Learners wrote 'I notice...' and 'I predict...' statements about two heart-rate recovery curves. Which of these is an OBSERVATION from the data rather than a prediction?",
+     "prompt": "Curve A shows an elite marathon runner whose heart rate dropped from 172 bpm to about 100 bpm in about 4 minutes after finishing. On average, by about how many beats per minute did his heart rate fall in each minute?",
      "choices": [
-      "The elite runner's blood carries more oxygen than the teenager's blood.",
-      "The elite runner's heart rate was about 100 bpm four minutes after finishing.",
-      "The elite runner has a bigger heart than the teenager.",
-      "The teenager recovers slowly because he does not practise running."
+      "25 bpm per minute",
+      "18 bpm per minute",
+      "72 bpm per minute",
+      "43 bpm per minute"
      ],
      "correctIndex": 1,
-     "rationale": "An observation states what the data show. The heart rate being about 100 bpm after four minutes is read directly from the curve. The other choices are guesses about causes, which are predictions that still need testing.",
+     "rationale": "The total fall is 172 - 100 = 72 bpm. Dividing by 4 minutes gives 18 bpm per minute. 72 is the total fall, not the rate.",
      "phase": "predict",
-     "placement": "Predict: Think-Write-Pair-Share 'I notice...' and 'I predict that the difference is caused by...'"
+     "placement": "Predict: reading Curve A on the data sheet (172 bpm to about 100 bpm in about 4 minutes)",
+     "check": "(172-100)/4"
     },
     {
-     "prompt": "In the teacher's account, a tilapia in Lake Victoria, a frog in the Rift Valley wetlands and a goat at Gikomba market have hearts with different numbers of chambers. Which list gives the numbers of chambers correctly?",
+     "prompt": "In the story, a teacher compares the hearts of four animals. A grasshopper has no heart like Kipchoge's. Which row correctly gives the number of heart chambers in a tilapia, a frog and a goat?",
      "choices": [
-      "Tilapia 4, frog 3, goat 2",
-      "Tilapia 2, frog 4, goat 4",
       "Tilapia 3, frog 2, goat 4",
+      "Tilapia 4, frog 3, goat 2",
+      "Tilapia 2, frog 4, goat 3",
       "Tilapia 2, frog 3, goat 4"
      ],
      "correctIndex": 3,
-     "rationale": "The account gives the tilapia a two-chambered heart, the frog three chambers and the goat four chambers, like humans. The grasshopper has no heart like Kipchoge's.",
+     "rationale": "The account says a tilapia has two chambers, a frog has three and a goat has four, like humans. This is an observation about the animals, not an explanation.",
      "phase": "observe",
      "placement": "Observe: grasshopper, tilapia, frog and goat comparison"
     },
     {
-     "prompt": "After hearing about the grasshopper, tilapia, frog and goat, a learner asks: 'Does having more heart chambers mean being a better animal?' At this point in the inquiry, which response is most appropriate?",
+     "prompt": "After hearing about the grasshopper, tilapia, frog and goat, a learner asks: 'Does having more heart chambers mean being a better animal?' What is the most scientific response at this point in the inquiry?",
      "choices": [
-      "This has not been explained yet; it is a good question to investigate using evidence in later lessons.",
-      "Only animals with four chambers need a transport system.",
-      "No, the number of chambers makes no difference to any animal.",
-      "Yes, more chambers always make an animal better."
-     ],
-     "correctIndex": 0,
-     "rationale": "This is the anchoring lesson, so the phenomenon is left unexplained. The class records the question and investigates it over the coming lessons rather than accepting or rejecting an answer now.",
-     "phase": "observe",
-     "placement": "Observe: pair talk 'Does having more heart chambers mean being a better animal?'"
-    },
-    {
-     "prompt": "Two learners give different explanations for the same heart-rate data. What is the scientific way to decide between them?",
-     "choices": [
-      "Choose the explanation given by the learner who speaks first.",
-      "Find out which explanation the evidence supports best.",
-      "Accept the teacher's guess without testing it.",
-      "Choose the explanation that most learners prefer."
-     ],
-     "correctIndex": 1,
-     "rationale": "The lesson models linking claims to evidence: different explanations are normal, and the class investigates which one the evidence best supports. Popularity or order of speaking does not decide it.",
-     "phase": "explain",
-     "placement": "Explain: 'My current explanation (Iteration 1)' and 'Claims to investigate' on the board"
-    },
-    {
-     "prompt": "The class Driving Question Board has two columns: 'What we notice' and 'What we wonder'. Which card belongs under 'What we wonder'?",
-     "choices": [
-      "Omondi's heart rate was still 90 bpm fifteen minutes after jogging 400 m.",
-      "Kipchoge's heart rate fell to about 100 bpm within about four minutes.",
-      "Why does a grasshopper not have a pump like ours?",
-      "A tilapia has a two-chambered heart."
+      "Yes, because Kipchoge has four chambers and he is a world-record athlete.",
+      "No, because the grasshopper has no heart like Kipchoge's and it is still alive, so all animals are equal.",
+      "We cannot say yet. We need to collect and examine evidence in the coming lessons.",
+      "Yes, because the goat has four chambers and so it is better than the frog."
      ],
      "correctIndex": 2,
-     "rationale": "A 'wonder' is a question about something not yet understood. The other three cards are facts from the data or the story, so they belong under 'What we notice'.",
-     "phase": "dqb",
-     "placement": "DQB: yellow 'notice' cards and blue 'wonder' cards on the Driving Question Board"
+     "rationale": "The question has not been investigated yet, so a scientist says it needs evidence. The other answers claim a conclusion from very little information.",
+     "phase": "observe",
+     "placement": "Observe: teacher asks 'Does having more heart chambers mean being a better animal?'"
     },
     {
-     "prompt": "In the first lesson on Animal Transport, learners state a basic idea about why animals have transport systems. Which statement best describes the job of a transport system in an animal?",
+     "prompt": "During the lesson, the teacher writes learners' different ideas on the board, such as 'bigger heart', 'stronger muscles' and 'better blood', and does not say which one is correct. Why does the teacher do this?",
      "choices": [
-      "It is found only in animals that have a heart with four chambers.",
-      "It moves substances such as oxygen, nutrients and wastes around the body.",
-      "It makes the animal run faster than other animals.",
-      "It only keeps the animal's body warm."
+      "The teacher does not know the answer to the puzzle.",
+      "These ideas are all wrong and will be rubbed out later.",
+      "Only the learners who gave these ideas will be marked.",
+      "These ideas are claims to be tested against evidence in later lessons."
      ],
-     "correctIndex": 1,
-     "rationale": "The lesson's knowledge outcome is that animals need transport systems to move substances around their bodies. How different animals do this is left for later lessons.",
+     "correctIndex": 3,
+     "rationale": "The recorded ideas are predictions that the class will test with evidence over the following lessons. Recording them without judging them keeps every idea open to testing.",
+     "phase": "explain",
+     "placement": "Explain: 'My current explanation (Iteration 1)' and tagging 'Claims to investigate' on the board"
+    },
+    {
+     "prompt": "On the Driving Question Board, learners write 'What we wonder' questions. Which of these is the best wonder-question for this lesson's puzzle?",
+     "choices": [
+      "Why does the grasshopper not have a pump like ours?",
+      "Which marathon runner has the nicest smile?",
+      "What colour is the finish line in Berlin?",
+      "How much money does Kipchoge win?"
+     ],
+     "correctIndex": 0,
+     "rationale": "This question is about the biology of the puzzle, how different animals move substances around their bodies, so the class can investigate it. The others are not about the biology of the puzzle.",
+     "phase": "dqb",
+     "placement": "DQB: yellow 'notice' and blue 'wonder' cards under 'Our Driving Question Board — Animal Transport'"
+    },
+    {
+     "prompt": "At the start of the lesson sequence, learners draw a first sketch of what happens inside an animal to move substances from one place to another. What is the main idea behind an animal transport system?",
+     "choices": [
+      "It keeps the animal's body warm and does nothing else.",
+      "It helps the animal to move from one place to another.",
+      "It moves substances such as oxygen, nutrients and waste around the animal's body.",
+      "It breaks food down into small pieces."
+     ],
+     "correctIndex": 2,
+     "rationale": "The lesson's key idea is that animals need transport systems to move substances around their bodies. Moving the whole animal, digestion and warmth are different ideas.",
      "phase": "model",
-     "placement": "Model: 'My Transport System Model - Iteration 1' sketch of how substances move inside an animal"
+     "placement": "Model: 'My Transport System Model — Iteration 1' sketch"
     }
    ]
   },
   {
    "lessonId": "ARES-L-FBYVN9B9",
+   "quizId": "ARES-Q-FBYVN9B9",
    "number": 2,
    "title": "Why Can't Large Animals Just Use Diffusion? — The Importance of Transport Systems",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T19:43:39+00:00",
    "quiz": [
     {
-     "prompt": "An amoeba is about 0.1 mm across. A cluster of human leg muscle cells lies several centimetres deep below the skin. For which one is diffusion alone enough to supply oxygen, and why?",
+     "prompt": "An amoeba is about 0.1 mm across. A cluster of muscle cells in a human thigh lies several centimetres below the skin. In which case is diffusion alone enough to supply oxygen to the cells, and why?",
      "choices": [
-      "The amoeba, because oxygen only has to diffuse a very short distance to reach all parts of the cell",
-      "Both, because diffusion works at the same speed over any distance",
-      "Neither, because every living thing needs a heart to move oxygen",
-      "The muscle cells, because they are made of many cells and so have more surface area in total"
-     ],
-     "correctIndex": 0,
-     "rationale": "Diffusion is fast over very short distances, so a tiny amoeba can be supplied directly from its surroundings. Cells several centimetres below the skin are too far away for diffusion to supply them in time.",
-     "phase": "predict",
-     "placement": "Predict: amoeba-vs-muscle diagram prediction ('For which organism is diffusion sufficient, and why?')"
-    },
-    {
-     "prompt": "In Activity A, a group makes a cube with sides of 3 cm. Using Surface Area = 6 × side² and Volume = side³, what is the SA:V ratio of this cube?",
-     "choices": [
-      "6",
-      "2",
-      "18",
-      "0.5"
-     ],
-     "correctIndex": 1,
-     "rationale": "Surface area = 6 × 3² = 54 cm². Volume = 3³ = 27 cm³. SA:V = 54 ÷ 27 = 2.",
-     "phase": "observe",
-     "placement": "Activity A: SA:V ratio modelling with 1 cm, 2 cm and 3 cm cubes",
-     "check": "6*3**2/3**3"
-    },
-    {
-     "prompt": "A 1 cm cube has an SA:V ratio of 6. A 3 cm cube has an SA:V ratio of 2. What does this suggest about a large animal compared with a small one?",
-     "choices": [
-      "The two animals have the same SA:V ratio, so both can rely on diffusion",
-      "The large animal has less surface area for each unit of volume, so diffusion alone cannot supply all its cells",
-      "The large animal has more surface area for each unit of volume, so diffusion is faster in it",
-      "The large animal has a smaller volume, so its cells are closer to the surface"
-     ],
-     "correctIndex": 1,
-     "rationale": "As size increases, volume grows faster than surface area, so SA:V falls. A large body has less surface for each unit of volume, and many of its cells are far from the surface, so it needs a transport system.",
-     "phase": "observe",
-     "placement": "Activity A: SA:V ratio modelling ('As the cube gets bigger, what happens to the SA:V ratio?')"
-    },
-    {
-     "prompt": "In Activity B, a learner counts 45 pulse beats in 30 seconds immediately after star jumps. What is the pulse rate in beats per minute (BPM)?",
-     "choices": [
-      "75 BPM",
-      "45 BPM",
-      "90 BPM",
-      "22.5 BPM"
+      "The muscle cells, because muscle cells need less oxygen than an amoeba",
+      "The muscle cells, because they are surrounded by more tissue",
+      "The amoeba, because oxygen only has to diffuse a tiny distance to reach every part of it",
+      "Both, because diffusion works equally well over any distance"
      ],
      "correctIndex": 2,
-     "rationale": "The count was for 30 seconds, so multiply by 2 to get beats per minute: 45 × 2 = 90 BPM.",
+     "rationale": "Diffusion is fast over very short distances, so a tiny amoeba can rely on it. Muscle cells several centimetres deep are too far from the surface for diffusion alone to supply them.",
+     "phase": "predict",
+     "placement": "Second prompt: amoeba beside the human leg muscle cell cluster, 'For which organism is diffusion sufficient, and why?'"
+    },
+    {
+     "prompt": "A learner works out the surface-area-to-volume (SA:V) ratio of a cube with sides of 2 cm. Use Surface Area = 6 × side², Volume = side³ and SA:V = Surface Area ÷ Volume. What is the SA:V ratio?",
+     "choices": [
+      "12",
+      "6",
+      "24",
+      "3"
+     ],
+     "correctIndex": 3,
+     "rationale": "Surface area = 6 × 2² = 24 cm². Volume = 2³ = 8 cm³. SA:V = 24 ÷ 8 = 3.",
      "phase": "observe",
-     "placement": "Activity B: Pulse rate and breathing rate measurement (count for 30 seconds and multiply by 2)",
-     "check": "45*2"
+     "placement": "Activity A: SA:V ratio modelling with 1 cm, 2 cm and 3 cm cubes",
+     "check": "6*2**2/2**3"
     },
     {
-     "prompt": "Kipchoge's quadriceps muscles are about 8 cm below the skin. Why could oxygen NOT reach these muscle cells by diffusion alone from the skin during a marathon?",
+     "prompt": "Groups calculated the SA:V ratio for cubes of side 1 cm, 2 cm and 3 cm and got 6, 3 and 2. What does this pattern show about a cell or body that gets bigger?",
      "choices": [
-      "The skin is waterproof, so no oxygen can ever enter the body",
-      "Diffusion only moves carbon dioxide, not oxygen",
-      "The muscles are pumping too hard for oxygen to enter them",
-      "Diffusion time increases greatly with distance, so it would take hours instead of the seconds the muscles need"
-     ],
-     "correctIndex": 3,
-     "rationale": "Diffusion time grows with the square of the distance. It is fast over fractions of a millimetre but takes many hours across several centimetres, far too slow for working muscle.",
-     "phase": "explain",
-     "placement": "Explain: CER discussion, 'how long would oxygen take to diffuse from his skin to that muscle cell?'"
-    },
-    {
-     "prompt": "At km 30 of a marathon, Kipchoge's leg muscles release a lot of heat. His blood carries this heat to other parts of the body so he does not overheat. Which transport function is this?",
-     "choices": [
-      "Delivery of nutrients",
-      "Immune defence",
-      "Transport of hormones",
-      "Thermoregulation (redistributing heat)"
-     ],
-     "correctIndex": 3,
-     "rationale": "Moving heat made by working muscles around the body so that it can be lost is thermoregulation, one of the five transport functions.",
-     "phase": "explain",
-     "placement": "Explain: annotating the body-outline diagram linking each transport function to a Kipchoge marathon scenario"
-    },
-    {
-     "prompt": "Complete the sentence: 'Without a transport system, Kipchoge's muscle cells would ________ because ________.'",
-     "choices": [
-      "stop needing oxygen, because a large body has a high SA:V ratio",
-      "run out of oxygen and glucose and build up CO₂, because diffusion is too slow over the large distance from the skin",
-      "work normally, because the heart only pumps harder and is not needed to move substances",
-      "get too much oxygen, because diffusion is fast over long distances"
+      "The volume gets smaller compared with the surface area, so diffusion becomes easier",
+      "The surface area available for each unit of volume gets smaller, so diffusion supplies the inside less effectively",
+      "The surface area and the volume stay in the same proportion, so diffusion works equally well",
+      "The ratio gets smaller because the surface area decreases as the cube grows"
      ],
      "correctIndex": 1,
-     "rationale": "Deep muscle cells need a constant supply of oxygen and glucose and removal of CO₂. Diffusion over a large distance is too slow to do this, so a transport system is needed.",
+     "rationale": "Volume grows faster than surface area, so the SA:V ratio falls as size increases. Each part of the inside then has less surface to be supplied through, so diffusion alone cannot meet the needs of large bodies.",
+     "phase": "observe",
+     "placement": "Activity A: group question 'As the cube gets bigger, what happens to the SA:V ratio? What does this mean for a cell trying to get oxygen?'"
+    },
+    {
+     "prompt": "In Activity B, a learner counts 42 pulse beats in 30 seconds immediately after 2 minutes of star jumps. What is the pulse rate in beats per minute (BPM)?",
+     "choices": [
+      "126 BPM",
+      "21 BPM",
+      "42 BPM",
+      "84 BPM"
+     ],
+     "correctIndex": 3,
+     "rationale": "The count is for 30 seconds, so multiply by 2 to get one minute: 42 × 2 = 84 BPM.",
+     "phase": "observe",
+     "placement": "Activity B: pulse rate and breathing rate measurement (count for 30 seconds and multiply by 2)",
+     "check": "42*2"
+    },
+    {
+     "prompt": "Which statement best explains why a large, active animal such as a marathon runner needs a transport system, while a tiny amoeba does not?",
+     "choices": [
+      "Large animals need a heart only to pump blood harder, because diffusion stops working in the body",
+      "Large animals have less oxygen available to them than small organisms",
+      "Small organisms have no cells that need oxygen, so they need no transport",
+      "Large animals have a lower SA:V ratio and long diffusion distances, so diffusion alone cannot deliver substances to all cells fast enough"
+     ],
+     "correctIndex": 3,
+     "rationale": "As body size increases, SA:V falls and the distance from the surface to the inner cells grows. Diffusion is too slow over these distances, so a dedicated transport system is needed. The heart is not only about pumping hard; it solves the distance problem.",
+     "phase": "explain",
+     "placement": "Class CER claim: large, complex animals NEED a dedicated transport system because diffusion alone cannot move substances fast enough"
+    },
+    {
+     "prompt": "Oxygen takes about 1 second to diffuse across a short distance in body tissue. The distance is now made 10 times longer. Since diffusion time grows with the square of the distance, about how many times longer will diffusion take?",
+     "choices": [
+      "1000 times longer",
+      "20 times longer",
+      "100 times longer",
+      "10 times longer"
+     ],
+     "correctIndex": 2,
+     "rationale": "Time grows with distance squared, so the time is 10² = 100 times longer. This is why diffusion over several centimetres takes hours or days.",
+     "phase": "explain",
+     "placement": "Teacher move 3: estimating how long oxygen would take to diffuse from the skin to a muscle cell about 8 cm deep",
+     "check": "10**2"
+    },
+    {
+     "prompt": "At km 30 of a marathon, a runner's working muscles release a lot of heat. Blood carries this heat from the muscles to the skin so it can be lost, which stops the runner overheating. Which function of the transport system is this?",
+     "choices": [
+      "Regulation of body temperature",
+      "Delivery of nutrients to cells",
+      "Immune defence",
+      "Transport of hormones"
+     ],
+     "correctIndex": 0,
+     "rationale": "Moving heat from the working muscles to other parts of the body, especially the skin, is thermoregulation. Delivery, hormone transport and immune defence are different functions.",
+     "phase": "explain",
+     "placement": "Annotating the body-outline diagram: connecting each transport function to a Kipchoge marathon scenario"
+    },
+    {
+     "prompt": "A learner is adding arrows to a model of the transport system around a muscle cell in a runner's leg. Which pair of arrows is correct?",
+     "choices": [
+      "Both oxygen and carbon dioxide move from the blood into the muscle cell",
+      "Both oxygen and carbon dioxide move from the muscle cell into the blood",
+      "Oxygen moves from the blood into the muscle cell, and carbon dioxide moves from the muscle cell into the blood",
+      "Oxygen moves from the muscle cell into the blood, and carbon dioxide moves from the blood into the muscle cell"
+     ],
+     "correctIndex": 2,
+     "rationale": "Blood delivers oxygen and nutrients to the cell, and carries away carbon dioxide and other waste produced by respiration in the cell.",
      "phase": "model",
-     "placement": "Model: cumulative model revision, sentence stem 'Without a transport system, Kipchoge's muscle cells would ________ because ________'"
+     "placement": "Cumulative model revision: adding one delivery arrow and one waste-removal arrow to the model page"
     }
    ]
   },
   {
    "lessonId": "ARES-L-42QXZGXK",
+   "quizId": "ARES-Q-42QXZGXK",
    "number": 3,
    "title": "Transport in Insects: The Open Circulatory System of the Grasshopper",
    "model": "claude-sonnet-5-5",
@@ -314,6 +331,7 @@
   },
   {
    "lessonId": "ARES-L-J0R7H5S5",
+   "quizId": "ARES-Q-J0R7H5S5",
    "number": 4,
    "title": "Transport in Fish — The Single Circulatory System of the Tilapia",
    "model": "claude-sonnet-5-5",
@@ -414,6 +432,7 @@
   },
   {
    "lessonId": "ARES-L-VPAD30A4",
+   "quizId": "ARES-Q-VPAD30A4",
    "number": 5,
    "title": "Transport in Amphibians and Reptiles — The Trade-Off Heart",
    "model": "claude-sonnet-5-5",
@@ -553,6 +572,7 @@
   },
   {
    "lessonId": "ARES-L-838MRNF8",
+   "quizId": "ARES-Q-838MRNF8",
    "number": 6,
    "title": "Transport in Mammals — The Four-Chambered Heart (Heart Dissection and Circuit Mapping)",
    "model": "claude-sonnet-5-5",
@@ -653,6 +673,7 @@
   },
   {
    "lessonId": "ARES-L-HE3CA623",
+   "quizId": "ARES-Q-HE3CA623",
    "number": 7,
    "title": "Pumping Mechanism of the Mammalian Heart: The Cardiac Cycle, Heart Sounds, and the SAN",
    "model": "claude-sonnet-5-5",
@@ -783,6 +804,7 @@
   },
   {
    "lessonId": "ARES-L-WK3ARWZ2",
+   "quizId": "ARES-Q-WK3ARWZ2",
    "number": 8,
    "title": "The Lymphatic System: The Hidden Highway of Animal Transport",
    "model": "claude-sonnet-5-5",
@@ -883,6 +905,7 @@
   },
   {
    "lessonId": "ARES-L-ERAP9JWD",
+   "quizId": "ARES-Q-ERAP9JWD",
    "number": 9,
    "title": "The Immune System and Blood Clotting: The Body's Defence and Repair Network",
    "model": "claude-sonnet-5-5",
@@ -997,6 +1020,7 @@
   },
   {
    "lessonId": "ARES-L-F23G0E0E",
+   "quizId": "ARES-Q-F23G0E0E",
    "number": 10,
    "title": "ABO and Rhesus Factor Blood Grouping",
    "model": "claude-sonnet-5-5",
@@ -1111,6 +1135,7 @@
   },
   {
    "lessonId": "ARES-L-62HA4KTW",
+   "quizId": "ARES-Q-62HA4KTW",
    "number": 11,
    "title": "Diversity of Transport Systems: Comparative Overview",
    "model": "claude-sonnet-5-5",
@@ -1211,6 +1236,7 @@
   },
   {
    "lessonId": "ARES-L-9J6D777R",
+   "quizId": "ARES-Q-9J6D777R",
    "number": 12,
    "title": "Final Model Presentations & Celebratory Sensemaking: Answering the Driving Question",
    "model": "claude-sonnet-5-5",

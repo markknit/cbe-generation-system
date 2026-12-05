@@ -11,108 +11,123 @@
  "lessons": [
   {
    "lessonId": "ARES-L-7ZV45D2C",
+   "quizId": "ARES-Q-7ZV45D2C",
    "number": 1,
    "title": "The Blood Glucose Puzzle: Why Does Glucose Rise and Fall After Eating Ugali?",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T19:43:37+00:00",
    "quiz": [
     {
-     "prompt": "Wanjiru ate ugali, sukuma wiki and beans after fasting. Her blood glucose (mmol/L) was measured at 0, 15, 30, 60, 90, 120, 150 and 180 minutes: 4.5, 5.5, 7.0, 8.0, 6.5, 5.2, 4.7, 4.5. By how much did her blood glucose rise from the start (0 min) to the peak?",
+     "prompt": "Wanjiru's blood glucose was measured after her lunch of ugali, sukuma wiki and beans. The readings were: 0 min: 4.5 mmol/L; 15 min: 5.5; 30 min: 7.0; 60 min: 8.0; 90 min: 6.5; 120 min: 5.2; 150 min: 4.7; 180 min: 4.5. What was the highest glucose reading, and when did it happen?",
      "choices": [
+      "7.0 mmol/L at 30 minutes",
+      "8.0 minutes at 60 mmol/L",
+      "5.5 mmol/L at 15 minutes",
+      "8.0 mmol/L at 60 minutes"
+     ],
+     "correctIndex": 3,
+     "rationale": "The largest value in the table is 8.0 mmol/L, recorded at 60 minutes. Concentration is in mmol/L and time is in minutes, so the units must not be swapped.",
+     "phase": "observe",
+     "placement": "Observe: reading the data table and graph of Wanjiru's blood glucose (highest value and when)"
+    },
+    {
+     "prompt": "Wanjiru's blood glucose was 4.5 mmol/L before the meal and reached a peak of 8.0 mmol/L at 60 minutes. By how much did it rise from 0 to 60 minutes?",
+     "choices": [
+      "4.5 mmol/L",
       "8.0 mmol/L",
-      "60 mmol/L",
       "3.5 mmol/L",
       "12.5 mmol/L"
      ],
      "correctIndex": 2,
-     "rationale": "The peak is 8.0 mmol/L at 60 min and the start is 4.5 mmol/L, so the rise is 8.0 - 4.5 = 3.5 mmol/L. 8.0 is the peak value itself, not the rise.",
+     "rationale": "Rise = peak minus starting value = 8.0 - 4.5 = 3.5 mmol/L.",
      "phase": "observe",
-     "placement": "Data questions: By how much did glucose rise from 0 to 60 min?",
+     "placement": "Observe: data question 'By how much did glucose rise from 0 to 60 min?'",
      "check": "8.0-4.5"
     },
     {
-     "prompt": "Wanjiru's blood glucose was 4.5 mmol/L before her meal and reached a peak of 8.0 mmol/L at 60 minutes, a rise of 3.5 mmol/L. About what percentage above her starting level was the peak?",
+     "prompt": "Wanjiru's glucose rose by 3.5 mmol/L from a starting value of 4.5 mmol/L. About what percentage above the starting level is the peak?",
      "choices": [
-      "About 178%",
-      "About 3.5%",
-      "About 78%",
-      "About 44%"
+      "3.5%",
+      "78%",
+      "56%",
+      "44%"
      ],
-     "correctIndex": 2,
-     "rationale": "Percentage rise = rise ÷ starting value × 100 = 3.5 ÷ 4.5 × 100 ≈ 78%. Dividing by 8.0 gives 44%, which is the wrong base.",
+     "correctIndex": 1,
+     "rationale": "Percentage rise = change divided by the starting value, times 100. This is 3.5 / 4.5 x 100 = 77.8%, which is about 78%. Dividing by the peak (8.0) would wrongly give 44%.",
      "phase": "observe",
-     "placement": "Data questions: rise from 0 to 60 min, about 78% above the start",
+     "placement": "Observe: calculating the rise (3.5 mmol/L, about 78% above the start)",
      "check": "round(3.5/4.5*100)"
     },
     {
-     "prompt": "Wanjiru's blood glucose rose by 3.5 mmol/L between 0 and 60 minutes. After the peak it fell by 3.5 mmol/L between 60 and 180 minutes. Which statement about the rise and the fall is correct?",
+     "prompt": "In Wanjiru's data, glucose rose by 3.5 mmol/L between 0 and 60 minutes. It then fell by 3.5 mmol/L between 60 and 180 minutes. Which statement is correct?",
      "choices": [
-      "The fall was faster, because it took more minutes.",
-      "The rise was faster, because the same change took 60 minutes compared with 120 minutes.",
-      "The rise and fall were equally fast, because both changed by 3.5 mmol/L.",
-      "The fall was faster, because it ended at the starting value."
+      "The fall was faster, because it took longer and so covered more time.",
+      "The rise and the fall were equally fast, because both changes were 3.5 mmol/L.",
+      "The two cannot be compared, because glucose is measured in mmol/L and time in minutes.",
+      "The rise was faster, because the same 3.5 mmol/L change took 60 minutes for the rise and 120 minutes for the fall."
      ],
-     "correctIndex": 1,
-     "rationale": "The same change of 3.5 mmol/L took 60 min going up but 120 min coming down, so the rise was quicker. Equal change does not mean equal speed, because time must be considered.",
+     "correctIndex": 3,
+     "rationale": "The same change happened in half the time for the rise: 3.5 mmol/L in 60 min against 3.5 mmol/L in 120 min. So the rise was quicker.",
      "phase": "observe",
-     "placement": "Data questions: Which is faster, rise or fall?"
+     "placement": "Observe: 'Is the rise or the fall quicker? Prove it with numbers.'"
     },
     {
-     "prompt": "A normal fasting blood glucose range is 4.0 to 5.5 mmol/L. Wanjiru's readings after the peak of 8.0 mmol/L at 60 min were: 6.5 (90 min), 5.2 (120 min), 4.7 (150 min) and 4.5 (180 min). At which measurement time after the peak was her blood glucose first back in the normal fasting range?",
+     "prompt": "The normal fasting range of blood glucose is 4.0 to 5.5 mmol/L. After the peak of 8.0 mmol/L at 60 minutes, Wanjiru's readings were 6.5 at 90 min, 5.2 at 120 min, 4.7 at 150 min and 4.5 at 180 min. At which time was her glucose first back inside the normal fasting range after the peak?",
      "choices": [
-      "60 minutes",
+      "90 minutes",
       "120 minutes",
       "180 minutes",
-      "90 minutes"
+      "150 minutes"
      ],
      "correctIndex": 1,
-     "rationale": "At 90 min the value of 6.5 mmol/L is still above 5.5. At 120 min the value of 5.2 mmol/L is within 4.0 to 5.5, so that is the first time. It reaches her starting 4.5 mmol/L only at 180 min.",
+     "rationale": "At 90 min the reading of 6.5 is above 5.5. At 120 min the reading of 5.2 is the first one inside 4.0 to 5.5. It only reaches the exact starting value of 4.5 at 180 min.",
      "phase": "observe",
-     "placement": "Data questions: When did glucose return to the normal fasting range of 4.0 to 5.5 mmol/L?"
+     "placement": "Observe: 'When did glucose return to the normal fasting range of 4.0 to 5.5 mmol/L?'"
     },
     {
-     "prompt": "In a Claim-Evidence-Reasoning task, a group is asked: 'What makes Wanjiru's blood glucose fall after the peak at 60 minutes?' At this point in the unit, which response is the most scientific?",
+     "prompt": "At the end of Lesson 1, the class has a graph showing that blood glucose rises after a meal and then falls back to normal. Which statement is the most honest and accurate about why the glucose falls after the peak?",
      "choices": [
-      "Glucose is burnt off in the stomach, so it falls.",
-      "Glucose just disappears with time, so nothing needs explaining.",
-      "The data show that it falls, but we do not yet know how. We need to investigate and add this to our questions.",
-      "Glucose falls only because Wanjiru stopped eating, so nothing in the body is involved."
+      "The glucose falls because the meal contained no more ugali after 60 minutes.",
+      "The graph shows that it falls, but we have not yet explained why. It is a question to investigate in the next lessons.",
+      "The glucose simply disappears from the blood by itself as time passes.",
+      "The glucose is burnt off in the stomach before it reaches the blood."
      ],
-     "correctIndex": 2,
-     "rationale": "The lesson leaves the cause unexplained. The honest conclusion from the data is that something lowers glucose, but the process is not yet known and should be investigated. The other options are untested ideas that the data do not support.",
+     "correctIndex": 1,
+     "rationale": "This is the anchor lesson. The data show the pattern, but the cause of the fall has not yet been investigated, so learners record it as a question. The other options are untested everyday ideas that the lesson does not support.",
      "phase": "explain",
-     "placement": "Claim-Evidence-Reasoning organiser: 'What I am not sure about yet'"
+     "placement": "Explain: Claim-Evidence-Reasoning organiser and 'What I am not sure about yet'"
     },
     {
-     "prompt": "The meal card for Wanjiru's lunch says: ugali has about 70 g carbohydrate; beans have about 9 g protein and 23 g carbohydrate; sukuma wiki has about 3 g protein plus fibre, vitamins and mineral salts; cooking oil gives about 10 g fat. Which statement is supported by this card?",
+     "prompt": "A meal card for Wanjiru's lunch lists: ugali, about 70 g carbohydrate; beans, about 9 g protein and 23 g carbohydrate; sukuma wiki, about 3 g protein plus fibre, vitamins and minerals; cooking oil, about 10 g fat. Which food in the meal contains the largest amount of carbohydrate?",
      "choices": [
-      "Sukuma wiki is the main source of carbohydrate in the meal.",
-      "The meal contains several kinds of food chemicals, including carbohydrate, protein and fat.",
-      "Beans contain only protein.",
-      "Ugali has no carbohydrate, because it is not sweet."
+      "Cooking oil",
+      "Beans",
+      "Sukuma wiki",
+      "Ugali"
+     ],
+     "correctIndex": 3,
+     "rationale": "The card shows about 70 g of carbohydrate in ugali against about 23 g in beans. Sukuma wiki and cooking oil are not listed as carbohydrate sources.",
+     "phase": "observe",
+     "placement": "Observe: looking at the meal composition card"
+    },
+    {
+     "prompt": "Learners are writing questions for the Driving Question Board about the glucose graph. Which question is the best one to investigate in the next lessons?",
+     "choices": [
+      "Why is Wanjiru?",
+      "What chemicals are in ugali?",
+      "Is glucose good?",
+      "Why is food?"
      ],
      "correctIndex": 1,
-     "rationale": "The card lists carbohydrate, protein, fat, vitamins and minerals in the meal. Ugali has the most carbohydrate (about 70 g), beans contain both protein and carbohydrate, and sukuma wiki has little carbohydrate listed.",
-     "phase": "observe",
-     "placement": "Meal composition card"
-    },
-    {
-     "prompt": "A learner draws this initial model: Food chemicals → ? → Glucose in blood (8.0 mmol/L at 60 min) → ? → Back to normal (4.5 mmol/L at 180 min). What do the question marks show?",
-     "choices": [
-      "Steps that do not happen in the body.",
-      "Mistakes in the model that must be rubbed out.",
-      "Steps the learner does not yet understand. They will become questions to investigate and revise the model.",
-      "Places where the teacher must give the correct answer immediately."
-     ],
-     "correctIndex": 2,
-     "rationale": "An initial model shows current thinking. The question marks mark gaps, which go onto the Driving Question Board and are revised in later lessons.",
-     "phase": "model",
-     "placement": "Initial flow-diagram model: Food chemicals → ? → Glucose in blood → ? → Back to normal"
+     "rationale": "'What chemicals are in ugali?' is clear and can be tested, for example with food tests in the lab. The other questions are vague or unclear and cannot be investigated as written.",
+     "phase": "dqb",
+     "placement": "DQB: writing and sorting questions under 'What chemicals are in the food we eat, and what happens to them in our bodies?'"
     }
    ]
   },
   {
    "lessonId": "ARES-L-BWRA2FA0",
+   "quizId": "ARES-Q-BWRA2FA0",
    "number": 2,
    "title": "Elements and Compounds of Life: What Is Wanjiru's Lunch Made Of?",
    "model": "claude-sonnet-5-5",
@@ -214,339 +229,318 @@
   },
   {
    "lessonId": "ARES-L-AZFRNF7S",
+   "quizId": "ARES-Q-AZFRNF7S",
    "number": 3,
    "title": "Carbohydrates: Starch and Sugars",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:26:44+00:00",
+   "generatedAt": "2026-12-05T19:43:37+00:00",
    "quiz": [
     {
-     "prompt": "Before the tests, a learner predicts that only sweet-tasting foods contain carbohydrates. Which fact from the lesson shows that this idea is wrong?",
+     "prompt": "A learner says: \"Ugali is not sweet, so it cannot contain much carbohydrate.\" Which statement best corrects this idea?",
      "choices": [
-      "Ugali is not sweet but is rich in carbohydrate, mostly starch from maize",
-      "Carbohydrates are made only of carbon and hydrogen",
-      "Sukuma wiki is the food with the most carbohydrate",
-      "Carbohydrates are found only in foods that turn Benedict's solution brick-red"
+      "Only sweet foods such as ripe banana contain carbohydrate",
+      "Carbohydrates are found only in foods that give a brick-red colour with Benedict's solution",
+      "Ugali contains about 70 g of carbohydrate, mostly starch, even though it does not taste sweet",
+      "Foods that are not sweet contain only proteins and lipids"
      ],
-     "correctIndex": 0,
-     "rationale": "Ugali contains about 70 g of carbohydrate, mostly starch, yet it does not taste sweet. So carbohydrates are not only sweet foods.",
+     "correctIndex": 2,
+     "rationale": "Carbohydrates include starch, which is not sweet. Ugali, made from maize, contains about 70 g of carbohydrate, mostly starch.",
      "phase": "predict",
-     "placement": "Predict: Wanjiru's graph and predicting which foods contain starch and sugar"
+     "placement": "Predict: writing predictions about which foods contain starch and sugar (Think-Write-Pair-Share)"
     },
     {
-     "prompt": "A learner adds 2-3 drops of iodine solution to a small amount of maize flour mixed with water. What colour shows that starch is present?",
+     "prompt": "You add 2-3 drops of iodine solution to maize flour mixed with water. Starch is present. What colour do you see?",
      "choices": [
-      "Blue-black",
       "Brick-red",
-      "Colourless",
-      "Green"
+      "Blue-black",
+      "Stays brown-yellow with no change",
+      "Orange"
      ],
-     "correctIndex": 0,
-     "rationale": "Iodine turns blue-black when starch is present. Brick-red is a Benedict's result, not an iodine result.",
+     "correctIndex": 1,
+     "rationale": "Iodine turns blue-black when starch is present. Brick-red and orange are Benedict's test colours for reducing sugar.",
      "phase": "observe",
-     "placement": "Observe: Test 1, iodine test for starch"
+     "placement": "Observe: Test 1, iodine test for starch on ugali, maize flour, sukuma wiki, milk and nyama choma"
     },
     {
-     "prompt": "A learner heats 2 cm3 of glucose solution with 2 cm3 of Benedict's solution in a hot water bath for 3-5 minutes. The solution turns brick-red. What does this show?",
+     "prompt": "Four food solutions are heated in a water bath with Benedict's solution. The colours are: blue, green, yellow and brick-red. Which solution contains the most reducing sugar?",
      "choices": [
-      "A large amount of reducing sugar is present",
-      "No reducing sugar is present",
-      "Protein is present",
-      "Starch is present"
+      "The blue one",
+      "The brick-red one",
+      "The yellow one",
+      "The green one"
      ],
-     "correctIndex": 0,
-     "rationale": "Benedict's solution changes from blue through green, yellow and orange to brick-red as the amount of reducing sugar increases. Brick-red means a lot of reducing sugar.",
+     "correctIndex": 1,
+     "rationale": "As the amount of reducing sugar increases, Benedict's colour changes from blue through green, yellow and orange to brick-red. Brick-red means the most reducing sugar.",
      "phase": "observe",
-     "placement": "Observe: Test 2, Benedict's test for reducing sugars"
+     "placement": "Observe: Test 2, Benedict's test for reducing sugars on ripe banana, ugali, milk and glucose solution"
     },
     {
-     "prompt": "Which of the following is the safe way to carry out Benedict's test in the lesson?",
+     "prompt": "A group tests ugali. With iodine it turns blue-black. After heating with Benedict's solution it stays blue. What does this show about the carbohydrate in ugali before digestion?",
      "choices": [
-      "Wear goggles and heat the test tubes in a hot water bath",
-      "Taste a little of each food solution to see if it is sweet",
-      "Heat the test tubes in a flame, then add iodine",
-      "Heat the test tubes directly in a flame without goggles"
+      "It contains starch but no reducing sugar",
+      "It contains no carbohydrate at all",
+      "It contains both starch and a lot of glucose",
+      "It contains reducing sugar but no starch"
      ],
      "correctIndex": 0,
-     "rationale": "The teacher's safety rules were: goggles on, and heat only in the water bath, never in the flame. Tasting chemicals or food in the laboratory is unsafe.",
-     "phase": "observe",
-     "placement": "Observe: Test 2, Benedict's test, safe handling of hot water bath and reagents"
-    },
-    {
-     "prompt": "Ugali gives a blue-black colour with iodine but stays blue with Benedict's solution. What does this tell us about the carbohydrate in ugali before digestion?",
-     "choices": [
-      "It contains a lot of reducing sugar",
-      "It is glucose, which is a reducing sugar",
-      "It is starch, which is not a reducing sugar",
-      "It contains no carbohydrate"
-     ],
-     "correctIndex": 2,
-     "rationale": "Blue-black with iodine shows starch. No change with Benedict's shows there is no reducing sugar, so the ugali has starch but not free glucose.",
+     "rationale": "Blue-black with iodine shows starch is present. No change with Benedict's shows there is no reducing sugar such as glucose in the ugali before digestion.",
      "phase": "explain",
-     "placement": "Explain: Step 1, ugali is blue-black with iodine but blue with Benedict's"
+     "placement": "Explain: Step 1, using the class results table to interpret the ugali results"
     },
     {
-     "prompt": "In the bead-chain model of starch, what does each bead stand for?",
+     "prompt": "In a class model, 10 beads are strung together in a chain. Each bead stands for one glucose unit. What does the whole chain represent, and what does pulling the beads apart represent?",
      "choices": [
-      "One drop of Benedict's solution",
-      "One whole starch molecule",
-      "One glucose unit",
-      "One molecule of iodine"
+      "Benedict's solution; pulling apart shows it turning brick-red",
+      "Starch made of many glucose units joined together; pulling apart shows starch being broken into single glucose units",
+      "A glucose molecule; pulling apart shows glucose turning into starch",
+      "Starch made of one glucose unit; pulling apart shows glucose being made"
      ],
-     "correctIndex": 2,
-     "rationale": "Starch is a large carbohydrate made of many glucose units (monosaccharides) joined together. Each bead is one glucose unit and the whole chain is the starch.",
+     "correctIndex": 1,
+     "rationale": "Starch is a large carbohydrate made of many glucose units joined together. Separating the beads is a picture of starch being broken down into single glucose units, which give a brick-red Benedict's result.",
      "phase": "explain",
-     "placement": "Explain: Step 2, paper-strip or bead model of starch and glucose"
+     "placement": "Explain: Step 2, bead or paper-strip model of starch and glucose"
     },
     {
-     "prompt": "Wanjiru's blood glucose rose from 4.5 mmol/L to 8.0 mmol/L in the 60 minutes after eating ugali, sukuma wiki and beans. Ugali has no reducing sugar when tested. Which statement is the best reasoning to link ugali to this rise?",
+     "prompt": "After lunch, Wanjiru's blood glucose concentration rose from 4.5 mmol/L to a peak of 8.0 mmol/L in 60 minutes. By how much did it rise?",
      "choices": [
-      "Ugali already contains a lot of glucose, so it goes straight into the blood",
-      "Ugali has no carbohydrate, so it cannot affect blood glucose",
-      "Starch turns into iodine in the stomach, which raises blood glucose",
-      "Starch is made of glucose units, so it must be broken down into glucose before it can enter the blood"
+      "8.0 mmol/L",
+      "4.5 mmol/L",
+      "12.5 mmol/L",
+      "3.5 mmol/L"
      ],
      "correctIndex": 3,
-     "rationale": "The evidence shows starch is present but no reducing sugar. Since starch is made of glucose units, it must be broken down to glucose to enter the blood. The statement that ugali already contains glucose is the misconception the Benedict's result challenges.",
-     "phase": "explain",
-     "placement": "Explain: Step 3, claim-evidence-reasoning (CER) statement"
-    },
-    {
-     "prompt": "Wanjiru's blood glucose was 4.5 mmol/L before lunch and 8.0 mmol/L at its peak. By how many mmol/L did it rise?",
-     "choices": [
-      "8.0",
-      "3.5",
-      "4.5",
-      "12.5"
-     ],
-     "correctIndex": 1,
      "rationale": "Rise = peak minus starting value = 8.0 - 4.5 = 3.5 mmol/L.",
      "phase": "explain",
-     "placement": "Explain: Step 3, using the numbers from Wanjiru's graph",
-     "check": "8.0 - 4.5"
+     "placement": "Explain: Step 3, using the numbers (rise of 3.5 mmol/L in 60 minutes) in the CER statement",
+     "check": "8.0-4.5"
     },
     {
-     "prompt": "After the tests, a learner writes this question on the Driving Question Board: \"How does starch become glucose?\" What should the class do with this question in this lesson?",
+     "prompt": "Which question from the Driving Question Board can learners answer with evidence from today's tests?",
      "choices": [
-      "Answer it by saying that glucose is made of starch",
-      "Keep it as a question still to investigate in a later lesson",
-      "Remove it because it is not about food",
-      "Move it to the 'Answered' column because the iodine test explains it"
-     ],
-     "correctIndex": 1,
-     "rationale": "Today's tests show that ugali contains starch and that starch is made of glucose units, but they do not show how starch is broken down. The question stays unanswered and is linked to a later lesson.",
-     "phase": "dqb",
-     "placement": "DQB: sorting sticky notes into answered, partly answered and still to investigate"
-    },
-    {
-     "prompt": "Which statement about the flow-diagram model (Food chemicals, then ?, then glucose in blood, then ?, then back to normal) is best supported by today's evidence?",
-     "choices": [
-      "Starch from ugali must be broken down into glucose between food chemicals and glucose in the blood",
-      "Ugali puts glucose directly into the blood with no change",
-      "Glucose changes into starch between food chemicals and glucose in the blood",
-      "Iodine turns starch into glucose before it enters the blood"
+      "Do ugali and maize flour contain starch?",
+      "What happens to glucose after it enters the cells?",
+      "Why did the blood glucose fall after 60 minutes?",
+      "How does starch become glucose in our bodies?"
      ],
      "correctIndex": 0,
-     "rationale": "The gap in the model between food chemicals and blood glucose is where starch must be broken into glucose. Today's evidence shows starch is made of glucose units and is not itself a reducing sugar.",
-     "phase": "model",
-     "placement": "Model: revising the class flow-diagram model, arrow with question mark between food chemicals and glucose in blood"
+     "rationale": "The blue-black iodine result for ugali and maize flour answers whether they contain starch. The other questions are about how starch is broken down or what happens next, which later lessons will investigate.",
+     "phase": "dqb",
+     "placement": "DQB: sorting sticky notes into answered, partly answered and still to investigate"
     }
    ]
   },
   {
    "lessonId": "ARES-L-TNRYQ8RX",
+   "quizId": "ARES-Q-TNRYQ8RX",
    "number": 4,
    "title": "Proteins and Lipids: Do They Cause the Glucose Spike?",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T19:43:37+00:00",
    "quiz": [
     {
-     "prompt": "In the biuret test, a learner adds dilute sodium hydroxide and then a few drops of dilute copper sulphate to a sample of bean paste. What result shows that protein is present?",
+     "prompt": "A learner adds 2 cm3 of dilute sodium hydroxide and then 2-3 drops of dilute copper sulphate to a sample of milk. The mixture turns violet (purple). What does this result show?",
      "choices": [
-      "The mixture turns blue-black",
-      "The mixture turns brick-red",
-      "The mixture turns violet or purple",
-      "A translucent spot forms on paper"
+      "The milk contains protein",
+      "The milk contains glucose",
+      "The milk contains starch",
+      "The milk contains lipids only"
      ],
-     "correctIndex": 2,
-     "rationale": "A violet or purple colour in the biuret test shows protein. Blue-black is the iodine test for starch, brick-red is the Benedict's test for sugar, and a translucent spot is the grease-spot test for lipids.",
+     "correctIndex": 0,
+     "rationale": "The biuret test turns from blue to violet/purple when protein is present. Starch is tested with iodine, glucose with Benedict's, and lipids with the grease-spot or emulsion test.",
      "phase": "observe",
-     "placement": "Test A, biuret test for protein (beans, milk, nyama choma, ugali paste)"
+     "placement": "Test A: biuret test for protein on beans, milk, nyama choma and ugali"
     },
     {
-     "prompt": "A learner rubs crushed groundnuts on a piece of brown paper, dries it gently and holds it up to the light. Which observation shows that lipids are present?",
+     "prompt": "A learner crushes a piece of mandazi on brown paper, dries it gently and holds the paper up to the light. A translucent (see-through) spot shows. What does this show about the mandazi?",
      "choices": [
-      "A cloudy white layer forms on the paper",
-      "The paper turns violet",
-      "A translucent (see-through) spot is left on the paper",
-      "The paper stays completely dry and opaque"
+      "It contains protein",
+      "It contains starch only",
+      "It contains glucose",
+      "It contains lipids (oil)"
      ],
-     "correctIndex": 2,
-     "rationale": "Lipids leave a greasy, translucent spot on paper that lets light through. Violet is the biuret test for protein, and a cloudy white layer belongs to the emulsion test, which is done in water, not on paper.",
+     "correctIndex": 3,
+     "rationale": "A translucent spot on paper is the positive grease-spot test for lipids. The mandazi was cooked in oil, so it is positive.",
      "phase": "observe",
      "placement": "Test B (i): grease-spot test on groundnuts, mandazi, milk and ugali"
     },
     {
-     "prompt": "In the emulsion test, a learner shakes a food sample with 2 cm3 of ethanol and pours the clear liquid into 2 cm3 of cold water. What result shows that the food contains lipids?",
+     "prompt": "In the emulsion test for lipids, a sample is shaken with 2 cm3 of ethanol and the clear liquid is poured into 2 cm3 of cold water. Which result shows that lipids are present?",
      "choices": [
-      "The water turns blue-black",
-      "The water turns violet",
       "A cloudy white layer forms",
+      "The water turns violet",
+      "The water turns blue-black",
       "The water stays clear and colourless"
      ],
-     "correctIndex": 2,
-     "rationale": "Lipids dissolve in ethanol but not in water. When the ethanol is poured into water, tiny droplets of lipid form a cloudy white emulsion. A clear liquid means no lipid.",
+     "correctIndex": 0,
+     "rationale": "Lipids dissolve in ethanol but not in water, so they form a cloudy white emulsion when the ethanol is poured into water. Violet is the biuret test for protein, and blue-black is the iodine test for starch.",
      "phase": "observe",
-     "placement": "Test B (ii): emulsion test on groundnuts, mandazi, milk and ugali"
+     "placement": "Test B (ii): emulsion test on groundnuts and other samples"
     },
     {
-     "prompt": "A class tests ugali paste. With iodine it turns blue-black. With the biuret test it stays pale blue. With the grease-spot test it leaves no translucent spot. What can the class conclude?",
+     "prompt": "Which row correctly shows what each food chemical is made of?",
      "choices": [
-      "Ugali contains starch, protein and lipid in equal amounts",
-      "Ugali contains protein and lipid but no starch",
-      "Ugali contains starch but little or no protein or lipid",
-      "Ugali contains none of the three food chemicals"
-     ],
-     "correctIndex": 2,
-     "rationale": "Blue-black with iodine means starch is present. A pale blue biuret result and no grease spot mean protein and lipid are absent or only in very small amounts.",
-     "phase": "observe",
-     "placement": "Learners add a 'carbohydrate' column using Lesson 3 results (ugali blue-black with iodine) to compare"
-    },
-    {
-     "prompt": "Which row correctly matches each food chemical with its building blocks?",
-     "choices": [
-      "Carbohydrates: amino acids; proteins: glucose units; lipids: fatty acids and glycerol",
-      "Carbohydrates: glucose units; proteins: amino acids; lipids: fatty acids and glycerol",
-      "Carbohydrates: glucose units; proteins: fatty acids and glycerol; lipids: amino acids",
-      "Carbohydrates: fatty acids and glycerol; proteins: amino acids; lipids: glucose units"
+      "Starch: fatty acids and glycerol; proteins: glucose units; lipids: amino acids",
+      "Starch: glucose units; proteins: amino acids; lipids: fatty acids and glycerol",
+      "Starch: amino acids; proteins: glucose units; lipids: fatty acids and glycerol",
+      "Starch: glucose units; proteins: fatty acids and glycerol; lipids: amino acids"
      ],
      "correctIndex": 1,
-     "rationale": "Starch and other carbohydrates are made of glucose units, proteins of amino acids, and lipids of fatty acids and glycerol.",
+     "rationale": "Starch is a carbohydrate made of glucose units, proteins are made of amino acids, and lipids are made of fatty acids and glycerol.",
      "phase": "explain",
-     "placement": "Comparison table of carbohydrates, proteins and lipids (building blocks)"
+     "placement": "Comparison table of carbohydrates, proteins and lipids (what each is made of)"
     },
     {
-     "prompt": "Wanjiru ate a meal with about 70 g of carbohydrate (mostly starch in ugali), about 12 g of protein and about 10 g of fat from cooking oil. Her blood glucose rose from 4.5 to 8.0 mmol/L. Which claim is best supported by this evidence?",
+     "prompt": "Wanjiru's meal had about 70 g of carbohydrate in the ugali and about 10 g of fat from the cooking oil. About how many times more carbohydrate than fat did the meal contain?",
      "choices": [
-      "Protein caused the spike because beans are sweet",
-      "Carbohydrates were the main cause of the spike because the meal had far more of them, and starch is made of glucose units",
-      "All three caused the spike equally because they were all in the same meal",
-      "Fat caused the spike because the cooking oil was used in the meal"
+      "60 times",
+      "80 times",
+      "0.14 times",
+      "7 times"
      ],
-     "correctIndex": 1,
-     "rationale": "The meal had about 70 g of carbohydrate compared with 12 g of protein and 10 g of fat. Carbohydrates are made of glucose units, whereas proteins and lipids are made of different building blocks, so carbohydrates are the main cause of the glucose rise.",
+     "correctIndex": 3,
+     "rationale": "70 g ÷ 10 g = 7, so there was about 7 times more carbohydrate than fat. This large amount of carbohydrate supports the claim that carbohydrates are the main cause of the glucose spike.",
      "phase": "explain",
-     "placement": "Claim-Evidence-Reasoning: 'Carbohydrates, not proteins or lipids, are the main cause of the spike from 4.5 to 8.0 mmol/L because...'"
+     "placement": "Evidence-based claim using the meal numbers (about 70 g carbohydrate, about 10 g fat)",
+     "check": "70/10"
     },
     {
-     "prompt": "In the class flow-diagram model, thick arrows link carbohydrates to 'glucose in blood', and thin dotted arrows link proteins and lipids to other boxes. Which pair of labels belongs on the thin dotted arrows from proteins and from lipids?",
+     "prompt": "Wanjiru's blood glucose rose from 4.5 to 8.0 mmol/L after her meal, and carbohydrates were the main cause. Why do the beans and milk in her diet still matter?",
      "choices": [
-      "Proteins: growth and repair of body tissues; lipids: energy storage and insulation",
-      "Proteins: the cause of the glucose spike; lipids: removal of glucose from the blood",
-      "Proteins: energy storage and insulation; lipids: growth and repair of body tissues",
-      "Proteins: main source of blood glucose; lipids: main source of blood glucose"
+      "Proteins are needed for growth and repair of body tissues, and are also used to make enzymes",
+      "Proteins turn into glucose immediately and cause the spike",
+      "Proteins are mainly used for insulation under the skin",
+      "Proteins are the body's main source of quick energy, replacing carbohydrates"
      ],
      "correctIndex": 0,
-     "rationale": "Proteins mainly support growth and repair of body tissues, and lipids mainly store energy and provide insulation. Neither is the main source of the blood glucose rise.",
+     "rationale": "Proteins are made of amino acids and are used for growth and repair of tissues and to make enzymes. Insulation and energy storage are roles of lipids, and carbohydrates are the main energy source.",
+     "phase": "explain",
+     "placement": "Question: Why do beans, milk and groundnuts still matter for Wanjiru?"
+    },
+    {
+     "prompt": "A class revises its flow-diagram model of the glucose spike after testing foods for proteins and lipids. Which version fits the evidence best?",
+     "choices": [
+      "Equal thick arrows from carbohydrates, proteins and lipids to glucose in blood",
+      "A thick arrow from proteins to glucose in blood, because beans contain protein",
+      "A thick arrow from carbohydrates to glucose in blood, and thin dotted arrows from proteins and lipids to growth, repair and energy storage",
+      "A thick arrow from lipids to glucose in blood and a thin arrow from carbohydrates"
+     ],
+     "correctIndex": 2,
+     "rationale": "The meal data (about 70 g carbohydrate against about 12 g protein and 10 g fat) and the tests show carbohydrates as the main source of the glucose rise. Proteins and lipids follow separate, thinner pathways to growth, repair and energy storage.",
      "phase": "model",
-     "placement": "Revise the class flow-diagram model: thin dotted arrows from proteins and lipids to 'growth, repair and energy storage'"
+     "placement": "Revising the class flow-diagram model: expanding the 'Food chemicals' box"
     }
    ]
   },
   {
    "lessonId": "ARES-L-59Q5HG9J",
+   "quizId": "ARES-Q-59Q5HG9J",
    "number": 5,
    "title": "Vitamins and the Vitamin C Test: Is There Vitamin C in Wanjiru's Lunch?",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "generatedAt": "2026-12-05T19:43:37+00:00",
    "quiz": [
     {
-     "prompt": "A teacher adds juice from a fresh lemon, drop by drop, to a tube containing blue DCPIP solution. The juice contains plenty of vitamin C. What will you see?",
+     "prompt": "A teacher adds a few drops of fresh lemon juice to a tube containing blue DCPIP solution and shakes it. Lemon juice contains vitamin C. What will you see?",
      "choices": [
-      "The blue colour stays the same, because vitamin C does not react with DCPIP",
-      "The mixture turns red-brown and bubbles",
       "The blue colour becomes darker",
-      "The blue colour disappears and the mixture turns colourless or pale pink"
+      "The blue colour stays the same",
+      "The blue colour disappears and the mixture becomes colourless",
+      "The blue colour changes to brick red"
      ],
-     "correctIndex": 3,
-     "rationale": "Vitamin C turns blue DCPIP colourless, so the disappearing blue colour is the sign that vitamin C is present.",
+     "correctIndex": 2,
+     "rationale": "Vitamin C turns blue DCPIP colourless, so the disappearing blue colour shows that vitamin C is present.",
      "phase": "predict",
-     "placement": "Predict: teacher shows the tube of blue DCPIP and learners predict what happens when vitamin C is added"
+     "placement": "Predict: teacher shows a tube of DCPIP only and learners predict what happens to the blue colour when vitamin C is added"
     },
     {
-     "prompt": "In the vitamin C test, one tube has 1 cm3 of DCPIP and water is added drop by drop. The water is the control. What does the control show?",
+     "prompt": "Two juices are tested with 1 cm3 of DCPIP in each tube. Guava juice removes the blue colour after 5 drops. Tomato juice needs 22 drops to remove the blue colour. Which statement is correct?",
      "choices": [
-      "That water contains a lot of vitamin C",
-      "That the dropper is the correct size",
-      "That the food samples are safe to drink",
-      "That DCPIP stays blue when no vitamin C is added, so it can be compared with the food samples"
+      "Tomato juice has more vitamin C because it needed more drops",
+      "Guava juice has more vitamin C because fewer drops were needed",
+      "Guava juice has no vitamin C because it needed so few drops",
+      "Both juices have the same amount of vitamin C because both removed the blue colour"
+     ],
+     "correctIndex": 1,
+     "rationale": "Fewer drops are needed to remove the blue colour when the juice contains more vitamin C, so guava juice has more vitamin C than tomato juice.",
+     "phase": "observe",
+     "placement": "Observe: vitamin C test, Step 3 and Step 6 (count drops and rank foods from fewest drops to most)"
+    },
+    {
+     "prompt": "In a vitamin C test, one tube has water added drop by drop to 1 cm3 of DCPIP and the blue colour does not change. Why is this water tube included?",
+     "choices": [
+      "To show that all foods contain the same amount of vitamin C",
+      "To show that water alone does not remove the blue colour, so any colour change with a food is caused by the food",
+      "To add vitamin C to the DCPIP",
+      "To make the blue colour of the DCPIP stronger"
+     ],
+     "correctIndex": 1,
+     "rationale": "The water tube is the control. It shows the blue colour does not disappear without vitamin C, so any change with a juice is due to something in that juice.",
+     "phase": "observe",
+     "placement": "Observe: Step 1, water (control) tube, and the teacher question 'Which tube is our control?'"
+    },
+    {
+     "prompt": "A group tests tomato juice twice with 1 cm3 of DCPIP. The first test needs 20 drops and the repeat needs 24 drops. What mean number of drops should they record?",
+     "choices": [
+      "4",
+      "44",
+      "24",
+      "22"
      ],
      "correctIndex": 3,
-     "rationale": "Water has no vitamin C, so the DCPIP stays blue. This gives a fair comparison showing that the colour loss in the other tubes is caused by something in the food.",
+     "rationale": "Mean = (20 + 24) / 2 = 22 drops. Repeating the test and using the mean makes the result more reliable.",
      "phase": "observe",
-     "placement": "Observe: Step 1, labelling the water (control) tube and the vitamin C test"
+     "placement": "Observe: Step 5, repeat once for each sample and use the mean",
+     "check": "(20+24)/2"
     },
     {
-     "prompt": "Using 1 cm3 of DCPIP each time, a group finds that guava juice removes the blue colour after 5 drops, and tomato juice removes it after 22 drops. What can the group conclude?",
+     "prompt": "A class tests the same orange juice in three ways with 1 cm3 of DCPIP each time. Fresh juice needs 8 drops, juice boiled for 5 minutes needs 40 drops, and juice stored for two days needs 30 drops. What is the best conclusion?",
      "choices": [
-      "Guava juice has more vitamin C, because fewer drops were needed to remove the blue colour",
-      "Guava juice has no vitamin C, because it needed fewer drops",
-      "Tomato juice has more vitamin C, because it needed more drops",
-      "Both juices have the same amount of vitamin C"
+      "Boiling and storing reduce the vitamin C in orange juice",
+      "Boiling and storing have no effect on the vitamin C in orange juice",
+      "Boiling changes vitamin C into glucose, so more drops are needed",
+      "Boiling and storing increase the vitamin C in orange juice"
      ],
      "correctIndex": 0,
-     "rationale": "The fewer drops needed to make DCPIP colourless, the more vitamin C the juice contains. Guava needed 5 drops against 22 for tomato, so guava has more vitamin C.",
-     "phase": "observe",
-     "placement": "Observe: Steps 3-6, counting drops and ranking foods from fewest drops to most"
-    },
-    {
-     "prompt": "In a vitamin C test, fresh orange juice needed 8 drops to remove the blue colour of DCPIP. Orange juice boiled for 5 minutes needed 40 drops, and orange juice stored for two days needed 30 drops. What is the best conclusion?",
-     "choices": [
-      "Boiling and storing have no effect on vitamin C",
-      "Boiling and storing orange juice increase the vitamin C",
-      "Boiling and storing orange juice reduce the vitamin C",
-      "Only storing reduces vitamin C; boiling makes more of it"
-     ],
-     "correctIndex": 2,
-     "rationale": "The boiled and stored juices needed more drops than fresh juice, so they contain less vitamin C. Heat and long storage break vitamin C down.",
+     "rationale": "More drops were needed for the boiled and stored juice than for the fresh juice, so they contain less vitamin C. Heat and long storage break vitamin C down.",
      "phase": "explain",
-     "placement": "Explain: Claim-Evidence-Reasoning on fresh, boiled and stored orange juice"
+     "placement": "Explain: Claim-Evidence-Reasoning on 'what happens to vitamin C when food is cooked or stored' (fresh orange 8 drops against boiled orange 40 and stored orange 30)"
     },
     {
-     "prompt": "A child in a village rarely goes outside, and her diet has little fish or eggs. Her leg bones are soft and bend. Which vitamin deficiency is the most likely cause, and why?",
+     "prompt": "Which pair correctly matches a vitamin with the problem caused by a lack of it?",
      "choices": [
-      "Vitamin C, because it helps wounds to heal",
-      "Vitamin A, because it is needed for sight in dim light",
-      "Vitamin D, because it helps the body use calcium for bones, and lack of it causes rickets",
-      "Vitamin B, because it releases energy from maize meal"
+      "Vitamin A and rickets",
+      "Vitamin D and night blindness",
+      "Vitamin C and scurvy",
+      "Vitamin B and scurvy"
      ],
      "correctIndex": 2,
-     "rationale": "Vitamin D (from sunlight on the skin, fish and eggs) helps the body use calcium for bones. Lack of it causes rickets, with soft, bent bones.",
+     "rationale": "Lack of vitamin C causes scurvy. Lack of vitamin A causes night blindness and lack of vitamin D causes rickets.",
      "phase": "explain",
      "placement": "Explain: completing the table of vitamins A, B, C and D with sources, functions and deficiency signs"
     },
     {
-     "prompt": "Wanjiru wants to keep as much vitamin C as possible in her sukuma wiki. What is the best way to cook it?",
+     "prompt": "Wanjiru wants to keep as much vitamin C as possible in her sukuma wiki. What is the best way to prepare it?",
      "choices": [
-      "Boil it for a long time until it is very soft",
+      "Cook it, then leave it uncovered for two days before eating",
       "Cook it lightly for a short time and eat it soon",
-      "Fry it and keep it warm for many hours",
-      "Cook it, leave it uncovered for two days, then eat it"
+      "Boil it for a long time until it is very soft",
+      "Cook it for a long time on high heat so that the vitamin C is released"
      ],
      "correctIndex": 1,
-     "rationale": "Heat, long storage and exposure to air all reduce vitamin C. Cooking lightly for a short time and eating soon keeps the most.",
+     "rationale": "Heat, long storage and exposure to air reduce vitamin C, so cooking lightly for a short time and eating soon keeps the most.",
      "phase": "explain",
      "placement": "Explain: 'How should sukuma wiki be cooked to keep as much vitamin C as possible?'"
     },
     {
-     "prompt": "After eating ugali, sukuma wiki and beans, Wanjiru's blood glucose rises sharply and then falls. A learner says, 'The vitamin C in the sukuma wiki caused the glucose spike.' Which response is correct?",
+     "prompt": "After Wanjiru eats ugali, beans and sukuma wiki, her blood glucose rises sharply. A learner says vitamin C in the sukuma wiki causes this rise. Why is the learner wrong?",
      "choices": [
-      "Correct: all vitamins are changed into glucose during digestion",
-      "Correct: vitamin C is the main energy source in food",
-      "Wrong: vitamins are needed only in small amounts and are not an energy source or digested to glucose, so they do not cause the spike",
-      "Wrong: vitamin C is not found in sukuma wiki"
+      "Vitamin C is the main energy source in the body, but sukuma wiki has too little of it",
+      "Vitamin C is changed into glucose in the stomach, but only after cooking",
+      "Vitamin C removes the blue colour of DCPIP, so it cannot affect blood glucose",
+      "Vitamin C is needed in small amounts and is not an energy source or something that is digested to glucose"
      ],
-     "correctIndex": 2,
-     "rationale": "Vitamins are needed in small amounts for health and chemical reactions in cells. They are not made of glucose or digested to glucose, so the carbohydrate in the meal explains the spike. Sukuma wiki does contain vitamin C.",
+     "correctIndex": 3,
+     "rationale": "Vitamins are needed only in small amounts and are not a main energy source or a source of glucose. The glucose spike comes from the carbohydrate in the meal, not from vitamin C.",
      "phase": "model",
      "placement": "Model: adding vitamins to the Food chemicals box with the note 'not an energy source; not the cause of the glucose spike'"
     }
@@ -554,6 +548,7 @@
   },
   {
    "lessonId": "ARES-L-1H3M7V0T",
+   "quizId": "ARES-Q-1H3M7V0T",
    "number": 6,
    "title": "Water, Mineral Salts and Enzymes in Digestion",
    "model": "claude-sonnet-5-5",
@@ -680,220 +675,223 @@
   },
   {
    "lessonId": "ARES-L-NJ1HPYRH",
+   "quizId": "ARES-Q-NJ1HPYRH",
    "number": 7,
    "title": "Enzymes in Living Tissue: Catalase in Potato and Liver",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "generatedAt": "2026-12-05T19:43:37+00:00",
    "quiz": [
     {
-     "prompt": "Mr Otieno boils a piece of potato and cools it before the catalase investigation. Why is boiled potato included alongside fresh potato?",
+     "prompt": "Every living cell makes a little hydrogen peroxide as it works, and this chemical is harmful if it builds up. Which statement correctly describes how cells deal with it?",
      "choices": [
-      "To make the potato soft so that it mixes better with hydrogen peroxide",
-      "To test whether the thing in fresh potato that makes hydrogen peroxide bubble is destroyed by heat",
-      "To show that heat adds more oxygen to the potato",
-      "To show that potato must be cooked before it can work on hydrogen peroxide"
-     ],
-     "correctIndex": 1,
-     "rationale": "Boiled potato is the same material with the living part damaged by heat. If it does not bubble, something in the living tissue must be responsible and heat destroys it.",
-     "phase": "predict",
-     "placement": "Predict: prediction table for fresh potato, raw liver, boiled potato and sand, and the question 'Why do you think I boiled one of the potato pieces first?'"
-    },
-    {
-     "prompt": "A group adds 5 cm3 of dilute hydrogen peroxide to each of four tubes. Fresh potato gives foam about 3 cm high, and raw liver gives foam about 5 cm high. Boiled potato and sand give no foam. Which conclusion is best supported by these results?",
-     "choices": [
-      "Boiling makes potato stronger at breaking down hydrogen peroxide",
-      "Adding any solid to hydrogen peroxide makes it foam",
-      "Something in living tissue, which boiling destroys, makes hydrogen peroxide foam",
-      "Hydrogen peroxide always foams after about one minute without any added material"
-     ],
-     "correctIndex": 2,
-     "rationale": "Sand (a non-living solid) did not foam, so a solid alone is not the cause. Boiled potato did not foam either, so the cause is in living tissue and is destroyed by heat.",
-     "phase": "observe",
-     "placement": "Part: catalase investigation, tubes A to D (fresh potato, fresh liver, boiled potato, sand control)"
-    },
-    {
-     "prompt": "After the foaming in the tube with fresh potato, the teacher holds a glowing splint at the mouth of the tube with raw liver and hydrogen peroxide. The splint relights. What does this show?",
-     "choices": [
-      "The gas given off is steam from the heat of the reaction",
-      "The gas given off is carbon dioxide",
-      "The gas given off is hydrogen",
-      "The gas given off is oxygen"
-     ],
-     "correctIndex": 3,
-     "rationale": "Oxygen relights a glowing splint. This shows that the bubbles are oxygen released when hydrogen peroxide breaks down into water and oxygen.",
-     "phase": "observe",
-     "placement": "Step 6: teacher glowing-splint demonstration at the mouth of tube B"
-    },
-    {
-     "prompt": "Fresh potato pieces make hydrogen peroxide foam, and the foaming slowly stops. A learner adds 2 cm3 of fresh hydrogen peroxide to the same potato pieces and they foam again. What does this show about catalase?",
-     "choices": [
-      "Hydrogen peroxide makes new potato pieces grow",
-      "Catalase is used up each time it works, so more potato is needed",
-      "The first foam was only steam and the second foam is oxygen",
-      "Catalase is not used up, so the same tissue can work again"
-     ],
-     "correctIndex": 3,
-     "rationale": "An enzyme is a biological catalyst that is not used up in the reaction. The same potato can therefore break down new hydrogen peroxide.",
-     "phase": "observe",
-     "placement": "Step 5: reuse test on tube A with 2 cm3 of fresh dilute hydrogen peroxide"
-    },
-    {
-     "prompt": "Boiled and cooled potato does not make hydrogen peroxide foam, but fresh potato does. What is the correct explanation?",
-     "choices": [
-      "Boiling denatures the catalase, so it can no longer break down hydrogen peroxide",
-      "Boiling only slows down catalase a little, so the foam is too small to see",
-      "Boiling removes all the water from the potato",
-      "Boiling changes the potato into a non-living solid like sand that has no oxygen"
+      "The enzyme catalase breaks hydrogen peroxide down into water and oxygen",
+      "The enzyme amylase turns hydrogen peroxide into starch",
+      "Cells store hydrogen peroxide until it is needed for digestion",
+      "Hydrogen peroxide simply evaporates from the cell as steam"
      ],
      "correctIndex": 0,
-     "rationale": "Heat denatures (destroys) the enzyme catalase. Boiling does not just slow it a little. Without working catalase, hydrogen peroxide is not broken down quickly.",
-     "phase": "explain",
-     "placement": "Claim-evidence-reasoning explanation: 'What causes the foaming when hydrogen peroxide meets fresh potato or liver?' (reasoning about boiling)"
+     "rationale": "Catalase in living cells breaks hydrogen peroxide down quickly into water and oxygen: hydrogen peroxide gives water and oxygen. Amylase acts on starch, not on peroxide.",
+     "phase": "predict",
+     "placement": "Predict: what could cells have to deal with hydrogen peroxide?"
     },
     {
-     "prompt": "Two tubes each contain 5 cm3 of dilute hydrogen peroxide. About 2 g of fresh potato is added to one tube and about 2 g of raw liver to the other. The liver gives more foam. What is the best explanation?",
+     "prompt": "In an investigation, 5 cm3 of dilute hydrogen peroxide was added to 2 g of fresh potato in one tube and to 2 g of boiled and cooled potato in another. The fresh potato foamed strongly. The boiled potato did not foam. What is the best explanation?",
      "choices": [
-      "Liver contains no catalase and only blood, which makes foam",
-      "Liver is warmer than potato, so it always makes more bubbles",
-      "Liver is a bigger piece than the potato",
+      "Boiling destroyed (denatured) the catalase in the potato, so it could no longer break down the hydrogen peroxide",
+      "The boiled potato was too cold to react",
+      "Boiling added water to the potato, which stopped the foaming",
+      "The boiled potato has no cells, so it never contained any chemicals"
+     ],
+     "correctIndex": 0,
+     "rationale": "Heat denatures the enzyme catalase. The boiled tissue is otherwise the same as fresh potato, so the difference in foaming shows that an enzyme in the living tissue causes the foam.",
+     "phase": "observe",
+     "placement": "Step 4: comparing tube A (fresh potato) with tube C (boiled potato)"
+    },
+    {
+     "prompt": "In the catalase investigation, one tube contained 2 g of clean sand and 5 cm3 of dilute hydrogen peroxide. Why was this tube included?",
+     "choices": [
+      "To show that a non-living solid does not make the hydrogen peroxide foam, so the foaming in the potato is not just caused by any solid",
+      "To show that sand makes the best foam",
+      "To show that the potato and liver are heavier than sand",
+      "To show that hydrogen peroxide only reacts with tissue that has been boiled"
+     ],
+     "correctIndex": 0,
+     "rationale": "Sand is the control for a non-living solid. If sand does not cause foaming, then the foaming with potato and liver must be due to something in the living tissue, which is catalase.",
+     "phase": "observe",
+     "placement": "Step 1: tube D, sand (the control)"
+    },
+    {
+     "prompt": "A teacher holds a glowing splint at the mouth of a tube in which liver is foaming in hydrogen peroxide. The splint relights. What does this show?",
+     "choices": [
+      "The gas is oxygen",
+      "The gas is carbon dioxide",
+      "The gas is hydrogen",
+      "The gas is steam"
+     ],
+     "correctIndex": 0,
+     "rationale": "Only oxygen relights a glowing splint. This shows that the bubbles are oxygen, one of the products when catalase breaks down hydrogen peroxide.",
+     "phase": "observe",
+     "placement": "Step 6: teacher demonstration with the glowing splint at tube B"
+    },
+    {
+     "prompt": "Fresh potato foamed in hydrogen peroxide until the foaming almost stopped. Then 2 cm3 of fresh hydrogen peroxide was added to the same potato pieces and they foamed again. What does this show about catalase?",
+     "choices": [
+      "The first hydrogen peroxide was too weak to work",
+      "Catalase is a biological catalyst that is not used up in the reaction",
+      "Catalase is used up and then made again by the potato",
+      "The foaming comes from the potato dissolving in the liquid"
+     ],
+     "correctIndex": 1,
+     "rationale": "The same potato worked a second time, so the catalase was not used up. A catalyst speeds up a reaction without being used up.",
+     "phase": "explain",
+     "placement": "Step 5: reuse test on tube A, and the Explain discussion on catalysts"
+    },
+    {
+     "prompt": "Equal masses (2 g) of fresh liver and fresh potato were added to equal volumes of dilute hydrogen peroxide. The liver made a taller foam than the potato. What is the best explanation?",
+     "choices": [
+      "Liver contains starch, which makes the foam",
+      "Liver is warmer than potato",
+      "Liver is not living tissue, so it reacts faster",
       "Liver cells carry out more chemical reactions and contain more catalase"
      ],
      "correctIndex": 3,
-     "rationale": "The same mass (about 2 g) was used, so size is not the cause. Liver cells are very active and contain more catalase, so they break down more hydrogen peroxide.",
+     "rationale": "Liver cells are very active and contain more catalase, so more hydrogen peroxide is broken down in the same time and more oxygen foam forms.",
      "phase": "explain",
-     "placement": "Discussion question (b): Why was there more foam with liver than with potato?"
+     "placement": "Explain discussion (b): why was there more foam with liver than with potato?"
     },
     {
-     "prompt": "Salivary amylase digests starch in the mouth, and catalase in potato and liver cells breaks down hydrogen peroxide. Which statement about these two enzymes is correct?",
+     "prompt": "A student says: 'Catalase breaks down hydrogen peroxide, so it must also digest the starch in ugali.' Which reply is correct?",
      "choices": [
-      "Amylase breaks down hydrogen peroxide inside cells just like catalase",
-      "Both enzymes work only in the digestive system",
-      "Amylase works outside cells in the gut, catalase works inside cells, and each acts on one kind of substance",
-      "Catalase also digests starch because all enzymes break down food"
+      "Correct, because catalase is found in every cell, so it digests starch too",
+      "Wrong, because an enzyme acts on one kind of substance only, so catalase cannot be assumed to digest starch",
+      "Wrong, because catalase only works when it is boiled",
+      "Correct, because all enzymes break down all food chemicals"
      ],
-     "correctIndex": 2,
-     "rationale": "Enzymes are found inside cells as well as in the gut. Each enzyme acts on one kind of substance, so catalase does not digest starch and amylase does not break down hydrogen peroxide.",
+     "correctIndex": 1,
+     "rationale": "Enzymes are specific. Catalase acts on hydrogen peroxide, and amylase acts on starch. We cannot assume that one enzyme works on another substance.",
+     "phase": "explain",
+     "placement": "Teacher probe: 'Would catalase break down starch?'"
+    },
+    {
+     "prompt": "Which statement best compares salivary amylase from Lesson 6 with catalase from this lesson?",
+     "choices": [
+      "Both work only in the gut and not inside living cells",
+      "Catalase is used up in the reaction but amylase is not",
+      "Amylase is an enzyme but catalase is not, because catalase is found in potato",
+      "Both are enzymes that speed up reactions, but amylase works outside cells in the gut while catalase works inside cells"
+     ],
+     "correctIndex": 3,
+     "rationale": "Both are enzymes, which are biological catalysts that act on one substance. Amylase digests starch in the gut, and catalase works inside cells to break down hydrogen peroxide. Neither is used up.",
      "phase": "model",
-     "placement": "Model Building: adding 'enzymes inside cells (for example catalase)' to the class flow-diagram, and discussion questions (c) and (d) comparing catalase with amylase"
+     "placement": "Model Building: adding enzymes inside cells to the class flow-diagram model"
     }
    ]
   },
   {
    "lessonId": "ARES-L-KE7KMJKZ",
+   "quizId": "ARES-Q-KE7KMJKZ",
    "number": 8,
    "title": "Factors Affecting Enzyme Action: A Class Investigation",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "generatedAt": "2026-12-05T19:43:37+00:00",
    "quiz": [
     {
-     "prompt": "A group is testing how temperature affects the breakdown of hydrogen peroxide by catalase in fresh potato. They use four tubes at 5, 22, 37 and 60 degrees C and measure foam height after 2 minutes. Which one of these must be kept the SAME in all four tubes to make it a fair test?",
+     "prompt": "A group is testing how the amount of enzyme affects how fast catalase breaks down hydrogen peroxide. They put 5 cm3 of dilute peroxide in each of four tubes and add 0.5 g, 1 g, 2 g and 4 g of grated fresh potato. Which is the variable they are deliberately CHANGING?",
      "choices": [
-      "The mass of fresh potato (for example 2 g)",
-      "The temperature of the tubes",
-      "The foam height",
-      "The temperature of the water bath"
+      "The mass of grated potato",
+      "The volume of hydrogen peroxide",
+      "The height of the foam after 2 minutes",
+      "The time before the foam is measured"
      ],
      "correctIndex": 0,
-     "rationale": "In a fair test only one variable is changed (temperature here), and the mass of potato, volume of peroxide and time are kept the same. Foam height is the measured result, so it is allowed to differ.",
+     "rationale": "The group changes only the mass of potato (the source of catalase). Foam height is the variable measured, while peroxide volume and time are kept the same for a fair test.",
      "phase": "predict",
-     "placement": "Predict: each group writes the variable they will change, the one they will measure and the three they will keep the same"
+     "placement": "Groups of 4 are assigned a factor and write the variable they will change, the one they will measure and the three they will keep the same"
     },
     {
-     "prompt": "A group wants to find out if temperature affects catalase. They put 1 g of grated potato into peroxide in ice water, and 4 g of grated potato into peroxide in warm water. Why is this NOT a fair test?",
+     "prompt": "A pH group adds 2 cm3 of lemon juice to 5 cm3 of dilute hydrogen peroxide, then adds 2 g of fresh potato. After 2 minutes the foam is 0.5 cm high. In a tube with 2 cm3 of water instead of lemon juice, the foam is 3.0 cm high. What is the best conclusion?",
      "choices": [
-      "They measured the foam height in centimetres",
-      "They used potato, which has no enzymes",
-      "They used water baths, which should never be used",
-      "They changed two things at once (temperature and amount of potato), so they cannot tell which caused the difference"
+      "Lemon juice is a stronger enzyme than water, so it works faster",
+      "The acid in lemon juice reduced the activity of catalase",
+      "pH has no effect on how fast catalase works",
+      "Water destroys hydrogen peroxide, so more foam forms"
      ],
-     "correctIndex": 3,
-     "rationale": "A fair test changes only one variable at a time. Here both temperature and mass of potato differ, so any difference in foam could be due to either.",
-     "phase": "predict",
-     "placement": "Predict: planning a fair test and checking each group's plan for one variable changed"
+     "correctIndex": 1,
+     "rationale": "Foam height is much lower in the acid than in water, showing that acid reduces catalase activity. Each enzyme works best near its optimum pH.",
+     "phase": "observe",
+     "placement": "Groups carry out their investigation: pH groups add 2 cm3 of each liquid to 5 cm3 of peroxide before adding 2 g of potato"
     },
     {
-     "prompt": "Two groups tested the same condition (37 degrees C) in the catalase investigation. One group measured a foam height of 3.5 cm after 2 minutes and the other measured 2.5 cm. What is the mean foam height for this condition?",
+     "prompt": "Two groups both tested catalase at 37 degrees C using the same method. One group measured a foam height of 3.0 cm after 2 minutes and the other measured 4.0 cm. What is the mean foam height for 37 degrees C?",
      "choices": [
+      "7.0 cm",
       "1.0 cm",
-      "3.0 cm",
-      "6.0 cm",
+      "4.0 cm",
       "3.5 cm"
      ],
-     "correctIndex": 1,
-     "rationale": "Mean = (3.5 + 2.5) / 2 = 6.0 / 2 = 3.0 cm. Taking the difference, the sum or the highest value does not give the mean.",
+     "correctIndex": 3,
+     "rationale": "Mean = (3.0 + 4.0) / 2 = 3.5 cm. Adding gives 7.0 cm, which is not a mean, and the difference of 1.0 cm is not a mean either.",
      "phase": "explain",
-     "placement": "Explain Step 1: groups that tested the same factor compare results and calculate a mean for each condition",
-     "check": "(3.5+2.5)/2"
+     "placement": "Step 1: groups that tested the same factor compare their results and calculate a mean for each condition",
+     "check": "(3.0+4.0)/2"
     },
     {
-     "prompt": "In a catalase test, the foam height after 2 minutes was 1.0 cm at 5 degrees C, 3.5 cm at 37 degrees C and 0.5 cm at 60 degrees C. What explains the very low foam at 5 degrees C compared with 37 degrees C?",
+     "prompt": "In a class investigation, the foam height from catalase in potato was 3.5 cm at about 37 degrees C but only 0.5 cm at about 60 degrees C. What is the best explanation for the low result at 60 degrees C?",
      "choices": [
-      "Cold slows the enzyme but does not destroy it, so it would work faster again if warmed",
-      "Cold makes more catalase in the potato",
-      "Cold makes the enzyme change into hydrogen peroxide",
-      "Cold destroys the enzyme completely, so it can never work again"
-     ],
-     "correctIndex": 0,
-     "rationale": "Low temperature only slows enzyme action. The enzyme is not denatured, so returning the tube to a warm temperature would restore faster activity. Denaturing happens at high temperature, such as 60 degrees C.",
-     "phase": "explain",
-     "placement": "Explain Step 3: gallery walk, temperature pattern and the probe 'Is the enzyme destroyed in the cold? How could you check?'"
-    },
-    {
-     "prompt": "In a catalase test, 5 cm3 of peroxide with potato gave 3.0 cm of foam when water was added, but only 0.5 cm of foam when lemon juice (an acid) was added. What is the best explanation?",
-     "choices": [
-      "Lemon juice adds extra catalase, which uses up the peroxide",
-      "Lemon juice turns the potato into hydrogen peroxide",
-      "Strong acid reduces the activity of catalase (or denatures it), so less peroxide is broken down",
-      "Catalase works best in strong acid"
+      "The enzyme was only slowed down, as it is in cold conditions",
+      "The potato had more enzyme at 60 degrees C",
+      "The high temperature denatured the catalase so it could no longer work",
+      "The hydrogen peroxide was used up before the 2 minutes ended"
      ],
      "correctIndex": 2,
-     "rationale": "Each enzyme has an optimum pH. Strong acid or alkali reduces enzyme activity or denatures it, so less oxygen is released and there is less foam.",
+     "rationale": "High temperature changes the enzyme permanently (denatures it), so it stops working. This is different from cold, which only slows an enzyme.",
      "phase": "explain",
-     "placement": "Explain Step 3: gallery walk, pH pattern (foam highest near neutral and lower in lemon juice and vinegar)"
+     "placement": "Step 3: gallery walk, 'Why does the foam fall at 60 degrees C?'"
     },
     {
-     "prompt": "A group kept the amount of potato (enzyme) the same and used peroxide at 25%, 50%, 75% and 100% strength. The foam heights were 1.0, 2.0, 3.0 and 3.5 cm. The rise in foam becomes smaller at the highest strengths. What is the best reason?",
+     "prompt": "A tube of peroxide and potato kept in ice water (about 5 degrees C) gave only 1.0 cm of foam in 2 minutes. The same tube is then warmed to about 37 degrees C. What would you expect to happen, and what does it show?",
      "choices": [
-      "Strong peroxide freezes the catalase",
-      "At high peroxide strength all the catalase is busy, so the amount of enzyme limits the rate",
-      "The potato turns into peroxide at high strength",
-      "Catalase can only work with weak peroxide"
+      "Almost no foam would form, because the cold destroyed the enzyme",
+      "The foam would be exactly the same, because enzymes cannot change speed",
+      "Foam would form faster only if more peroxide was added, because the enzyme was destroyed",
+      "Foam would form faster again, showing the enzyme was slowed by the cold but not destroyed"
      ],
-     "correctIndex": 1,
-     "rationale": "With a fixed amount of enzyme, the rate rises as substrate increases until all enzyme molecules are working. After that, more substrate cannot speed up the reaction.",
+     "correctIndex": 3,
+     "rationale": "Low temperature slows enzyme action but does not destroy the enzyme, so activity increases again when the tube is warmed. Denaturing by heat cannot be undone in this way.",
      "phase": "explain",
-     "placement": "Explain Step 3: gallery walk, substrate concentration pattern (foam rises then levels off)"
+     "placement": "Teacher probe: 'Is the enzyme destroyed in the cold? How could you check?'"
     },
     {
-     "prompt": "A group put 5 cm3 of peroxide into four tubes and added 0.5 g, 1 g, 2 g and 4 g of grated fresh potato. The foam heights after 2 minutes were 1.0, 1.8, 3.0 and 4.0 cm. Why did more potato give more foam?",
+     "prompt": "A group used the same amount of potato (enzyme) with four strengths of peroxide. Foam height after 2 minutes was: 25% strength 1.0 cm, 50% 2.0 cm, 75% 3.0 cm, 100% 3.5 cm. Why does the foam height increase more slowly between 75% and 100% strength?",
      "choices": [
-      "More potato contains more catalase, so more peroxide is broken down in the same time",
-      "More potato changes the pH to neutral",
-      "More potato makes the tube hotter",
-      "More potato adds more peroxide to the tube"
-     ],
-     "correctIndex": 0,
-     "rationale": "Potato is the source of the enzyme catalase. With plenty of peroxide (substrate), more enzyme gives a faster reaction and more foam.",
-     "phase": "explain",
-     "placement": "Explain Step 3: gallery walk, enzyme concentration pattern (more potato gives more foam)"
-    },
-    {
-     "prompt": "Enzymes in a person's body work best at about 37 degrees C. What would a very high body temperature, much above this, most likely do to the enzymes?",
-     "choices": [
-      "Make them work faster and faster without limit",
-      "Change them into substrate",
-      "Denature them, so they stop working properly",
-      "Have no effect, because enzymes are not affected by temperature"
+      "The potato lost its enzymes as peroxide strength increased",
+      "The peroxide became too weak to react",
+      "Most of the enzyme was already busy, so extra peroxide could not speed up the reaction much more",
+      "Stronger peroxide denatures the enzyme at 100% strength"
      ],
      "correctIndex": 2,
-     "rationale": "Human enzymes have an optimum near 37 degrees C. Very high temperatures denature enzymes, as seen at 60 degrees C in the class results, so they work poorly.",
-     "phase": "end",
+     "rationale": "With a fixed amount of enzyme, the rate rises with substrate until nearly all enzyme molecules are working, then it levels off. The amount of enzyme limits the rate.",
+     "phase": "explain",
+     "placement": "Gallery walk: substrate concentration graph, 'Why does adding more potato give more foam but adding more peroxide eventually stops helping?'"
+    },
+    {
+     "prompt": "Wanjiru gets a very high fever of over 42 degrees C. Using what the class found about temperature and enzymes, what is the most likely danger to the enzymes in her body?",
+     "choices": [
+      "They will change into different substrates",
+      "They may be denatured, so the chemical reactions in her cells slow down or stop",
+      "They will become cold and stop working until she cools down",
+      "They will work faster and faster without limit"
+     ],
+     "correctIndex": 1,
+     "rationale": "Human enzymes work best at about 37 degrees C. A much higher temperature can denature them, and denatured enzymes can no longer speed up reactions in the body.",
+     "phase": "model",
      "placement": "Model Building: revising the 'digestion by enzymes' and 'cells' boxes with the note on optimum temperature and denaturing"
     }
    ]
   },
   {
    "lessonId": "ARES-L-89GBBHJA",
+   "quizId": "ARES-Q-89GBBHJA",
    "number": 9,
    "title": "Absorption, Respiration and Storage: Explaining the Fall Back to 4.5 mmol/L",
    "model": "claude-sonnet-5-5",

@@ -11,6 +11,7 @@
  "lessons": [
   {
    "lessonId": "ARES-L-ED5NEF7V",
+   "quizId": "ARES-Q-ED5NEF7V",
    "number": 1,
    "title": "The Blown Tube and the Dim Bulbs: Anchoring Phenomenon",
    "model": "claude-sonnet-5-5",
@@ -111,6 +112,7 @@
   },
   {
    "lessonId": "ARES-L-7X9968CH",
+   "quizId": "ARES-Q-7X9968CH",
    "number": 2,
    "title": "Circuit Components and Symbols: What Does a Bulb Need to Light?",
    "model": "claude-sonnet-5-5",
@@ -211,6 +213,7 @@
   },
   {
    "lessonId": "ARES-L-SXTYTMHN",
+   "quizId": "ARES-Q-SXTYTMHN",
    "number": 3,
    "title": "Electric Current: Charge Flow and the Ammeter in Series",
    "model": "claude-sonnet-5-5",
@@ -312,6 +315,7 @@
   },
   {
    "lessonId": "ARES-L-4GSDYPWQ",
+   "quizId": "ARES-Q-4GSDYPWQ",
    "number": 4,
    "title": "Potential Difference and e.m.f.: Energy Per Charge in the Dim and Bright Bulbs",
    "model": "claude-sonnet-5-5",
@@ -414,123 +418,126 @@
   },
   {
    "lessonId": "ARES-L-AA0PSENP",
+   "quizId": "ARES-Q-AA0PSENP",
    "number": 5,
    "title": "Ohm's Law: How Much Current Does a Resistor Allow for Each Volt?",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "generatedAt": "2026-12-05T19:43:47+00:00",
    "quiz": [
     {
-     "prompt": "A fixed 30 Ω resistor is kept at constant temperature. The p.d. across it is raised from 1.5 V to 3.0 V by adding a second 1.5 V cell. What happens to the current through the resistor?",
+     "prompt": "A fixed 30 Ω resistor is connected to one 1.5 V cell. A second 1.5 V cell is added in series so the p.d. across the same resistor doubles to 3.0 V. What happens to the current through the resistor?",
      "choices": [
-      "It stays the same, because the resistor controls the current",
-      "It doubles, because current is directly proportional to p.d. for a fixed resistance",
-      "It more than doubles, because the current rises faster and faster",
-      "It halves, because the resistor pushes back harder"
-     ],
-     "correctIndex": 1,
-     "rationale": "For a fixed resistor at constant temperature, I = V/R, so doubling V doubles I (0.05 A becomes 0.10 A). This gives a straight V-I line, not a curve.",
-     "phase": "predict",
-     "placement": "Predict: prediction graph of V against I for a fixed resistor with 1.5 V cells added one at a time"
-    },
-    {
-     "prompt": "A group builds a circuit to measure the p.d. across and the current through a 30 Ω resistor. How must the meters be connected?",
-     "choices": [
-      "Both meters in series with the resistor",
-      "Ammeter in parallel across the resistor and voltmeter in series with it",
-      "Both meters in parallel across the resistor",
-      "Ammeter in series with the resistor and voltmeter in parallel across the resistor"
-     ],
-     "correctIndex": 3,
-     "rationale": "The current must pass through the ammeter, so it is in series. The voltmeter measures the p.d. between two points, so it is connected in parallel across the resistor.",
-     "phase": "observe",
-     "placement": "Observe: Part A, building the circuit with ammeter in series and voltmeter across the 30 Ω resistor"
-    },
-    {
-     "prompt": "A group plots V (y-axis) against I (x-axis) for a resistor. Two points far apart on the best-fit line are (0.05 A, 1.5 V) and (0.25 A, 7.5 V). What is the gradient, and so the resistance?",
-     "choices": [
-      "37.5 Ω",
-      "0.033 Ω",
-      "6.0 Ω",
-      "30 Ω"
-     ],
-     "correctIndex": 3,
-     "rationale": "Gradient = change in V divided by change in I = (7.5 - 1.5)/(0.25 - 0.05) = 6.0/0.20 = 30 Ω. This matches V/I in every row of the table.",
-     "phase": "explain",
-     "placement": "Explain: calculating the gradient of the V-I graph using two widely spaced points",
-     "check": "(7.5-1.5)/(0.25-0.05)"
-    },
-    {
-     "prompt": "A filament lamp gives these readings: 1.5 V with 0.12 A, and 7.5 V with 0.29 A. As the p.d. rises, the lamp gets hotter and brighter. Which statement about the lamp is correct?",
-     "choices": [
-      "It is non-ohmic, because V/I rises from about 12.5 Ω to about 26 Ω as the filament heats, so the V-I graph is a curve",
-      "It is ohmic, because its resistance is 30 Ω at every p.d.",
-      "It is non-ohmic, because the current falls when the p.d. rises",
-      "It is ohmic, because the current rises when the p.d. rises"
-     ],
-     "correctIndex": 0,
-     "rationale": "V/I = 1.5/0.12 = 12.5 Ω at the start and 7.5/0.29 ≈ 26 Ω at the end. The resistance is not constant because the filament gets hotter, so the lamp does not obey V = IR with a fixed R.",
-     "phase": "explain",
-     "placement": "Explain: comparing the resistor graph and the filament lamp curve on the same axes (ohmic and non-ohmic)"
-    },
-    {
-     "prompt": "A 9 V supply is connected across a resistor of 60 Ω. Using I = V/R, what current flows?",
-     "choices": [
-      "540 A",
-      "6.7 A",
-      "0.15 A",
-      "0.30 A"
+      "The current stays the same because the resistor has not changed",
+      "The current more than doubles, so the graph curves upward",
+      "The current doubles",
+      "The current halves because the resistor pushes back harder"
      ],
      "correctIndex": 2,
-     "rationale": "I = V/R = 9/60 = 0.15 A. Doubling the resistance from 30 Ω to 60 Ω at the same p.d. halves the current from 0.30 A.",
+     "rationale": "For the same resistance, current is directly proportional to p.d., so doubling the p.d. doubles the current. The resistor's resistance does not change with p.d.",
+     "phase": "predict",
+     "placement": "Predict: groups sketch a prediction graph of V against I for a fixed resistor as cells are added"
+    },
+    {
+     "prompt": "A group connects a circuit to measure the current through a resistor and the p.d. across it. Which connection is correct?",
+     "choices": [
+      "Ammeter in series with the resistor, voltmeter in parallel across the resistor",
+      "Both meters in series with the resistor",
+      "Both meters in parallel across the resistor",
+      "Ammeter in parallel with the resistor, voltmeter in series with it"
+     ],
+     "correctIndex": 0,
+     "rationale": "The current must pass through the ammeter, so it is connected in series. The voltmeter measures the p.d. between two points, so it is connected in parallel across the resistor.",
+     "phase": "observe",
+     "placement": "Observe: each group builds the circuit with cells, switch, 30 Ω resistor, ammeter and voltmeter"
+    },
+    {
+     "prompt": "In the investigation a group measures 4.5 V across a resistor and a current of 0.15 A through it. What is V/I for this reading?",
+     "choices": [
+      "4.65 Ω",
+      "0.033 Ω",
+      "30 Ω",
+      "0.68 Ω"
+     ],
+     "correctIndex": 2,
+     "rationale": "R = V/I = 4.5 V ÷ 0.15 A = 30 Ω. The common error is to divide I by V, which gives 0.033.",
+     "phase": "observe",
+     "placement": "Observe: adding the V/I column to the table of readings for the 30 Ω resistor",
+     "check": "4.5/0.15"
+    },
+    {
+     "prompt": "A student plots V (y-axis) against I (x-axis) for a resistor. Two points on the straight line through the origin are (0.10 A, 4.0 V) and (0.30 A, 12.0 V). What is the gradient, and what does it represent?",
+     "choices": [
+      "0.025 Ω, the resistance of the resistor",
+      "40 Ω, the power of the resistor",
+      "8 Ω, the resistance of the resistor",
+      "40 Ω, the resistance of the resistor"
+     ],
+     "correctIndex": 3,
+     "rationale": "Gradient = (12.0 − 4.0) ÷ (0.30 − 0.10) = 8.0 ÷ 0.20 = 40 Ω. With V on the y-axis and I on the x-axis, the gradient equals the resistance.",
      "phase": "explain",
-     "placement": "Explain: 'If I doubled the resistance to 60 Ω and kept 9 V, what would the current be?'",
+     "placement": "Explain: calculating the gradient of the V-I graph using two widely spaced points",
+     "check": "(12.0-4.0)/(0.30-0.10)"
+    },
+    {
+     "prompt": "A resistor has a resistance of 60 Ω and is connected across a 9 V supply. Using V = IR, what current flows through it?",
+     "choices": [
+      "6.7 A",
+      "540 A",
+      "51 A",
+      "0.15 A"
+     ],
+     "correctIndex": 3,
+     "rationale": "I = V/R = 9 V ÷ 60 Ω = 0.15 A. Doubling the resistance from 30 Ω to 60 Ω at the same p.d. halves the current from 0.30 A.",
+     "phase": "explain",
+     "placement": "Explain: the 'doubled resistance to 60 Ω and kept 9 V' question",
      "check": "9/60"
     },
     {
-     "prompt": "A resistor has the colour bands brown, black, red (black = 0, brown = 1, red = 2). The first two bands are digits and the third band is the multiplier. What is its resistance?",
+     "prompt": "For a filament lamp, V/I is about 12.5 Ω at 1.5 V but about 26 Ω at 7.5 V, and its V-I graph is a curve. Why is the lamp non-ohmic?",
      "choices": [
-      "10 Ω",
-      "1000 Ω",
-      "12 Ω",
+      "The p.d. itself directly changes the resistance, whatever the temperature",
+      "The filament gets hotter as the p.d. rises, so its resistance increases",
+      "The lamp is a resistor, so its V-I graph should be a straight line and the readings must be wrong",
+      "The current is used up by the filament as the p.d. rises"
+     ],
+     "correctIndex": 1,
+     "rationale": "As the p.d. rises, more current flows and the filament gets hotter, which raises its resistance. A conductor whose V/I does not stay constant is non-ohmic.",
+     "phase": "explain",
+     "placement": "Explain: comparing the resistor and filament lamp graphs on the same axes (ohmic and non-ohmic)"
+    },
+    {
+     "prompt": "A resistor has the colour bands brown, black, red, then gold. Colour code: black 0, brown 1, red 2, orange 3. The first two bands are digits and the third is the multiplier (number of zeros). What is its value?",
+     "choices": [
+      "10 kΩ",
+      "1000 Ω (1 kΩ)",
+      "100 Ω",
       "102 Ω"
      ],
      "correctIndex": 1,
-     "rationale": "Brown = 1 and black = 0 give 10. Red means multiply by 100. So R = 10 × 100 = 1000 Ω, which is 1 kΩ.",
+     "rationale": "Brown = 1, black = 0, so the digits are 10. Red multiplier = 100, so 10 × 100 = 1000 Ω = 1 kΩ. The gold band is a 5% tolerance.",
      "phase": "explain",
-     "placement": "Explain: resistor colour-code station (reading the bands and the reading exercise)",
+     "placement": "Explain: resistor colour-code station and reading exercise (brown, black, red = 1 kΩ)",
      "check": "10*100"
     },
     {
-     "prompt": "A 100 Ω resistor has a gold fourth band, which means a tolerance of 5%. Between which two values can its actual resistance lie?",
+     "prompt": "In the series loop of three identical bulbs, the supply is 9 V and the measured current is 0.10 A. Using R = V/I, what is the total resistance of the loop?",
      "choices": [
-      "90 Ω to 110 Ω",
-      "95 Ω to 105 Ω",
-      "99.5 Ω to 100.5 Ω",
-      "50 Ω to 150 Ω"
+      "0.011 Ω",
+      "90 Ω",
+      "30 Ω",
+      "8.9 Ω"
      ],
      "correctIndex": 1,
-     "rationale": "5% of 100 Ω is 5 Ω. So the resistance lies between 100 - 5 = 95 Ω and 100 + 5 = 105 Ω.",
-     "phase": "explain",
-     "placement": "Explain: resistor colour-code station (reading the tolerance band and working out the range)"
-    },
-    {
-     "prompt": "In the parallel circuit each bulb has 9 V across it and a resistance of 30 Ω. Using V = IR, what current flows through each bulb?",
-     "choices": [
-      "270 A",
-      "0.10 A",
-      "3.3 A",
-      "0.30 A"
-     ],
-     "correctIndex": 3,
-     "rationale": "I = V/R = 9/30 = 0.30 A. This agrees with the measured current in each parallel bulb.",
+     "rationale": "R = V/I = 9 V ÷ 0.10 A = 90 Ω. This is the whole loop, not one bulb.",
      "phase": "model",
-     "placement": "Model: checking the parallel bulb with V = IR (9 V across 30 Ω) when updating the individual model",
-     "check": "9/30"
+     "placement": "Model: adding V = IR and 'Total R = 90 Ω? (to be tested in L7)' to the series circuit in the individual model",
+     "check": "9/0.10"
     }
    ]
   },
   {
    "lessonId": "ARES-L-4MM5WMAD",
+   "quizId": "ARES-Q-4MM5WMAD",
    "number": 6,
    "title": "Factors Affecting Resistance: Why Long Thin Extension Cables Heat Up",
    "model": "claude-sonnet-5-5",
@@ -635,6 +642,7 @@
   },
   {
    "lessonId": "ARES-L-D5X6RQRW",
+   "quizId": "ARES-Q-D5X6RQRW",
    "number": 7,
    "title": "Resistors in Series: Why Three Bulbs Share the Battery and Glow Dim",
    "model": "claude-sonnet-5-5",
@@ -753,6 +761,7 @@
   },
   {
    "lessonId": "ARES-L-HCW5ZXF6",
+   "quizId": "ARES-Q-HCW5ZXF6",
    "number": 8,
    "title": "Resistors in Parallel: Why One Failed Tube Does Not Darken the Others",
    "model": "claude-sonnet-5-5",
@@ -899,270 +908,273 @@
   },
   {
    "lessonId": "ARES-L-8553PSCC",
+   "quizId": "ARES-Q-8553PSCC",
    "number": 9,
    "title": "Combined Circuits and Cells: Reducing a Mixed Circuit and Powering Homes from Kisumu to Kericho",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T19:43:47+00:00",
    "quiz": [
     {
-     "prompt": "In a mixed circuit, two identical 30 Ω bulbs are connected in parallel with each other. What is the equivalent resistance of this parallel pair?",
+     "prompt": "In a mixed circuit, two identical 30 Ω bulbs, B and C, are connected in parallel with each other. What is the equivalent resistance of this parallel pair?",
      "choices": [
       "60 Ω",
       "45 Ω",
-      "15 Ω",
-      "30 Ω"
+      "30 Ω",
+      "15 Ω"
      ],
-     "correctIndex": 2,
-     "rationale": "For a parallel pair, 1/R = 1/30 + 1/30 = 2/30, so R = 15 Ω. Adding 30 + 30 = 60 Ω is the series rule, which is the common mistake.",
+     "correctIndex": 3,
+     "rationale": "Parallel resistors are reduced with 1/R = 1/30 + 1/30 = 2/30, so R = 15 Ω. Adding 30 + 30 = 60 Ω is the series rule and does not apply to a parallel pair.",
      "phase": "explain",
-     "placement": "STEP 1: reduce the parallel pair B and C",
+     "placement": "Explain: STEP 1, reduce the parallel pair B and C",
      "check": "1/(1/30+1/30)"
     },
     {
-     "prompt": "A 9 V battery is connected to a 30 Ω bulb in series with a parallel pair of 30 Ω bulbs. The parallel pair has an equivalent resistance of 15 Ω. What current does the battery supply?",
+     "prompt": "A 9 V battery is connected to a 30 Ω bulb A in series with a parallel pair of two 30 Ω bulbs, B and C. What current does the battery supply?",
      "choices": [
       "0.20 A",
+      "0.30 A",
       "0.12 A",
-      "0.15 A",
-      "0.30 A"
+      "0.10 A"
      ],
      "correctIndex": 0,
-     "rationale": "Total R = 30 + 15 = 45 Ω, so I = V/R = 9/45 = 0.20 A. The value 0.12 A comes from wrongly adding 30 + 30 + 15 = 75 Ω.",
+     "rationale": "The parallel pair is 15 Ω, so total R = 30 + 15 = 45 Ω. I = V/R = 9/45 = 0.20 A.",
      "phase": "explain",
-     "placement": "STEP 2 and STEP 3: redraw the circuit, add to find total R, then find the main current",
-     "check": "9/(30+15)"
+     "placement": "Explain: STEP 2 and STEP 3, total resistance 45 Ω and main current",
+     "check": "9/(30+1/(1/30+1/30))"
     },
     {
-     "prompt": "In a mixed circuit on a 9 V battery, a 30 Ω bulb A is in series with a parallel pair of bulbs B and C. The main current is 0.20 A. What is the p.d. across bulb A?",
+     "prompt": "In a circuit, a 9 V battery drives a main current of 0.20 A through a 30 Ω bulb A. Bulb A is in series with a parallel pair of two 30 Ω bulbs. What is the p.d. across bulb A?",
      "choices": [
-      "3.0 V",
+      "6.0 V",
       "9.0 V",
-      "4.5 V",
-      "6.0 V"
+      "3.0 V",
+      "4.5 V"
      ],
-     "correctIndex": 3,
-     "rationale": "Bulb A carries the whole main current, so V = IR = 0.20 × 30 = 6.0 V. The remaining 3.0 V is across the parallel pair. The idea that every bulb gets 9 V is a misconception.",
+     "correctIndex": 0,
+     "rationale": "All the battery current flows through A, so V = IR = 0.20 × 30 = 6.0 V. The other 3.0 V is across the parallel pair, since 6.0 + 3.0 = 9.0 V.",
      "phase": "explain",
-     "placement": "STEP 4: find the p.d. across A",
+     "placement": "Explain: STEP 4 and STEP 5, p.d. across A and across the parallel pair",
      "check": "0.20*30"
     },
     {
-     "prompt": "Three identical 30 Ω bulbs are on a 9 V battery. Bulb A is in series with the parallel pair B and C. Bulb B is unscrewed. What does the ammeter in the main circuit now read?",
+     "prompt": "A 9 V battery is connected to bulb A (30 Ω) in series with two parallel 30 Ω bulbs, B and C. All three bulbs are lit. Bulb B is then unscrewed. What happens to the other two bulbs?",
      "choices": [
-      "0.30 A",
-      "0.15 A",
-      "0.20 A, because the current stays the same",
-      "0 A, because removing B puts out everything"
-     ],
-     "correctIndex": 1,
-     "rationale": "Only A and C remain, in series: 30 + 30 = 60 Ω, so I = 9/60 = 0.15 A. C stays lit and glows brighter, while A glows dimmer.",
-     "phase": "observe",
-     "placement": "Unscrew bulb B and observe that C stays lit while A glows dimmer",
-     "check": "9/(30+30)"
-    },
-    {
-     "prompt": "Which statement correctly describes the 3 bulbs in the mixed circuit (A in series with the parallel pair B and C) when they are first connected, with A having 6.0 V and 0.20 A, and B and C each 3.0 V and 0.10 A?",
-     "choices": [
-      "Bulb A is dimmest because it is first in the circuit and uses up the current",
-      "All three bulbs are equally bright because they are identical",
-      "Bulb A is brightest because it has more p.d. and more current than B or C",
-      "Bulbs B and C are brightest because they are in parallel"
+      "Bulbs A and C stay exactly as bright as before.",
+      "Bulb C stays lit and glows dimmer, while bulb A glows brighter.",
+      "Bulb C stays lit and glows brighter, while bulb A glows dimmer.",
+      "All the bulbs go out because the circuit is broken."
      ],
      "correctIndex": 2,
-     "rationale": "Bulb A has 6.0 V and 0.20 A, while B and C each have only 3.0 V and 0.10 A, so A is brightest. Current is not used up by the first bulb; it is the same all around the main loop.",
-     "phase": "predict",
-     "placement": "Predict: which bulb will be brightest, A, B or C?"
+     "rationale": "Only A and C remain, in series: 30 + 30 = 60 Ω, so I = 0.15 A and each bulb has 4.5 V. C now has more p.d. than its earlier 3.0 V so it glows brighter, while A has less than its earlier 6.0 V so it glows dimmer.",
+     "phase": "observe",
+     "placement": "Observe: unscrewing bulb B in the mixed circuit"
     },
     {
-     "prompt": "Achieng's family solar home system in Kisumu uses a 12 V battery made of 1.5 V cells connected in series. How many cells are needed?",
+     "prompt": "Two identical 1.5 V dry cells are connected in parallel. What is the effect compared with using one cell?",
+     "choices": [
+      "The e.m.f. is 1.5 V and the cells last longer.",
+      "The e.m.f. is 1.5 V and the cells run out sooner.",
+      "The e.m.f. is 3.0 V and the cells last the same time.",
+      "The e.m.f. is 0.75 V because the cells share the voltage."
+     ],
+     "correctIndex": 0,
+     "rationale": "Cells in parallel keep the e.m.f. of one cell (1.5 V). Each cell supplies only a share of the current, so the pair lasts longer.",
+     "phase": "observe",
+     "placement": "Observe: comparing cells in series and cells in parallel"
+    },
+    {
+     "prompt": "Achieng's family solar home system in Kisumu uses a 12 V battery. How many 1.5 V cells joined in series would give 12 V?",
      "choices": [
       "8",
-      "4",
+      "10",
       "6",
       "12"
      ],
      "correctIndex": 0,
-     "rationale": "E.m.f. adds for cells in series, so the number of cells = 12 ÷ 1.5 = 8. Six cells give only 9 V.",
+     "rationale": "Cells in series add their e.m.f., so the number of cells is 12 ÷ 1.5 = 8.",
      "phase": "explain",
-     "placement": "Explain: Achieng's family uses a 12 V battery. How many 1.5 V cells in series would give 12 V?",
+     "placement": "Explain: cells in series add e.m.f. and Achieng's 12 V solar home system",
      "check": "12/1.5"
     },
     {
-     "prompt": "Two identical 1.5 V dry cells are connected in parallel to a bulb. Compared with one cell alone, what is the result?",
+     "prompt": "Kipchirchir predicted that parallel circuits use up the battery faster. Three identical bulbs on a 9 V battery draw 0.10 A in series and 0.90 A in parallel. What does this show?",
      "choices": [
-      "The e.m.f. is 3.0 V and the cells last longer",
-      "The e.m.f. is 1.5 V and the cells last longer",
-      "The e.m.f. is 1.5 V and the cells run out faster",
-      "The e.m.f. is 3.0 V and the cells last the same time"
+      "He is partly right, because the battery supplies more current when the bulbs are in parallel.",
+      "He is wrong, because parallel bulbs are dimmer than series bulbs.",
+      "He is right, because each parallel bulb gets only a share of 9 V.",
+      "He is wrong, because the battery gives the same current in both circuits."
+     ],
+     "correctIndex": 0,
+     "rationale": "The battery supplies 0.90 A in parallel against 0.10 A in series, so more charge flows from it each second and it is drained faster. Each parallel bulb gets the full 9 V, not a share.",
+     "phase": "explain",
+     "placement": "Explain: answering Kipchirchir's prediction with the currents 0.90 A and 0.10 A"
+    },
+    {
+     "prompt": "A cell has e.m.f. 1.5 V and internal resistance 0.5 Ω. It is connected to an external resistor of 2.5 Ω. What is the terminal p.d. of the cell while the current flows?",
+     "choices": [
+      "1.00 V",
+      "1.25 V",
+      "0.75 V",
+      "1.50 V"
      ],
      "correctIndex": 1,
-     "rationale": "Cells in parallel keep the same e.m.f. of 1.5 V, but each cell supplies only a share of the current, so the set lasts longer. Only cells in series add their e.m.f.",
-     "phase": "observe",
-     "placement": "Compare cells: two cells in parallel (1.5 V)"
-    },
-    {
-     "prompt": "On a 9 V battery, three identical bulbs in parallel drew 0.90 A, but the same three bulbs in series drew 0.10 A. Kipchirchir predicted that the battery is used up faster with bulbs in parallel. What do these currents show?",
-     "choices": [
-      "He is partly right, because the battery supplies 9 times more current in parallel",
-      "He is right because the p.d. across the bulbs is lower in parallel",
-      "He is wrong, because the battery gives the same current in both circuits",
-      "He is wrong, because the bulbs in series are dimmer and so drain the battery faster"
-     ],
-     "correctIndex": 0,
-     "rationale": "The parallel bulbs draw 0.90 A against 0.10 A in series, so the battery supplies more current and is drained faster. The p.d. across each parallel bulb is higher (9 V), not lower.",
-     "phase": "dqb",
-     "placement": "DQB: Kipchirchir's idea that the battery gets used up faster in parallel"
-    },
-    {
-     "prompt": "A real dry cell has e.m.f. 1.5 V and internal resistance 0.5 Ω. It is connected to an external resistor of 2.5 Ω. What is the terminal p.d. of the cell while it supplies current?",
-     "choices": [
-      "1.25 V",
-      "0.25 V",
-      "0.50 V",
-      "1.5 V"
-     ],
-     "correctIndex": 0,
-     "rationale": "I = E/(R + r) = 1.5/(2.5 + 0.5) = 0.50 A. Terminal p.d. V = E - Ir = 1.5 - 0.50 × 0.5 = 1.25 V, which also equals IR = 0.50 × 2.5.",
+     "rationale": "I = E/(R + r) = 1.5/(2.5 + 0.5) = 0.50 A. Terminal p.d. = E − Ir = 1.5 − 0.50 × 0.5 = 1.25 V, which also equals IR = 0.50 × 2.5.",
      "phase": "explain",
-     "placement": "KICD extension: dry cell with a voltmeter, with no load and then with a bulb connected; E = I(R + r) worked example",
+     "placement": "Explain: internal resistance worked example E = 1.5 V, r = 0.5 Ω, R = 2.5 Ω",
      "check": "1.5-0.5*0.5"
+    },
+    {
+     "prompt": "In an internal resistance practical, the terminal p.d. V of a cell is plotted on the y-axis against the current I on the x-axis. The points fall on a straight line sloping downwards. How are E and r found from this graph?",
+     "choices": [
+      "The intercept on the V axis is E, and the gradient is −r, so its size is r.",
+      "The line should be horizontal because the e.m.f. stays equal to the terminal p.d.",
+      "The intercept on the V axis is zero, and the gradient is E.",
+      "The intercept on the V axis is r, and the gradient is E."
+     ],
+     "correctIndex": 0,
+     "rationale": "V = E − Ir matches y = c + mx, so the intercept on the V axis is E and the gradient is −r. The terminal p.d. falls as the current rises because of the lost volts Ir inside the cell.",
+     "phase": "explain",
+     "placement": "Explain: analysing the internal resistance graph of V against I"
     }
    ]
   },
   {
    "lessonId": "ARES-L-Z7QQSZZH",
+   "quizId": "ARES-Q-Z7QQSZZH",
    "number": 10,
    "title": "Electrical Energy and Power: Why Series Bulbs Glow Dim and What the Tubes Cost",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:26:44+00:00",
+   "generatedAt": "2026-12-05T19:45:53+00:00",
    "quiz": [
     {
-     "prompt": "Brightness of a bulb depends on how fast it transfers electrical energy. Which two quantities must you multiply to find this rate (the power)?",
+     "prompt": "A teacher connects three identical bulbs in series to a 9 V battery, and then three of the same bulbs in parallel to an identical battery. The parallel bulbs are clearly brighter. Which quantity should learners calculate to compare how bright one bulb is in each circuit?",
      "choices": [
-      "The current through the bulb and the time it is on",
-      "The resistance of the bulb and the time it is on",
-      "The current through the bulb and the p.d. across it",
-      "The p.d. of the battery and the number of bulbs"
+      "Only the e.m.f. of the battery, because the battery alone decides brightness",
+      "The number of bulbs in the circuit, because brightness depends on how many bulbs there are",
+      "The power of the bulb, found from the p.d. across it and the current through it",
+      "Only the current in the bulb, because more current always means brighter whatever the p.d."
      ],
      "correctIndex": 2,
-     "rationale": "Power is the rate of energy transfer, P = IV: the current through the component multiplied by the p.d. across it. Time is needed for energy (E = Pt), not for power.",
+     "rationale": "Brightness depends on how fast a bulb transfers energy, which is its power P = IV. This depends on both the p.d. across it and the current through it, not on the battery alone or on current alone.",
      "phase": "predict",
-     "placement": "Predict: 'What quantity could we calculate to compare the series and parallel bulbs?'"
+     "placement": "Predict: pairs write a numerical prediction and name a quantity we could calculate to compare the series and parallel bulbs"
     },
     {
-     "prompt": "In a series circuit, one 30 Ω bulb has 3.0 V across it and a current of 0.10 A through it. What is the power of this bulb?",
+     "prompt": "In a series circuit with three identical bulbs and a 9 V battery, the ammeter reads 0.10 A and the voltmeter across ONE bulb reads 3.0 V. What is the power of one series bulb?",
      "choices": [
-      "0.03 W",
+      "0.90 W",
+      "3.1 W",
       "30 W",
-      "0.30 W",
-      "3.1 W"
+      "0.30 W"
      ],
-     "correctIndex": 2,
-     "rationale": "P = IV = 3.0 V x 0.10 A = 0.30 W. Dividing instead of multiplying gives 30, and adding gives 3.1.",
+     "correctIndex": 3,
+     "rationale": "P = IV = 3.0 V x 0.10 A = 0.30 W. Using the full 9 V gives 0.90 W, which wrongly mixes the battery p.d. with one bulb's current.",
      "phase": "observe",
-     "placement": "Observe: calculating P = IV for one series bulb",
+     "placement": "Observe: groups calculate P = IV for one series bulb from their data table (3.0 V, 0.10 A)",
      "check": "3.0*0.10"
     },
     {
-     "prompt": "One identical bulb in a series circuit has 3.0 V across it and 0.10 A through it. One bulb in the parallel circuit has 9.0 V across it and 0.30 A through it. How many times more power does the parallel bulb have than the series bulb?",
+     "prompt": "One series bulb has 3.0 V across it and 0.10 A through it. An identical bulb in a parallel circuit has 9.0 V across it and 0.30 A through it. How many times greater is the power of the parallel bulb than the power of the series bulb?",
      "choices": [
-      "6 times",
+      "27 times",
       "3 times",
-      "9 times",
-      "27 times"
+      "1 time, because the bulbs are identical",
+      "9 times"
      ],
-     "correctIndex": 2,
-     "rationale": "Parallel bulb: 9.0 x 0.30 = 2.7 W. Series bulb: 3.0 x 0.10 = 0.30 W. The ratio is 2.7 / 0.30 = 9.",
+     "correctIndex": 3,
+     "rationale": "Series bulb: 3.0 x 0.10 = 0.30 W. Parallel bulb: 9.0 x 0.30 = 2.7 W. The ratio is 2.7 / 0.30 = 9. Both the p.d. and the current are 3 times larger, so the power is 3 x 3 = 9 times larger.",
      "phase": "observe",
-     "placement": "Observe: comparing the power of a series bulb and a parallel bulb (ratio of 9)",
+     "placement": "Observe: groups compare the powers of one series bulb and one parallel bulb and report the ratio (2.7 / 0.30)",
      "check": "(9.0*0.30)/(3.0*0.10)"
     },
     {
-     "prompt": "Three identical bulbs are connected in series to a 9 V battery and glow dimly. Which statement best explains why they are dim?",
+     "prompt": "Why do identical bulbs in series glow dimmer than the same bulbs in parallel on a 9 V battery?",
      "choices": [
-      "Each bulb gets only 3.0 V of the 9 V and 0.10 A, so its power is only 0.30 W.",
-      "Each bulb has a much higher resistance when it is in series.",
-      "The battery has become weaker because it is connected in series.",
-      "The first bulb uses up most of the current, so little is left for the others."
+      "Bulbs in series have a different resistance from bulbs in parallel, so they cannot give the same light",
+      "The battery in the series circuit is weaker than the battery in the parallel circuit",
+      "Each series bulb has only 3.0 V across it and 0.10 A through it, so its power is much lower than a parallel bulb with 9.0 V and 0.30 A",
+      "The first bulb uses up most of the current, so little current is left for the others"
      ],
-     "correctIndex": 0,
-     "rationale": "The 9 V is shared between three bulbs, so each has 3.0 V across it and 0.10 A through it. Its power is 0.30 W, much less than the 2.7 W of a bulb connected directly across 9 V. The bulb resistance stays the same and current is not used up.",
+     "correctIndex": 2,
+     "rationale": "Power is P = IV. Series bulbs share the 9 V and carry a smaller current, so each transfers less energy per second. Current is not used up: it is 0.10 A everywhere in the series loop.",
      "phase": "explain",
-     "placement": "Explain: claim-evidence-reasoning on why series bulbs are dim and parallel bulbs are bright"
+     "placement": "Explain: claim-evidence-reasoning explanation of why the series bulbs are dim and the parallel bulbs are bright using P = IV"
     },
     {
-     "prompt": "A Nairobi classroom has four 36 W tubes working on the 240 V mains. All four are on for 5 hours. How much energy do they use?",
+     "prompt": "A Nairobi classroom has four fluorescent tubes in parallel, each rated 36 W. All four are on for 5 hours. How much electrical energy do they use?",
      "choices": [
+      "144 kWh",
       "0.72 kWh",
-      "720 kWh",
       "0.144 kWh",
-      "7.2 kWh"
+      "0.18 kWh"
      ],
-     "correctIndex": 0,
-     "rationale": "Total power = 4 x 36 = 144 W = 0.144 kW. Energy = 0.144 kW x 5 h = 0.72 kWh.",
+     "correctIndex": 1,
+     "rationale": "Total power = 4 x 36 W = 144 W = 0.144 kW. Energy = 0.144 kW x 5 h = 0.72 kWh.",
      "phase": "explain",
-     "placement": "Explain: cost problem (a), four 36 W tubes for 5 h",
+     "placement": "Explain: cost problem (a), E = Pt for the four 36 W tubes",
      "check": "4*36/1000*5"
     },
     {
-     "prompt": "One of the four 36 W tubes in a classroom blows. The other three stay lit for 5 hours. Electricity costs KSh 25 per kWh (a teaching figure). What is the cost of running the three tubes?",
+     "prompt": "In the classroom, four 36 W tubes were on for 5 hours. One tube then blows, so three tubes stay lit for 5 hours. Taking electricity to cost KSh 25 per kWh (an assumed teaching figure), what is the cost of running the three tubes for 5 hours?",
      "choices": [
-      "KSh 18.00",
       "KSh 4.50",
+      "KSh 18.00, because the cost stays the same when a tube blows",
       "KSh 13.50",
       "KSh 54.00"
      ],
      "correctIndex": 2,
-     "rationale": "Power = 3 x 36 = 108 W = 0.108 kW. Energy = 0.108 x 5 = 0.54 kWh. Cost = 0.54 x 25 = KSh 13.50.",
+     "rationale": "Three tubes use 3 x 36 = 108 W = 0.108 kW. Energy = 0.108 x 5 = 0.54 kWh. Cost = 0.54 x 25 = KSh 13.50.",
      "phase": "explain",
-     "placement": "Explain: what happens to the cost if one of the four tubes blows",
+     "placement": "Explain: cost problem (a), what happens to the cost if one of the four tubes blows",
      "check": "3*36/1000*5*25"
     },
     {
-     "prompt": "A 60 W filament bulb is on for 5 hours. Electricity costs KSh 25 per kWh (a teaching figure). What does it cost?",
+     "prompt": "One parallel bulb has 9 V across it and carries 0.30 A. How much electrical energy does it transfer in 60 seconds?",
      "choices": [
-      "KSh 75",
-      "KSh 0.30",
-      "KSh 7.50",
-      "KSh 1.13"
+      "162 J",
+      "2.7 J",
+      "540 J",
+      "18 J"
      ],
-     "correctIndex": 2,
-     "rationale": "Energy = 0.060 kW x 5 h = 0.300 kWh. Cost = 0.300 x 25 = KSh 7.50. A 9 W LED for the same time costs only about KSh 1.13.",
+     "correctIndex": 0,
+     "rationale": "E = IVt = 0.30 A x 9 V x 60 s = 162 J. Its power is 2.7 W, which is 2.7 J every second, so 2.7 x 60 = 162 J.",
      "phase": "explain",
-     "placement": "Explain: cost problem (b), 60 W bulb compared with 9 W LED",
-     "check": "0.060*5*25"
+     "placement": "Explain: cost problem (c), energy in joules for one parallel bulb in 60 s using E = IVt",
+     "check": "0.30*9*60"
     },
     {
      "prompt": "A 12 V solar system powers a 36 W light. Using P = IV, what current does the light draw?",
      "choices": [
-      "48 A",
-      "432 A",
       "0.33 A",
-      "3 A"
+      "48 A",
+      "3 A",
+      "432 A"
      ],
-     "correctIndex": 3,
+     "correctIndex": 2,
      "rationale": "I = P / V = 36 W / 12 V = 3 A.",
      "phase": "dqb",
-     "placement": "Driving Question Board: Achieng's transfer question on the 12 V solar system and 36 W light",
+     "placement": "Driving Question Board: Achieng's transfer question about the 12 V solar system and the 36 W light",
      "check": "36/12"
     },
     {
-     "prompt": "Three identical bulbs are in series. The current through the first bulb is 0.10 A. What is the current through the third bulb?",
+     "prompt": "A school uses a single 36 W tube for 5 hours. Taking electricity to cost KSh 25 per kWh (an assumed teaching figure), what is the cost?",
      "choices": [
-      "Less than 0.10 A, because the first two bulbs have used up some current",
-      "0.10 A, the same as everywhere else in the series loop",
-      "0.30 A, because the current adds up along the loop",
-      "0.03 A, because each bulb uses up some current"
+      "KSh 0.18",
+      "KSh 45.00",
+      "KSh 18.00",
+      "KSh 4.50"
      ],
-     "correctIndex": 1,
-     "rationale": "Current is not used up in a series loop. It is 0.10 A everywhere. What changes at each bulb is the energy transferred per coulomb (the p.d. across it).",
-     "phase": "model",
-     "placement": "Model Building: showing that the series current is 0.10 A everywhere on the model"
+     "correctIndex": 3,
+     "rationale": "Energy = 0.036 kW x 5 h = 0.18 kWh. Cost = 0.18 x 25 = KSh 4.50. KSh 0.18 is the energy in kWh, not the cost.",
+     "phase": "end",
+     "placement": "End of lesson: exit ticket on the cost of a 36 W tube running for 5 h at KSh 25/kWh",
+     "check": "0.036*5*25"
     }
    ]
   },
   {
    "lessonId": "ARES-L-X8SJQWQD",
+   "quizId": "ARES-Q-X8SJQWQD",
    "number": 11,
    "title": "Domestic Wiring and Safety: Why the Fuse Blows When a Socket Is Overloaded",
    "model": "claude-sonnet-5-5",
@@ -1279,131 +1291,146 @@
   },
   {
    "lessonId": "ARES-L-QASQMAAB",
+   "quizId": "ARES-Q-QASQMAAB",
    "number": 12,
    "title": "Model Revision and Application: Why the Other Tubes Stay Lit and Why Series Bulbs Glow Dim",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T19:43:47+00:00",
    "quiz": [
     {
-     "prompt": "A Kericho dormitory has four identical 36 W tubes, each connected on its own branch directly across a 240 V supply. What is the total current drawn when all four tubes are on?",
+     "prompt": "An electrician wires four 36 W tubes in parallel across a 240 V supply. All four tubes are on. Using I = P/V for each tube, what is the total current drawn from the supply?",
      "choices": [
-      "0.60 A",
+      "0.45 A",
       "0.15 A",
-      "1.67 A",
-      "6.67 A"
+      "0.60 A",
+      "6.7 A"
      ],
-     "correctIndex": 0,
-     "rationale": "Each tube draws I = P/V = 36/240 = 0.15 A. Branch currents add in parallel, so the total is 4 x 0.15 = 0.60 A.",
+     "correctIndex": 2,
+     "rationale": "Each tube draws I = 36/240 = 0.15 A. Branch currents add in parallel, so the total is 4 × 0.15 = 0.60 A.",
      "phase": "predict",
-     "placement": "Predict: sketch a circuit and predict the current when four 36 W tubes are all on 240 V",
+     "placement": "Predict: sketch and predict the current when four 36 W tubes are all on 240 V",
      "check": "4*36/240"
     },
     {
-     "prompt": "An electrician wants the other tubes in a dormitory to stay lit when one tube fails. How should the tubes be wired?",
+     "prompt": "Four 36 W tubes are connected in parallel across a 240 V supply. One tube blows. What is the total current drawn from the supply now?",
      "choices": [
-      "In series, so the same current passes through every tube",
-      "In parallel, so each tube is on its own branch across the full supply",
-      "In parallel, so the first tube uses up the current before it reaches the others",
-      "In series, so the tubes share the supply voltage equally"
-     ],
-     "correctIndex": 1,
-     "rationale": "In parallel each tube has its own branch with the full supply p.d. A failed tube breaks only its own branch. The last option is wrong because current is not used up.",
-     "phase": "predict",
-     "placement": "Predict: how would you wire the tubes so that one failure does not darken the room, and what if they were in series"
-    },
-    {
-     "prompt": "Three identical 30 Ω bulbs are connected in series to a 9 V battery. What current flows through the battery?",
-     "choices": [
-      "0.33 A",
-      "0.10 A",
-      "0.90 A",
-      "0.30 A"
-     ],
-     "correctIndex": 1,
-     "rationale": "In series the total resistance is 3 x 30 = 90 Ω. The current is I = V/R = 9/90 = 0.10 A.",
-     "phase": "observe",
-     "placement": "Observe: (a) connect the three bulbs in series and record the current",
-     "check": "9/(3*30)"
-    },
-    {
-     "prompt": "Three identical bulbs are connected in series to a 9 V battery. Each has a p.d. of 3.0 V and a current of 0.10 A. When the same bulbs are connected in parallel to the same battery, each has 9.0 V and 0.30 A. Why is the power of each parallel bulb nine times greater?",
-     "choices": [
-      "Because the parallel circuit has a larger total resistance",
-      "Because the battery gives out more voltage in a parallel circuit",
-      "Because the current is three times bigger and the p.d. is also three times bigger, and P = IV",
-      "Because the current is nine times bigger and the p.d. stays the same"
-     ],
-     "correctIndex": 2,
-     "rationale": "P = IV. Series: 0.10 x 3.0 = 0.30 W. Parallel: 0.30 x 9.0 = 2.7 W. Current is 3 times bigger and p.d. is 3 times bigger, so power is 3 x 3 = 9 times bigger.",
-     "phase": "explain",
-     "placement": "Explain: Final Explanation, why power is nine times bigger in parallel (P = IV)"
-    },
-    {
-     "prompt": "An old string of Christmas lights has its bulbs connected in series. One bulb fails and the filament breaks. Why does the whole string go dark?",
-     "choices": [
-      "The p.d. across each remaining bulb drops to zero but the current continues",
-      "The failed bulb uses up all the current from the battery",
-      "The other bulbs each receive the full supply p.d. and burn out",
-      "The broken filament opens the only loop, so the current is zero everywhere"
+      "0.60 A",
+      "0.15 A",
+      "0.00 A",
+      "0.45 A"
      ],
      "correctIndex": 3,
-     "rationale": "A series circuit has only one loop. A broken filament makes a gap, so I = 0 in every bulb and all go out.",
-     "phase": "explain",
-     "placement": "Explain: failed series component opens the single loop (the Christmas-light string)"
-    },
-    {
-     "prompt": "In a Nairobi classroom, four identical 36 W tubes are wired in parallel on a 240 V supply. One tube blows. What is the total current now, and what p.d. is across each remaining tube?",
-     "choices": [
-      "0.60 A and 240 V",
-      "0.45 A and 240 V",
-      "0.15 A and 240 V",
-      "0.45 A and 80 V"
-     ],
-     "correctIndex": 1,
-     "rationale": "Each remaining tube still has 240 V and draws 36/240 = 0.15 A. Three tubes give 3 x 0.15 = 0.45 A in total.",
-     "phase": "explain",
-     "placement": "Explain: Nairobi classroom numbers, current drops from 0.60 A to 0.45 A when one tube blows",
+     "rationale": "The three remaining branches still have 240 V across them and each still draws 0.15 A. The total is 3 × 0.15 = 0.45 A.",
+     "phase": "predict",
+     "placement": "Predict: predict the current when one tube blows",
      "check": "3*36/240"
     },
     {
-     "prompt": "A learner says: 'A resistor is useful in a circuit because it limits the current for a given p.d.' Which equation supports this idea?",
+     "prompt": "Three identical 30 Ω bulbs are connected in series to a 9 V battery. What is the current in the circuit?",
      "choices": [
-      "I = P/V, because resistance has no effect on current",
-      "V = I + R, because resistance adds to the voltage",
-      "V = IR, because for the same V a larger R gives a smaller I",
-      "P = IV, because more resistance always gives more power"
-     ],
-     "correctIndex": 2,
-     "rationale": "From V = IR, I = V/R. For a fixed p.d., a larger resistance gives a smaller current, which is why resistors limit current.",
-     "phase": "dqb",
-     "placement": "Driving Question Board: Why are resistors used in electrical circuits?"
-    },
-    {
-     "prompt": "In a classroom lighting circuit, where should the 13 A fuse or circuit breaker be placed?",
-     "choices": [
-      "On the live wire, so the tubes are cut off from the supply when it trips",
-      "In the earth wire, so it can carry the fault current",
-      "In the neutral wire, so the current is stopped after the tubes",
-      "Between the tubes, so each tube has its own fuse in series with the next"
+      "0.10 A",
+      "0.30 A",
+      "0.33 A",
+      "0.90 A"
      ],
      "correctIndex": 0,
-     "rationale": "A fuse or breaker on the live wire disconnects the live supply when the current is too large. This protects people and cables from shock and fire.",
+     "rationale": "In series the resistances add: R = 30 + 30 + 30 = 90 Ω. Then I = V/R = 9/90 = 0.10 A, and this same current flows through every bulb.",
+     "phase": "observe",
+     "placement": "Observe (a): connect the three bulbs in series and record the current",
+     "check": "9/(3*30)"
+    },
+    {
+     "prompt": "Three identical 30 Ω bulbs are connected in series to a 9 V battery, and the current is 0.10 A. What is the potential difference across ONE bulb?",
+     "choices": [
+      "27 V",
+      "0.10 V",
+      "9.0 V",
+      "3.0 V"
+     ],
+     "correctIndex": 3,
+     "rationale": "V = IR = 0.10 × 30 = 3.0 V. The 9 V from the battery is shared equally among the three identical bulbs, so each gets one third.",
+     "phase": "observe",
+     "placement": "Observe (a): record the p.d. across each series bulb (voltmeter reader)",
+     "check": "0.10*30"
+    },
+    {
+     "prompt": "Three identical bulbs are connected in series to a 9 V battery and glow dimly. Three identical bulbs connected in parallel to a similar 9 V battery glow brightly. Which statement best explains this?",
+     "choices": [
+      "In parallel the bulbs have a higher resistance, so they shine brighter.",
+      "The first bulb in series uses up the current, so the other bulbs get less.",
+      "The battery in the series circuit is weaker than the battery in the parallel circuit.",
+      "In series each bulb gets only about one third of the 9 V and a smaller current, so its power is much less (0.30 W compared with 2.7 W)."
+     ],
+     "correctIndex": 3,
+     "rationale": "In series each bulb has 3.0 V and 0.10 A, so P = IV = 0.30 W. In parallel each bulb has 9.0 V and 0.30 A, so P = 2.7 W. Current is not used up, and the batteries are identical.",
+     "phase": "explain",
+     "placement": "Explain: Final Explanation (claim-evidence-reasoning) on why series bulbs glow dimmer than parallel bulbs"
+    },
+    {
+     "prompt": "In an old string of Christmas lights, the bulbs are connected in series. One bulb burns out and the whole string goes dark. Why?",
+     "choices": [
+      "The failed bulb takes the whole battery p.d. and the others get none, so they cannot light.",
+      "The broken bulb opens the only loop, so the current is zero everywhere in the circuit.",
+      "The failed bulb makes the resistance of the circuit smaller, so the lights switch off.",
+      "The other bulbs have used up all the current."
+     ],
+     "correctIndex": 1,
+     "rationale": "A series circuit has only one loop. A failed bulb breaks that loop, so I = 0 in every bulb and all of them go out.",
+     "phase": "explain",
+     "placement": "Explain: evidence (3), a failed series component opens the single loop"
+    },
+    {
+     "prompt": "On the same 9 V battery, a bulb in a parallel circuit has a current of 0.30 A, and a bulb in a series circuit has a current of 0.10 A. The parallel bulb's power is nine times larger, not just three times larger. Why?",
+     "choices": [
+      "Because power depends only on the current, and the current is nine times larger.",
+      "Because the parallel circuit has nine bulbs sharing the current.",
+      "Because the parallel bulb has nine times the resistance.",
+      "Because the p.d. across the parallel bulb (9.0 V) is also three times larger than across the series bulb (3.0 V), and P = IV, so 3 × 3 = 9."
+     ],
+     "correctIndex": 3,
+     "rationale": "P = IV. The current is 3 times larger and the p.d. is also 3 times larger, so the power is 3 × 3 = 9 times larger (2.7 W compared with 0.30 W).",
+     "phase": "explain",
+     "placement": "Explain: teacher question on why the power is nine times bigger when the current is three times bigger"
+    },
+    {
+     "prompt": "Kipchirchir predicted that three bulbs in parallel will use up a battery faster than three identical bulbs in series. The parallel circuit draws 0.90 A from the battery and the series circuit draws 0.10 A. Which is the best conclusion?",
+     "choices": [
+      "He is wrong, because both circuits draw the same current from the battery.",
+      "He is wrong, because the battery p.d. is lower in the parallel circuit.",
+      "He is wrong, because current is shared out so the battery lasts longer in parallel.",
+      "He is partly right, because the battery supplies 9 times more current in parallel, so it drains faster, even though the bulbs are brighter."
+     ],
+     "correctIndex": 3,
+     "rationale": "The battery current is 0.90 A in parallel and 0.10 A in series. The parallel circuit therefore draws nine times more current, so it drains the battery faster. The extra power is why the bulbs glow brightly.",
+     "phase": "dqb",
+     "placement": "Driving Question Board: ask Kipchirchir to revise his prediction using 0.90 A against 0.10 A"
+    },
+    {
+     "prompt": "You are designing a safe lighting circuit for a classroom on a 240 V supply. Where should the 13 A fuse or circuit breaker be placed, and why?",
+     "choices": [
+      "On the earth wire, because the earth wire protects people.",
+      "On the neutral wire, because the neutral carries the current back to the supply.",
+      "On the live wire, so that the circuit is cut off from the live supply when the current is too large.",
+      "Between two tubes only, so that the other tubes keep working."
+     ],
+     "correctIndex": 2,
+     "rationale": "A fuse or breaker goes in the live wire so that when it melts or trips, the appliance is disconnected from the live (high potential) supply and cannot be touched while still live.",
      "phase": "model",
      "placement": "Model Part 2: design a safe lighting circuit with a 13 A fuse or breaker in the live wire"
     },
     {
-     "prompt": "Four 36 W tubes (144 W in total) run for 5 hours. Electricity costs KSh 25 per kWh (an assumed teaching tariff). What is the cost?",
+     "prompt": "Four 36 W tubes in a classroom are on for 5 hours. Assume the electricity costs KSh 25 per kWh (a teaching value, not an actual tariff). What is the cost of running the tubes?",
      "choices": [
-      "KSh 18",
       "KSh 3.60",
-      "KSh 72",
-      "KSh 3600"
+      "KSh 18",
+      "KSh 4.50",
+      "KSh 180"
      ],
-     "correctIndex": 0,
-     "rationale": "144 W = 0.144 kW. Energy = 0.144 x 5 = 0.72 kWh. Cost = 0.72 x 25 = KSh 18.",
+     "correctIndex": 1,
+     "rationale": "Total power is 4 × 36 = 144 W = 0.144 kW. Energy = 0.144 × 5 = 0.72 kWh. Cost = 0.72 × 25 = KSh 18.",
      "phase": "end",
-     "placement": "Model Part 2: calculate the cost of running the tubes for 5 h",
-     "check": "0.144*5*25"
+     "placement": "Model Part 2: calculate the cost of running the four tubes for 5 h",
+     "check": "4*36/1000*5*25"
     }
    ]
   }

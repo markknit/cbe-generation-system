@@ -11,6 +11,7 @@
  "lessons": [
   {
    "lessonId": "ARES-L-E99PX400",
+   "quizId": "ARES-Q-E99PX400",
    "number": 1,
    "title": "The Healing Cut: Launching Our Investigation Into Why Cells Look Different",
    "model": "claude-sonnet-5-5",
@@ -111,6 +112,7 @@
   },
   {
    "lessonId": "ARES-L-RXSCXG5G",
+   "quizId": "ARES-Q-RXSCXG5G",
    "number": 2,
    "title": "What Is a Cell? Introduction to Cell Theory",
    "model": "claude-sonnet-5-5",
@@ -211,6 +213,7 @@
   },
   {
    "lessonId": "ARES-L-CG7TJTH7",
+   "quizId": "ARES-Q-CG7TJTH7",
    "number": 3,
    "title": "Cell Types and Seeing Cells: Prokaryotes vs. Eukaryotes, and Light vs. Electron Microscopes",
    "model": "claude-sonnet-5-5",
@@ -325,6 +328,7 @@
   },
   {
    "lessonId": "ARES-L-GT12PPKE",
+   "quizId": "ARES-Q-GT12PPKE",
    "number": 4,
    "title": "Plant Cell Ultrastructure — Every Organelle Has a Farming Job",
    "model": "claude-sonnet-5-5",
@@ -451,6 +455,7 @@
   },
   {
    "lessonId": "ARES-L-44ZYCKNT",
+   "quizId": "ARES-Q-44ZYCKNT",
    "number": 5,
    "title": "Animal Cell Ultrastructure — Comparing Plant and Animal Cells",
    "model": "claude-sonnet-5-5",
@@ -551,6 +556,7 @@
   },
   {
    "lessonId": "ARES-L-GWA9XE7P",
+   "quizId": "ARES-Q-GWA9XE7P",
    "number": 6,
    "title": "Microscopy Practical 1 — Preparing Slides: Sectioning, Fixation, Staining and Mounting (Plant Stem Sections and Onion Epidermis)",
    "model": "claude-sonnet-5-5",
@@ -651,6 +657,7 @@
   },
   {
    "lessonId": "ARES-L-P29Q4YNM",
+   "quizId": "ARES-Q-P29Q4YNM",
    "number": 7,
    "title": "Microscopy Practical 2 — Plant Tissue Slides, Estimating Cell Size, and Animal Cells from Photomicrographs",
    "model": "claude-sonnet-5-5",
@@ -755,119 +762,121 @@
   },
   {
    "lessonId": "ARES-L-3SGMFB8T",
+   "quizId": "ARES-Q-3SGMFB8T",
    "number": 8,
    "title": "Cell Specialisation: Meaning, Significance, and Specialised Animal Cells",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T19:43:37+00:00",
    "quiz": [
     {
-     "prompt": "In Biology, what does 'cell specialisation' mean, and why does it matter for a many-celled body such as a human?",
+     "prompt": "Mature red blood cells have no nucleus. How does this help them do their job of carrying oxygen?",
      "choices": [
-      "A cell changes its DNA each time it needs a new job",
-      "All cells in the body have the same shape so that each one can do every job",
-      "Only blood cells are specialised, so they do all the work of the body",
-      "A cell has a particular structure that suits it to one main job, so different cells can each do one job well and the body can do many things at once"
+      "It lets the cell make new proteins whenever it needs them",
+      "It makes the cell able to divide quickly to replace damaged cells",
+      "It gives the cell more mitochondria to produce energy",
+      "It leaves more room inside the cell for haemoglobin, so more oxygen can be carried"
      ],
      "correctIndex": 3,
-     "rationale": "Specialisation means a cell has a structure suited to one main job. Because different cells each do one job well, a many-celled body can clot blood, fight bacteria and rebuild skin at the same time.",
-     "phase": "explain",
-     "placement": "Explain: teacher names the idea of cell specialisation after the sickle-cell discussion"
+     "rationale": "Without a nucleus there is more space for haemoglobin, which binds oxygen, and the cell can be a flexible biconcave disc. The other choices describe things a nucleus or mitochondria would do, which red blood cells do not need.",
+     "phase": "observe",
+     "placement": "Observe: evidence pack, red blood cell diagram (biconcave disc, no nucleus, packed with haemoglobin)"
     },
     {
-     "prompt": "A mature red blood cell has a biconcave shape and no nucleus. How does having no nucleus help the cell do its job?",
+     "prompt": "A red blood cell lives for about 120 days, while many cells with a nucleus live much longer. Which statement best explains why a red blood cell cannot last indefinitely?",
      "choices": [
-      "It lets the cell divide faster to make more red blood cells",
-      "It makes the cell long enough to carry signals",
-      "It lets the cell fight bacteria by engulfing them",
-      "It leaves more room for haemoglobin, so the cell can carry more oxygen"
+      "It has no nucleus, so it cannot repair itself or make new proteins",
+      "It carries haemoglobin, which is poisonous to the cell",
+      "Its biconcave shape makes it break easily as soon as it is made",
+      "It has too many mitochondria, which wear it out"
+     ],
+     "correctIndex": 0,
+     "rationale": "The missing nucleus brings both an advantage (more room for haemoglobin) and a cost: the cell cannot repair itself or make new proteins, so it wears out after about 120 days.",
+     "phase": "observe",
+     "placement": "Observe: data card on cell lifespans and the 'Features Absent' column of the observation table"
+    },
+    {
+     "prompt": "A nerve cell (neuron) in the body can have a very long axon. How does this feature help the nerve cell do its job?",
+     "choices": [
+      "It stores a large food supply for the cell",
+      "It lets the cell squeeze through very narrow blood vessels",
+      "It lets the cell take in more oxygen from the blood",
+      "It carries electrical messages over long distances, for example from a fingertip to the brain"
      ],
      "correctIndex": 3,
-     "rationale": "With no nucleus, there is more space inside the cell for haemoglobin, which carries oxygen to tissues such as healing skin.",
-     "phase": "observe",
-     "placement": "Observe: structured observation table, red blood cell, 'Features Absent' column"
-    },
-    {
-     "prompt": "A red blood cell has no nucleus and lives for only about 120 days. Which statement best explains the link between these two facts?",
-     "choices": [
-      "Without a nucleus the cell cannot repair itself or make new proteins, so it wears out after about 120 days",
-      "Without a nucleus the cell is too heavy to travel round the body for longer",
-      "Without a nucleus the cell is always attacked by white blood cells",
-      "Without a nucleus the cell uses up all its haemoglobin in 120 days"
-     ],
-     "correctIndex": 0,
-     "rationale": "The missing nucleus gives more room for haemoglobin but has a cost: the cell cannot repair itself or make new proteins, so it has a short life.",
-     "phase": "observe",
-     "placement": "Observe: data card (red blood cell lives ~120 days, ~170,000 circuits)"
-    },
-    {
-     "prompt": "A nerve cell (neuron) has a very long axon. How does this feature help the neuron do its job?",
-     "choices": [
-      "It lets the cell contract and pull on bones",
-      "It allows a signal, such as pain from a fingertip, to travel a long distance to the brain",
-      "It gives the cell more space to store haemoglobin",
-      "It lets the cell swim towards other cells"
-     ],
-     "correctIndex": 1,
-     "rationale": "A long axon lets one cell carry electrical signals over long distances, for example from a finger to the brain.",
+     "rationale": "A long axon lets one cell carry a signal, such as pain from a cut finger, over a long distance to the brain. Food stores belong to egg cells and squeezing through vessels to flexible red blood cells.",
      "phase": "explain",
-     "placement": "Explain: Structure-Function Graphic Organiser, nerve cell row (long axon prompt)"
+     "placement": "Explain: Structure-Function Graphic Organiser, nerve cell row ('You said long axon...')"
     },
     {
-     "prompt": "A muscle cell (myocyte) contains many mitochondria. Why does this suit the cell's function?",
+     "prompt": "Muscle cells contain a very large number of mitochondria. Why do they need so many?",
      "choices": [
-      "Mitochondria release the energy the cell needs for repeated contraction",
-      "Mitochondria carry oxygen around the body",
-      "Mitochondria make the cell long so it can carry signals",
-      "Mitochondria help the cell to engulf bacteria"
-     ],
-     "correctIndex": 0,
-     "rationale": "Mitochondria release energy from respiration. A muscle cell contracts a lot, so it needs a large supply of energy.",
-     "phase": "explain",
-     "placement": "Explain: Structure-Function Graphic Organiser, muscle cell row (mitochondria prompt)"
-    },
-    {
-     "prompt": "A sperm cell has a streamlined head, a long flagellum and a midpiece packed with mitochondria. What is the job of the midpiece?",
-     "choices": [
-      "It supplies the energy the flagellum needs for swimming",
-      "It stores food for the early embryo",
-      "It carries oxygen to the head of the sperm",
-      "It protects the cell with a thick outer layer"
-     ],
-     "correctIndex": 0,
-     "rationale": "The midpiece is packed with mitochondria, which release the energy needed to move the flagellum so the sperm can swim.",
-     "phase": "observe",
-     "placement": "Observe: evidence pack diagram of the sperm cell"
-    },
-    {
-     "prompt": "Sickle-cell red blood cells still contain haemoglobin, yet a person with sickle-cell disease suffers from anaemia and blocked blood vessels. What is the best explanation?",
-     "choices": [
-      "The curved, stiff cells cannot squeeze through the smallest vessels, so they block them, and they break down early so fewer red cells remain",
-      "The sickle cells have a very large nucleus that blocks the vessels",
-      "The sickle cells are too flexible and burst open in the blood vessels",
-      "The sickle cells have no haemoglobin at all, so they cannot carry oxygen"
-     ],
-     "correctIndex": 0,
-     "rationale": "A changed gene makes the cells curved and stiff. They block narrow vessels, so tissues get less oxygen, and they break down early, so there are fewer red cells (anaemia). This shows that shape determines function.",
-     "phase": "explain",
-     "placement": "Explain: sickle-cell anaemia argument question (CER with micrograph comparison)"
-    },
-    {
-     "prompt": "In the healing-cut activity, learners wrote 'not involved in healing' for the sperm cell. What does this show about specialisation?",
-     "choices": [
-      "Sperm cells are not real cells because they play no part in healing",
-      "All specialised cells must help with wound healing",
-      "A cell is specialised for one main job, so not every cell takes part in every process",
-      "Specialised cells can change their structure to do any job needed"
+      "Mitochondria are where the cell's genetic material is stored",
+      "Mitochondria make the muscle cell long and thin",
+      "Mitochondria release a lot of energy by respiration, which the cell needs to contract",
+      "Mitochondria carry oxygen around the body"
      ],
      "correctIndex": 2,
-     "rationale": "Each specialised cell has a structure suited to one main job. A sperm cell is built for reproduction, so it is not involved in healing a cut.",
-     "phase": "end",
-     "placement": "Explain: 'Connection to the Healing Cut' column, sperm cell row"
+     "rationale": "Mitochondria are the site of respiration, which releases energy. Contracting muscle cells need a lot of energy, so they have many mitochondria. Genetic material is in the nucleus and oxygen is carried by haemoglobin.",
+     "phase": "explain",
+     "placement": "Explain: Structure-Function Graphic Organiser, muscle cell row ('What do mitochondria produce?')"
+    },
+    {
+     "prompt": "A sperm cell has a streamlined head, a long flagellum (tail) and a midpiece packed with mitochondria. What is the job of the mitochondria in the midpiece?",
+     "choices": [
+      "To store food for the early embryo",
+      "To protect the sperm cell from the female body",
+      "To give the head its streamlined shape",
+      "To release the energy needed to move the flagellum so the sperm can swim"
+     ],
+     "correctIndex": 3,
+     "rationale": "The mitochondria in the midpiece release energy by respiration to power the flagellum so the sperm can swim to the egg. The food store is a feature of the egg cell, not the sperm.",
+     "phase": "explain",
+     "placement": "Explain: Structure-Function Graphic Organiser, sperm cell row (streamlined head, midpiece with mitochondria, long flagellum)"
+    },
+    {
+     "prompt": "Sickle cells still contain haemoglobin, yet people with sickle-cell disease suffer from anaemia and blocked blood vessels. What is the best explanation?",
+     "choices": [
+      "The curved, stiff cells cannot squeeze through the smallest vessels, so they block them, and they break down early so fewer red cells remain",
+      "The sickle cells have no haemoglobin, so they cannot carry any oxygen at all",
+      "The sickle cells have grown too large and have too many nuclei",
+      "The sickle cells are destroyed by clotting platelets before they leave the heart"
+     ],
+     "correctIndex": 0,
+     "rationale": "A changed gene for haemoglobin makes the cells curved and stiff. They block narrow vessels, so tissues get less oxygen, and they break down early, so fewer red cells remain, which causes anaemia. This shows that shape is linked to function.",
+     "phase": "explain",
+     "placement": "Explain: sickle-cell anaemia argument question (CER with the normal vs. sickle red blood cell micrograph)"
+    },
+    {
+     "prompt": "Which statement best describes cell specialisation and why it matters in a many-celled body?",
+     "choices": [
+      "Every cell in the body has the same shape so that all cells can do every job",
+      "Cells lose their nucleus so they can do many different jobs at the same time",
+      "A cell changes its shape each time the body needs it to do a new job",
+      "A cell has a particular structure suited to one main job, so different cells together let the body do many things at once, such as clotting blood and rebuilding skin"
+     ],
+     "correctIndex": 3,
+     "rationale": "Specialisation means a cell's structure suits it to one main job. Because different cells each do one job well, the body can clot blood, fight bacteria and rebuild skin all at once.",
+     "phase": "explain",
+     "placement": "Explain: teacher names the idea 'Cell specialisation means a cell has a particular structure that suits it to one main job' after the share-out"
+    },
+    {
+     "prompt": "An egg cell is a large cell with plenty of cytoplasm that contains a food store. How does this feature suit the egg cell's job?",
+     "choices": [
+      "The food store feeds the early embryo after fertilisation",
+      "The food store carries oxygen to the egg cell",
+      "The food store gives the egg cell energy to swim quickly to the sperm",
+      "The food store helps the egg cell contract like a muscle"
+     ],
+     "correctIndex": 0,
+     "rationale": "The large amount of cytoplasm with a food store supplies the early embryo with nutrients until it can obtain food in other ways. Swimming is the job of the sperm, and carrying oxygen is the job of red blood cells.",
+     "phase": "model",
+     "placement": "Model: take-home card on the egg cell (KICD: reproductive cells)"
     }
    ]
   },
   {
    "lessonId": "ARES-L-TEBJZSHF",
+   "quizId": "ARES-Q-TEBJZSHF",
    "number": 9,
    "title": "Specialised Plant Cells: Form Meets Function in the Bean Seedling",
    "model": "claude-sonnet-5-5",
@@ -981,6 +990,7 @@
   },
   {
    "lessonId": "ARES-L-SW294ZHP",
+   "quizId": "ARES-Q-SW294ZHP",
    "number": 10,
    "title": "Cell Organisation: Cells → Tissues → Organs → Organ Systems → Organism",
    "model": "claude-sonnet-5-5",
@@ -1081,6 +1091,7 @@
   },
   {
    "lessonId": "ARES-L-1Q1D0EKE",
+   "quizId": "ARES-Q-1Q1D0EKE",
    "number": 11,
    "title": "Synthesis and Model Revision: Putting the Cell Story Together",
    "model": "claude-sonnet-5-5",
@@ -1181,6 +1192,7 @@
   },
   {
    "lessonId": "ARES-L-V8V84WJW",
+   "quizId": "ARES-Q-V8V84WJW",
    "number": 12,
    "title": "Consolidation, DQB Closure, and Final Explanation — The Healing Cut Fully Explained",
    "model": "claude-sonnet-5-5",

@@ -9,7 +9,7 @@ DIR holds the four files: *_QuestionBooklet_v1.docx, *_AnswerSheet_v1.docx, *_Te
 Checks (guide section 3, Item-writing rules, Step 5-7): 28-32 circled lines, exactly one written item, <=35 points, >=85% auto-scorable,
 no answer letter above 40%, every wrong option has exactly one code, correct option never the longest, no all/none-of-the-above or
 capitalised NOT, answer sheet = 1 page, booklet <= 5 pages, teacher-guide sections in order, British spelling hints,
-true/false position pattern, and (new, issue 23) the unit's permanent unitId in the build log and teacher guide.
+true/false position pattern, and (issue 23) the unit's permanent unitId in the build log and teacher guide, plus the unit's lessonIds (number | lessonId | title) in the build log.
 Parsing relies on the Pressure layout (answer-key table rows 'Part | Correct | If wrong'). It does not judge science or KICD scope.
 """
 import argparse, glob, os, re, subprocess, sys, tempfile
@@ -130,6 +130,18 @@ def main():
         ok(a.unit_id in joined, "teacher guide carries the unitId", a.unit_id)
     else:
         warn("unitId not checked", "pass --unit-id ARES-U-XXXXXXXX")
+    # lesson IDs (permanent IDs): the build log lists the unit's lessons as number | lessonId | title, every ID belongs to the unit
+    if a.unit_id:
+        mod = next((f for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "generators", "data", "*_data.js"))
+                    if a.unit_id in open(f, encoding="utf-8").read()), None)
+        if mod:
+            unit_ids = set(re.findall(r"ARES-L-[0-9A-Z]{8}", open(mod, encoding="utf-8").read()))
+            logged = set(re.findall(r"ARES-L-[0-9A-Z]{8}", " ".join(bl)))
+            foreign = sorted(logged - unit_ids)
+            ok(bool(logged) and not foreign, "build log lists the unit's lessonIds (all belong to the unit)", f"{len(logged)} of {len(unit_ids)} lessons" + (f"; foreign {foreign}" if foreign else ""))
+            if logged and len(logged) < len(unit_ids): warn("build log lists fewer lessonIds than the unit has", f"{len(logged)} of {len(unit_ids)}")
+        else:
+            warn("lessonIds not checked", "no module in generators/data carries that unitId")
     for need in ("coverage", "assumption", "invented"):
         ok(need in " ".join(bl).lower(), f"build log mentions '{need}'")
     return report(res)

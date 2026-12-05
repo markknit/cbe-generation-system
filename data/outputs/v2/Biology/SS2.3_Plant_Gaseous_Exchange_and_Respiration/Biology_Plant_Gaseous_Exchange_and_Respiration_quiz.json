@@ -11,6 +11,7 @@
  "lessons": [
   {
    "lessonId": "ARES-L-975DX380",
+   "quizId": "ARES-Q-975DX380",
    "number": 1,
    "title": "Anchoring Phenomenon & Predict Phase: Where Do the Bubbles Come From?",
    "model": "claude-sonnet-5-5",
@@ -111,6 +112,7 @@
   },
   {
    "lessonId": "ARES-L-PNJYFW16",
+   "quizId": "ARES-Q-PNJYFW16",
    "number": 2,
    "title": "Sites of Gaseous Exchange in Plants",
    "model": "claude-sonnet-5-5",
@@ -224,6 +226,7 @@
   },
   {
    "lessonId": "ARES-L-VBAQXVTK",
+   "quizId": "ARES-Q-VBAQXVTK",
    "number": 3,
    "title": "Stomatal Mechanisms: How Guard Cells Control Gas Exchange",
    "model": "claude-sonnet-5-5",
@@ -324,6 +327,7 @@
   },
   {
    "lessonId": "ARES-L-GTX6XQ7N",
+   "quizId": "ARES-Q-GTX6XQ7N",
    "number": 4,
    "title": "Aerobic & Anaerobic Respiration — Research, Experiment & Data Analysis",
    "model": "claude-sonnet-5-5",
@@ -451,6 +455,7 @@
   },
   {
    "lessonId": "ARES-L-F3QENQNT",
+   "quizId": "ARES-Q-F3QENQNT",
    "number": 5,
    "title": "Importance of Anaerobic Respiration: From Busaa to Biogas",
    "model": "claude-sonnet-5-5",
@@ -551,120 +556,121 @@
   },
   {
    "lessonId": "ARES-L-RY6XBBZY",
+   "quizId": "ARES-Q-RY6XBBZY",
    "number": 6,
    "title": "Factors Affecting Respiration Rate: Temperature, Glucose, and Oxygen",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T19:43:38+00:00",
    "quiz": [
     {
-     "prompt": "A group tests how temperature affects yeast respiration using three bottles at 10 °C, 37 °C and 55 °C. Which change would make this a NOT fair test?",
+     "prompt": "A group is testing how temperature affects respiration in yeast. They use three bottles in cold, warm and hot water. Which set of conditions makes this a fair test?",
      "choices": [
-      "Using bottles of the same size for every temperature",
-      "Counting bubbles for 1 minute at each temperature",
-      "Using 5 g of yeast in the 10 °C bottle but 10 g of yeast in the 37 °C bottle",
-      "Using 100 mL of the same 10% sugar-cane juice solution in every bottle"
-     ],
-     "correctIndex": 2,
-     "rationale": "In a fair test only the independent variable (temperature) changes. Different amounts of yeast would be a second variable that also changes the bubble count.",
-     "phase": "observe",
-     "placement": "Station A — Temperature Effect: three beakers at 10, 37 and 55 degrees C"
-    },
-    {
-     "prompt": "In the yeast investigation, students counted CO2 bubbles coming out of a tube each minute. What does the number of bubbles per minute tell us?",
-     "choices": [
-      "How much water the yeast has absorbed",
-      "How much heat the sugar solution has lost",
-      "How much oxygen the yeast has stored",
-      "How fast the yeast is respiring, because CO2 is a product of respiration"
+      "Use a different amount of yeast in each bottle, and change only the water temperature",
+      "Use more yeast in the cold bottle to make up for the slow rate, and the same juice in each bottle",
+      "Use 2% sugar solution in the cold bottle, 10% in the warm bottle and 20% in the hot bottle",
+      "Use 5 g of yeast and 100 mL of 10% sugar-cane juice solution in every bottle, and change only the water temperature"
      ],
      "correctIndex": 3,
-     "rationale": "CO2 is released when yeast breaks down glucose, so bubbles per minute is used as a proxy for the respiration rate.",
+     "rationale": "In a fair test only the independent variable (temperature) changes. Yeast mass, juice volume and sugar concentration must stay the same, otherwise the bubble counts cannot be linked to temperature alone.",
      "phase": "observe",
-     "placement": "Teacher probing question: 'What does each bubble represent in terms of chemistry?'"
+     "placement": "Station A: Temperature Effect (cold, warm and hot water bottles)"
     },
     {
-     "prompt": "The yeast bottle kept in ice-cold water (10 °C) produced almost no bubbles. What is the best conclusion?",
+     "prompt": "In the yeast investigation, students count bubbles coming out of a rubber tube each minute. What does each bubble show?",
      "choices": [
-      "Cold water makes yeast respire without producing CO2",
-      "Respiration has stopped completely because cold kills yeast",
-      "Respiration is happening very slowly because enzymes work slowly at low temperature",
-      "Yeast does not respire in water"
-     ],
-     "correctIndex": 2,
-     "rationale": "Few bubbles means a very slow rate, not zero. At low temperature molecules have less kinetic energy, so enzyme-substrate collisions are less frequent.",
-     "phase": "explain",
-     "placement": "Explain: whole-class discussion of the temperature trend (Station A)"
-    },
-    {
-     "prompt": "A group counted 3 bubbles per minute at 10 °C and 24 bubbles per minute at 37 °C. How many times faster was the bubble rate at 37 °C than at 10 °C?",
-     "choices": [
-      "21 times",
-      "27 times",
-      "8 times",
-      "72 times"
-     ],
-     "correctIndex": 2,
-     "rationale": "Divide the higher rate by the lower rate: 24 ÷ 3 = 8, so the rate was 8 times faster.",
-     "phase": "explain",
-     "placement": "Explain: Claim-Evidence-Reasoning sentences for temperature (3 and 24 bubbles per minute)",
-     "check": "24/3"
-    },
-    {
-     "prompt": "In the temperature investigation, the rate of respiration rises as the temperature goes up to about 37 °C. Why would the rate fall again if the yeast were kept at a much higher temperature, well above its enzymes' optimum?",
-     "choices": [
-      "The enzymes become more active because they have more kinetic energy",
-      "The sugar turns into oxygen at high temperature",
-      "The enzymes lose their shape (denature) and can no longer break down glucose",
-      "Yeast cells become stronger and need less glucose"
-     ],
-     "correctIndex": 2,
-     "rationale": "Above the optimum temperature the enzymes denature, so substrate no longer fits the active site and the rate of glucose breakdown falls. It is not that heat makes yeast stronger.",
-     "phase": "explain",
-     "placement": "Explain: Reasoning sentence linking temperature to enzyme activity and denaturation"
-    },
-    {
-     "prompt": "Yeast was placed in 2%, 10% and 20% sugar solutions at room temperature. The rate rises with sugar concentration, but would level off at very high concentrations. What is the best explanation for levelling off?",
-     "choices": [
-      "All the enzyme active sites are already occupied (saturated), so extra glucose cannot be used faster",
-      "The extra sugar changes into oxygen",
-      "Enzymes are destroyed by sugar at every concentration",
-      "The yeast stops being alive as soon as sugar is added"
-     ],
-     "correctIndex": 0,
-     "rationale": "More substrate increases the rate until the enzymes are saturated. After that, adding more glucose cannot increase the rate.",
-     "phase": "explain",
-     "placement": "Station B — Sugar Concentration Effect: 2%, 10% and undiluted sugar-cane juice (about 20%)"
-    },
-    {
-     "prompt": "Two yeast bottles at 37 °C contain the same juice. One has air above the juice and the other has a layer of cooking oil that keeps air out. The oil-covered bottle still produces CO2 bubbles. Which statement is correct?",
-     "choices": [
-      "The oil-covered bottle respires anaerobically, so it can release CO2 but makes only about 2 ATP per glucose",
-      "More CO2 bubbles always means more ATP is made",
-      "Bubbles in the oil-covered bottle must be oxygen coming from the oil",
-      "The oil-covered bottle is respiring aerobically and makes 36 to 38 ATP per glucose"
-     ],
-     "correctIndex": 0,
-     "rationale": "With oxygen excluded, yeast ferments glucose anaerobically. CO2 is still released but the ATP yield is about 2, compared with 36 to 38 for aerobic respiration, so CO2 amount does not show ATP yield.",
-     "phase": "explain",
-     "placement": "Station C — Oxygen Availability Effect: shaken bottle versus oil-covered bottle"
-    },
-    {
-     "prompt": "A student says: 'Yeast is not a plant, so our yeast results tell us nothing about sukuma wiki leaves.' What is the best reply?",
-     "choices": [
-      "Yeast and kale cannot be compared because only animals respire",
-      "Yeast is an animal cell, so its results are the same as kale",
-      "Yeast is a plant, so the results apply exactly to kale",
-      "Yeast is a single-celled fungus, so it is only a model. Plant, animal and fungal cells all respire, so it suggests what leaf cells do, but leaves still need to be tested"
+      "Water vapour escaping from the sugar solution",
+      "Air that was trapped in the dried yeast and has nothing to do with respiration",
+      "Oxygen being made by the yeast",
+      "Carbon dioxide released when the yeast breaks down glucose in respiration"
      ],
      "correctIndex": 3,
-     "rationale": "Yeast is a fungus and is used as a model. All these cells release energy by respiration, so the yeast results suggest what happens in leaf cells, but the leaf must still be tested.",
-     "phase": "model",
-     "placement": "Explain: misconception 'Yeast is not a plant, so these results do not apply to sukuma wiki'"
+     "rationale": "Yeast respiring glucose releases CO2, so the number of bubbles per minute is used as a proxy for how fast respiration is happening.",
+     "phase": "observe",
+     "placement": "Groups count CO2 bubbles per minute at the investigation stations"
+    },
+    {
+     "prompt": "In the cold bottle at 10 degrees C, almost no bubbles come out of the tube. What is the best conclusion?",
+     "choices": [
+      "The cold water has turned the glucose into oxygen",
+      "Respiration has stopped completely because yeast cannot respire in cold water",
+      "Respiration is probably very slow because enzymes work slowly at low temperature, but it has not necessarily stopped",
+      "The yeast has produced all its CO2 already"
+     ],
+     "correctIndex": 2,
+     "rationale": "Low temperature gives molecules less kinetic energy, so enzyme reactions are slow. Few bubbles means a slow rate, not necessarily zero respiration.",
+     "phase": "observe",
+     "placement": "Station A: Temperature Effect (teacher probing question about the cold water bottle)"
+    },
+    {
+     "prompt": "At Station C, two bottles of yeast in 10% sugar-cane juice are kept at 37 degrees C. One has a 1 cm layer of cooking oil floating on the juice. Why is the oil-covered bottle treated as anaerobic?",
+     "choices": [
+      "The oil adds extra glucose, which forces anaerobic respiration",
+      "The oil makes the juice colder, so enzymes stop working",
+      "The oil keeps air out, so the yeast gets no oxygen from above the juice",
+      "The oil absorbs the CO2, so there are no bubbles"
+     ],
+     "correctIndex": 2,
+     "rationale": "The oil layer blocks air from reaching the juice. With no oxygen available, the yeast can only respire anaerobically (fermentation).",
+     "phase": "observe",
+     "placement": "Station C: Oxygen Availability Effect (oil layer versus shaken bottle)"
+    },
+    {
+     "prompt": "A group finds the respiration rate of yeast is much higher at 37 degrees C than at 10 degrees C. Which is the best explanation using enzymes?",
+     "choices": [
+      "The enzymes are made bigger by the heat, so they hold more glucose",
+      "Heat makes the yeast cells stronger, so they work harder",
+      "At the higher temperature, molecules have more kinetic energy, so enzyme and glucose molecules collide more often and the reaction is faster",
+      "Warm water adds extra glucose to the yeast"
+     ],
+     "correctIndex": 2,
+     "rationale": "Higher temperature raises kinetic energy, so enzyme-substrate collisions are more frequent and glucose is broken down faster, up to the enzymes' optimum temperature.",
+     "phase": "explain",
+     "placement": "Explain: Round 1, the temperature trend and CER writing"
+    },
+    {
+     "prompt": "A group counts yeast bubbles per minute in sugar solutions of different strengths at room temperature. They find the rate rises from 2% to 10% sugar, but 20% sugar gives almost the same rate as 10%. What is the best explanation?",
+     "choices": [
+      "Sugar at 20% is poisonous, so respiration stops",
+      "Yeast does not need sugar once it is above 10%",
+      "The extra sugar turns into oxygen, which slows respiration",
+      "At 10% sugar most enzyme active sites are already occupied (saturated), so extra glucose cannot speed up the reaction much further"
+     ],
+     "correctIndex": 3,
+     "rationale": "More substrate increases the rate until the enzymes are saturated. After that, adding more glucose has little effect because there are no free active sites.",
+     "phase": "explain",
+     "placement": "Explain: Round 2, the glucose concentration trend (Station B)"
+    },
+    {
+     "prompt": "The yeast in the oil-covered bottle (no oxygen) still produces CO2 bubbles. A student says: 'More bubbles always means more ATP is being made.' Which statement is correct?",
+     "choices": [
+      "The student is wrong because anaerobic respiration makes no CO2 at all",
+      "The student is correct because anaerobic respiration releases more energy than aerobic respiration",
+      "The student is wrong because bubbles show CO2 only, and anaerobic fermentation makes only about 2 ATP per glucose compared with about 36 to 38 ATP in aerobic respiration",
+      "The student is correct because every CO2 bubble is one ATP molecule"
+     ],
+     "correctIndex": 2,
+     "rationale": "CO2 bubbles show the rate of glucose breakdown, not the ATP yield. Aerobic respiration gives about 36 to 38 ATP per glucose, anaerobic fermentation only about 2 ATP.",
+     "phase": "explain",
+     "placement": "Explain: Station C discussion on aerobic versus anaerobic pathways"
+    },
+    {
+     "prompt": "A student says: 'Yeast is not a plant, so our yeast results tell us nothing about the sukuma wiki leaves.' What is the best response?",
+     "choices": [
+      "The student is wrong because yeast is a type of plant that grows in sugar-cane juice",
+      "The student is wrong because the yeast results prove exactly what happens in sukuma wiki leaves",
+      "The student is right, because only plant cells respire",
+      "The student is partly right: yeast is a fungus, so it is only a model. Plant, animal and fungal cells all release energy by respiration, so the results suggest what leaf cells do, but the leaf still has to be tested"
+     ],
+     "correctIndex": 3,
+     "rationale": "Yeast is a single-celled fungus used as a model. Because all these cells respire, the results are a useful suggestion for leaf cells but do not prove what happens in the leaf.",
+     "phase": "end",
+     "placement": "Explain: teacher response to the misconception 'Yeast is not a plant' and the link back to the anchoring phenomenon"
     }
    ]
   },
   {
    "lessonId": "ARES-L-CTET7HMA",
+   "quizId": "ARES-Q-CTET7HMA",
    "number": 7,
    "title": "Adaptations for Gaseous Exchange in Different Environments",
    "model": "claude-sonnet-5-5",
@@ -778,6 +784,7 @@
   },
   {
    "lessonId": "ARES-L-KYQB1CE9",
+   "quizId": "ARES-Q-KYQB1CE9",
    "number": 8,
    "title": "Photosynthesis, Gaseous Exchange & Respiration Linkages: Systems Synthesis and Model Building",
    "model": "claude-sonnet-5-5",
@@ -878,6 +885,7 @@
   },
   {
    "lessonId": "ARES-L-DA39QMZG",
+   "quizId": "ARES-Q-DA39QMZG",
    "number": 9,
    "title": "Project Launch & Planning: Investigating Anaerobic Respiration with Local Kenyan Materials",
    "model": "claude-sonnet-5-5",
@@ -991,6 +999,7 @@
   },
   {
    "lessonId": "ARES-L-4MVEX0MG",
+   "quizId": "ARES-Q-4MVEX0MG",
    "number": 10,
    "title": "Project Execution: Carrying Out Investigations on Plant Gaseous Exchange and Respiration",
    "model": "claude-sonnet-5-5",
@@ -1105,6 +1114,7 @@
   },
   {
    "lessonId": "ARES-L-R3SRED8M",
+   "quizId": "ARES-Q-R3SRED8M",
    "number": 11,
    "title": "Project Presentations and Peer Review: Communicating Evidence on Plant Gaseous Exchange and Respiration",
    "model": "claude-sonnet-5-5",
@@ -1205,6 +1215,7 @@
   },
   {
    "lessonId": "ARES-L-PAE04BH9",
+   "quizId": "ARES-Q-PAE04BH9",
    "number": 12,
    "title": "Consolidation, Model Finalisation & Unit Review: How Do Plants \"Breathe\" and Release Energy?",
    "model": "claude-sonnet-5-5",
