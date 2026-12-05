@@ -1,0 +1,189 @@
+[
+ {
+  "id": "M1",
+  "module": "math_1_3",
+  "lessons": "8",
+  "title": "Second design task (84 m2, length = width + 5) in Lesson 8: keep or remove",
+  "issue": "The draft added a second target (84 m2, length 5 m more than width, 7 m by 12 m) that the teacher never asked for. It is correct, but it is not needed for the lesson aim, it uses up part of the 22-minute Observe phase, and it is repeated in five other places (Final Explanation Part 4(b), the Quick Check quiz, Summary Table, SLO, DQB card list). The 54 m2 task alone already covers define, form, rearrange, factorise, solve, reject and check. A different offset (x + 4) is already met in Lesson 7 (mandazi tray x(x + 4) = 60) and in Final Explanation Part 5, so the second design is not the only transfer task.",
+  "evidence": "Quoted text. Overview: \"They test a second target of 84 m² where the length is 5 m more than the width the same way, x(x + 5) = 84, (x + 12)(x − 7) = 0, giving a 7 m by 12 m plot.\" Predict: \"A second plot of 84 m² has a length 5 m more than its width. What width might work?\" Observe Step 8: \"Repeat the whole cycle for the second target, 84 m² with the length 5 m more than the width: define width x m and length (x + 5) m, x(x + 5) = 84, x² + 5x − 84 = 0, two numbers with sum 5 and product −84 are 12 and −7, so (x + 12)(x − 7) = 0, x = −12 or x = 7.\" Final Explanation Part 4(b): \"A second group wants an area of 84 m² with the length 5 m more than the width.\" Verified with node: 6 x 9 = 54 and 9 − 6 = 3; (x+9)(x−6) = x² + 3x − 54; 7 x 12 = 84 and 12 − 7 = 5; (x+12)(x−7) = x² + 5x − 84. Both are arithmetically correct. Timing: Period 1 = Predict 6 + Observe 22 + Explain 12 = 40 (correct). Observe 22 min holds Steps 1-7 (about 14-15 min with the grid-paper build and Lesson 1 table check) plus Step 8 (about 6-7 min); it fits, but with no slack. Note: 84 does not appear in the Lesson 1 area table (widths 2 to 12 with length = width + 3), so the second design cannot use the \"find the row in the table\" check that the 54 m2 design uses (row x = 6).",
+  "recommendedFix": "RECOMMENDED ANSWER: REMOVE (teacher to confirm). If removed, edit these places in generators/data/math_1_3_data.js and rebuild: (1) L8 overview: delete the sentence \"They test a second target of 84 m² ... giving a 7 m by 12 m plot.\" (2) L8 SLO knowledge items (1) and (2): delete \"and x(x + 5) = x² + 5x when the length is 5 m more\" and \"and x² + 5x − 84 = 0 = (x + 12)(x − 7)\"; keep \"(e.g. x² + 3x − 54 = (x + 9)(x − 6))\". (3) Predict LE: delete \"A second plot of 84 m² has a length 5 m more than its width. What width might work?\" and change \"a prediction in their books for each target\" to \"a prediction in their books\". Predict TM: \"a width for each target\" to \"a width\"; \"3 pairs for each target\" to \"3 pairs\". (4) Observe LE: delete Step 8; change the Observe time note \"(22 minutes)\" to keep 22 but add \"Groups that finish early check the factorisation by expansion and test the width 5 m and 7 m from the Predict phase against 54 m²\" (use the freed 5-6 minutes for the check-by-expansion and the Lesson 1 table row). Observe TM: delete \"For the 84 m² target say: ...\"; Observe FA indicator (5) \"the group repeats the cycle correctly for 84 m²\": delete. (5) Explain LE: \"Using their results for 54 m² and 84 m², pairs list for each design the two solutions\" becomes \"Using their result for 54 m², pairs list the two solutions of the equation, the one they kept, and the length\"; delete \"and 12 − 7 = 5\" and \"in each case\" wording; keep the Kericho check (x = 9, x = −12). (6) DQB LE: \"the 54 m² and 84 m² designs from L8\" becomes \"the 54 m² design from L8\". (7) teacherReflection: no change needed. (8) summaryTablePrompt observed/explained: delete \", and a target of 84 m² with length 5 m more than the width gives a 7 m by 12 m plot\" and \"and the 84 m² plot is 7 m by 12 m\". (9) Final Explanation Part 4: delete part (b) and its exemplar, and drop \"(a)\" label; check the rubric text does not name 84 m2. (10) Quiz JSON Mathematics_Quadratic_Expressions_and_Equations_quiz.json: remove the two L8 questions that mention \"A second plot has an area of 84 m²\" (and the placement \"Observe: Step 8\"); keep the validator counts (config/quiz_generation.yaml) valid, or replace with a 54 m2 question. (11) Regenerate docx, PDF, quiz decks. If KEEP: no edit, but consider cutting Step 8 to \"extension for early finishers\" so Period 1 has slack.",
+  "confidence": "needs teacher confirmation",
+  "questionForTeacher": "M1: Keep or remove the second design (84 m², length = width + 5, 7 m by 12 m)? Our suggestion is REMOVE, because the 54 m² task covers the whole method and a different offset is already practised in Lesson 7. If you want KEEP, tell us whether the second design should be a take-home or early-finisher extension."
+ },
+ {
+  "id": "M2",
+  "module": "math_2_6",
+  "lessons": "3",
+  "title": "Lesson 3 (Consolidation: Mixed Sector and Annulus Problems) suitable as written?",
+  "issue": "The mathematics is correct and the surprise (270 degree sector = ring with radii 14 m and 7 m, both 462 m2) holds with exact pi as well as 22/7. The lesson fits the teacher's final answer on item 077 (\"Replace with a consolidation lesson\", records math_2_6-r3t-001..012), so it keeps 12 lessons and does not teach arc length as a new topic. Remaining points: (a) the HANDOFF_ROUND2.md Mathematics row still says \"-077 'drop lesson 3' conflicts\" and r2-flag-001 says Lesson 3 was \"kept\" as arc length; that text is out of date, the lesson was replaced in the later R3 step (r3t records, 2026-11-23), so the conflict is closed; (b) the Explain phase (12 min) holds three problems, an optional fourth and a 2-minute peer check, which is tight; (c) the lesson uses pi = 22/7 while Lesson 2's Model Building quotes 1 675.52 m2 (exact pi) for the r = 40 m, 120 degree sector, so learners see two values of pi; (d) Problem 4 (fencing) needs arc length that is only \"recall\", and is correctly marked optional and not assessed.",
+  "evidence": "Verified with node. 270/360 x (22/7) x 14^2 = 462.000; (22/7) x (14^2 - 7^2) = 462.000. Exact pi: both = 147 pi = 461.814 m2 (equal because 3/4 R^2 = R^2 - r^2 exactly when r = R/2). Problem 1: (120/360)(22/7)(21^2) = 462; Problem 2: (22/7)(35^2 - 21^2) = (22/7)(784) = 2 464; Problem 3: 2 464 + 462 = 2 926, 2 926 / 100 = 29.26 so 30 bags (exact pi gives 2 924.8, still 30 bags); Problem 4: arc = 44 m (43.98 exact), fence 86 m; homework (60 degree sector r = 21 plus ring 14 and 7): 231 + 462 = 693 m2. Phases: Predict 5 + Observe 12 (sort 5 + test 7) + Explain 12 + DQB 4 + Model 7 = 40. Quoted: \"Learners open by predicting which of two Kericho tea plots is larger: a 270° sector of radius 14 m or a ring with outer radius 14 m and inner radius 7 m.\" Change record: \"final answer: 'Replace with a consolidation lesson.'\" Dependencies checked: Final Explanation Part 2(c) already rewritten (no arc length), Lesson 10 Problem 4 asks area only (1 386 m2, 12 bags).",
+  "recommendedFix": "RECOMMENDED ANSWER: YES, keep as written, with three small optional edits. (1) Explain TM: say \"Problems 1 to 3 in 10 minutes, peer check 2 minutes; Problem 4 is for early finishers only\" so the time is explicit. (2) Add one sentence to the Model Building step: \"Lesson 2 used the exact value of pi (1 675.52 m2); today we use 22/7, so answers differ slightly (1 676.19 m2). Both are accepted.\" (3) In Observe Activity B add \"(with exact pi the two areas are both 461.8 m2, so the plots are still equal)\". No change to structure or numbering. Also update HANDOFF_ROUND2.md so the item-077 conflict reads as closed.",
+  "confidence": "high",
+  "questionForTeacher": "M2: Is Lesson 3 suitable as written (YES)? If you want it changed, say which: the 270 degree sector versus ring comparison, the six-card sort, or the three mixed problems."
+ },
+ {
+  "id": "M3",
+  "module": "math_2_9",
+  "lessons": "13",
+  "title": "Lesson 13: Q1-Q4 in class, Q5 (Runner B graph) as homework",
+  "issue": "The arrangement is workable and Q5 is answerable from what was taught (Runner B's displacement-time graph is built in Lesson 5 and re-used in Lessons 8, 9 and 12, and Lesson 5 Q2 asks nearly the same question). Points to settle: (a) the homework needs the graph or the split-time table at home; the text says only \"Learners write the answer in their exercise books at home\", so learners without their Lesson 5 graph cannot answer; (b) Lesson 13 is the last lesson of the sub-strand, so \"handed in at the next class meeting\" lands in the next sub-strand, and the answer key says \"checked when the work is handed in at the next class meeting\", so the teacher must plan the marking; (c) Q5 is not part of the 15-minute assessment, so the marks for Q1-Q4 and the homework should be recorded separately; (d) timing of Q1-Q4 in 15 minutes is feasible but tight: Q1 about 1 min, Q2 (draw graph with a stop, average speed) about 5-6 min, Q3 (acceleration and area of a 5-segment graph) about 4-5 min, Q4 about 3 min.",
+  "evidence": "Quoted text. Overview: \"Question 5, a graph-interpretation question about Runner B, is set as homework and handed in at the next class meeting.\" LE: \"(Q5) Interpret the shape of Runner B's displacement-time graph between km 25 and km 40: what does the shallower gradient tell you about Runner B's motion? Learners write the answer in their exercise books at home and hand it in at the next class meeting.\" Pacing: \"Predict 5 min, Observe 8 min, Explain 7 min, Driving Question Board 4 min, Model Building 16 min (15 minutes for the four-question in-class written assessment, Q1 to Q4, plus 1 minute to collect papers, set Q5 as homework and close)\" = 40. Lesson 5 expected answer: \"Q2 Runner B's line is less steep from km 25 to km 40: he was slowing down.\" Verified answers: Q2 150 km / (2 h 40 min = 2.667 h) = 56.25 km/h and graph points (0,0), (60,60), (70,60), (160,150); Q3 12 km/h per min = 0.0556 m/s2 and area = 30 km (2.5 + 7.5 + 10 + 7.5 + 2.5); Q4 relative speed 140 km/h, meet after 1 h, 80 km from Kisumu; Q5 key \"about 16 km/h against about 20 km/h before\": from the table 5 km in 14, 15, 15, 16, 16 min up to km 25 (about 20 to 21 km/h) and 5 km in 19, 18.5, 18 min after km 25 (15.8, 16.2, 16.7 km/h), correct.",
+  "recommendedFix": "RECOMMENDED ANSWER: YES, keep Q5 as homework, with two edits. (1) In the Model Building TM, when writing Q5 on the board add: \"Use your Lesson 5 graph or the split-time table in your Lesson 1 notes; the table is also written on the back of the Q5 slip\" and hand out a small printed copy of the table (km 25 to km 40 rows: Runner B 73, 92, 110.5, 128.5 min). (2) In the FA add: \"Mark Q5 as a separate homework score; it is not part of the 15-minute timed score.\" Optional: if the teacher thinks 15 minutes is too short, move Q1 (a one-minute definition) to the retrieval check in the Predict phase and give the saved minute to Q2/Q3.",
+  "confidence": "needs teacher confirmation",
+  "questionForTeacher": "M3: Is it right that Q5 is homework, handed in at the next class (YES)? Should learners get a printed copy of the Runner B table with the homework? Is 15 minutes enough for Q1-Q4?"
+ },
+ {
+  "id": "M4",
+  "module": "math_2_6, math_2_9, math_3_1, math_3_2",
+  "lessons": "2.6: L2, L3, L4, L8, L10, L11, L12; 2.9: L5, L10, L13; 3.1: L16; 3.2: L5, L9, L12",
+  "title": "Set read of the four split/added modules: lessons that need a decision (full list in review_math_m4.json)",
+  "issue": "Reading all 53 lessons in order: lesson counts match KICD (2.6: 12, 3.1: 16, 3.2: 12) except 2.9 where KICD says 15 and the module has 13. Order is logical in all four (2.6 uses sine and cosine from 2.4 and the triangle area from 2.5 before it is needed; 3.1 goes data, table, ungrouped measures, grouped, histograms, polygons, synthesis, test). No duplicate lessons were found. Items to look at: 2.6 L2 and L4 allocate only 38 and 39 of 40 minutes; 2.6 L8 is very Explain-heavy (Observe 7, Explain 19); 2.6 L10 Problem 4 is titled a \"fencing plan\" but asks only for area and bags; 2.6 L11 test (26 min, five questions including the two-circle lens) is tight; 2.6 and 3.2 have no digital-device activity although KICD lists \"use digital devices and other resources\" for both; 2.9 marathon lead 1.8 km should be 1.9 km (see M5-1); 3.1 L16 is tight (see M5-3); 3.2 L5 compares a \"theoretical\" probability of 11/14 with an \"experimental\" 222/280 that come from the same tally (see item M4-3.2L5); 3.2 L12 Explain phase is crowded (7 min).",
+  "evidence": "See review_math_m4.json for one line per lesson. Lesson count check against KICD PDF: Area of a Part of a Circle \"(12 lessons)\", Linear Motion \"(15 lessons)\", Statistics I \"(16 lessons)\", Probability 1 \"(12 lessons)\".",
+  "recommendedFix": "No structural change needed in any of the four modules. Apply the fixes in the specific items (M2, M3, M5-1, M5-2, M5-3, M6-3, M6-4, M4-3.2L5). For 2.9 the 13-lesson count (KICD 15) can stay: KICD lesson counts in this project are treated as upper bounds (see HANDOFF cross-cutting item 3).",
+  "confidence": "needs teacher confirmation",
+  "questionForTeacher": "M4: Please read review_math_m4.json and list the lesson numbers that need a change, or reply ALL FINE. In particular: is 13 lessons enough for Linear Motion (KICD says 15)?"
+ },
+ {
+  "id": "M4-3.2L5",
+  "module": "math_3_2",
+  "lessons": "5, 9",
+  "title": "Lesson 5 compares a \"theoretical\" and an \"experimental\" value for Kamau's seat that are the same number",
+  "issue": "In Task 2 learners add the 20 passenger counts (222), divide by 20 (11.1 passengers) and \"write the theoretical P(chosen seat is occupied)\" as 11/14, then compare it with the \"experimental value\" 222/280 = 0.79. Both numbers come from the same tally, and 11.1/14 = 222/280 = 0.793 exactly, so there is no theoretical value here: the 14 seats are not an equally likely model of whether a seat is filled. The lesson then teaches \"P(E) = favourable / total equally likely outcomes\" with \"Kamau's example P(seat occupied) = 11/14\", which mixes a data estimate with the theoretical definition. Lesson 9 repeats it (\"estimated in Lesson 5 as 11/14 ≈ 0.79 (222 passengers ÷ 280 seats), rounded to 4/5\"). 11/14 = 0.786 and 222/280 = 0.793, so \"11/14 ≈ 0.79\" is acceptable only as a rounding.",
+  "evidence": "Quoted: \"Assuming each of the 14 seats is equally likely to be the 'randomly chosen' seat, write the theoretical P(chosen seat is occupied) as a fraction and a decimal, and compare it with the experimental value for all 20 trips (total seats filled ÷ total seats = 222 ÷ 280 ≈ 0.79).\" FA: \"whether learners write P(occupied) = 11/14 (correct) versus 8/20\". Verified: sum of the 20 counts = 222, 222/280 = 0.7929, 11/14 = 0.7857. Task 1 (two dice, P(sum = 7) = 6/36 against 36 rolls) is a genuine theoretical-versus-experimental pair.",
+  "recommendedFix": "Change Task 2 so the Kamau seat value is labelled an estimate from data (relative frequency): \"P(chosen seat is occupied) is estimated as 222 ÷ 280 ≈ 0.79\". Keep the theory-versus-experiment contrast on Task 1 (two dice) and the mandazi tray. In the Convergence Chart row (ii) rename the left column entry \"Estimate from Kamau's data (222/280)\" or replace row (ii) with P(a randomly chosen mandazi is plain) = 5/10. In the Model Building box write P(seat occupied) ≈ 0.79 (from data) not 11/14. In FA indicator (2) replace \"P(occupied) = 11/14 (correct) versus 8/20\" with \"P(occupied) ≈ 222/280 ≈ 0.79 (seats filled over seats available) versus 8/20 (full trips over trips)\". In Lesson 9 write \"estimated from the tally as 222 ÷ 280 ≈ 0.79, and for the model we assume 4/5\".",
+  "confidence": "needs teacher confirmation",
+  "questionForTeacher": "Should Kamau's seat probability be called an estimate from data (not a theoretical value) in Lessons 5 and 9?"
+ },
+ {
+  "id": "M5-1",
+  "module": "math_2_9",
+  "lessons": "5, 10",
+  "title": "Marathon lead at minute 73 is about 1.9 km, not 1.8 km",
+  "issue": "The text says Runner B is \"about 1.8 km ahead\" at minute 73. From the split-time table the lead is 1.875 km, which rounds to 1.9 km. It occurs twice in the lessons (Lesson 5 expected answers and Lesson 10 calculation); it is not in the Final Explanation, Summary Table or quiz. The related statement that Runner A covered \"about 2.7 km more\" in the 55 minutes is correct from the table (2.68 km) and from the idealised lines 19 and 16 km/h (2.75 km).",
+  "evidence": "Table (km: A min, B min): 5: 16, 14; 10: 31, 28; 15: 47, 43; 20: 63, 58; 25: 79, 73; 30: 94, 92; 35: 110, 110.5; 40: 126, 128.5; 42: 132, 134. At minute 73 B is at km 25. A is between km 20 (63 min) and km 25 (79 min): 20 + 5 x (73 - 63)/16 = 23.125 km. Lead = 25 - 23.125 = 1.875 km. It is also the maximum lead (1.56 km at minute 58, 1.58 km at minute 79). Quoted (Lesson 5 FA/expected answers): \"Q3 About minute 73, when Runner B reaches km 25 and is about 1.8 km ahead of Runner A.\" Quoted (Lesson 10): \"enough to turn B's lead of about 1.8 km at minute 73 into a small deficit by minute 128\". Check at minute 128: A at km 40.67, B at km 39.86, so A is 0.8 km ahead; 1.875 - 2.75 = -0.875 (idealised), consistent. Crossing point also verified: lines cross at minute 106.8, km 34.0 (text: about minute 107, km 34).",
+  "recommendedFix": "Replace \"about 1.8 km ahead of Runner A\" with \"about 1.9 km ahead of Runner A\" in Lesson 5 (framework FA, expected answers Q3) and \"lead of about 1.8 km\" with \"lead of about 1.9 km\" in Lesson 10 (Observe TM answer key). Optionally add in Lesson 10 \"(a deficit of about 0.8 km by minute 128)\". Search generators/data/math_2_9_data.js for \"1.8 km\" (two hits) and regenerate docx, PDF and data.json.",
+  "confidence": "high",
+  "questionForTeacher": "None needed (arithmetic correction). Teacher may confirm the rounding to 1.9 km."
+ },
+ {
+  "id": "M5-2",
+  "module": "math_3_2",
+  "lessons": "12",
+  "title": "Fair-game example (two dice, A wins on 7, B wins on 2, 3, 11 or 12): maths check",
+  "issue": "The maths is correct: P(sum = 7) = 6/36 and P(sum in {2, 3, 11, 12}) = (1 + 2 + 2 + 1)/36 = 6/36, so each player has the same chance of winning and the game is fair in the lesson's sense. One gap: 24 of the 36 outcomes give no winner, so the game is \"fair\" but two thirds of rounds are no result; the lesson does not say so. The Explain phase is also crowded for 7 minutes (two group audits, vote, 6 x 6 grid, Law of Large Numbers, individual sentence).",
+  "evidence": "Quoted: \"Two dice are rolled and their sum is found. Player A wins if the sum is 7. Player B wins if the sum is 2, 3, 11 or 12. Is this game fair?\" and \"P(sum = 7) = 6/36 and P(sum = 2, 3, 11 or 12) = (1 + 2 + 2 + 1)/36 = 6/36, so the game is fair\". Verified by enumeration with node: 6 outcomes sum 7; 1 + 2 + 2 + 1 = 6 outcomes for B; 24 outcomes for neither. Pacing: \"Predict 3, Observe 19, Explain 7, Driving Question Board 5, Model Building 6\" = 40; Observe = 8 + 8 + 3 = 19.",
+  "recommendedFix": "Keep the example. Add to the Explain TM after the 6 x 6 grid: \"Ask: how many of the 36 outcomes give no winner? (24.) The game is fair, but two rounds out of three give no result. How could the designers change the game?\" To free time, shorten Observe to 8 + 7 + 2 = 17 and give Explain 9, or let only one group present an audit. Also check the example in FA \"P(6 passengers OR 14 passengers) = 2/20 + 8/20 = 10/20 = 0.5\": correct (two trips with 6 passengers, eight with 14).",
+  "confidence": "high",
+  "questionForTeacher": "Should the \"24 outcomes give no winner\" point be added to Lesson 12?"
+ },
+ {
+  "id": "M5-3",
+  "module": "math_3_1",
+  "lessons": "16",
+  "title": "Lesson 16 (summative assessment) time is tight; all answers verified",
+  "issue": "All model answers are correct. The time is the problem: Observe 16 min holds Item 1 (source, limit, safe repeat plan), Item 2 (grouped table of 20 values, tally, total, modal class) and Item 3 (grouped mean, median class and median, comparison with 9.1 and 4); Explain 12 min holds the histogram, the polygon and Item 5 (a), (b), (c); DQB 3 min holds three written answers, a tick list and a next question; Model 5 min holds the recommendation and the self-assessment. The lesson already allows \"items 4 and 5(c) may be completed in a second sitting\".",
+  "evidence": "Quoted: \"Pacing for a 40-minute period: Predict 4 min, Observe 16 min, Explain 12 min, Driving Question Board 3 min, Model Building 5 min.\" Verified: 20 counts sum to 182, mean 9.1, ordered median (4 + 4)/2 = 4; classes 0 to <10 = 14, 10 to <20 = 2, 20 to <30 = 3, 30 to <40 = 1 (total 20); estimated mean (14 x 5 + 2 x 15 + 3 x 25 + 1 x 35)/20 = 210/20 = 10.5; median class 0 to <10, median = 0 + (10 - 0)/14 x 10 = 7.14, written 7.1; six largest counts 15, 18, 22, 26, 28, 31 sum to 140 and sit in G9 to G14 (gap lengths 700, 1 000, 1 100, 800, 1 050, 600), 140 of 182 correct.",
+  "recommendedFix": "Make the tally and class table a printed skeleton (class boundaries and empty frequency column) so Item 2 takes 3 minutes; move Item 1 (source, limit, repeat plan) to the Model Building phase next to the recommendation (it is a written reflection), and give Observe 16 = Item 2 (4) + Item 3 (10) + Item 1 shortened (2). Predict card to 3 minutes (already stated as 3). If the teacher prefers, keep the lesson as it is and state in the TM that Items 4 and 5(c) are routinely finished in a second 15-minute sitting.",
+  "confidence": "needs teacher confirmation",
+  "questionForTeacher": "M5-3: Is Lesson 16 too long for 40 minutes? Do you prefer a printed table skeleton, or a second sitting for items 4 and 5(c)?"
+ },
+ {
+  "id": "M5-4",
+  "module": "math_2_3",
+  "lessons": "5",
+  "title": "Lesson 5 (Find the Centre and Angle of Rotation) is tight in Observe and Explain",
+  "issue": "Pacing line: Predict 4, Observe 17, Explain 9, DQB 4, Model 6 (total 40). Observe holds two constructions of perpendicular bisectors with compass, protractor measuring and a verification, plus a 3-minute swap and a 45-second report to prepare, in 17 minutes. Explain (9 min) holds three 45-second reports, a consolidation, copying the summary, three deepening questions with 1 minute of group thinking and a mini-whiteboard \"Consolidation Check\". The answer key is correct.",
+  "evidence": "Quoted: \"Pacing for a 40-minute period: Predict 4 minutes, Observe 17, Explain 9, Driving Question Board 4, Model Building 6 (total 40).\" Verified key: A(2,3), B(5,3), C(5,5), D(2,5) to A'(0,3), B'(0,6), C'(-2,6), D'(-2,3); the bisector of AA' is x = 1; the bisector of BB' passes through (2.5, 4.5) with slope 5/3 and through (1, 2); centre O(1, 2); the rule (x, y) -> (3 - y, 1 + x) is a 90 degree anticlockwise rotation about (1, 2) and maps all four vertices correctly.",
+  "recommendedFix": "Cut Explain to what fits in 9 minutes: keep the three reports (about 3 min) and consolidation (2 min), keep deepening questions Q1 and Q3 only, and move Q2 (Wanjiku) and the mini-whiteboard Consolidation Check to the start of Lesson 6 as a 3-minute retrieval task. Give each pair a pre-drawn tracing sheet with the segments PP' and QQ' already drawn so only the two bisectors and the angle are constructed (saves about 2 minutes in Observe). Alternative: Observe 18, Explain 8 (borrow one minute from Model Building, which has an early-finisher extension).",
+  "confidence": "needs teacher confirmation",
+  "questionForTeacher": "M5-4: After trying the pacing, are Observe 17 and Explain 9 workable, or should the Consolidation Check move to the next lesson?"
+ },
+ {
+  "id": "M5-5",
+  "module": "math_2_3",
+  "lessons": "8",
+  "title": "Lesson 8 (Putting It All Together) is tight in Explain",
+  "issue": "Pacing line: Predict 4, Observe 3, Explain 20, DQB 6, Model 7 (total 40). The Explain phase has a seven-part activity with timers Part A 7, Part B 5, Parts C-E 8 = 20 min. Part A needs twelve rotated coordinates (three points at four times) and plotting; Part B needs a perpendicular-bisector construction and a protractor reading in 5 minutes. The Observe phase is only 3 minutes and includes a 1-minute replay. All rotation rules are correct.",
+  "evidence": "Quoted: \"Parts A to E and the take-home Part F are set in this phase; Part G is written in the Driving Question Board phase.\" \"Part A: 7 minutes; Part B: 5 minutes; Parts C–E: 8 minutes\". Verified: clock tip (0,5): 90 degree clockwise (x,y) -> (y,-x) gives (5,0) at 12:15; 180 degree gives (0,-5); 270 degree clockwise = 90 degree anticlockwise (x,y) -> (-y,x) gives (-5,0); 360 degree returns to (0,5).",
+  "recommendedFix": "Reduce Part A to the tip A(0,5) and one shaft point B(0,3) (drop C(0,1)) and give the four rules on the board: 8 coordinates instead of 12, saves about 2 minutes; give Part B a pre-drawn construction sheet with PP' and QQ' already joined. Optionally move Part E to the take-home with Part F. Because this is the capstone assessment, the teacher may prefer to keep all parts and let Part E go home: write \"Part E may be completed at home if not finished\" in the TM.",
+  "confidence": "needs teacher confirmation",
+  "questionForTeacher": "M5-5: Is Lesson 8 workable in 40 minutes, and may Part E (or the third shaft point) be dropped?"
+ },
+ {
+  "id": "M5-6",
+  "module": "math_2_4",
+  "lessons": "1, 3, 4, 7, 8",
+  "title": "Round 2 cuts in Trigonometry 1: verified, no broken references; two small timing remarks",
+  "issue": "Checked the five cuts. L1: the ratio activity now uses three 40 degree triangles (hypotenuses about 6, 9 and 12 cm), nine ratio cells, Part A 4 min and Part B 11 min: consistent, but 11 minutes for drawing, measuring and nine ratios is tight. L3: four complementary pairs (20/70, 30/60, 42/48, 15/75) in 8 minutes: fine. L4: four angles (30, 40, 50, 60) with sin/cos column in 7 + 2 minutes: fine. L7: Problem 2 (Kisumu, 38 degrees, 42 m) is the extension; Problems 1 (elevation) and 3 (depression) cover both angle types: fine. L8: the Mombasa Fort Jesus example is gone; the only remaining Mombasa mentions are the Lesson 6 ramp problem and a careers line, so no dangling reference; the Lesson 8 assessment is the Lake Victoria lighthouse problem. No maths errors: 98 trigonometric statements were re-computed.",
+  "evidence": "Verified with node: 15 tan 62 = 28.21 (text 28.2); 42 tan 38 = 32.81 (32.8); 27 / tan 41 = 31.06 (31.1); 20 / tan 35 = 28.56 (28.6); 40 tan 50 = 47.67 (47.7); 8 sin 15 = 2.07; 6 / cos 12 = 6.13; Lake Victoria: 120 tan 22 = 48.48 (48.5), 120 tan 38 = 93.75 (93.8), difference 45.27 (45.3). Lesson 7 depression demo (20 m, 35 degrees, 28.6 m) matches the supporting phenomenon wording after the change.",
+  "recommendedFix": "No required fix. Optional: L1 Part B: supply a pre-printed set of three triangles (or two triangles drawn and one measured as a class demo) so 11 minutes is enough. Confirm with the teacher that L7 Problem 2 as an extension and L8 without the Mombasa example are acceptable.",
+  "confidence": "needs teacher confirmation",
+  "questionForTeacher": "M5-6: Are the five Trigonometry cuts (L1 three triangles, L3 and L4 four rows, L7 Problem 2 as extension, L8 without the Mombasa example) acceptable?"
+ },
+ {
+  "id": "M5-7",
+  "module": "math_2_5",
+  "lessons": "8",
+  "title": "Lesson 8: written assessment cut from 25 to 16 minutes",
+  "issue": "Phases: Predict 3, Observe 8, Explain 6, DQB 5, assessment 18 (16 min writing plus 2 for handing out and collecting) = 40. The paper has five questions: Q1 triangle, Q2 trapezium, Q3 octagon and heptagon, Q4 hexagon from a scale diagram, Q5 composite solar-panel region. In 16 minutes learners can do Q1-Q3 only. The text already says unfinished Q4 and Q5 go home, which makes part of an assessment unsupervised and uneven (some learners do Q4-Q5 in class, others at home). Answers checked.",
+  "evidence": "Quoted: \"Learners complete a 16-minute individual written assessment (2 minutes to hand out and collect).\" \"If a learner has not finished Q4 and Q5 when time is called, they complete them as a take-home task and return them next period; Q1-Q3 are marked in class.\" Verified: octagon s = 6, apothem 7.24: area = 1/2 x 48 x 7.24 = 173.76 m2, and 6/(2 tan 22.5) = 7.243; heptagon s = 4, apothem 4.15: 7 x 1/2 x 4 x 4.15 = 58.1 m2, 2/tan(25.71) = 4.152.",
+  "recommendedFix": "Make it explicit: Q1-Q3 are the timed in-class assessment (16 minutes); Q4 and Q5 are a take-home \"application task\" that is marked but not timed, for all learners. Write that in the Overview, the Model Building LE and the FA (rubric criterion for decomposition then rests on Q4 take-home). Alternatively regain 5 minutes: Observe 8 to 5 (4 groups present, 1 minute each) and Explain 6 to 4, and give the assessment 21 minutes with Q4 shortened to a given decomposition.",
+  "confidence": "needs teacher confirmation",
+  "questionForTeacher": "M5-7: Is a 16-minute assessment with Q4 and Q5 taken home acceptable, or should the in-class time be lengthened?"
+ },
+ {
+  "id": "M5-8",
+  "module": "math_2_5",
+  "lessons": "5, 6",
+  "title": "Lesson 5 and Lesson 6 moves (video dropped, heptagon in class, shoelace optional): verified, one wording clash",
+  "issue": "L5: Explain is 18 min (Parts A 4, B 5, C 1, D 4, E 1, F 3). The in-class heptagon is Part F (3 min), but the FA says \"Part F (fast finishers or homework)\", which contradicts \"Part F ... (3 min)\". The octagon and tile cost are right. L6: Heron takes 9 min and the shoelace formula is an optional take-home, outside the 40 minutes: consistent. L6 starts with a 2-minute share of the L5 homework, and L5 does set that homework, so the link is intact.",
+  "evidence": "Verified: octagon area 2(1 + sqrt 2) x 9 = 43.46 m2 (text 43.45); apothem 1.5/tan 22.5 = 3.62; tiles 43.45/0.0625 = 695.2, 696 tiles, +10% = 765.6 so 766, cost 766 x 85 = Ksh 65 110; heptagon 58.1 m2; Heron 6, 8, 10: s = 12, sqrt(12 x 6 x 4 x 2) = 24; pentagon A(0,0) B(3,0) C(5,2) D(4,5) E(1,4): shoelace 17 cm2 = triangles 3 + 8.5 + 5.5, and Heron on ACD gives 8.5 cm2.",
+  "recommendedFix": "L5 FA: change \"Part F (fast finishers or homework)\" to \"Part F (3 minutes in class; learners who finish early check it with the decomposition method)\" and keep the object-search as the only homework. No change to L6.",
+  "confidence": "high",
+  "questionForTeacher": "None needed (consistency edit)."
+ },
+ {
+  "id": "M6-1",
+  "module": "math_2_6",
+  "lessons": "2, 4, 5",
+  "title": "Phase minutes not adding to 40 (sweep of all 133 math lessons)",
+  "issue": "Method: for every lesson the stated pacing line (e.g. \"Pacing for a 40-minute period: Predict 5, ...\") was summed; where there is no pacing line the per-phase minute tags in the text were summed. Result: 127 lessons add to 40 (or to 40 with the stated \"transitions\" minutes in math_2_1 and math_2_8, or 2 x 40 in math_1_3 L8 by design). Exceptions: math_2_6 L2 allocates 38 min (Predict 5, Observe 12, Explain 3 + 9, DQB 3, Model 6); math_2_6 L4 allocates 39 (5 + 11 + 4 + 8 + 3 + 8); math_2_6 L5 has the pacing line 4/17/8/4/7 = 40 but the Model Building text says \"about 6 minutes\" (39). No lesson exceeds 40. math_2_4 L1, L2 and math_2_5 L3 have no stated pacing line (only sub-activity minutes) and could not be fully machine-checked.",
+  "evidence": "math_2_6 L2: \"(Phase time: about 5 minutes\", \"In groups of four (about 12 minutes\", \"(3 minutes)\" + \"(about 9 minutes\", \"(about 3 minutes\", \"(about 6 minutes\". math_2_6 L4: \"(Phase time: about 5 minutes\", \"(about 11 minutes\", \"(4 minutes)\" + \"(about 8 minutes\", \"(about 3 minutes\", \"(about 8 minutes\".",
+  "recommendedFix": "L2: change DQB to about 4 minutes and Model to about 7 minutes (total 40) or add \"2 minutes for moving between activities\". L4: change Observe to \"about 12 minutes\" (total 40). L5: change the Model Building tag from 6 to 7. For math_2_4 L1, L2 and math_2_5 L3 add one pacing sentence like the other lessons (\"Pacing for a 40-minute period: ...\") after the teacher checks the numbers.",
+  "confidence": "high",
+  "questionForTeacher": "None (mechanical). Teachers may check the 2_4 L1/L2 and 2_5 L3 pacing when they add the line."
+ },
+ {
+  "id": "M6-2",
+  "module": "all math_ modules",
+  "lessons": "all",
+  "title": "Arithmetic spot-check of worked examples and answers: no errors found",
+  "issue": "About 900 computations were re-evaluated with node: 453 numeric chains (a x b = c, sums, differences, divisions), 98 trigonometric values and products, 277 squares/roots/fractions/percentages, 38 fraction chains, plus about 60 computations checked by hand from the text (statistics, probability, kinematics, areas). Automatic flags (about 100) were all parsing artefacts (multi-term expressions, units, \"= 10\" inside longer chains) and were each looked up in context: none was a real error. Real mathematics rechecked by hand: math_2_6 lens 1 148.4 m2 and L11 answers Q1-Q5; math_3_1 gap data (sum 8 000, mean 400, median 250, grouped mean 440, grouped median 311, frequency densities 2.5, 4.5, 0.5, 1.5; pedestrians 182, mean 9.1, median 4); Mombasa Road mean 380; math_2_9 Kamau and Achieng areas both 400 m, SGR 30 km, SGR Graph 4 gradients; math_2_5 shoelace/Heron; math_3_2 trees 16/25, 4/25, 4/25, 1/25, P(at least one) 24/25.",
+  "evidence": "Scripts: /tmp/claude-1001/s/686006783267/scratchpad/arith.js, trig.js, misc.js (read-only; they only read generators/data/math_*_data.js).",
+  "recommendedFix": "No fix needed beyond M5-1 (1.8 km to 1.9 km).",
+  "confidence": "high",
+  "questionForTeacher": "None."
+ },
+ {
+  "id": "M6-3",
+  "module": "math_2_6; math_3_2",
+  "lessons": "12 (2.6); 11-12 (3.2)",
+  "title": "KICD \"use digital devices and other resources\" is not covered in math_2_6 and math_3_2",
+  "issue": "The KICD page for 2.6 lists \"use digital devices and other resources to learn more about the area of a part of a circle\" and for 3.2 \"use digital devices and other resources to learn more on probability\". 2.9 (L1, L13) and 3.1 (L13 spreadsheet) have a digital activity; 2.6 and 3.2 have none (the only mention in 3.2 is an \"ARES device\" for a scenario card in L4). 2.6 does include the KICD dartboard project (Lesson 10 text).",
+  "evidence": "Searches of generators/data/math_2_6_data.js and math_3_2_data.js for device, digital, online, phone, simulation: no digital learning activity.",
+  "recommendedFix": "Add one optional take-home or early-finisher task, as in 2.9 L13: 2.6 L12 Model Building: \"Extension (phone, computer or other resource): use a free geometry or area-of-sector calculator, or a spreadsheet with =PI()*(R^2-r^2), to check two of your Formula Passport areas and find one more real plot shaped like a ring, wedge or segment.\" 3.2 L12 (or L11): \"Extension: use a phone, computer or online coin and dice simulator, or a spreadsheet with =RANDBETWEEN(1,6), to run 100 and then 1 000 trials of the Lesson 12 game and compare the relative frequency with the theoretical probability (Law of Large Numbers).\"",
+  "confidence": "needs teacher confirmation",
+  "questionForTeacher": "Should an optional digital extension be added to Lessons 2.6 L12 and 3.2 L12 (KICD suggested experience)?"
+ },
+ {
+  "id": "M6-4",
+  "module": "math_2_6",
+  "lessons": "8, 10, 11",
+  "title": "Smaller points in Area of a Part of a Circle",
+  "issue": "L8: Observe 7 min but Explain 19 min (Part A 6, Part B 13) for the six-step lens calculation; workable but front-loaded. L10 Problem 4 is titled \"Laikipia composite fencing plan\" but asks only for the area and bags of fertiliser (1 386 m2, 12 bags), no perimeter: title mismatch. L11: the test is 26 minutes for five questions including the two-circle lens (Q5 about 8 minutes alone). All model answers correct.",
+  "evidence": "L10 quoted: \"PROBLEM 4 — LAIKIPIA COMPOSITE FENCING PLAN (Annular Sector + Full Sector) ... Find the total area enclosed and determine how many bags of fertiliser are needed if one bag covers 120 m².\" Verified 1/4 x (22/7) x (42^2 - 21^2) = 1 039.5 and 1/4 x (22/7) x 21^2 = 346.5, total 1 386 = 1/4 pi x 42^2 (22/7). L11 answers: Q1 3 534.29, Q2 2 385.65, Q3 1 325.36, Q4 82.29, Q5 559.12 m2, all re-computed.",
+  "recommendedFix": "L10: retitle Problem 4 \"Laikipia composite plot and fertiliser plan\" (and the overview wording \"a Laikipia fencing plan\" and Lesson 9 cross reference). L11: allow 28 minutes by shortening Self-marking to 4 minutes (Observe 28, Explain 4) or make Q5 give the angle 106.26 degrees. L8: optional, move Part A of the explanation (6 min) into the Observe phase so Observe 13 and Explain 13.",
+  "confidence": "needs teacher confirmation",
+  "questionForTeacher": "Should L11 be 28 minutes (shorter self-marking) and Problem 4 in L10 be renamed?"
+ }
+]

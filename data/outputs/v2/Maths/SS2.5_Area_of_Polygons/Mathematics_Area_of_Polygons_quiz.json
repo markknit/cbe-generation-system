@@ -415,117 +415,104 @@
    "number": 5,
    "title": "Octagons — Decomposing the Mombasa Courtyard",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T18:42:17+00:00",
    "quiz": [
     {
-     "prompt": "A regular octagon has centre O. Straight lines are drawn from O to each of its 8 vertices, dividing it into 8 congruent triangles. What is the angle at O in each triangle?",
+     "prompt": "A regular octagon has its centre joined to all eight vertices, dividing it into eight identical isosceles triangles. What is the angle of each triangle at the centre?",
      "choices": [
       "135°",
-      "60°",
-      "22.5°",
-      "45°"
+      "45°",
+      "90°",
+      "60°"
      ],
-     "correctIndex": 3,
-     "rationale": "The angles around the centre add up to 360°, and they are shared equally among 8 triangles: 360° ÷ 8 = 45°. The value 135° is the interior angle of the octagon, not the central angle.",
+     "correctIndex": 1,
+     "rationale": "The angles at the centre make a full turn of 360°, shared equally by 8 triangles: 360° ÷ 8 = 45°. The 135° is the interior angle of the octagon, not the central angle.",
      "phase": "observe",
      "placement": "Task 1: Decomposition Observation (drawing lines from centre O to each vertex and measuring the central angle)",
      "check": "360/8"
     },
     {
-     "prompt": "A regular octagon of side 3 m is split from its centre into 8 identical isosceles triangles. Each triangle has base 3 m and height (apothem) 3.62 m. What is the area of ONE triangle, to 2 decimal places?",
+     "prompt": "One isosceles triangle in a regular octagon has base 3 m (the side of the octagon) and height 3.62 m (the apothem). What is the area of this one triangle?",
      "choices": [
-      "43.44 m²",
-      "4.50 m²",
+      "43.4 m²",
       "5.43 m²",
+      "6.62 m²",
       "10.86 m²"
      ],
-     "correctIndex": 2,
-     "rationale": "Area of a triangle = ½ × base × height = ½ × 3 × 3.62 = 5.43 m². Forgetting the ½ gives 10.86 m², and 43.44 m² is the area of all 8 triangles together.",
+     "correctIndex": 1,
+     "rationale": "Area of a triangle = ½ × base × height = ½ × 3 × 3.62 = 5.43 m². Forgetting the ½ gives 10.86 m², and 43.4 m² is the area of all eight triangles.",
      "phase": "explain",
      "placement": "Part A: Decomposition Method (area of one isosceles triangle from the measured apothem)",
      "check": "0.5*3*3.62"
     },
     {
-     "prompt": "The area of a regular octagon with side length s is A = 2(1 + √2)s². Using this formula, what is the area of the Mombasa courtyard, a regular octagon with side 3 m? Give the answer to 2 decimal places.",
+     "prompt": "The area of a regular octagon with side s is A = 2(1 + √2)s². Find the area of a courtyard shaped like a regular octagon with side 3 m, to 1 decimal place.",
      "choices": [
-      "43.46 m²",
-      "14.49 m²",
-      "86.91 m²",
-      "21.73 m²"
+      "43.5 m²",
+      "14.5 m²",
+      "21.7 m²",
+      "28.9 m²"
      ],
      "correctIndex": 0,
-     "rationale": "A = 2(1 + √2) × 3² = 2 × 2.4142 × 9 ≈ 43.46 m² (43.45 m² if √2 is rounded to 1.414). Using 3 instead of 3² gives 14.49 m², and leaving out the factor 2 gives 21.73 m².",
+     "rationale": "A = 2(1 + √2) × 3² = 2 × 2.414 × 9 ≈ 43.5 m². Using s instead of s² gives 14.5 m², and leaving out the factor 2 gives 21.7 m².",
      "phase": "explain",
      "placement": "Part B: Formula Method (substituting s = 3 m into A = 2(1 + √2)s²)",
      "check": "2*(1+sqrt(2))*3**2"
     },
     {
-     "prompt": "A group finds the area of a regular octagon (side 3 m) as 43.5 m² by decomposing it into 8 triangles. The formula A = 2(1 + √2)s² gives 43.45 m². Why are the two answers very slightly different?",
+     "prompt": "A regular octagonal courtyard has an area of 43.45 m². It is tiled with square tiles measuring 0.25 m × 0.25 m. How many tiles are needed (rounded up to a whole tile, with no wastage added)?",
      "choices": [
-      "The decomposition method only works for hexagons, not octagons.",
-      "The eight triangles are not exactly the same size.",
-      "The apothem (3.62 m) was rounded or measured, so the decomposition answer is only approximate.",
-      "The formula is for irregular octagons, so it cannot match."
+      "174",
+      "43",
+      "695",
+      "696"
      ],
-     "correctIndex": 2,
-     "rationale": "Both methods describe the same octagon, since the formula comes from the decomposition. The small difference comes from rounding the apothem to 3.62 m. The triangles are congruent.",
+     "correctIndex": 3,
+     "rationale": "One tile has area 0.25 × 0.25 = 0.0625 m². Tiles needed = 43.45 ÷ 0.0625 = 695.2, which must be rounded up to 696 because part of a tile still needs a whole tile. Dividing by 0.25 instead of 0.0625 gives 174.",
      "phase": "explain",
-     "placement": "Part C: Verification (comparing the two answers and justifying why they are almost identical)"
+     "placement": "Part D: Tile and Cost Calculation (number of tiles = area ÷ area of one tile)",
+     "check": "-(-43.45//0.0625)"
     },
     {
-     "prompt": "The Mombasa courtyard has an area of 43.45 m². Each square tile measures 0.25 m × 0.25 m. How many tiles are needed to cover the courtyard, before any allowance for wastage? (Round to a whole number of tiles you must buy.)",
-     "choices": [
-      "696 tiles",
-      "174 tiles",
-      "695 tiles",
-      "173 tiles"
-     ],
-     "correctIndex": 0,
-     "rationale": "One tile has area 0.25 × 0.25 = 0.0625 m². Number of tiles = 43.45 ÷ 0.0625 = 695.2, which must be rounded UP to 696 so the whole floor is covered. Dividing by 0.25 instead of 0.0625 gives about 174.",
-     "phase": "explain",
-     "placement": "Part D: Tile and Cost Calculation (number of tiles)",
-     "check": "696"
-    },
-    {
-     "prompt": "A contractor needs 696 tiles to cover a courtyard floor. She adds 10% for wastage, which makes 766 tiles in total (rounded up). Each tile costs Ksh 85. What is the total cost of the tiles she orders?",
+     "prompt": "A contractor calculates that 696 tiles cover a courtyard. In Kenyan construction practice, 10% extra is added for wastage, and the result is rounded up to a whole tile. Each tile costs Ksh 85. What is the total cost of the tiles?",
      "choices": [
       "Ksh 65,110",
       "Ksh 60,010",
-      "Ksh 5,916",
-      "Ksh 59,160"
+      "Ksh 59,160",
+      "Ksh 696,085"
      ],
      "correctIndex": 0,
-     "rationale": "Total tiles = 696 × 1.10 ≈ 766. Cost = 766 × 85 = Ksh 65,110. Ksh 59,160 ignores wastage, and Ksh 60,010 wrongly adds 10 tiles instead of 10%.",
+     "rationale": "With 10% wastage: 696 × 1.10 = 765.6, rounded up to 766 tiles. Total cost = 766 × 85 = Ksh 65,110. Ksh 59,160 ignores wastage, and Ksh 60,010 adds 10 tiles instead of 10%.",
      "phase": "explain",
-     "placement": "Part D: Tile and Cost Calculation (total cost including 10% wastage)",
+     "placement": "Part D: Tile and Cost Calculation (adding 10% wastage and finding the total cost in Ksh)",
      "check": "766*85"
     },
     {
-     "prompt": "A regular heptagon has side 4 m. It is split from its centre into 7 congruent isosceles triangles, each with base 4 m and height (apothem) 4.15 m. What is the area of the heptagon?",
+     "prompt": "A regular nonagon (9 sides) has side 4 m and apothem 5.49 m. It is decomposed from the centre into 9 congruent isosceles triangles. What is its area, to 1 decimal place?",
      "choices": [
-      "58.1 m²",
-      "116.2 m²",
-      "8.3 m²",
-      "66.4 m²"
-     ],
-     "correctIndex": 0,
-     "rationale": "One triangle = ½ × 4 × 4.15 = 8.3 m². The heptagon has 7 triangles, so 7 × 8.3 = 58.1 m². The value 8.3 m² is only one triangle, and 66.4 m² uses 8 triangles.",
-     "phase": "explain",
-     "placement": "Part F: Regular heptagon (decomposition with s = 4 m and apothem 4.15 m)",
-     "check": "7*0.5*4*4.15"
-    },
-    {
-     "prompt": "A village plot has seven sides of different lengths, and no single area formula fits it. Which strategy from this lesson's work on octagons and heptagons could be used to find its area?",
-     "choices": [
-      "Measure only the longest side and use the octagon formula.",
-      "Divide the plot into triangles, find each triangle's area and add them up.",
-      "Multiply the longest side by the shortest side.",
-      "Say it is impossible to find the area of a shape with unequal sides."
+      "11.0 m²",
+      "98.8 m²",
+      "24.7 m²",
+      "197.6 m²"
      ],
      "correctIndex": 1,
-     "rationale": "Every polygon can be decomposed into triangles, whose areas can be found with ½ × base × height and then added. This is the main idea of the cumulative area model leading to the Kericho plot.",
-     "phase": "model",
-     "placement": "Model Building: cumulative area model, timeline and note under the Kericho Plot box"
+     "rationale": "Each triangle has area ½ × 4 × 5.49 = 10.98 m². Nine triangles give 9 × 10.98 ≈ 98.8 m². Forgetting the ½ gives 197.6 m², and 11.0 m² is the area of only one triangle.",
+     "phase": "explain",
+     "placement": "Part F: Regular heptagon, nonagon and decagon (decomposition from the centre)",
+     "check": "9*0.5*4*5.49"
+    },
+    {
+     "prompt": "A village near Kericho has a plot of land with seven sides of different lengths and angles. No single area formula fits it. Based on what you have learned about polygons, which strategy would work for finding its total area?",
+     "choices": [
+      "Find the area of the largest triangle only and double it",
+      "Divide the plot into triangles, find each area and add them",
+      "Use the octagon formula 2(1 + √2)s² with the longest side as s",
+      "Measure one side and multiply it by seven"
+     ],
+     "correctIndex": 1,
+     "rationale": "Any polygon, regular or irregular, can be split into triangles whose areas can be found and then added. The octagon formula only works for regular octagons, and multiplying a side by seven does not give an area.",
+     "phase": "dqb",
+     "placement": "Driving Question Board update (linking octagon decomposition to the Kericho seven-sided plot)"
     }
    ]
   },
