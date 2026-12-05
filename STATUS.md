@@ -2946,3 +2946,9 @@ report.js: P1 context 23%, 5h 100%, weekly (Claude) 17%; Codex weekly window 3% 
 - **Pre-existing, not mine:** `check_resource_links.py` and `validate_quiz.py` print FAIL SHAPE for `Grade11/Biology/.../SS3.3_Excretion_and_Homeostasis_in_Animals` data.json ('belowExpectations' required); file is untouched in git.
 - **Pre/post:** 5 new sets built (see Active Threads), pass `prepost_check.py`; review pending.
 - **Still open:** merged 83-item ledger; Chemistry (untouched pending Mark's answer); phys_3_2 metre-bridge teacher question; teacher index not rebuilt; not pushed.
+
+## Updates — 2026-12-05 (late night, later) — Biology provisional time plans (BIO-05b/c) applied (Mark: 'draft the BIO-05b/c timings and flag them provisional')
+
+- **Applied:** 73 edits (bio_1_2 3, bio_1_3 8, bio_2_1 9, bio_2_2 10, bio_2_3 11, bio_3_1 8, bio_3_2 12, bio_3_3 12): one 'Provisional time plan (to be confirmed by teachers)' sentence at the end of each lesson's first-phase teacher moves; each sums to the lesson duration. Drafted by 8 read-only agents, applied by `wording_edit.py` (log `changes_bio_timing.jsonl`; edit files `timing_bio/`). Lessons that already had a valid plan were skipped.
+- **Checks:** `validate_corpus.js` PASS, `ids.js check` 0 errors, `generate.js` link and consistency PASS for the 8 modules, PDFs rebuilt (1,571, 0 failed), unrelated rewritten files restored, `validate_quiz.py` 0 failures. Quizzes untouched.
+- **For teachers (covering note section 6):** overfull bio_2_1 L8, bio_2_2 L7/L8; text conflicts bio_2_2 L3/L5; bio_2_2 L10 Model Building share; most plans are estimates. Ledger: BIO-05b/c now APPLIED (provisional). Not pushed.

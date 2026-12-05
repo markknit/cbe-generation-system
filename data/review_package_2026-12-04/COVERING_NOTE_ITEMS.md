@@ -24,3 +24,10 @@ In the three-part design (T/F lines, a BEST item, a BEST-reason item), statement
 
 ## 5. Added 2026-12-05 (late night): second round of safe edits (retime3), applied
 Also revised, beyond section 1: bio_1_2 (L9 minutes, iodine fallback in L3/L5), bio_2_3 (L6 retimed, one CER per group, collision explanation now a teacher prompt), phys_3_2 (KSh 25 labelled an assumed teaching figure in L10/L12; L7 safety fallback), math_3_2 (M4-3.2L5 seat value labelled an estimate; M5-2 retimed), math_2_6 (L11 retimed). Not applied, teacher choice: phase minutes in lessons that have none (BIO-05b/c, PHYS-09, M6-1), invented lamp readings (PHYS-17), limewater alternative (BIO-14). Full list: `LEDGER_2026-12-05.md`.
+
+## 6. Biology provisional time plans (BIO-05b/c), applied 2026-12-05
+Every Biology lesson that lacked per-phase minutes now ends its first phase's teacher moves with 'Provisional time plan (to be confirmed by teachers): ... = 40/80 minutes.' (73 lessons; 12 already had valid plans). Derived from the minutes already in each lesson; the rest is estimate. Ask teachers to confirm or correct them.
+- OVERFULL by existing figures: bio_2_1 L8 (about 85 of 80), bio_2_2 L7 (82), bio_2_2 L8 (74, no room for unstated moves).
+- Text conflicts: bio_2_2 L3 (Observe 25 min in learner text, 15 in teacher moves); bio_2_2 L5 (Predict 3 vs 5 min); bio_1_3 L11 (the same 12 construction minutes counted in Observe and Explain; plan puts them in Explain).
+- bio_2_2 L10: teachers choose whether Model Building keeps 26 of 80 minutes (BIO-05b).
+- Most estimated (least stated minutes): bio_1_2 L1/L3/L4; bio_2_1 L3/L6/L7; bio_3_1 all 8; bio_3_2 L2/L3/L7/L12; bio_3_3 L1/L4/L6/L7/L9/L11; bio_2_3 L1/L7.
