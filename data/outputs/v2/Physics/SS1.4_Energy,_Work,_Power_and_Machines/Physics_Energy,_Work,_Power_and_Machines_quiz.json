@@ -774,8 +774,267 @@
    ]
   },
   {
-   "lessonId": "ARES-L-HRX8J2D1",
+   "lessonId": "ARES-L-GESCRHST",
    "number": 8,
+   "title": "Simple Machines I: Levers, Pulleys, Wheel and Axle and the Inclined Plane",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "quiz": [
+    {
+     "prompt": "A plank is leaned from the ground to the back of a lorry so that heavy sacks can be pushed up it. Which simple machine is the plank?",
+     "choices": [
+      "Pulley",
+      "Wheel and axle",
+      "Lever",
+      "Inclined plane"
+     ],
+     "correctIndex": 3,
+     "rationale": "A tilted plank used as a ramp is an inclined plane. A lever turns on a fulcrum, a pulley uses a rope over a wheel, and a wheel and axle turns about a shaft.",
+     "phase": "predict",
+     "placement": "Predict: sorting the six photos/objects (wheelbarrow, crowbar, pulley, windlass, bicycle wheel, plank ramp) into four families"
+    },
+    {
+     "prompt": "A wheelbarrow carries a load of 600 N. A farmer lifts the handles with an effort of 200 N. What is the mechanical advantage (MA = load/effort)?",
+     "choices": [
+      "400",
+      "0.33",
+      "3",
+      "800"
+     ],
+     "correctIndex": 2,
+     "rationale": "MA = load/effort = 600/200 = 3. Answering 0.33 means dividing effort by load, the wrong way round.",
+     "phase": "observe",
+     "placement": "Observe: Station 1 Lever (wheelbarrow card)",
+     "check": "600/200"
+    },
+    {
+     "prompt": "A 1.0 m plank is raised 0.2 m at one end to make a ramp. A block is pulled the full 1.0 m along the plank while it rises 0.2 m. Velocity ratio VR = effort distance/load distance. What is the VR of the ramp?",
+     "choices": [
+      "0.2",
+      "1.2",
+      "5",
+      "0.8"
+     ],
+     "correctIndex": 2,
+     "rationale": "The effort moves 1.0 m along the plank and the load rises 0.2 m, so VR = 1.0/0.2 = 5.",
+     "phase": "observe",
+     "placement": "Observe: Station 4 Inclined plane",
+     "check": "1.0/0.2"
+    },
+    {
+     "prompt": "A windlass at a well has a crank circle (wheel) of radius 30 cm and a drum (axle) of radius 5 cm. For a wheel and axle, VR = wheel radius/axle radius. What is the VR of this windlass?",
+     "choices": [
+      "25",
+      "0.17",
+      "150",
+      "6"
+     ],
+     "correctIndex": 3,
+     "rationale": "VR = 30 cm / 5 cm = 6. The handle moves 6 times as far as the rope on the drum.",
+     "phase": "observe",
+     "placement": "Observe: Station 3 Wheel and axle (windlass model)",
+     "check": "30/5"
+    },
+    {
+     "prompt": "A single fixed pulley lifts a 6 N load through 0.5 m. The effort needed is 6.2 N and the rope is pulled 0.5 m. What does the single fixed pulley do?",
+     "choices": [
+      "It makes the effort distance twice the load distance",
+      "It only changes the direction of the effort, so its VR is 1",
+      "It makes the effort much smaller than the load",
+      "It gives extra energy to the load"
+     ],
+     "correctIndex": 1,
+     "rationale": "The effort is about the same as the load and moves the same distance, so VR = 1. The pulley only lets you pull down to lift up.",
+     "phase": "observe",
+     "placement": "Observe: Station 2 Pulleys (single fixed pulley)"
+    },
+    {
+     "prompt": "In real measurements on a lever, a pulley system, a windlass and a ramp, the MA is always a little less than the VR. What is the main reason?",
+     "choices": [
+      "The machine creates a little extra energy",
+      "Friction makes the real effort larger than the ideal effort",
+      "MA and VR are measured in different units",
+      "The load always moves further than the effort"
+     ],
+     "correctIndex": 1,
+     "rationale": "Friction in the machine means extra effort is needed to move the load, so MA (load/effort) is lower than VR, which depends only on distances.",
+     "phase": "observe",
+     "placement": "Observe: comparing the four rows (MA and VR) with predictions"
+    },
+    {
+     "prompt": "A 2 N block is lifted 0.2 m up a ramp by pulling it 1.0 m along the plank with an effort of 0.5 N. The effort does 0.5 J of work and the block gains 0.4 J. Which statement is correct?",
+     "choices": [
+      "The effort does a little more work than the load gains, and the difference is lost, mostly as heat from friction",
+      "The ramp creates 0.1 J of extra energy",
+      "The ramp reduces the work needed from 0.5 J to 0.4 J",
+      "The work done by the effort is less than the work on the load because the effort is small"
+     ],
+     "correctIndex": 0,
+     "rationale": "Work by effort = 0.5 N x 1.0 m = 0.5 J and the load gains 2 N x 0.2 m = 0.4 J. A machine does not reduce work or create energy; the extra 0.1 J is wasted as heat due to friction.",
+     "phase": "explain",
+     "placement": "Explain: Claim-Evidence-Reasoning 'Does a machine reduce the work you must do?'"
+    },
+    {
+     "prompt": "A woman uses a crowbar to lift a stone, and the effort she needs is smaller than the weight of the stone. What is true about the distances moved?",
+     "choices": [
+      "Her hand moves further than the stone",
+      "The crowbar saves energy, so no distance needs to be moved",
+      "Her hand moves the same distance as the stone",
+      "Her hand moves a shorter distance than the stone"
+     ],
+     "correctIndex": 0,
+     "rationale": "A machine trades force for distance. A smaller effort comes with a longer effort distance, so the hand moves further than the stone.",
+     "phase": "explain",
+     "placement": "Explain: four-row summary table (what the machine changes) and the sentence frame"
+    },
+    {
+     "prompt": "A metre rule rests on a stone as a lever. A 2.0 N load is 10 cm from the stone (fulcrum) and the effort is applied 40 cm from the fulcrum. The load is moved closer to the fulcrum and the effort stays at 40 cm. What happens to the effort needed to lift the load?",
+     "choices": [
+      "It becomes smaller",
+      "It stays the same",
+      "It becomes zero",
+      "It becomes larger"
+     ],
+     "correctIndex": 0,
+     "rationale": "With the load closer to the fulcrum, the effort distance is even longer compared with the load distance, so VR is larger and less effort is needed.",
+     "phase": "model",
+     "placement": "Model: mini-project, build and test a lever (change one thing at a time)"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-6YFQSM2B",
+   "number": 9,
+   "title": "Simple Machines II: Gears, Hydraulic Lift, Pulley Belt and Screw in Garage and Workshop",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "quiz": [
+    {
+     "prompt": "A bicycle has a pedal gear with 48 teeth joined by a chain to a rear sprocket with 16 teeth. The cyclist turns the pedal once. How many times does the rear wheel turn?",
+     "choices": [
+      "One-third of a turn",
+      "3 turns",
+      "32 turns",
+      "64 turns"
+     ],
+     "correctIndex": 1,
+     "rationale": "Driven turns per driver turn = driver teeth / driven teeth = 48 / 16 = 3. The wheel turns faster than the pedal, but a larger force is needed at the pedal.",
+     "phase": "observe",
+     "placement": "Quick measurements (a): Gears on a bicycle",
+     "check": "48/16"
+    },
+    {
+     "prompt": "Two syringes of different sizes are joined by a water-filled tube. The small piston has an area of 1 cm² and is pushed with a force of 5 N. The large piston has an area of 4 cm². About what force does the large piston push out with in an ideal case?",
+     "choices": [
+      "5 N",
+      "1.25 N",
+      "9 N",
+      "20 N"
+     ],
+     "correctIndex": 3,
+     "rationale": "The pressure in the liquid is the same everywhere, so the force is multiplied by the area ratio: 5 N × 4 cm² / 1 cm² = 20 N.",
+     "phase": "observe",
+     "placement": "Quick measurements (b): Hydraulic lift with two syringes",
+     "check": "5*4/1"
+    },
+    {
+     "prompt": "In a hydraulic lift the large piston has 4 times the area of the small piston. The small piston is pushed down 8 cm. How far does the large piston rise?",
+     "choices": [
+      "32 cm",
+      "8 cm",
+      "2 cm",
+      "4 cm"
+     ],
+     "correctIndex": 2,
+     "rationale": "The small piston moves 4 times as far as the large piston, so the large piston moves 8 cm / 4 = 2 cm. The lift gives a bigger force but over a shorter distance.",
+     "phase": "observe",
+     "placement": "Syringe demonstration: does the large piston move as far as the small one?",
+     "check": "8/4"
+    },
+    {
+     "prompt": "A posho mill has a belt joining a small pulley of diameter 10 cm to a large pulley of diameter 20 cm. The 10 cm pulley turns 6 times. How many times does the 20 cm pulley turn?",
+     "choices": [
+      "6 times",
+      "1.5 times",
+      "3 times",
+      "12 times"
+     ],
+     "correctIndex": 2,
+     "rationale": "The 20 cm pulley turns once for every two turns of the 10 cm pulley. So 6 turns of the small pulley give 6 × 10 / 20 = 3 turns of the large pulley.",
+     "phase": "observe",
+     "placement": "Quick measurements (c): Pulley belt with 10 cm and 20 cm pulleys",
+     "check": "6*10/20"
+    },
+    {
+     "prompt": "The thread of a car jack screw advances only about 4 mm for each turn, while the handle moves about 1.5 m around a circle. What does the screw do for the user?",
+     "choices": [
+      "It turns a long turning movement into a short, strong push",
+      "It makes the load move faster than the handle",
+      "It only changes the direction of the force",
+      "It produces extra energy so the load is lifted for free"
+     ],
+     "correctIndex": 0,
+     "rationale": "The handle moves a long way while the load moves a very short way, so a small effort gives a strong push. The screw trades distance for force and does not create energy.",
+     "phase": "observe",
+     "placement": "Quick measurements (d): Screw of a car jack or vice"
+    },
+    {
+     "prompt": "A cyclist is climbing a steep hill and wants to use the least force at the pedals. Which rear sprocket should the chain be on?",
+     "choices": [
+      "A sprocket with 12 teeth, because fewer teeth always gives more force",
+      "Either one, because gears do not change the force needed",
+      "A sprocket with 12 teeth, because it makes the wheel turn fastest",
+      "A sprocket with 28 teeth, because more teeth on the rear sprocket gives an easier low gear"
+     ],
+     "correctIndex": 3,
+     "rationale": "An easier low gear has more teeth on the rear sprocket. The wheel then turns fewer times per pedal turn, so less force is needed at the pedal.",
+     "phase": "predict",
+     "placement": "Predict: bicycle with its pedal gear, chain and rear sprocket"
+    },
+    {
+     "prompt": "Which pair of statements correctly describes the energy changes in a motor vehicle's engine and when it brakes?",
+     "choices": [
+      "Engine: kinetic energy becomes chemical energy in the fuel. Brakes: heat becomes kinetic energy.",
+      "Engine: chemical energy in the fuel becomes heat and kinetic energy. Brakes: kinetic energy becomes heat.",
+      "Engine: heat becomes chemical energy. Brakes: chemical energy becomes kinetic energy.",
+      "Engine: electrical energy becomes chemical energy. Brakes: kinetic energy becomes electrical energy."
+     ],
+     "correctIndex": 1,
+     "rationale": "Burning fuel changes its chemical energy into heat and kinetic energy. Brakes use friction to change the kinetic energy of the moving vehicle into heat, which is why they become hot.",
+     "phase": "explain",
+     "placement": "Individual sentences: energy transformation in a car engine and when a car brakes"
+    },
+    {
+     "prompt": "In a motor vehicle, the alternator charges the battery. What energy change takes place in the alternator?",
+     "choices": [
+      "Electrical energy to kinetic energy",
+      "Kinetic energy to electrical energy",
+      "Heat energy to chemical energy",
+      "Chemical energy in fuel to heat energy"
+     ],
+     "correctIndex": 1,
+     "rationale": "The alternator is turned by the engine, so kinetic energy is changed into electrical energy that charges the battery.",
+     "phase": "observe",
+     "placement": "Option A/B: engine and brakes, with the energy changes explained"
+    },
+    {
+     "prompt": "A hydraulic jack in a garage lifts a heavy matatu with a small effort. How can this agree with the idea that a machine cannot give out more energy than is put in?",
+     "choices": [
+      "The large piston moves further than the small piston, so it gains more energy",
+      "The small piston moves a long distance while the large piston moves only a short distance, so the jack trades force for distance",
+      "The liquid in the jack stores energy that is never used up",
+      "The jack makes extra energy from the liquid"
+     ],
+     "correctIndex": 1,
+     "rationale": "The jack multiplies the force but the load moves a much shorter distance than the effort. The work put in is at least the work done on the load, so no energy is created.",
+     "phase": "explain",
+     "placement": "Teacher press question: the jack lifts a matatu with a small effort, how can that agree with the conservation of energy?"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-HRX8J2D1",
+   "number": 10,
    "title": "Simple Machines, MA, VR, Efficiency and the Final Model: Why the Pulley Makes the Bucket Feel Light",
    "model": "claude-sonnet-5-5",
    "generatedAt": "2026-11-25T06:23:22+00:00",

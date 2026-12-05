@@ -533,102 +533,113 @@
   {
    "lessonId": "ARES-L-Q8DMHK7Z",
    "number": 6,
-   "title": "Snell's Law, Refractive Index and Lenses: Bending Waves in Our Echo Model",
+   "title": "Refraction of Light, Refractive Index and Lenses: Bending Waves in Our Echo Model",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:29:13+00:00",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
    "quiz": [
     {
-     "prompt": "A thin ray of light in air hits the surface of water at 45 degrees from the normal. What happens to the ray as it enters the water?",
+     "prompt": "A ray of light travelling in air hits the surface of water at a slant. Which of these is the best prediction for the ray in the water?",
      "choices": [
-      "It bends away from the normal, so the angle in water is more than 45 degrees",
-      "It bends towards the surface of the water, so the angle from the normal stays at 45 degrees",
-      "It bends towards the normal, so the angle in water is less than 45 degrees",
-      "It goes straight on without bending"
+      "It bends away from the normal",
+      "It bends so that it lies along the water surface",
+      "It does not bend and carries on in a straight line",
+      "It bends towards the normal"
      ],
-     "correctIndex": 2,
-     "rationale": "Water has a higher refractive index than air (1.33 against 1.00), so light slows down and bends towards the normal. Learners measured about 32 degrees from the normal in water.",
-     "phase": "observe",
-     "placement": "Station 1: Refraction (glass block and water container, i = 45 degrees)"
+     "correctIndex": 3,
+     "rationale": "Light slows down when it enters water, which has a higher refractive index than air, so it bends towards the normal. Writing the prediction before the investigation exposes the 'away' and 'no bend' ideas.",
+     "phase": "predict",
+     "placement": "Predict: pencil in a glass of water, written prediction of how a ray bends from air into water"
     },
     {
-     "prompt": "A ray in air (n = 1.00) hits water (n = 1.33) at i = 45 degrees. Use n1 sin i = n2 sin r with sin 45 = 0.707. What is the value of sin r?",
+     "prompt": "In a group investigation, a thin torch beam hits a rectangular glass block and a container of water at the same slant of about 45 degrees from the normal. Which result do the learners record?",
      "choices": [
-      "0.941",
-      "0.532",
-      "0.707",
-      "0.471"
+      "The ray bends away from the normal in both, and more in water",
+      "The ray bends towards the normal in glass but away from the normal in water",
+      "The ray bends towards the normal in both, and more in water than in glass",
+      "The ray bends towards the normal in both, and more in glass than in water"
+     ],
+     "correctIndex": 3,
+     "rationale": "The ray enters a slower medium in both cases and bends towards the normal. Glass slows light more than water, so it bends the ray more.",
+     "phase": "observe",
+     "placement": "Station 1: Refraction, glass block and container of water, observation table (towards or away from the normal; bends a lot or a little)"
+    },
+    {
+     "prompt": "The speed of light is 3.0 x 10^8 m/s in air, 2.26 x 10^8 m/s in water and 2.0 x 10^8 m/s in glass. Kiprono says glass bends light the most because it is hardest. Which statement is the correct explanation?",
+     "choices": [
+      "Glass reflects more light than water does, so the ray bends more",
+      "Glass slows light down more than water does, so it has a higher refractive index and bends the ray more towards the normal",
+      "Glass speeds light up more than water does, so the ray bends more towards the normal",
+      "Glass is solid, and solid materials always bend light more than liquids"
      ],
      "correctIndex": 1,
-     "rationale": "1.00 x 0.707 = 1.33 x sin r, so sin r = 0.707 / 1.33 = 0.532, which gives r = 32 degrees. Multiplying by 1.33 instead of dividing gives 0.941, and dividing by 1.50 gives 0.471, which is the glass value.",
-     "phase": "observe",
-     "placement": "Station 1: Refraction (calculate with Snell's law and compare with measured r)",
-     "check": "0.707/1.33"
+     "rationale": "The bending depends on how much the speed changes, not on hardness. Light is slowest in glass (2.0 x 10^8 m/s), so glass has the highest refractive index of the three and bends light the most.",
+     "phase": "explain",
+     "placement": "Explain: data card of light speeds in air, water and glass, 'slower light = higher refractive index = more bending towards the normal'"
     },
     {
-     "prompt": "The speed of light in air is 3.0 x 10^8 m/s. Glass has a refractive index of 1.50. Using n = c/v, what is the speed of light in glass?",
+     "prompt": "A ray of light has travelled through a glass block and now leaves the glass into the air. What happens to the ray as it leaves the glass?",
      "choices": [
-      "2.0 x 10^8 m/s",
-      "2.26 x 10^8 m/s",
-      "3.0 x 10^8 m/s",
-      "4.5 x 10^8 m/s"
+      "It keeps the same speed and goes straight on",
+      "It speeds up and bends away from the normal",
+      "It slows down and bends towards the normal",
+      "It speeds up and bends towards the normal"
+     ],
+     "correctIndex": 1,
+     "rationale": "Going from glass (higher refractive index) into air, light speeds up and bends away from the normal. That is why the ray leaves the block parallel to the one that entered.",
+     "phase": "explain",
+     "placement": "Explain: pairs answer question 2, 'A ray goes from glass back into air. Which way does it bend?'"
+    },
+    {
+     "prompt": "Parallel rays from a torch pass through a converging (convex) lens. What do the rays do after passing through the lens?",
+     "choices": [
+      "They carry on parallel without changing direction",
+      "They come together at a focal point",
+      "They spread out as if they came from a focal point in front of the lens",
+      "They bounce back towards the torch"
+     ],
+     "correctIndex": 1,
+     "rationale": "A converging lens bends parallel rays so that they meet at the focal point. A diverging lens spreads them out instead. This is how a hand lens focuses a distant window onto paper.",
+     "phase": "observe",
+     "placement": "Station 2: Lenses, converging and diverging lens with parallel torch rays, hand lens focusing a distant window"
+    },
+    {
+     "prompt": "A learner at the back of a classroom in Kisumu cannot read the board clearly, but can read a book held close up. This is short sight. Which lens would help, and what does it do to the light rays?",
+     "choices": [
+      "A diverging lens, which spreads the rays slightly so the image falls on the retina",
+      "A converging lens, which spreads the rays out",
+      "A diverging lens, which makes the rays meet at a point in front of the eye",
+      "A converging lens, which brings the rays together more strongly"
      ],
      "correctIndex": 0,
-     "rationale": "v = c/n = 3.0 x 10^8 / 1.50 = 2.0 x 10^8 m/s. Light is slower in glass than in air, so the answer cannot be bigger than 3.0 x 10^8 m/s.",
+     "rationale": "Short sight is corrected by a diverging lens. It spreads the rays slightly so that the image of distant objects falls on the retina. A converging lens is used for long sight.",
      "phase": "explain",
-     "placement": "Explain: practice problem 2 (find the speed of light in glass)",
-     "check": "3.0e8/1.50"
+     "placement": "Explain: connecting lenses to uses, spectacles for long sight and short sight, Kisumu learner with blurry vision at the back"
     },
     {
-     "prompt": "Kiprono says glass bends light more than water because glass is harder. Which is the correct scientific reason that light bends more in glass than in water?",
+     "prompt": "Wanjiru shouts at the cliff at Hell's Gate and hears her voice come back after 0.50 s. Which statement correctly describes what sends the sound back?",
      "choices": [
-      "Glass reflects most of the light, so the rest is bent more",
-      "Glass is solid, and solids always bend light more than liquids",
-      "Light travels faster in glass than in water, so it is pulled more towards the normal",
-      "Light travels more slowly in glass (n = 1.50) than in water (n = 1.33), so it bends more towards the normal"
+      "Refraction, because the sound slows down in the cliff and so is turned around",
+      "Refraction, because the sound bends as it enters the cliff and then comes out again",
+      "Reflection, because the sound wave bounces off the cliff surface and returns",
+      "Absorption, because the cliff takes in the sound and releases it later"
      ],
-     "correctIndex": 3,
-     "rationale": "A higher refractive index means slower light, and a bigger drop in speed gives more bending towards the normal. Hardness is not the cause of the bending.",
+     "correctIndex": 2,
+     "rationale": "The echo is a reflected wave: it returns from the cliff surface and obeys the law of reflection. Refraction describes the part of a wave that enters a new medium, not the part that returns.",
      "phase": "explain",
-     "placement": "Explain: building the explanation using speeds (n = c/v)"
+     "placement": "Explain: 'At Hell's Gate the sound came back. Is that refraction or reflection? How do you know?' and the exit sentence on reflection and refraction"
     },
     {
-     "prompt": "Parallel rays of light from a torch pass through a converging (convex) lens and then through a diverging (concave) lens. Which statement describes what each lens does to the rays?",
+     "prompt": "A group revises the class echo model by drawing a wave that hits a boundary between two materials. Which pair of labels should they put on the diagram?",
      "choices": [
-      "Both lenses bring the rays together at a focal point",
-      "Both lenses spread the rays out, but by different amounts",
-      "The converging lens spreads the rays out, and the diverging lens brings them to a focal point",
-      "The converging lens brings the rays together at a focal point, and the diverging lens spreads them as if they came from a focal point behind the lens"
-     ],
-     "correctIndex": 3,
-     "rationale": "A converging lens makes parallel rays meet at a focal point. A diverging lens spreads them so they appear to come from a focal point behind the lens.",
-     "phase": "observe",
-     "placement": "Station 2: Lenses (converging and diverging lens ray diagrams)"
-    },
-    {
-     "prompt": "A learner in a Kisumu classroom can read a book clearly but cannot read the board from the back of the class. This is short sight. Which lens would help, and why?",
-     "choices": [
-      "A converging lens, because it spreads the rays slightly",
-      "A diverging lens, because it spreads the rays slightly so that the image falls on the retina",
-      "No lens can help, because the problem is in the board and not in the eye",
-      "A converging lens, because it brings distant rays together more strongly"
+      "Both rays return to the source, but the refracted ray comes back later.",
+      "Reflected ray: returns the wave and gives the echo. Refracted ray: enters the new medium and bends.",
+      "Both rays enter the new medium, but the reflected ray bends more.",
+      "Reflected ray: enters the new medium and bends. Refracted ray: returns the wave and gives the echo."
      ],
      "correctIndex": 1,
-     "rationale": "Short sight is corrected with a diverging lens, which spreads the rays a little so that the image forms on the retina. Converging lenses are used to correct long sight.",
-     "phase": "explain",
-     "placement": "Explain: connecting lenses to uses (spectacles, short and long sight)"
-    },
-    {
-     "prompt": "At Hell's Gate, learners shout at a cliff and hear their voices return after 0.50 s. Which statement correctly explains the returning shout?",
-     "choices": [
-      "The sound wave is refracted by the cliff, and the bending sends it back to the learners",
-      "The sound wave is reflected from the cliff, and reflection is what sends the wave back; refraction describes only the part that enters the cliff material",
-      "Refraction and reflection are the same process, so either word can explain the echo",
-      "The sound wave enters the cliff and Snell's law makes it come back out towards the learners"
-     ],
-     "correctIndex": 1,
-     "rationale": "An echo is a reflected wave that returns to the listener. Refraction describes the part of a wave that goes into a new medium and bends there. It does not by itself explain the echo.",
+     "rationale": "At a boundary, part of the wave is reflected (it returns, with r = i, and gives the echo) and part is refracted (it enters the new medium and changes direction because its speed changes).",
      "phase": "model",
-     "placement": "Model: revising the class echo model (key box: reflection returns the wave, refraction bends the wave that enters)"
+     "placement": "Model: revising the class echo model poster with a reflected ray and a refracted ray at a boundary, and the key box 'Reflection returns the wave (echo). Refraction bends the wave that enters the new medium.'"
     }
    ]
   },

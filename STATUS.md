@@ -2817,3 +2817,21 @@ report.js: P1 context 23%, 5h 100%, weekly (Claude) 17%; Codex weekly window 3% 
 **Checks at this restart:** branch `main`, in sync with origin; usage guard exit 0 (Codex weekly 3% used, no latch); resource DB present; `soffice` present; open `needs:p1` issues #23, #20, #15.
 
 **Next:** on Mark's go-ahead, quiz regeneration (Sonnet 5.5 API, costs money) then the rebuild steps listed in the 2026-12-04 checkpoint entry.
+
+
+## Updates — 2026-12-04 (quiz batch submitted for review round 2)
+
+- **Diff** (read-only, vs `cdf9ffe7^`, quiz-input fields only: title, overview, SLOs, 5 phase fields; word-overlap buckets): 122 unchanged, 42 new, 13 major (<70% overlap), 20 moderate (70-90%), 82 minor (>=90%), 13 retired. Essential Maths excluded (no `_quiz.json` yet). Scripts in session scratchpad (`qdiff*.js`, `reconcile.js`).
+- **Reconciled 27 `_quiz.json` by lessonId** (the generator keys by lesson number, so renumbering would have overwritten wrong entries): 13 retired quizzes dropped, 190 survivors renumbered/retitled, 89 lessons left without a quiz. Uncommitted.
+- **Batch submitted: `msgbatch_01L5U36NasvweCuwG5Uh7Cgn`, 89 lessons** = 42 new + 13 major + 20 moderate + minor ones in the three units whose phenomenon changed (chem_1_1, chem_1_5, phys_4_1). Mark approved 88; +1 is chem_1_5 L1 (anchor lesson, phenomenon changed). Sonnet 5.5, est. ~$1.30. **Not collected yet.**
+- **Next:** `python3 src/generate_quiz.py --collect --wait`; re-run any FAILs; `ids.js sync-quizzes --write`; `build_quiz.js`; `generate_pdfs.js`; `generate_teacher_index.js`; `validate_quiz.py`; comment on #24; commit outputs.
+- **Flag (Mark, 2026-12-04):** the Essential Maths review input (`Grade10_reviews2/Grade10_Essential_Mathematics_Teacher_Review_List.docx`) may be mislabeled and really be for Mathematics. Its edits (calculator + mathematical tables in trig) went into `essmath_2_3` and are committed/pushed in `cdf9ffe7`. Mark is checking; do not build further on essmath_2_3 until resolved.
+
+
+## Updates — 2026-12-04 (quizzes for review round 2 collected and built)
+
+- Batch `msgbatch_01L5U36NasvweCuwG5Uh7Cgn`: 88 of 89 collected; Chem 1.1 L4 failed validation (rationale named an answer letter) and was re-run live, OK. `validate_quiz.py` then found Phys 1.1 L5 Q3 pointing at a removed "crushed can" station; that lesson was regenerated live (`--force --lessons 5`). Final: `validate_quiz.py` 51 files / 490 lessons / 3694 questions, **0 failures**, 289 warnings; `ids.js check` 0 errors; `ids.js sync-quizzes` 0 to stamp. Total API spend about $1.4 (batch + 2 live lessons; estimate, usage log in `logs/quiz_generation/usage.jsonl`).
+- `build_quiz.js` run for all quizzes. 33 orphan deck files (11 retired lesson numbers: bio_3_1 L9-10, chem_1_1 L9-10, phys_1_1 L8-9, phys_4_1 L7, phys_4_2 L9-12) and their 33 PDF copies deleted (recoverable from git).
+- **Not committed on purpose:** Maths (266) and Grade 11 Biology (234) quiz decks, which `build_quiz.js` rebuilt with the current attribution wording ("SeaVuria and ARES Education"); Mark to decide whether to refresh them. Unrelated untracked files left alone.
+- **PDFs + teacher index:** `generate_pdfs.js` was still running at commit time (it converts everything, including GS/EM/Core); `generate_teacher_index.js` not yet run. Committed separately.
+- **Teacher review document** (Math open items, Bio/Chem/Phys recommended fixes): four read-only drafting agents launched; results not yet assembled.

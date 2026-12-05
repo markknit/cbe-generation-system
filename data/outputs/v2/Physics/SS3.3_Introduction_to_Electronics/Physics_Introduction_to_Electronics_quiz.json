@@ -216,98 +216,98 @@
    "number": 3,
    "title": "Intrinsic Semiconductors: Silicon and Germanium",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
    "quiz": [
     {
-     "prompt": "Which list puts these materials in order from the LOWEST resistivity to the HIGHEST resistivity?",
+     "prompt": "A piece of pure silicon conducts a little electricity in a cool room. What will happen to its conduction when the silicon is warmed?",
      "choices": [
-      "Copper, silicon, germanium, glass",
-      "Glass, silicon, germanium, copper",
-      "Copper, germanium, silicon, glass",
-      "Germanium, copper, silicon, glass"
+      "It will conduct less, like copper, because its resistance rises",
+      "It will stop conducting and become an insulator like glass",
+      "It will conduct more, because its resistance falls",
+      "It will stay the same, because temperature does not affect conduction"
      ],
      "correctIndex": 2,
-     "rationale": "Copper is about 1.7 x 10^-8 ohm metre, germanium about 0.46, silicon about 2.3 x 10^3 and glass 10^10 or more ohm metre. The same order matches the energy gaps: copper 0 eV, germanium 0.67 eV, silicon 1.1 eV, glass above 5 eV.",
-     "phase": "observe",
-     "placement": "Part A: evidence card ranking materials by energy gap and resistivity"
+     "rationale": "Warming gives more electrons enough energy to become free, so conductivity rises and resistance falls. A metal such as copper behaves the opposite way.",
+     "phase": "predict",
+     "placement": "Predict: 'I think warming silicon will make it conduct ___ because ___'"
     },
     {
-     "prompt": "A pure silicon sample has a resistivity of about 2300 ohm metre at 300 K, about 600 ohm metre at 320 K and about 180 ohm metre at 340 K. What do these data show?",
+     "prompt": "At about 300 K the energy gaps are: copper 0 eV, germanium 0.67 eV, silicon 1.1 eV, glass above about 5 eV. Which list shows the materials in order of INCREASING resistivity?",
      "choices": [
-      "Silicon conducts less as it gets warmer",
-      "Silicon only conducts once it is above 340 K",
-      "Silicon's conduction does not change with temperature",
-      "Silicon conducts better as it gets warmer"
+      "Glass, silicon, germanium, copper",
+      "Copper, silicon, germanium, glass",
+      "Silicon, germanium, copper, glass",
+      "Copper, germanium, silicon, glass"
      ],
      "correctIndex": 3,
-     "rationale": "Resistivity falls as temperature rises, so conductivity (1/resistivity) rises. Warmer pure silicon conducts better.",
+     "rationale": "The smaller the energy gap, the lower the resistivity. So the order is copper (0 eV), germanium (0.67 eV), silicon (1.1 eV), then glass (above 5 eV).",
      "phase": "observe",
-     "placement": "Part C: temperature dataset for pure silicon"
+     "placement": "Part A: evidence card ranking by gap and resistivity"
     },
     {
-     "prompt": "A copper wire has a resistivity of about 1.7 x 10^-8 ohm metre at 300 K, about 1.8 x 10^-8 at 320 K and about 2.0 x 10^-8 at 340 K. How does copper's behaviour with temperature compare with that of pure silicon?",
+     "prompt": "A 10 kilo-ohm NTC thermistor (a semiconductor resistor) is tested in water. Its resistance is 10 kilo-ohm at 25 °C, 6.5 kilo-ohm at 35 °C, 4.4 kilo-ohm at 45 °C and 3.6 kilo-ohm at 50 °C. Which statement describes the trend correctly?",
      "choices": [
-      "Both copper and silicon become more resistive when warmed",
-      "Copper's resistance rises slightly when warmed, but silicon's resistivity falls steeply",
-      "Copper's resistance falls steeply when warmed, just like silicon's",
-      "Neither copper nor silicon changes when warmed"
-     ],
-     "correctIndex": 1,
-     "rationale": "Copper's resistivity increases slightly with temperature, while silicon's decreases a lot. Metals and pure semiconductors respond in opposite ways.",
-     "phase": "observe",
-     "placement": "Part C: copper dataset and conductivity-against-temperature graphs"
-    },
-    {
-     "prompt": "Silicon has an energy gap of 1.1 eV and glass has an energy gap above about 5 eV. Why does pure silicon conduct a little at room temperature while glass conducts almost nothing?",
-     "choices": [
-      "Silicon has no energy gap, so its electrons are all free",
-      "Glass has no electrons in its atoms",
-      "Silicon's gap is small enough for a few electrons to gain the energy to jump it, but glass's gap is too large",
-      "Silicon atoms hold more electrons than glass atoms, so they conduct"
-     ],
-     "correctIndex": 2,
-     "rationale": "At room temperature a few electrons in silicon gain enough thermal energy to cross the small gap and become free. In glass the gap is so large that almost no electrons cross. Glass still has electrons, and silicon still has a gap.",
-     "phase": "explain",
-     "placement": "Energy band picture: explaining copper, glass, silicon and germanium"
-    },
-    {
-     "prompt": "In pure silicon, an electron gains enough energy to jump across the energy gap and becomes a free electron. What is left behind in the valence band?",
-     "choices": [
-      "A hole, so an electron-hole pair forms and the silicon stays electrically neutral",
-      "An extra positive particle that is added to the silicon from the air",
-      "Nothing, because the free electron comes from outside the silicon",
-      "A hole, which makes the silicon piece positively charged overall"
+      "The resistance falls as the temperature rises, which is the opposite of copper",
+      "The resistance rises as the temperature rises, like copper",
+      "The resistance stays the same at every temperature",
+      "The resistance falls and then rises again as the water gets hotter"
      ],
      "correctIndex": 0,
-     "rationale": "The electron leaves an empty place called a hole, and the free electron and hole together form an electron-hole pair. No charge is added or removed, so the silicon stays neutral overall.",
-     "phase": "explain",
-     "placement": "Energy band picture: free electrons, holes and electron-hole pairs"
+     "rationale": "The readings fall from 10 to 3.6 kilo-ohm as temperature rises from 25 °C to 50 °C. This is the semiconductor trend, and copper's resistance rises slightly instead.",
+     "phase": "observe",
+     "placement": "Part B: thermistor investigation (multimeter readings or supplied data)"
     },
     {
-     "prompt": "At the same temperature, germanium (energy gap 0.67 eV) has lower resistivity than silicon (energy gap 1.1 eV). What is the correct reason?",
+     "prompt": "Pure silicon has a resistivity of about 2300 ohm metre at 300 K, about 600 at 320 K and about 180 at 340 K. Copper has about 1.7 x 10^-8 ohm metre at 300 K, about 1.8 x 10^-8 at 320 K and about 2.0 x 10^-8 at 340 K. Which conclusion matches this data?",
      "choices": [
-      "Germanium has a larger gap, so its electrons are pushed across it more easily",
-      "Germanium has a smaller gap, so more electrons cross it and more electron-hole pairs form",
-      "Germanium is a metal, so its resistance rises with temperature",
-      "Germanium has no gap, so it behaves like copper"
+      "Warming makes both silicon and copper conduct better",
+      "Warming makes silicon's conductivity rise steeply, while copper's resistivity rises slightly",
+      "Warming changes neither material's conduction",
+      "Warming makes silicon's resistivity rise and copper's resistivity fall"
      ],
      "correctIndex": 1,
-     "rationale": "A smaller gap means more electrons gain enough energy to cross it at the same temperature. That gives more electron-hole pairs and lower resistivity.",
+     "rationale": "Silicon's resistivity falls steeply, so its conductivity (1/resistivity) rises. Copper's resistivity rises slightly, so it conducts slightly less.",
+     "phase": "observe",
+     "placement": "Part C: silicon and copper temperature datasets and conductivity graphs"
+    },
+    {
+     "prompt": "At room temperature, why can pure silicon conduct a little although glass hardly conducts at all?",
+     "choices": [
+      "Silicon atoms have more electrons than glass has",
+      "Silicon has a gap above 5 eV, so many electrons can cross it",
+      "Silicon has no energy gap, so all its electrons are free",
+      "Silicon has a small energy gap (1.1 eV), so a few electrons gain enough energy to cross it and become free"
+     ],
+     "correctIndex": 3,
+     "rationale": "Silicon's gap is small, so at room temperature a few electrons gain enough thermal energy to jump to the conduction band. Glass has a gap above about 5 eV, so it has almost no free electrons.",
      "phase": "explain",
-     "placement": "Think-pair-share: why germanium conducts more than silicon at the same temperature"
+     "placement": "Explain: energy band picture for copper, glass, silicon and germanium"
+    },
+    {
+     "prompt": "In pure silicon at room temperature, an electron gains enough energy to jump the energy gap and become free. Which statement is correct?",
+     "choices": [
+      "The silicon becomes positively charged because it lost an electron",
+      "The silicon becomes negatively charged because it has a free electron",
+      "Nothing is left behind, because the electron comes from outside the silicon",
+      "A hole is left behind, forming an electron-hole pair, and the silicon stays electrically neutral overall"
+     ],
+     "correctIndex": 3,
+     "rationale": "The electron leaves an empty place called a hole, so an electron-hole pair forms. No charge is added or removed from the piece as a whole, so the silicon stays neutral.",
+     "phase": "explain",
+     "placement": "Explain: electron-hole pairs and 'Is the silicon charged after electrons are freed?'"
     },
     {
      "prompt": "Which sentence best explains why warming increases the conduction of pure silicon?",
      "choices": [
-      "Warming removes the energy gap completely",
-      "Warming adds extra electrons to the silicon from the surroundings",
-      "Warming gives more electrons enough energy to cross the gap, forming more electron-hole pairs",
-      "Warming makes silicon behave like a metal, so its resistance rises"
+      "Warming makes the silicon behave like a metal, so its resistance rises",
+      "Warming adds extra electrons from the air into the silicon",
+      "Warming makes the energy gap disappear completely",
+      "Warming gives more electrons enough energy to cross the gap, forming more electron-hole pairs"
      ],
-     "correctIndex": 2,
-     "rationale": "Higher temperature gives more electrons enough energy to cross the gap. More electron-hole pairs means more charge carriers and higher conductivity. The gap stays the same, and the silicon stays neutral.",
+     "correctIndex": 3,
+     "rationale": "A higher temperature gives more electrons enough energy to cross the gap. More electron-hole pairs carry current, so conductivity rises.",
      "phase": "model",
-     "placement": "Model revision: arrow labelled 'warmer, more pairs, higher conductivity' and exit prompt"
+     "placement": "Model: revise the class model with an arrow 'warmer, more pairs, higher conductivity' and the exit prompt"
     }
    ]
   },

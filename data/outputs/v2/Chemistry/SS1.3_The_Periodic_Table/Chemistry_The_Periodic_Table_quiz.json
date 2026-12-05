@@ -752,8 +752,326 @@
    ]
   },
   {
-   "lessonId": "ARES-L-PZ0DX3JK",
+   "lessonId": "ARES-L-S7AAQWDX",
    "number": 8,
+   "title": "Formulae Using Valencies: The Criss-Cross Method for Simple Compounds",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "quiz": [
+    {
+     "prompt": "Hydrogen has valency 1 and oxygen has valency 2. Why does water have the formula H2O and not HO?",
+     "choices": [
+      "Hydrogen has valency 2, so two hydrogen atoms are needed",
+      "Oxygen has valency 2, so it needs two hydrogen atoms, each with valency 1, to make the totals equal",
+      "Every compound has one atom of each element, and the 2 is only added to show that water is a liquid",
+      "Hydrogen atoms are smaller than oxygen atoms, so two of them fit around one oxygen atom"
+     ],
+     "correctIndex": 1,
+     "rationale": "One O atom has a total combining power of 2. Two H atoms (2 x 1 = 2) make the totals equal, so the formula is H2O.",
+     "phase": "predict",
+     "placement": "Predict Phase: the formula of water, made from hydrogen and oxygen, with a reason for the 2"
+    },
+    {
+     "prompt": "Aluminium has valency 3 and oxygen has valency 2. Which choice gives the correct numbers of atoms in aluminium oxide, and the reason?",
+     "choices": [
+      "2 Al atoms and 3 O atoms, because the total for Al is 2 x 3 = 6 and the total for O is 3 x 2 = 6",
+      "3 Al atoms and 3 O atoms, because aluminium has valency 3",
+      "3 Al atoms and 2 O atoms, because the numbers of atoms are the same as the valencies of the first element",
+      "1 Al atom and 1 O atom, because one atom of each element joins"
+     ],
+     "correctIndex": 0,
+     "rationale": "The smallest equal totals are 6 and 6. 2 Al atoms give 2 x 3 = 6 and 3 O atoms give 3 x 2 = 6, so the formula is Al2O3.",
+     "phase": "observe",
+     "placement": "Part: Formula Builder station: building Al2O3 with atom counters (Al: 2 x 3 = 6; O: 3 x 2 = 6)"
+    },
+    {
+     "prompt": "A learner writes aluminium oxide as Al3O2. Aluminium has valency 3 and oxygen has valency 2. What is the total combining power of the aluminium atoms in Al3O2?",
+     "choices": [
+      "6",
+      "3",
+      "4",
+      "9"
+     ],
+     "correctIndex": 3,
+     "rationale": "There are 3 Al atoms, each with valency 3, so the total is 3 x 3 = 9. The oxygen total is 2 x 2 = 4, so the totals are not equal and Al3O2 is wrong.",
+     "phase": "explain",
+     "placement": "Explain Phase: warning about the common error with the board example 'Al3O2: check 3 x 3 = 9 and 2 x 2 = 4, not equal'",
+     "check": "3*3"
+    },
+    {
+     "prompt": "Using the criss-cross method on magnesium (valency 2) and oxygen (valency 2) gives Mg2O2. Why is the final formula written as MgO?",
+     "choices": [
+      "Oxygen never has a subscript 2 in a formula",
+      "Mg2O2 has unequal totals, so one Mg atom is removed",
+      "Both numbers are divided by their common factor 2, because a formula shows the simplest ratio of atoms",
+      "Magnesium and oxygen have different masses, so one of the subscripts cancels out"
+     ],
+     "correctIndex": 2,
+     "rationale": "In Mg2O2 the totals are equal (2 x 2 = 4 on each side), but the ratio 2:2 is the same as 1:1. We divide by the common factor 2 and leave out the subscript 1 to get MgO.",
+     "phase": "explain",
+     "placement": "Explain Phase: criss-cross practice with Mg(2) and O(2), which gives Mg2O2 and simplifies to MgO"
+    },
+    {
+     "prompt": "Sodium has valency 1 and sulfur has valency 2. Which choice gives the correct formula and name of the compound they form?",
+     "choices": [
+      "NaS2, sodium sulfide",
+      "Na2S, sulfur sodide",
+      "Na2S, sodium sulfide",
+      "NaS, sodium sulfur"
+     ],
+     "correctIndex": 2,
+     "rationale": "Criss-cross gives Na2S1, which is written Na2S (2 x 1 = 2 for sodium and 1 x 2 = 2 for sulfur). The metal is named first and the non-metal ends in -ide, so the name is sodium sulfide.",
+     "phase": "explain",
+     "placement": "Explain Phase: the rule for naming: the metal first, then the non-metal with the ending -ide (sodium sulfide)"
+    },
+    {
+     "prompt": "Lithium, sodium and potassium have masses of 7, 23 and 39, but they form LiCl, NaCl and KCl, which all have the same pattern. What is the best explanation?",
+     "choices": [
+      "All three have the same number of electron shells",
+      "Each has one outer electron, so each has valency 1 and combines with one chlorine atom",
+      "All three have the same atomic number, so they give the same formula",
+      "Their masses are close enough to combine with chlorine in the same way"
+     ],
+     "correctIndex": 1,
+     "rationale": "Li, Na and K are in the same group and each has one outer electron. This gives valency 1 for each, so one atom joins one Cl atom (valency 1). Masses and the number of shells differ, and the atomic numbers are all different.",
+     "phase": "model",
+     "placement": "Model Phase: adding the row 'Li, Na, K: valency 1: LiCl, NaCl, KCl' to the group table of the Class Model"
+    },
+    {
+     "prompt": "Carbon has the electron arrangement 2,4, so its valency is 4. Hydrogen has valency 1. What is the formula of methane, the main gas in biogas used for cooking?",
+     "choices": [
+      "C4H",
+      "C4H4",
+      "CH4",
+      "CH"
+     ],
+     "correctIndex": 2,
+     "rationale": "Criss-cross gives C1H4, which is written CH4. One C atom has total 1 x 4 = 4 and four H atoms have total 4 x 1 = 4, so the totals are equal.",
+     "phase": "end",
+     "placement": "End of lesson: Explain Phase practice with C(4) and H(1), which gives CH4 (the main gas in biogas)"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-DC66YXJE",
+   "number": 9,
+   "title": "Formulae Using Oxidation Numbers: Zero-Sum Card Game and Roman Numerals",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "quiz": [
+    {
+     "prompt": "In FeCl2, each chlorine has an oxidation number of -1. What is the oxidation number of iron in FeCl2?",
+     "choices": [
+      "-2",
+      "+1",
+      "+2",
+      "+3"
+     ],
+     "correctIndex": 2,
+     "rationale": "The two chlorine atoms total 2 x (-1) = -2. The oxidation numbers must add to zero, so the single iron atom must be +2.",
+     "phase": "predict",
+     "placement": "Predict: learners write the oxidation number of iron in FeCl2 and Fe2O3 on a slip",
+     "check": "2"
+    },
+    {
+     "prompt": "In the Zero-Sum Match game, a player holds Al +3 and O -2 cards. Which formula can the player lay down so that the oxidation numbers add up to zero?",
+     "choices": [
+      "Al3O2",
+      "AlO",
+      "Al2O2",
+      "Al2O3"
+     ],
+     "correctIndex": 3,
+     "rationale": "Two Al atoms give 2 x (+3) = +6 and three O atoms give 3 x (-2) = -6. The total is zero. Al3O2 comes from swapping the numbers and ignoring the signs.",
+     "phase": "observe",
+     "placement": "Observe: Zero-Sum Match game, building a compound with Oxidation Number Cards"
+    },
+    {
+     "prompt": "In the Zero-Sum Match game, a player must lose the turn if the oxidation numbers do not add up to zero. Which formula below should the checkers reject? (Na +1, Mg +2, Ca +2, Cl -1, O -2)",
+     "choices": [
+      "MgCl",
+      "MgO",
+      "NaCl",
+      "CaCl2"
+     ],
+     "correctIndex": 0,
+     "rationale": "In MgCl the total is +2 + (-1) = +1, which is not zero, so the player loses the turn. NaCl (+1, -1), MgO (+2, -2) and CaCl2 (+2, -2) all add to zero.",
+     "phase": "observe",
+     "placement": "Observe: Zero-Sum Match game, other players act as checkers using the total"
+    },
+    {
+     "prompt": "In Fe2O3, each oxygen atom has an oxidation number of -2. What is the oxidation number of iron in Fe2O3?",
+     "choices": [
+      "+1",
+      "+2",
+      "+3",
+      "+6"
+     ],
+     "correctIndex": 2,
+     "rationale": "Three oxygen atoms give 3 x (-2) = -6, so the two iron atoms must total +6. Each iron atom is therefore +6 / 2 = +3.",
+     "phase": "explain",
+     "placement": "Explain: working backwards from a formula (Fe2O3, the iron roofing sheet example)",
+     "check": "6/2"
+    },
+    {
+     "prompt": "A compound has the formula Cu2O. Oxygen is -2 in this compound. What is its correct name?",
+     "choices": [
+      "copper(II) oxide",
+      "copper(III) oxide",
+      "dicopper(II) oxide",
+      "copper(I) oxide"
+     ],
+     "correctIndex": 3,
+     "rationale": "Oxygen is -2, so the two copper atoms must total +2 and each copper is +1. The Roman numeral gives the oxidation number of the metal, so the name is copper(I) oxide. It is not the number of atoms.",
+     "phase": "explain",
+     "placement": "Explain: naming compounds and working backwards to find copper in Cu2O"
+    },
+    {
+     "prompt": "Which statement about oxidation numbers of uncombined elements is correct?",
+     "choices": [
+      "Chlorine in Cl2 has oxidation number 0",
+      "Iron in an iron nail (Fe) has oxidation number +3",
+      "Copper wire (Cu) has oxidation number +2",
+      "Chlorine in Cl2 has oxidation number -1"
+     ],
+     "correctIndex": 0,
+     "rationale": "An element on its own, not combined with another element, has an oxidation number of zero. This includes Fe, Cu and Cl2.",
+     "phase": "explain",
+     "placement": "Explain: students write rule (2), that an uncombined element such as Fe, Cu or Cl2 has oxidation number zero"
+    },
+    {
+     "prompt": "Iron(III) chloride is made of iron ions and chloride ions (Cl -1). Which formula is correct, and what is the total of its oxidation numbers?",
+     "choices": [
+      "FeCl3, and the total is -3",
+      "FeCl, and the total is 0",
+      "FeCl3, and the total is 0",
+      "FeCl3, and the total is +3"
+     ],
+     "correctIndex": 2,
+     "rationale": "Iron(III) means Fe is +3. Three chloride ions give 3 x (-1) = -3, so the total is +3 + (-3) = 0 and the formula is FeCl3.",
+     "phase": "end",
+     "placement": "End of lesson: exit ticket, formula of iron(III) chloride and its total of oxidation numbers",
+     "check": "3+3*(-1)"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-6C57F6H2",
+   "number": 10,
+   "title": "Variable Oxidation Numbers: Seeing Iron(II), Iron(III) and Copper(II) and Climbing the Oxidation Number Ladder",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "quiz": [
+    {
+     "prompt": "Before an experiment, a group predicts what will show that a NEW substance has formed when sodium hydroxide solution is added to a metal salt solution. Which observation is the best evidence of a new substance?",
+     "choices": [
+      "The solution is measured in drops",
+      "The solution is in a white spotting plate",
+      "A solid appears in the solution",
+      "The dropper bottle feels cold"
+     ],
+     "correctIndex": 2,
+     "rationale": "A new solid forming (a precipitate) or a colour change shows that a new substance has formed. The other choices describe equipment or the set-up, not a chemical change.",
+     "phase": "predict",
+     "placement": "Predict: shared prediction on what would be evidence of a new substance (colour, solid, gas, heat)"
+    },
+    {
+     "prompt": "In a small-scale experiment, 5 drops of freshly made iron(II) sulfate solution are placed in a well of a white spotting plate. What colour is the solution?",
+     "choices": [
+      "Pale green",
+      "Yellow-brown",
+      "Red-brown",
+      "Blue"
+     ],
+     "correctIndex": 0,
+     "rationale": "Iron(II) solutions are pale green. Blue is copper(II) and yellow-brown is iron(III), so iron(II) and iron(III) solutions do not look the same.",
+     "phase": "observe",
+     "placement": "Part A: small-scale experiment, step 1 (colour of the three solutions)"
+    },
+    {
+     "prompt": "Sodium hydroxide solution is added to iron(III) chloride solution and to copper(II) sulfate solution. Which pair of solids forms?",
+     "choices": [
+      "Iron(III): red-brown solid; copper(II): pale blue solid",
+      "Iron(III): pale green solid; copper(II): red-brown solid",
+      "Iron(III): pale green solid; copper(II): pale blue solid",
+      "Iron(III): pale blue solid; copper(II): red-brown solid"
+     ],
+     "correctIndex": 0,
+     "rationale": "Iron(III) hydroxide is a red-brown solid and copper(II) hydroxide is a pale blue solid. Pale green is the colour of the iron(II) hydroxide solid.",
+     "phase": "observe",
+     "placement": "Part A: small-scale experiment, step 2 (adding sodium hydroxide and recording the solid)"
+    },
+    {
+     "prompt": "A pale green solid (iron(II) hydroxide) is left in a spotting plate for 10 minutes. It turns brown at the edges, where it touches the air. What is the best explanation?",
+     "choices": [
+      "Sodium hydroxide dries out and turns brown",
+      "The dropper put brown dirt into the solid",
+      "Air changes iron(II) into iron(III), which is brown",
+      "Water in the well changed the solid to copper"
+     ],
+     "correctIndex": 2,
+     "rationale": "Oxygen in the air changes iron(II) into iron(III) at the edge of the solid, and iron(III) hydroxide is red-brown. The brown colour is not caused by the dropper or by water.",
+     "phase": "observe",
+     "placement": "Part A: step 3 (leave the iron(II) well for 10 minutes and watch the edge turn brown)"
+    },
+    {
+     "prompt": "On the Oxidation Number Ladder, an iron(II) ion (Fe2+) changes to an iron(III) ion (Fe3+). What happens on the ladder?",
+     "choices": [
+      "It moves one step up because it loses one electron",
+      "It moves two steps up because it loses two electrons",
+      "It stays in the same place because iron keeps its electrons",
+      "It moves one step down because it gains one electron"
+     ],
+     "correctIndex": 0,
+     "rationale": "Going from +2 to +3 is one step up the ladder, and each step up is the loss of one electron. This matches the pale green solid turning brown in air.",
+     "phase": "explain",
+     "placement": "Explain Part A: Oxidation Number Ladder (Fe2+ to Fe3+, matching the pale green solid turning brown)"
+    },
+    {
+     "prompt": "A chlorine atom (oxidation number 0) changes to a chloride ion, Cl-. Which description is correct on the Oxidation Number Ladder?",
+     "choices": [
+      "One step down, because the atom gains one electron",
+      "One step up, because the atom gains one electron",
+      "One step up, because the atom loses one electron",
+      "One step down, because the atom loses one electron"
+     ],
+     "correctIndex": 0,
+     "rationale": "Cl- has an oxidation number of -1, so the atom moves one step down. Going down means gaining an electron, and going up means losing an electron.",
+     "phase": "explain",
+     "placement": "Explain Part A: Oxidation Number Ladder (Cl (0) to Cl- (-1), a step down)"
+    },
+    {
+     "prompt": "Iron(III) ions (Fe3+) combine with hydroxide ions (OH-). Which formula for iron(III) hydroxide has a total charge of zero?",
+     "choices": [
+      "Fe(OH)2",
+      "Fe3OH",
+      "FeOH",
+      "Fe(OH)3"
+     ],
+     "correctIndex": 3,
+     "rationale": "One Fe3+ gives +3, and three OH- give 3 x (-1) = -3, so the total is +3 - 3 = 0. Fe(OH)2 is iron(II) hydroxide.",
+     "phase": "explain",
+     "placement": "Explain Part B: writing the formulae Fe(OH)2, Fe(OH)3 and Cu(OH)2 with a zero-sum check"
+    },
+    {
+     "prompt": "On the Oxidation Number Ladder, a copper atom (0) becomes a copper(II) ion, Cu2+. How many electrons does the copper atom lose?",
+     "choices": [
+      "0",
+      "2",
+      "1",
+      "3"
+     ],
+     "correctIndex": 1,
+     "rationale": "Cu2+ is two steps above 0 on the ladder (0 to +2). Each step up is one electron lost, so 2 electrons are lost.",
+     "phase": "model",
+     "placement": "Model: adding the ladder strip (Cu (0, +1, +2)) to the Class Model poster",
+     "check": "2-0"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-PZ0DX3JK",
+   "number": 11,
    "title": "Radicals and Deriving Formulae: Predicting the Compounds Elements Form",
    "model": "claude-sonnet-5-5",
    "generatedAt": "2026-11-25T06:23:22+00:00",
@@ -852,9 +1170,224 @@
    ]
   },
   {
+   "lessonId": "ARES-L-181DX4F2",
+   "number": 12,
+   "title": "Formula Practice: Graded Challenges from Simple Compounds to Radicals and Variable Oxidation Numbers",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "quiz": [
+    {
+     "prompt": "Agricultural lime used by Kenyan farmers contains calcium hydroxide. Calcium ions are Ca2+ and hydroxide ions are OH-. Which is the correct formula for calcium hydroxide?",
+     "choices": [
+      "CaOH2",
+      "Ca2(OH)2",
+      "Ca(OH)2",
+      "Ca(OH)"
+     ],
+     "correctIndex": 2,
+     "rationale": "One Ca2+ (+2) needs two OH- (-2) to balance, and since OH is a radical, two of them need brackets: Ca(OH)2. CaOH2 has no brackets, Ca(OH) is not balanced, and Ca2(OH)2 is not simplified.",
+     "phase": "predict",
+     "placement": "Predict: Mystery Bag of labels (lime bag, calcium hydroxide)"
+    },
+    {
+     "prompt": "Aluminium has a valency of 3 and chlorine has a valency of 1. What is the formula of aluminium chloride?",
+     "choices": [
+      "Al3Cl3",
+      "AlCl3",
+      "Al3Cl",
+      "AlCl"
+     ],
+     "correctIndex": 1,
+     "rationale": "Using valencies, one Al (3) combines with three Cl (1 each), so the formula is AlCl3. Al3Cl3 is not simplified, and Al3Cl comes from swapping the numbers wrongly.",
+     "phase": "observe",
+     "placement": "Formula Challenge Circuit, Level 1: valency (aluminium chloride)"
+    },
+    {
+     "prompt": "Rust contains iron(III) ions, Fe3+. Sulfur forms S2- ions. What is the formula of iron(III) sulfide?",
+     "choices": [
+      "Fe2S3",
+      "FeS",
+      "Fe3S2",
+      "FeS3"
+     ],
+     "correctIndex": 0,
+     "rationale": "Two Fe3+ give +6 and three S2- give -6, so the totals balance: Fe2S3. FeS would be iron(II) sulfide, and Fe3S2 has the numbers the wrong way round.",
+     "phase": "observe",
+     "placement": "Formula Challenge Circuit, Level 2: oxidation numbers and Roman numerals (iron(III) sulfide)"
+    },
+    {
+     "prompt": "Ammonium sulfate is a fertilizer. The ammonium ion is NH4+ and the sulfate ion is SO4 2-. Which formula is correct?",
+     "choices": [
+      "NH4SO4",
+      "(NH4)2SO4",
+      "N2H8SO4",
+      "NH4(SO4)2"
+     ],
+     "correctIndex": 1,
+     "rationale": "Two NH4+ (+2) are needed to balance one SO4 2- (-2), so brackets go around NH4: (NH4)2SO4. N2H8SO4 changes the small numbers inside the radical, which is not allowed, and the other two do not balance.",
+     "phase": "observe",
+     "placement": "Formula Challenge Circuit, Level 3: radicals (ammonium sulfate)"
+    },
+    {
+     "prompt": "Rust has the formula Fe2O3. Oxygen has an oxidation number of -2. What is the oxidation number of each iron atom in Fe2O3?",
+     "choices": [
+      "+6",
+      "+1",
+      "+3",
+      "+2"
+     ],
+     "correctIndex": 2,
+     "rationale": "Three oxygen atoms give 3 x (-2) = -6. The two iron atoms must total +6, so each is +6 / 2 = +3.",
+     "phase": "observe",
+     "placement": "Formula Challenge Circuit, Level 4: find the oxidation number of Fe in Fe2O3",
+     "check": "3*2/2"
+    },
+    {
+     "prompt": "The formula of calcium chloride is CaCl2. Strontium (Sr) is in the same group as calcium and forms an ion with the same charge. What is the formula of strontium chloride?",
+     "choices": [
+      "SrCl2",
+      "SrCl3",
+      "Sr2Cl",
+      "SrCl"
+     ],
+     "correctIndex": 0,
+     "rationale": "Elements in the same group have the same ion charge (2+), so Sr behaves like Ca and needs two Cl- ions: SrCl2.",
+     "phase": "observe",
+     "placement": "Formula Challenge Circuit, Level 4: predict strontium chloride from calcium chloride"
+    },
+    {
+     "prompt": "An imaginary Form 3 student writes Mg2O2 as the formula of magnesium oxide (Mg2+ and O2-). What is the error and the correct formula?",
+     "choices": [
+      "The formula is not balanced; the correct formula is Mg2O.",
+      "A bracket is missing; the correct formula is Mg(O)2.",
+      "The oxidation number is wrong; the correct formula is MgO2.",
+      "The formula is not simplified; the correct formula is MgO."
+     ],
+     "correctIndex": 3,
+     "rationale": "Mg2+ and O2- already balance in a 1:1 ratio, so Mg2O2 is just a doubled version of MgO and must be simplified. Brackets are only for radicals when more than one is needed.",
+     "phase": "explain",
+     "placement": "Error Clinic: analysing six wrong formulae (Mg2O2)"
+    },
+    {
+     "prompt": "Different methods (valencies, oxidation numbers and radicals) all give the same formula for a compound. Why?",
+     "choices": [
+      "They all use brackets around every ion.",
+      "They all make the number of atoms of each element the same.",
+      "They all use the relative atomic masses of the elements.",
+      "They all make the total positive charge equal to the total negative charge."
+     ],
+     "correctIndex": 3,
+     "rationale": "Every method makes the total positive charge equal the total negative charge so the compound is neutral, which comes from how atoms gain, lose or share electrons.",
+     "phase": "model",
+     "placement": "Class Model: 'Formula checker' box and comparing the methods of Lessons 8, 9 and 11"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-HQ5AT1A4",
+   "number": 13,
+   "title": "Writing Simple Chemical Equations: From Word Equations to Symbol Equations",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "quiz": [
+    {
+     "prompt": "A clean iron nail is placed in blue copper(II) sulfate solution for ten minutes. Which observation is the best evidence that a new substance has formed?",
+     "choices": [
+      "The nail is wet",
+      "The cup feels slightly cooler to touch",
+      "The nail floats on top of the solution",
+      "A red-brown coating forms on the nail and the blue solution becomes paler and greenish"
+     ],
+     "correctIndex": 3,
+     "rationale": "A red-brown solid that was not there before, and a change in the colour of the solution, show that new substances (copper and iron(II) sulfate) have formed. Being wet or floating does not show a new substance.",
+     "phase": "predict",
+     "placement": "Predict phase: predicting what happens to the nail and the colour of the solution"
+    },
+    {
+     "prompt": "Which word equation correctly records the reaction between an iron nail and copper(II) sulfate solution?",
+     "choices": [
+      "copper + iron(II) sulfate -> iron + copper(II) sulfate",
+      "iron + copper(II) sulfate -> iron(II) sulfate + iron",
+      "iron + copper(II) sulfate -> iron(II) sulfate + copper",
+      "iron + copper(II) sulfate -> copper(II) oxide + iron(II) sulfate"
+     ],
+     "correctIndex": 2,
+     "rationale": "The iron nail and the copper(II) sulfate solution are the reactants. The red-brown coating is copper and the solution turns pale green because iron(II) sulfate forms.",
+     "phase": "observe",
+     "placement": "Part A: iron nail in copper(II) sulfate solution, writing the word equation"
+    },
+    {
+     "prompt": "In iron(II) sulfate, iron has an oxidation number of +2 and the sulfate ion is SO4 with a charge of 2-. What is the correct formula of iron(II) sulfate?",
+     "choices": [
+      "FeS",
+      "FeSO4",
+      "Fe2SO4",
+      "Fe2(SO4)3"
+     ],
+     "correctIndex": 1,
+     "rationale": "One Fe2+ ion balances one SO4 2- ion, so the formula is FeSO4. Fe2SO4 and Fe2(SO4)3 do not have equal positive and negative charge totals for iron(II).",
+     "phase": "observe",
+     "placement": "Part A: writing formulae under each name (Fe, CuSO4, FeSO4, Cu)"
+    },
+    {
+     "prompt": "In the equation Fe(s) + CuSO4(aq) -> FeSO4(aq) + Cu(s), what does the symbol (aq) after CuSO4 tell us?",
+     "choices": [
+      "CuSO4 is dissolved in water",
+      "CuSO4 is a solid",
+      "CuSO4 is a pure liquid",
+      "CuSO4 is a gas"
+     ],
+     "correctIndex": 0,
+     "rationale": "(aq) means aqueous: the substance is dissolved in water. Solids are (s), liquids are (l) and gases are (g).",
+     "phase": "explain",
+     "placement": "Explain phase: writing symbol equations with arrows and state symbols"
+    },
+    {
+     "prompt": "In the equation Fe(s) + CuSO4(aq) -> FeSO4(aq) + Cu(s), what does the arrow (->) mean?",
+     "choices": [
+      "The two sides are equal, like an equals sign in mathematics",
+      "Only the substance on the left is used up",
+      "The reactants are heavier than the products",
+      "The reactants react to form the products"
+     ],
+     "correctIndex": 3,
+     "rationale": "The arrow means 'react to form'. It is not an equals sign, because the substances on each side are different.",
+     "phase": "explain",
+     "placement": "Explain phase: learning the conventions (reactants on the left, arrow meaning 'react to form')"
+    },
+    {
+     "prompt": "Look at the symbol equation: CaCO3 + HCl -> CaCl2 + H2O + CO2. How many chlorine atoms are on the right-hand side, and how does this compare with the left-hand side, which has 1 chlorine atom in HCl?",
+     "choices": [
+      "1 chlorine atom, so it is equal to the left",
+      "3 chlorine atoms, so the equation is not balanced",
+      "0 chlorine atoms, so chlorine disappears",
+      "2 chlorine atoms, so the equation is not balanced"
+     ],
+     "correctIndex": 3,
+     "rationale": "CaCl2 contains 2 chlorine atoms and no other product contains chlorine, so there are 2 on the right but only 1 on the left. The equation is therefore not yet balanced.",
+     "phase": "explain",
+     "placement": "Explain phase: counting atoms on both sides in a table (third equation)",
+     "check": "1*2"
+    },
+    {
+     "prompt": "In the reaction Fe(s) + CuSO4(aq) -> FeSO4(aq) + Cu(s), iron changes from oxidation number 0 to +2. What happens to the oxidation number of copper?",
+     "choices": [
+      "It changes from +2 to 0",
+      "It changes from +2 to +4",
+      "It stays at +2",
+      "It changes from 0 to +2"
+     ],
+     "correctIndex": 0,
+     "rationale": "Copper is +2 in CuSO4 and 0 as the element Cu, so it moves down two steps on the ladder while iron moves up two steps.",
+     "phase": "model",
+     "placement": "Model phase: 'Equations record reactions' panel with oxidation numbers (Fe 0 to +2; Cu +2 to 0)"
+    }
+   ]
+  },
+  {
    "lessonId": "ARES-L-JBKN86TR",
-   "number": 9,
-   "title": "Writing and Balancing Chemical Equations: What Happens When Sodium Meets Water?",
+   "number": 14,
+   "title": "Balancing Chemical Equations: What Happens When Sodium Meets Water?",
    "model": "claude-sonnet-5-5",
    "generatedAt": "2026-11-25T06:23:22+00:00",
    "quiz": [
@@ -954,8 +1487,109 @@
    ]
   },
   {
+   "lessonId": "ARES-L-YFX3961V",
+   "number": 15,
+   "title": "Balancing Equations Practice: Graded Challenges from One Coefficient to Radicals",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "quiz": [
+    {
+     "prompt": "An imaginary student writes the equation Mg + O2 -> MgO and says, 'It is balanced because magnesium and oxygen both appear on each side.' Which statement is correct?",
+     "choices": [
+      "It is not balanced: there is 1 magnesium atom on the left but 2 on the right.",
+      "It is not balanced: there are 2 oxygen atoms on the left but only 1 on the right.",
+      "It is balanced because Mg and O are on both sides.",
+      "It is balanced because there is 1 Mg atom on each side."
+     ],
+     "correctIndex": 1,
+     "rationale": "Counting atoms gives Mg 1 on the left and 1 on the right, but O 2 on the left and 1 on the right. The equation is unbalanced, and judging by appearance rather than counting is the misconception.",
+     "phase": "predict",
+     "placement": "Predict: the four equations from the imaginary student on the board (atom-count check)"
+    },
+    {
+     "prompt": "Hydrogen burns in oxygen to form water: H2 + O2 -> H2O. Which of these is the correctly balanced equation?",
+     "choices": [
+      "2H2 + 2O2 -> 2H2O",
+      "H2 + O2 -> 2H2O",
+      "2H2 + O2 -> 2H2O",
+      "H2 + O2 -> H2O2"
+     ],
+     "correctIndex": 2,
+     "rationale": "2H2 + O2 -> 2H2O has 4 H and 2 O on each side. H2O2 changes a subscript and is a different substance, while the others leave the atom counts unequal.",
+     "phase": "observe",
+     "placement": "Balancing Clinic, Level 1: H2 + O2 -> H2O"
+    },
+    {
+     "prompt": "Roofing sheets rust when iron reacts with oxygen: Fe + O2 -> Fe2O3. In the balanced equation 4Fe + __O2 -> 2Fe2O3, what number must go in the blank?",
+     "choices": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "correctIndex": 1,
+     "rationale": "2Fe2O3 contains 2 x 3 = 6 oxygen atoms. Each O2 molecule has 2 atoms, so 6 / 2 = 3 molecules of O2 are needed.",
+     "phase": "observe",
+     "placement": "Balancing Clinic, Level 2: Fe + O2 -> Fe2O3 (rusting of roofing sheets and nails)",
+     "check": "6/2"
+    },
+    {
+     "prompt": "Lime (calcium hydroxide) reacts with hydrochloric acid: Ca(OH)2 + HCl -> CaCl2 + H2O. Which is the correctly balanced equation?",
+     "choices": [
+      "Ca(OH)2 + 2HCl -> CaCl2 + 2H2O",
+      "2Ca(OH)2 + 2HCl -> CaCl2 + 2H2O",
+      "Ca(OH)2 + 2HCl -> CaCl2 + H2O",
+      "Ca(OH)2 + HCl -> CaCl2 + 2H2O"
+     ],
+     "correctIndex": 0,
+     "rationale": "Ca(OH)2 + 2HCl -> CaCl2 + 2H2O has Ca 1, Cl 2, O 2 and H 4 on each side. The other choices leave Cl, H or Ca unequal.",
+     "phase": "observe",
+     "placement": "Balancing Clinic, Level 3: Ca(OH)2 + HCl -> CaCl2 + H2O (radicals kept together)"
+    },
+    {
+     "prompt": "Calcium reacts with water to form calcium hydroxide and hydrogen. Which is the correct balanced symbol equation?",
+     "choices": [
+      "2Ca + 2H2O -> 2CaOH + H2",
+      "Ca + 2H2O -> Ca(OH)2 + H2",
+      "Ca + H2O -> Ca(OH)2 + H2",
+      "Ca + 2H2O -> Ca(OH)2 + 2H2"
+     ],
+     "correctIndex": 1,
+     "rationale": "The correct formula of calcium hydroxide is Ca(OH)2. Ca + 2H2O -> Ca(OH)2 + H2 has Ca 1, O 2 and H 4 on each side. The CaOH option balances but uses a wrong formula.",
+     "phase": "observe",
+     "placement": "Balancing Clinic, Level 4: write the equation from words, then balance (calcium + water -> calcium hydroxide + hydrogen)"
+    },
+    {
+     "prompt": "When balancing 2H2 + O2 -> 2H2O, why can we change the big number in front of H2O but must never change the small number in the formula?",
+     "choices": [
+      "Changing the small number makes a different substance, for example H2O2 is not water.",
+      "Changing the small number is allowed only for gases.",
+      "Small numbers are too small to count with atom counters.",
+      "Big numbers are always written in front so equations look neat."
+     ],
+     "correctIndex": 0,
+     "rationale": "A coefficient changes how many molecules there are, while a subscript changes what the substance is. H2O2 is a different compound from H2O.",
+     "phase": "explain",
+     "placement": "Explain Phase: why a coefficient can change but a subscript cannot (2H2O compared with H2O2)"
+    },
+    {
+     "prompt": "Lithium, sodium and potassium have very different masses, yet each reacts with water in the same pattern, for example 2Na + 2H2O -> 2NaOH + H2. What is the best reason?",
+     "choices": [
+      "Their atoms have similar masses.",
+      "Their atoms have the same number of electron shells.",
+      "Each atom has one outer electron, so they are in the same group.",
+      "They all have the same atomic number."
+     ],
+     "correctIndex": 2,
+     "rationale": "Li, Na and K each have one outer electron and so react in the same pattern. Their masses, atomic numbers and numbers of shells all differ.",
+     "phase": "explain",
+     "placement": "Explain Phase: comparing the patterns of Li, Na and K (and Mg and Ca) in terms of outer electrons"
+    }
+   ]
+  },
+  {
    "lessonId": "ARES-L-6YYK7WJ7",
-   "number": 10,
+   "number": 16,
    "title": "Final Model Revision and Presentation: Using Electron Arrangement to Explain the Periodic Table and Predict Strontium",
    "model": "claude-sonnet-5-5",
    "generatedAt": "2026-11-25T06:23:22+00:00",

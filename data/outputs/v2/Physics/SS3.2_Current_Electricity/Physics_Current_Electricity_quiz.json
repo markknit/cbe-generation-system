@@ -417,115 +417,115 @@
    "number": 5,
    "title": "Ohm's Law: How Much Current Does a Resistor Allow for Each Volt?",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
    "quiz": [
     {
-     "prompt": "A group wants to measure the current through a resistor and the p.d. across it. How should they connect the two meters?",
+     "prompt": "A fixed 30 Ω resistor is kept at constant temperature. The p.d. across it is raised from 1.5 V to 3.0 V by adding a second 1.5 V cell. What happens to the current through the resistor?",
      "choices": [
-      "Ammeter in parallel with the resistor, voltmeter in series with it",
-      "Both meters in series with the resistor",
-      "Ammeter in series with the resistor, voltmeter in parallel across the resistor",
-      "Both meters in parallel across the resistor"
-     ],
-     "correctIndex": 2,
-     "rationale": "All the current must pass through the ammeter, so it goes in series. The voltmeter measures the p.d. between two points, so it goes in parallel across the resistor.",
-     "phase": "observe",
-     "placement": "Observe: building the circuit with a 30 Ω resistor, ammeter in series and voltmeter in parallel"
-    },
-    {
-     "prompt": "A group measures a 30 Ω resistor and finds: 1.5 V gives 0.05 A, 3.0 V gives 0.10 A, 4.5 V gives 0.15 A. They add a column V/I and get 30 Ω every time. What does this show?",
-     "choices": [
-      "The resistor uses up more current as the p.d. rises",
-      "The resistance stays constant, so the current is directly proportional to the p.d.",
-      "The resistance falls as the current rises",
-      "The resistance of the resistor rises as the p.d. rises"
+      "It stays the same, because the resistor controls the current",
+      "It doubles, because current is directly proportional to p.d. for a fixed resistance",
+      "It more than doubles, because the current rises faster and faster",
+      "It halves, because the resistor pushes back harder"
      ],
      "correctIndex": 1,
-     "rationale": "V/I is the resistance. It stays at 30 Ω, so doubling the p.d. doubles the current: the current is directly proportional to the p.d.",
-     "phase": "observe",
-     "placement": "Observe: adding the V/I column to the data table"
+     "rationale": "For a fixed resistor at constant temperature, I = V/R, so doubling V doubles I (0.05 A becomes 0.10 A). This gives a straight V-I line, not a curve.",
+     "phase": "predict",
+     "placement": "Predict: prediction graph of V against I for a fixed resistor with 1.5 V cells added one at a time"
     },
     {
-     "prompt": "A graph is plotted for a fixed 30 Ω resistor at constant temperature, with V on the y-axis and I on the x-axis. What does the graph look like?",
+     "prompt": "A group builds a circuit to measure the p.d. across and the current through a 30 Ω resistor. How must the meters be connected?",
      "choices": [
-      "A straight line passing through the origin",
-      "A curve that gets steeper as the current rises",
-      "A straight line that does not pass through the origin",
-      "A horizontal straight line"
-     ],
-     "correctIndex": 0,
-     "rationale": "For an ohmic conductor at constant temperature, V is directly proportional to I. The graph is therefore a straight line through the origin.",
-     "phase": "observe",
-     "placement": "Observe: plotting V against I and drawing a line of best fit"
-    },
-    {
-     "prompt": "On a V-I graph for a resistor (V on the y-axis, I on the x-axis), two points on the line of best fit are (0.10 A, 3.0 V) and (0.25 A, 7.5 V). What is the gradient, and what does it represent?",
-     "choices": [
-      "0.033 Ω, the resistance of the resistor",
-      "30 A, the current in the resistor",
-      "4.5 V, the p.d. across the resistor",
-      "30 Ω, the resistance of the resistor"
+      "Both meters in series with the resistor",
+      "Ammeter in parallel across the resistor and voltmeter in series with it",
+      "Both meters in parallel across the resistor",
+      "Ammeter in series with the resistor and voltmeter in parallel across the resistor"
      ],
      "correctIndex": 3,
-     "rationale": "Gradient = (7.5 - 3.0)/(0.25 - 0.10) = 4.5/0.15 = 30. Since V is on the y-axis and I is on the x-axis, the gradient is V/I, which is the resistance in ohms.",
-     "phase": "explain",
-     "placement": "Explain: calculating the gradient of the V-I graph using two points far apart",
-     "check": "(7.5-3.0)/(0.25-0.10)"
+     "rationale": "The current must pass through the ammeter, so it is in series. The voltmeter measures the p.d. between two points, so it is connected in parallel across the resistor.",
+     "phase": "observe",
+     "placement": "Observe: Part A, building the circuit with ammeter in series and voltmeter across the 30 Ω resistor"
     },
     {
-     "prompt": "A 30 Ω resistor passes 0.30 A when connected to a 9 V supply. The 30 Ω resistor is replaced by a 60 Ω resistor and the supply stays at 9 V. What is the current now?",
+     "prompt": "A group plots V (y-axis) against I (x-axis) for a resistor. Two points far apart on the best-fit line are (0.05 A, 1.5 V) and (0.25 A, 7.5 V). What is the gradient, and so the resistance?",
      "choices": [
-      "0.60 A",
-      "0.15 A",
-      "540 A",
-      "0.30 A, because the supply is still 9 V"
+      "37.5 Ω",
+      "0.033 Ω",
+      "6.0 Ω",
+      "30 Ω"
      ],
-     "correctIndex": 1,
-     "rationale": "Using I = V/R = 9/60 = 0.15 A. Doubling the resistance for the same p.d. halves the current.",
+     "correctIndex": 3,
+     "rationale": "Gradient = change in V divided by change in I = (7.5 - 1.5)/(0.25 - 0.05) = 6.0/0.20 = 30 Ω. This matches V/I in every row of the table.",
+     "phase": "explain",
+     "placement": "Explain: calculating the gradient of the V-I graph using two widely spaced points",
+     "check": "(7.5-1.5)/(0.25-0.05)"
+    },
+    {
+     "prompt": "A filament lamp gives these readings: 1.5 V with 0.12 A, and 7.5 V with 0.29 A. As the p.d. rises, the lamp gets hotter and brighter. Which statement about the lamp is correct?",
+     "choices": [
+      "It is non-ohmic, because V/I rises from about 12.5 Ω to about 26 Ω as the filament heats, so the V-I graph is a curve",
+      "It is ohmic, because its resistance is 30 Ω at every p.d.",
+      "It is non-ohmic, because the current falls when the p.d. rises",
+      "It is ohmic, because the current rises when the p.d. rises"
+     ],
+     "correctIndex": 0,
+     "rationale": "V/I = 1.5/0.12 = 12.5 Ω at the start and 7.5/0.29 ≈ 26 Ω at the end. The resistance is not constant because the filament gets hotter, so the lamp does not obey V = IR with a fixed R.",
+     "phase": "explain",
+     "placement": "Explain: comparing the resistor graph and the filament lamp curve on the same axes (ohmic and non-ohmic)"
+    },
+    {
+     "prompt": "A 9 V supply is connected across a resistor of 60 Ω. Using I = V/R, what current flows?",
+     "choices": [
+      "540 A",
+      "6.7 A",
+      "0.15 A",
+      "0.30 A"
+     ],
+     "correctIndex": 2,
+     "rationale": "I = V/R = 9/60 = 0.15 A. Doubling the resistance from 30 Ω to 60 Ω at the same p.d. halves the current from 0.30 A.",
      "phase": "explain",
      "placement": "Explain: 'If I doubled the resistance to 60 Ω and kept 9 V, what would the current be?'",
      "check": "9/60"
     },
     {
-     "prompt": "Three bulbs are connected in series to a 9 V battery. The measured current in the loop is 0.10 A. Using R = V/I, what is the total resistance of the loop?",
+     "prompt": "A resistor has the colour bands brown, black, red (black = 0, brown = 1, red = 2). The first two bands are digits and the third band is the multiplier. What is its resistance?",
      "choices": [
-      "0.011 Ω",
-      "90 Ω",
-      "0.9 Ω",
-      "30 Ω"
-     ],
-     "correctIndex": 1,
-     "rationale": "R = V/I = 9/0.10 = 90 Ω. The 30 Ω is the resistance of one bulb only, not the whole loop.",
-     "phase": "explain",
-     "placement": "Explain: series loop problem (9 V supply, 0.10 A, find total resistance)",
-     "check": "9/0.10"
-    },
-    {
-     "prompt": "A filament bulb gives a V/I value that gets larger as it heats up and glows brighter. How should this bulb be described, and why?",
-     "choices": [
-      "Non-ohmic, because it uses up current as it glows",
-      "Non-ohmic, because its V/I does not stay constant as the filament heats up",
-      "Ohmic, because it obeys V = IR at every temperature",
-      "Ohmic, because its resistance rises with temperature"
-     ],
-     "correctIndex": 1,
-     "rationale": "An ohmic conductor has a constant V/I and a straight V-I line through the origin at constant temperature. A filament's V/I changes as it heats up, so it is non-ohmic.",
-     "phase": "explain",
-     "placement": "Explain: KICD extension, classifying ohmic and non-ohmic conductors using the resistor graph and the bulb reading"
-    },
-    {
-     "prompt": "A resistor has colour bands brown, black, red. Using the code black 0, brown 1, red 2, the first two bands are digits and the third band is the multiplier. What is its resistance?",
-     "choices": [
-      "102 Ω",
+      "10 Ω",
       "1000 Ω",
       "12 Ω",
-      "10 Ω"
+      "102 Ω"
      ],
      "correctIndex": 1,
-     "rationale": "Brown = 1 and black = 0 give 10. Red as multiplier means x 100, so 10 x 100 = 1000 Ω (1 kΩ).",
+     "rationale": "Brown = 1 and black = 0 give 10. Red means multiply by 100. So R = 10 × 100 = 1000 Ω, which is 1 kΩ.",
      "phase": "explain",
-     "placement": "Explain: KICD extension, reading a resistor's colour bands (orange, black, black = 30 Ω)",
+     "placement": "Explain: resistor colour-code station (reading the bands and the reading exercise)",
      "check": "10*100"
+    },
+    {
+     "prompt": "A 100 Ω resistor has a gold fourth band, which means a tolerance of 5%. Between which two values can its actual resistance lie?",
+     "choices": [
+      "90 Ω to 110 Ω",
+      "95 Ω to 105 Ω",
+      "99.5 Ω to 100.5 Ω",
+      "50 Ω to 150 Ω"
+     ],
+     "correctIndex": 1,
+     "rationale": "5% of 100 Ω is 5 Ω. So the resistance lies between 100 - 5 = 95 Ω and 100 + 5 = 105 Ω.",
+     "phase": "explain",
+     "placement": "Explain: resistor colour-code station (reading the tolerance band and working out the range)"
+    },
+    {
+     "prompt": "In the parallel circuit each bulb has 9 V across it and a resistance of 30 Ω. Using V = IR, what current flows through each bulb?",
+     "choices": [
+      "270 A",
+      "0.10 A",
+      "3.3 A",
+      "0.30 A"
+     ],
+     "correctIndex": 3,
+     "rationale": "I = V/R = 9/30 = 0.30 A. This agrees with the measured current in each parallel bulb.",
+     "phase": "model",
+     "placement": "Model: checking the parallel bulb with V = IR (9 V across 30 Ω) when updating the individual model",
+     "check": "9/30"
     }
    ]
   },
