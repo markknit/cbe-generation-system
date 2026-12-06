@@ -1,3 +1,5 @@
+> SUPERSEDED 2026-12-06: kept only because coordination issue 22 links here. Current source: substrands/bio_3_1.json; readable copies: outputs/Biology_Animal_Nutrition_CFUs.docx and .pptx.
+
 # CFU pilot: Biology 3.1 Animal Nutrition, Lesson 3 (draft, 2026-12-06)
 
 Status: DRAFT for Mark. Not in the lesson data (the contract has no CFU field yet). Source of the format: `Lesson_Sequence_Package_Guide_for_Mark.docx` (4 Dec 2026) and `SeaVuria_CFU_TwoPart_Mockup_v3.pptx`.
