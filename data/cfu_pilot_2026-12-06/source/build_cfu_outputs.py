@@ -1,7 +1,7 @@
 """Build the Word document and sample two-part slides for one or more sub-strand CFU JSON files.
 usage: python3 -I build_cfu_outputs.py bio_3_1 [bio_2_1 ...]   (reads substrands/<module>.json, writes outputs/)
 Slides use the approved template SeaVuria_CFU_TwoPart_Mockup_v3.pptx; only text changes. DRAFT, not for teachers' decks."""
-import sys, os, json, copy
+import sys, os, json, copy, re
 sys.path.insert(0, '/tmp/claude-1001/s/533675135542/scratchpad/pylib')
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
@@ -61,6 +61,35 @@ def build_docx(j, out):
     d.add_paragraph('Each CFU follows the guide: Kenyan context, plain English, only taught vocabulary, four options, each wrong option tied to one code. Teachers should check the level.')
     d.save(out)
 
+
+def clip(t, n):
+    """Keep whole sentences up to about n words (never cut mid-sentence; if the first sentence is longer, cut at n words)."""
+    t = ' '.join(t.split()); out = []; cnt = 0
+    for sent in re.split(r'(?<=[.?!])\s+', t):
+        w = len(sent.split())
+        if cnt + w > n and out: break
+        out.append(sent); cnt += w
+    r = ' '.join(out); ws = r.split()
+    if len(ws) <= n: return r
+    r = ' '.join(ws[:n]).rstrip(',;:.')
+    return r + ('"' if r.count('"') % 2 else '') + ' …'
+
+def code_label(j, code):
+    # Mark, 2026-12-06 (teacher review): keep the unit codes M1-M8/SF; add the unit name when a deck covers more than one unit.
+    return f"{j['unit']} {code}" if j.get('multi_unit') and code != 'SF' else code
+
+def notes(j, c):
+    """Speaker notes of about 100 words per slide (teachers read them mid-lesson). The full detail stays in the Word document."""
+    wrong = ' '.join(f"{w['opt']} = {code_label(j, w['code'])}, {clip(w['text'].rstrip('.'), 14)}." for w in c['wrong'])
+    na = (f"2 min. Checking: {clip(c['bigIdea'], 22)}\n"
+          "Show the slide. 30 seconds of silent thinking, then everyone holds up A to D together. Note the pattern. Do not give the answer.\n"
+          f"Correct: {clip(c['correctNote'], 22)}\nWrong answers: {wrong}")
+    ifs = c['ifs']
+    nb = ("3 min. Pairs say: \"I chose __ because __.\" Hear one learner from each answer group, wrong groups first.\n"
+          f"Listen for: {clip(c['reasonLooks'][0], 20)} A right letter with a guess for a reason is NOT YET.\n"
+          f"If: {clip(ifs[0], 20)} {clip(ifs[1], 32) if len(ifs) > 1 else ''}\nThen: {c['nextActivity']}.")
+    return na, nb
+
 def footer(j, c): return f"© 2026 SeaVuria and ARES Education · CC BY-NC 4.0 · {j['subject']} G10 · {j['unit']} · DRAFT SAMPLE L{c['lesson']}"
 
 def build_pptx(j, out):
@@ -94,13 +123,7 @@ def build_pptx(j, out):
         settext(a, 'Text 8', f"PART 1 OF 2: ANSWER  ·  Draft question – Grade 10 {j['subject']}, {j['unit']}, L{c['lesson']}")
         for n, o in zip(('Text 12', 'Text 16', 'Text 20', 'Text 24'), c['options']): settext(a, n, o)
         settext(a, 'Text 26', footer(j, c)); settext(b, 'Text 2', c['phaseTag']); settext(b, 'Text 7', c['question']); settext(b, 'Text 29', footer(j, c))
-        na = ('TIME: 2 minutes\n\nBIG IDEA BEING CHECKED: ' + c['bigIdea'] + '\n\nDO\n• Show the slide. Give 30 seconds of silent thinking.\n• Say "show me." Every student holds up a letter card (A–D) or 1–4 fingers at the same time.\n• Scan the room and roughly count each answer.\n\n'
-              'LOOK FOR\n• Correct answer: ' + c['correctNote'] + '\n\nWHAT EACH WRONG ANSWER MEANS\n' + '\n'.join(f"• {w['opt']}: Targets {w['code']}: {w['text']}" for w in c['wrong']) +
-              '\n\nNEXT\n• Do NOT say the answer yet. Go straight to the next slide (Part 2: Why did you choose that?).')
-        nb = ('TIME: 3 minutes (follows straight on from Part 1)\n\nPURPOSE\n• Part 1 showed WHAT students think. Part 2 shows WHY. A right letter can be a lucky guess; the reasons tell you what to reteach.\n\n'
-              'DO\n• Keep the answer secret.\n• 1 minute: partners use the sentence frame "I chose __ because __."\n• 1 minute: ask ONE student from each answer group to read their sentence. Start with the wrong-answer groups.\n• 30 seconds: "If you changed your mind, show me your new answer." Everyone shows again at once.\n\n'
-              'LOOK FOR\n' + '\n'.join('• ' + r for r in c['reasonLooks']) + '\n• A student who chose the right letter but gives a size, taste or guess reason counts as NOT YET.\n\n'
-              'IF… (after the second show)\n' + '\n'.join('• ' + i for i in c['ifs']) + '\n• Then continue with ' + c['nextActivity'] + '.')
+        na, nb = notes(j, c)
         a.notes_slide.notes_text_frame.text = na; b.notes_slide.notes_text_frame.text = nb
     lst = prs.slides._sldIdLst
     for sid in list(lst)[:2]: prs.part.drop_rel(sid.rId); lst.remove(sid)
