@@ -49,10 +49,10 @@ def pages(path):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("dir"); ap.add_argument("--unit-id", default="")
+    ap = argparse.ArgumentParser(); ap.add_argument("dir"); ap.add_argument("--unit-id", default=""); ap.add_argument("--version", default="v1", help="file suffix, e.g. v2")
     a = ap.parse_args()
     f = lambda pat: (glob.glob(os.path.join(a.dir, pat)) or [None])[0]
-    paths = {k: f(f"*{k}_v1.docx") for k in ("QuestionBooklet", "AnswerSheet", "TeacherGuide", "BuildLog")}
+    paths = {k: f(f"*{k}_{a.version}.docx") for k in ("QuestionBooklet", "AnswerSheet", "TeacherGuide", "BuildLog")}
     res = []
     def ok(c, name, detail=""): res.append(("PASS" if c else "FAIL", name, detail))
     def warn(name, detail): res.append(("WARN", name, detail))
