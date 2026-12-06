@@ -88,6 +88,7 @@ def build_pptx(j, out):
                 return
         raise KeyError(name)
     for c in j['cfus']:
+        if len(c['question']) > 115 or max(map(len, c['options'])) > 85: print('  WARN length L%d: q=%d maxopt=%d' % (c['lesson'], len(c['question']), max(map(len, c['options']))))
         a, b = clone(s1), clone(s2)
         settext(a, 'Text 2', c['phaseTag']); settext(a, 'Text 5', c['question'])
         settext(a, 'Text 8', f"PART 1 OF 2: ANSWER  ·  Draft question – Grade 10 {j['subject']}, {j['unit']}, L{c['lesson']}")
