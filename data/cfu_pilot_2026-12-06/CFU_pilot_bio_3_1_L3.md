@@ -19,7 +19,7 @@ Our sets use M1-M8 and SF (per unit). The guide's example uses MC1 and MB7. Prop
 | When | After Explain Phase Part A (the straw stylet model) and its group demonstration, before the Driving Question Board notes. |
 | Big idea checked | A piercing-sucking mouthpart is a thin stylet that slides through the surface into the sap or blood. It does not chew, so it leaves no holes. |
 | Misconception targeted | Unit M3: thinks piercing-sucking insects chew or tear the plant, so the damage must show. (Distractors also touch M1 and M2.) |
-| Question | Mukami sprays poison on the surface of her bean leaves. Grasshoppers that chew the leaves die, but aphids on the stems keep feeding. Why? |
+| Question | Mukami sprays poison on her bean leaves. Chewing grasshoppers die, but aphids on the stems keep feeding. Why? |
 | A | Aphids are too small for the poison to harm them. |
 | B | Aphids chew tiny pieces from the stem, too small for the poison to reach. |
 | C | Aphids push a stylet through the surface into the sap, so they do not eat the surface. |

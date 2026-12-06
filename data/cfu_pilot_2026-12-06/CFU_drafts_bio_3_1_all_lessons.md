@@ -40,7 +40,7 @@ Pre/post check: item 1 gives damage and asks for the mouthpart. This gives the m
 | Label | CHECK FOR UNDERSTANDING |
 | Big idea checked | Beak features (hook, sharp edge, wide gape) match what the bird handles. A straight, general-purpose beak handles many small foods but is not best at any one. |
 | Misconception targeted | M6: thinks any bird can eat any food, or beak shape does not matter. (Also M1, M7.) |
-| Question | A pied crow with a straight beak and a slight hook at the tip picks up grain, insects and scraps in a school compound. Why can it eat such different foods? |
+| Question | A pied crow (straight beak, slight hook) eats grain, insects and scraps. Why can it eat such different foods? |
 | A | It is bigger than a fish eagle, so it can eat anything. |
 | B | Its straight beak with a slight hook can pick up, grip and pull apart small foods. |
 | C | Beak shape does not matter, so any bird can eat these foods. |
@@ -57,7 +57,7 @@ Pre/post check: item 4 uses the fish eagle and hornbill; this uses the pied crow
 | Label | CHECK FOR UNDERSTANDING |
 | Big idea checked | A flamingo gets food by sweeping its beak through water so the lamellae trap tiny food. The lamellae are the structure that does the job. |
 | Misconception targeted | M8: thinks a flamingo catches fish or large prey, or needs no special structure to feed. (Also M7.) |
-| Question | Pollution damages the lamellae in a flamingo's beak so that they are far apart. What will most likely happen when it sweeps its beak through the water? |
+| Question | Pollution damages a flamingo's lamellae so they are far apart. What happens when it sweeps its beak through water? |
 | A | It will catch fish instead. |
 | B | Nothing will change, because the beak works without special structures. |
 | C | Tiny food will pass through, so it will trap less. |
