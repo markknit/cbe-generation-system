@@ -2,8 +2,8 @@
  "module": "bio_2_2",
  "subject": "Biology",
  "unit": "Plant Transport",
- "prepost": "Biology_Plant_Transport_v1",
- "status": "DRAFT",
+ "prepost": "Biology_Plant_Transport_v2",
+ "status": "DRAFT_V2",
  "lessons": [
   {
    "lesson": 1,
@@ -18,8 +18,7 @@
    "lessonId": "ARES-L-QJVP5FDX",
    "title": "What Do Plants Need to Survive?",
    "duration": "80 minutes",
-   "cfu": false,
-   "reason": "No pre/post item or code covers entry and use points of resources (a gap in the pre/post set, not the lesson)."
+   "cfu": true
   },
   {
    "lesson": 3,
@@ -40,8 +39,7 @@
    "lessonId": "ARES-L-35SMBCZQ",
    "title": "The Highway",
    "duration": "80 minutes",
-   "cfu": false,
-   "reason": "Pre/post item 3 tests this fully (xylem and phloem in celery, bean against maize bundles); a CFU would only repeat it. The jigsaw and gallery discussion is the check."
+   "cfu": true
   },
   {
    "lesson": 6,
@@ -62,8 +60,7 @@
    "lessonId": "ARES-L-A9SSX6S3",
    "title": "Testing the Factors",
    "duration": "80 minutes",
-   "cfu": false,
-   "reason": "Factors affecting water loss repeat the idea checked in L6 (M7); one CFU per big idea. The pooled-data explanation is the check."
+   "cfu": true
   },
   {
    "lesson": 9,
@@ -78,10 +75,58 @@
    "title": "Putting It All Together",
    "duration": "80 minutes",
    "cfu": false,
-   "reason": "The final model and the explanation of the wilting are collected; they are the check."
+   "reason": "Capstone: the final model and the written explanation of the wilting are collected; they are the check."
   }
  ],
  "cfus": [
+  {
+   "lesson": 2,
+   "lessonId": "ARES-L-QJVP5FDX",
+   "phaseTag": "EXPLAIN",
+   "when": "After the reasoning frame on where water enters and where it is needed, before the DQB sticky notes.",
+   "nextActivity": "the DQB sticky notes",
+   "bigIdea": "Resources enter at one part of the plant and are needed in another, so the plant needs a transport system.",
+   "code": "M4",
+   "codeText": "thinks a plant needs no tubes because it uses the water and salts where they enter, or that liquids just spread through every cell",
+   "question": "Nitrate enters a maize plant at the roots but is needed in the leaves. What does this tell us?",
+   "options": [
+    "The nitrate is all used up in the roots, so none ever has to reach the leaves.",
+    "The plant needs tubes to carry the nitrate from the roots to the leaves.",
+    "The nitrate spreads from cell to cell through the plant, so no tubes are needed.",
+    "Nitrate is green, so it gives the leaves their colour while it is still in the soil."
+   ],
+   "answer": "B",
+   "correctNote": "B. Entry and use are in different places, so a transport system is needed.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M4",
+     "text": "thinks a resource is used where it enters."
+    },
+    {
+     "opt": "C",
+     "code": "M4",
+     "text": "thinks liquids spread through every cell with no special tubes."
+    },
+    {
+     "opt": "D",
+     "code": "SF",
+     "text": "an idea unrelated to where nitrate enters and is used."
+    }
+   ],
+   "reasonLooks": [
+    "B reasoning: \"the nitrate goes in at the root but is used in the leaf, so something must carry it.\"",
+    "A reasoning: \"the root uses what it takes in\" (M4).",
+    "C reasoning: \"it just spreads everywhere\" (M4).",
+    "D reasoning: a reason unrelated to the roots and leaves (SF)."
+   ],
+   "ifs": [
+    "About 8 in 10 show B with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, C or D: 3-minute reteach. Use the A3 diagram: put a green star at the root hairs and a red arrow at the leaf for nitrate. Ask: \"Same place or different places? So what must the plant have?\" Then ask one similar question about sugar made in the leaves and needed in the roots."
+   ],
+   "prepostCheck": "Pre/post line 3a ii (L2) says a plant uses water where it enters, so needs no tubes, for water. This asks about mineral salt (nitrate), not water, and asks learners to draw the conclusion rather than judge a sentence.",
+   "teacherCheck": ""
+  },
   {
    "lesson": 3,
    "lessonId": "ARES-L-13Y1XT2J",
@@ -93,16 +138,21 @@
    "codeText": "thinks xylem and phloem do the same job, or carry the wrong things in the wrong direction",
    "question": "A leaf is cut from a maize plant and sticky, sugary sap oozes out. Which tube was cut, and what did it carry?",
    "options": [
+    "Phloem, carrying water down from the leaves.",
     "Xylem, carrying sugar up from the roots.",
-    "Phloem, carrying sugar made in the leaves.",
     "Xylem, carrying water up from the roots.",
-    "Phloem, carrying water down from the leaves."
+    "Phloem, carrying sugar made in the leaves."
    ],
-   "answer": "B",
-   "correctNote": "B. Sugary sap is carried by the phloem from the leaves.",
+   "answer": "D",
+   "correctNote": "D. Sugary sap is carried by the phloem from the leaves.",
    "wrong": [
     {
      "opt": "A",
+     "code": "M3",
+     "text": "thinks phloem carries water down."
+    },
+    {
+     "opt": "B",
      "code": "M3",
      "text": "thinks xylem carries sugar."
     },
@@ -110,73 +160,212 @@
      "opt": "C",
      "code": "M3",
      "text": "right direction for xylem, but the sap is sugary, so it is not xylem."
+    }
+   ],
+   "reasonLooks": [
+    "D reasoning: \"phloem carries the sugar the leaves make.\"",
+    "A reasoning: \"phloem carries water down\" (M3).",
+    "B reasoning: \"xylem carries food up\" (M3).",
+    "C reasoning: \"xylem carries sap up\" (M3)."
+   ],
+   "ifs": [
+    "About 8 in 10 show D with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, B or C: 3-minute reteach. Draw the maize plant with two arrows: blue up (water, mineral salts: xylem), red from the leaves (sugar: phloem). Ask learners to point to the arrow that matches \"sticky sweet sap\", then ask one similar question about a ripe mango branch."
+   ],
+   "prepostCheck": "Pre/post item 3 uses red dye in celery (xylem) as true/false lines and 3b/3c on which tube carries the dye; item 5 (5a iii, 5b) is about the ringed tree. This starts from a sugary sap and asks which tube, so the answer cannot be copied from either.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 3,
+   "lessonId": "ARES-L-13Y1XT2J",
+   "phaseTag": "OBSERVE",
+   "when": "After the whole-plant diagram annotation, before the xylem and phloem Venn diagram.",
+   "nextActivity": "the xylem and phloem Venn diagram",
+   "bigIdea": "Xylem and phloem form continuous tubes through the root, stem and leaf.",
+   "code": "M4",
+   "codeText": "thinks vascular tissue is found only in the stem, or that the stem has no special tubes",
+   "question": "Water-carrying tubes are traced from a leaf vein down into the stem. Where do they go next?",
+   "options": [
+    "They carry on down into the roots, so the tubes run through the whole plant.",
+    "They stop at the base of the stem, because roots have no tubes of this kind.",
+    "They end in the stem, and the water soaks through the rest of the plant by itself.",
+    "They join the phloem and carry sugar up into the cob."
+   ],
+   "answer": "A",
+   "correctNote": "A. Xylem and phloem are continuous from the root hairs zone to the leaf.",
+   "wrong": [
+    {
+     "opt": "B",
+     "code": "M4",
+     "text": "thinks vascular tissue is only in the stem."
+    },
+    {
+     "opt": "C",
+     "code": "M4",
+     "text": "thinks there are no special tubes beyond the stem."
     },
     {
      "opt": "D",
      "code": "M3",
-     "text": "thinks phloem carries water down."
+     "text": "thinks xylem turns into phloem and carries food the wrong way."
     }
    ],
    "reasonLooks": [
-    "B reasoning: \"phloem carries the sugar the leaves make.\"",
-    "A reasoning: \"xylem carries food up\" (M3).",
-    "C reasoning: \"xylem carries sap up\" (M3).",
-    "D reasoning: \"phloem carries water down\" (M3)."
+    "A reasoning: \"the tubes on the diagram run from the root zone through the stem to the leaf.\"",
+    "B reasoning: \"the tubes are only in the stem\" (M4).",
+    "C reasoning: \"it spreads out through the cells\" (M4).",
+    "D reasoning: \"the tubes carry food up\" (M3)."
    ],
    "ifs": [
-    "About 8 in 10 show B with a reason: say the answer and reason in one sentence, then move on.",
-    "Many choose A, C or D: 3-minute reteach. Draw the maize plant with two arrows: blue up (water, mineral salts: xylem), orange from the leaves (sugar: phloem). Ask learners to point to the arrow that matches \"sticky sweet sap\", then ask one similar question about a ripe mango branch."
+    "About 8 in 10 show A with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose B, C or D: 3-minute reteach. Return to the whole-plant diagram. Ask learners to run a blue pencil from the root hair zone, through the stem box, to the leaf box without lifting it. Then ask one similar question: where does the phloem start in a leaf?"
    ],
-   "prepostCheck": "Pre/post item 3 uses red dye in celery (xylem) as true/false lines. This starts from a sugary sap and asks which tube, so the answer cannot be copied from the celery result.",
-   "teacherCheck": ""
+   "prepostCheck": "Pre/post line 3a iii says xylem and phloem are found only in the stem. This follows the tubes from a leaf vein downwards and asks where they go next, a new situation with no true/false wording.",
+   "teacherCheck": "Check that the lesson diagram shows the xylem and phloem continuing from the leaf through the stem into the root."
+  },
+  {
+   "lesson": 4,
+   "lessonId": "ARES-L-HHV4PK3G",
+   "phaseTag": "EXPLAIN",
+   "when": "After the root observation and potato-strip results, before the claim-evidence-reasoning writing.",
+   "nextActivity": "the claim-evidence-reasoning writing",
+   "bigIdea": "Mineral salts enter by active transport, which uses energy from respiration; water enters by osmosis, which needs none.",
+   "code": "M2",
+   "codeText": "thinks water and mineral salts enter the root in the same way",
+   "question": "Maize roots in waterlogged soil (no oxygen) take in less nitrate, though plenty of water. Why?",
+   "options": [
+    "Both water and nitrate are pumped in with energy, so both stop completely.",
+    "Nitrate enters by osmosis, like water, so lack of oxygen should change nothing.",
+    "Taking in nitrate needs energy from respiration, and these roots have little oxygen.",
+    "Root hairs only hold the plant in the soil, so oxygen and uptake are not linked."
+   ],
+   "answer": "C",
+   "correctNote": "C. Active transport of mineral salts needs energy from respiration, which needs oxygen.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M2",
+     "text": "thinks water is also pumped in with energy."
+    },
+    {
+     "opt": "B",
+     "code": "M2",
+     "text": "thinks salts enter by osmosis like water."
+    },
+    {
+     "opt": "D",
+     "code": "M5",
+     "text": "thinks root hairs only anchor and take nothing in."
+    }
+   ],
+   "reasonLooks": [
+    "C reasoning: \"mineral salts are taken in with energy from respiration, and waterlogged roots have no oxygen.\"",
+    "A reasoning: \"everything needs energy\" (M2).",
+    "B reasoning: \"it all goes in by osmosis\" (M2).",
+    "D reasoning: \"root hairs only hold the plant\" (M5)."
+   ],
+   "ifs": [
+    "About 8 in 10 show C with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, B or D: 3-minute reteach. Draw a root hair with \"water: osmosis, no energy\" and \"mineral salts: active transport, uses energy from respiration, so needs oxygen\". Ask one similar question about potassium in a root cooled with ice."
+   ],
+   "prepostCheck": "Pre/post line 2a iii says mineral salts move in by osmosis so no energy is used. This starts from waterlogged soil and asks why uptake falls, linking energy to oxygen.",
+   "teacherCheck": "The lesson mentions ATP from root cell respiration; check that the oxygen link (waterlogged roots) has been made, otherwise reword to \"a poison that stops the roots releasing energy\"."
   },
   {
    "lesson": 4,
    "lessonId": "ARES-L-HHV4PK3G",
    "phaseTag": "OBSERVE",
-   "when": "After the root observation and the potato-strip results, before the claim-evidence-reasoning writing.",
+   "when": "After the root observation and potato-strip results, before the claim-evidence-reasoning writing.",
    "nextActivity": "the claim-evidence-reasoning writing",
-   "bigIdea": "Water enters root hairs by osmosis; mineral salts are taken in by active transport, which uses energy.",
-   "code": "M2",
-   "codeText": "thinks water and mineral salts enter the root in the same way (also M5)",
-   "question": "Nitrate is already more concentrated inside a root hair than in the soil water, yet the root still takes it in. How?",
+   "bigIdea": "Root hairs give a large surface for taking in water and mineral salts; they do not pump water or only anchor.",
+   "code": "M5",
+   "codeText": "thinks root hairs only hold the plant in the soil, or that they make no difference to uptake",
+   "question": "Seedlings are pulled up and replanted, tearing off many root hairs. They wilt for days in damp soil. Why?",
    "options": [
-    "By osmosis, like water.",
-    "Gravity carries it into the root.",
-    "It cannot; roots take in only water.",
-    "By active transport, using energy."
+    "Root hairs only hold the plant in the soil, so the seedlings are just loose.",
+    "With fewer root hairs the roots have less surface to take in water and salts.",
+    "Root hairs make no difference to uptake, so the wilting is only the shock of moving.",
+    "Root hairs pump water up the stem, so with fewer hairs the pump is weaker."
    ],
-   "answer": "D",
-   "correctNote": "D. Taking in a substance against its concentration needs energy: active transport.",
+   "answer": "B",
+   "correctNote": "B. Root hairs give a large surface, so losing them cuts uptake.",
    "wrong": [
     {
      "opt": "A",
-     "code": "M2",
-     "text": "thinks both enter by osmosis."
-    },
-    {
-     "opt": "B",
-     "code": "SF",
-     "text": "an idea unrelated to the root."
+     "code": "M5",
+     "text": "thinks root hairs only anchor the plant."
     },
     {
      "opt": "C",
      "code": "M5",
-     "text": "thinks the root takes in only water."
+     "text": "thinks the number of root hairs makes no difference."
+    },
+    {
+     "opt": "D",
+     "code": "M8",
+     "text": "thinks root hairs pump the water up."
     }
    ],
    "reasonLooks": [
-    "D reasoning: \"it goes in against the concentration, so the cell uses energy.\"",
-    "A reasoning: \"everything goes in by osmosis\" (M2).",
-    "B reasoning: a reason unrelated to the root (SF).",
-    "C reasoning: \"roots only take water\" (M5)."
+    "B reasoning: \"fewer hairs means less surface for the water and salts to enter.\"",
+    "A reasoning: \"root hairs only hold the plant\" (M5).",
+    "C reasoning: \"hairs do not matter for uptake\" (M5).",
+    "D reasoning: \"hairs pump water up\" (M8)."
+   ],
+   "ifs": [
+    "About 8 in 10 show B with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, C or D: 3-minute reteach. Show two roots on the board, one with many hairs and one with few. Ask learners to shade where water can enter. Then ask one similar question about a long root with hairs only near the tip."
+   ],
+   "prepostCheck": "Pre/post 2b asks why a seedling with many root hairs takes in more. This is the reverse and in a farm setting: hairs are torn off, and the question asks why the seedlings wilt.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 5,
+   "lessonId": "ARES-L-35SMBCZQ",
+   "phaseTag": "OBSERVE",
+   "when": "After the stained stem sections are drawn and labelled, before the expert jigsaw groups.",
+   "nextActivity": "the expert jigsaw groups",
+   "bigIdea": "Vascular bundles are in a ring in a dicot stem (bean) and scattered in a monocot stem (maize); the arrangement is not the same in every plant.",
+   "code": "M4",
+   "codeText": "thinks the vascular bundles are arranged the same way in every plant",
+   "question": "A thin slice of a sorghum stem (a monocot like maize) is stained. What do the bundles look like?",
+   "options": [
+    "No bundles, because a solid stem lets the liquid spread through all of it.",
+    "A ring of bundles, because every stem has its bundles in a ring.",
+    "One large bundle in the middle, because a stem has a single pipe.",
+    "Small bundles scattered across the stem, like maize."
+   ],
+   "answer": "D",
+   "correctNote": "D. A monocot stem has scattered bundles, unlike the ring in a bean stem.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M4",
+     "text": "thinks a stem has no special tubes."
+    },
+    {
+     "opt": "B",
+     "code": "M4",
+     "text": "thinks the arrangement is the same in all plants."
+    },
+    {
+     "opt": "C",
+     "code": "M4",
+     "text": "thinks the stem has one tube, not bundles."
+    }
+   ],
+   "reasonLooks": [
+    "D reasoning: \"sorghum is a monocot like maize, so its bundles are scattered.\"",
+    "A reasoning: \"liquids spread through every cell\" (M4).",
+    "B reasoning: \"all stems are the same\" (M4).",
+    "C reasoning: \"one pipe in the middle\" (M4)."
    ],
    "ifs": [
     "About 8 in 10 show D with a reason: say the answer and reason in one sentence, then move on.",
-    "Many choose A or C: 3-minute reteach. Draw a root hair with \"water: high to low, no energy: osmosis\" and \"mineral salts: low to high, uses energy: active transport\". Ask one similar question about potassium."
+    "Many choose A, B or C: 3-minute reteach. Put the stained bean and maize sections side by side. Ask learners to trace the bundles with a finger: ring or scattered? Say: monocots (maize, sorghum, sugarcane) are scattered, dicots (bean, sunflower) are in a ring. Ask one similar question about a sunflower stem."
    ],
-   "prepostCheck": "Pre/post item 2 asks why many root hairs help uptake and has a true/false line on minerals. This asks about a named mineral moving against its concentration.",
-   "teacherCheck": "Check the lesson teaches active transport at this point."
+   "prepostCheck": "Pre/post line 3a iv says a bean stem has a ring and a maize stem has scattered bundles. This asks about a plant not named there (sorghum) and asks learners to apply the rule.",
+   "teacherCheck": "Sorghum is not named in the lesson; teachers may swap in any monocot learners know (sugarcane, Napier grass)."
   },
   {
    "lesson": 6,
@@ -184,94 +373,286 @@
    "phaseTag": "OBSERVE",
    "when": "After the dye, leaf-bag and stomata observations, before the claim-evidence-reasoning on transpiration.",
    "nextActivity": "the claim-evidence-reasoning writing",
-   "bigIdea": "Leaves lose water vapour through stomata, and they lose it faster in sun, heat, wind and dry air.",
-   "code": "M7",
-   "codeText": "gets the effect of light, heat, humidity or wind on water loss wrong (also M6)",
-   "question": "Two identical shoots: one in a hot, dry, windy yard, one in a cool, damp shed. Which loses more water?",
+   "bigIdea": "Water leaves the leaf as vapour mainly through the stomata, so blocking the stomata cuts the water in the bag.",
+   "code": "M6",
+   "codeText": "thinks the bag water is dew, or that vapour leaves some way other than through the stomata",
+   "question": "Two leaves are bagged. One has jelly on its underside, where most stomata are. Which bag gets less water?",
    "options": [
-    "The yard shoot, because sun, heat, wind and dry air speed up water loss.",
-    "The shed shoot, because cool air pulls water out.",
-    "Both lose the same, because the stomata decide.",
-    "The shed shoot, because damp air pulls water out."
+    "Both the same, because the water in each bag is dew from the air.",
+    "The other leaf, because jelly makes a leaf give off more water.",
+    "The jelly leaf, because the jelly blocks the stomata where vapour leaves.",
+    "Both the same, because vapour leaves through the whole leaf surface."
    ],
-   "answer": "A",
-   "correctNote": "A. Heat, wind and dry air all increase water loss through the stomata.",
+   "answer": "C",
+   "correctNote": "C. Vapour leaves mainly through the stomata, so blocking them reduces the water in the bag.",
    "wrong": [
+    {
+     "opt": "A",
+     "code": "M6",
+     "text": "thinks the bag water is dew."
+    },
     {
      "opt": "B",
      "code": "M7",
-     "text": "thinks cool air increases water loss."
-    },
-    {
-     "opt": "C",
-     "code": "M7",
-     "text": "thinks the environment makes no difference."
+     "text": "thinks the condition decides it, not the stomata."
     },
     {
      "opt": "D",
-     "code": "M7",
-     "text": "thinks humid air increases water loss."
+     "code": "M6",
+     "text": "thinks vapour leaves some way other than the stomata."
     }
    ],
    "reasonLooks": [
-    "A reasoning: \"the yard is hot, dry and windy, so water vapour leaves faster.\"",
-    "B reasoning: \"cool air pulls water\" (M7).",
-    "C reasoning: \"stomata decide, so conditions do not matter\" (M7).",
-    "D reasoning: \"damp air pulls water out\" (M7)."
+    "C reasoning: \"the jelly blocks the stomata, so less vapour leaves and less water collects.\"",
+    "A reasoning: \"it is dew\" (M6).",
+    "B reasoning: \"jelly makes it hotter\" (M7).",
+    "D reasoning: \"water goes out all over the leaf\" (M6)."
+   ],
+   "ifs": [
+    "About 8 in 10 show C with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, B or D: 3-minute reteach. Show the stomata impression again. Ask: \"If I seal most pores, where can the vapour go?\" Then ask one similar question about nail varnish on the underside of a leaf."
+   ],
+   "prepostCheck": "Pre/post 4a i says the bag water is dew and 4a iv says vapour leaves through the stomata. This compares two leaves, one with its stomata blocked, which is a new test.",
+   "teacherCheck": "Check that the unit mentions the lower surface holding most stomata (stomatal impression practical)."
+  },
+  {
+   "lesson": 6,
+   "lessonId": "ARES-L-MHM7DETV",
+   "phaseTag": "OBSERVE",
+   "when": "After the leaf cross-section is drawn, before the claim-evidence-reasoning on transpiration.",
+   "nextActivity": "the claim-evidence-reasoning writing",
+   "bigIdea": "Veins carry xylem and phloem to every part of the leaf, so no leaf cell is far from a tube.",
+   "code": "M4",
+   "codeText": "thinks there are no special tubes: liquids spread through every cell",
+   "question": "The tip of a large cassava leaf is far from the stem. How does water reach its cells?",
+   "options": [
+    "Through branching veins, which carry xylem into every part of the leaf.",
+    "It soaks from cell to cell across the leaf, with no tubes needed.",
+    "It falls on the leaf as dew and goes in through the surface.",
+    "The leaf tip is green, so it makes its own water."
+   ],
+   "answer": "A",
+   "correctNote": "A. Veins are bundles of xylem and phloem that reach all parts of the leaf.",
+   "wrong": [
+    {
+     "opt": "B",
+     "code": "M4",
+     "text": "thinks liquids spread through every cell."
+    },
+    {
+     "opt": "C",
+     "code": "M6",
+     "text": "thinks the water comes from the air."
+    },
+    {
+     "opt": "D",
+     "code": "SF",
+     "text": "an idea unrelated to how water travels."
+    }
+   ],
+   "reasonLooks": [
+    "A reasoning: \"the veins branch out from the stem and carry water to every part.\"",
+    "B reasoning: \"it just soaks across\" (M4).",
+    "C reasoning: \"the water comes from dew\" (M6).",
+    "D reasoning: a reason unrelated to veins (SF)."
    ],
    "ifs": [
     "About 8 in 10 show A with a reason: say the answer and reason in one sentence, then move on.",
-    "Many choose B, C or D: 3-minute reteach. Hang two damp cloths: one in the sun and wind, one in the shade. Ask which dries first and why. Link to the leaf and stomata, then ask one similar question about washing on a rainy day."
+    "Many choose B, C or D: 3-minute reteach. Hold up a leaf against the light. Ask learners to trace one vein from the midrib to the edge and say what it carries. Then ask one similar question about a maize leaf."
    ],
-   "prepostCheck": "Pre/post item 4 uses bags on a mango branch in sun and shade with true/false lines on wind and humidity. This compares two whole environments.",
+   "prepostCheck": "Pre/post line 3a ii (L2) and 3a iii concern a stem and roots. This is about the leaf and the veins in a leaf cross-section, a place not tested.",
    "teacherCheck": ""
   },
   {
    "lesson": 7,
    "lessonId": "ARES-L-FA7SQAQ1",
-   "phaseTag": "OBSERVE",
+   "phaseTag": "EXPLAIN",
    "when": "After the potometer and root-pressure stations and the whole-class debrief, before the claim-evidence-reasoning.",
    "nextActivity": "the claim-evidence-reasoning writing",
-   "bigIdea": "Water is pulled up the plant by the loss of water from the leaves (transpiration pull); the roots do not push it up on their own.",
+   "bigIdea": "Water is pulled up by loss from the leaves; capillarity lifts water only a short way and root pressure is a weaker push.",
    "code": "M8",
-   "codeText": "thinks roots alone push the water up, or water rises by itself in thin tubes",
-   "question": "A leafy shoot with no roots is cut and stood in water, and it keeps taking water up. What does this show?",
+   "codeText": "thinks roots alone push the water up, or that water rises by itself in thin tubes",
+   "question": "A maize plant is 3 m tall. Why can thin tubes alone not lift its water to the top?",
    "options": [
-    "Roots push the water up, so this should not work without roots.",
-    "Water climbs thin tubes by itself, so leaves do nothing.",
-    "The leaves can pull water up without any roots.",
-    "Root hairs on the shoot pump the water."
+    "Thin tubes can lift water to any height if they are thin enough.",
+    "Thin tubes lift water only a short way; the pull from the leaves lifts it the rest.",
+    "The roots push the water all the way, so the tubes only need to be open.",
+    "The wind blows the water up the stem to the top leaf."
    ],
-   "answer": "C",
-   "correctNote": "C. With no roots, the water must be pulled up by the leaves losing water.",
+   "answer": "B",
+   "correctNote": "B. Capillarity lifts water well under a metre, so the pull from the leaves is needed.",
    "wrong": [
     {
      "opt": "A",
      "code": "M8",
-     "text": "thinks only roots push water up."
+     "text": "thinks capillarity can lift water to any height."
+    },
+    {
+     "opt": "C",
+     "code": "M8",
+     "text": "thinks roots alone push the water up."
+    },
+    {
+     "opt": "D",
+     "code": "SF",
+     "text": "an idea unrelated to how water rises."
+    }
+   ],
+   "reasonLooks": [
+    "B reasoning: \"capillarity lifts water only a little way, so the leaves must pull it the rest.\"",
+    "A reasoning: \"thin tubes lift it by themselves\" (M8).",
+    "C reasoning: \"roots push it up\" (M8).",
+    "D reasoning: a reason unrelated to the xylem (SF)."
+   ],
+   "ifs": [
+    "About 8 in 10 show B with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, C or D: 3-minute reteach. Show a straw in water to see the small rise. Ask: \"How high would this need to climb for the maize?\" Link to the potometer bubble and the pull from the leaves, then ask one similar question about a 10 m tree."
+   ],
+   "prepostCheck": "Pre/post item 6 uses potometer data and Zawadi's thin-tubes claim. This asks about the height limit of capillarity for a tall plant, with no data table.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 7,
+   "lessonId": "ARES-L-FA7SQAQ1",
+   "phaseTag": "EXPLAIN",
+   "when": "After the potometer and guttation stations, before the claim-evidence-reasoning.",
+   "nextActivity": "the claim-evidence-reasoning writing",
+   "bigIdea": "Root pressure is a weaker push at the roots; it shows as guttation when little water is lost, but it does not lift water to the top by itself.",
+   "code": "M8",
+   "codeText": "thinks roots alone push the water up, with no part played by the leaves",
+   "question": "At dawn, drops appear on the leaf tips of covered maize seedlings. What does this show?",
+   "options": [
+    "The leaves pulled so hard overnight that they squeezed water out.",
+    "The roots push all the water up the plant, and the leaves play no part.",
+    "The drops are dew that fell from the air onto the leaves.",
+    "Roots can push water up a little when the leaves lose little water."
+   ],
+   "answer": "D",
+   "correctNote": "D. Root pressure is a weak push; it makes the drops when transpiration is low.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M8",
+     "text": "thinks the leaves do all the work with no push from the roots."
     },
     {
      "opt": "B",
      "code": "M8",
-     "text": "thinks capillarity alone does it and leaves do not matter."
+     "text": "thinks the roots alone push the water."
     },
     {
-     "opt": "D",
-     "code": "M8",
-     "text": "thinks root hairs pump water."
+     "opt": "C",
+     "code": "M6",
+     "text": "thinks the water on leaves is dew."
     }
    ],
    "reasonLooks": [
-    "C reasoning: \"there are no roots, so the leaves must pull the water.\"",
-    "A reasoning: \"roots push the water\" (M8).",
-    "B reasoning: \"thin tubes pull water by themselves\" (M8).",
-    "D reasoning: \"root hairs pump\" (M8)."
+    "D reasoning: \"the covered leaves lose little water, so the weak root push forces drops out.\"",
+    "A reasoning: \"the pull squeezed water out\" (M8).",
+    "B reasoning: \"roots do all the lifting\" (M8).",
+    "C reasoning: \"it is dew from the air\" (M6)."
+   ],
+   "ifs": [
+    "About 8 in 10 show D with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, B or C: 3-minute reteach. Show the guttation drawing from the station and the dew sketch. Ask: \"Which came from the plant, and which fell from the air?\" Say: root pressure is a weaker push; the pull from the leaves does most of the lifting. Then ask one similar question about drops from a cut stem stump."
+   ],
+   "prepostCheck": "Pre/post item 6 compares claims on the potometer. This asks about guttation, a different observation, and the root push.",
+   "teacherCheck": "This one is optional: guttation drops are not always visible. Skip it if the guttation station was not run."
+  },
+  {
+   "lesson": 8,
+   "lessonId": "ARES-L-A9SSX6S3",
+   "phaseTag": "EXPLAIN",
+   "when": "After the pooled class data are explained, before the claim-evidence-reasoning on the shaded sukuma wiki.",
+   "nextActivity": "the claim-evidence-reasoning writing",
+   "bigIdea": "Humid air holds more vapour already, so the leaf loses water slowly; dry air and wind speed water loss.",
+   "code": "M7",
+   "codeText": "thinks the effect of humidity, light, heat or wind on water loss is the other way round",
+   "question": "A shoot loses 4 g of water in dry air but 1 g in a damp bag. What explains the difference?",
+   "options": [
+    "In damp air the vapour difference is small, so vapour leaves the leaf slowly.",
+    "Damp air makes the plant wet, so it loses more water.",
+    "Humidity has no effect; only light decides how much water the leaf loses.",
+    "The leaves in the bag lost no water at all, because the bag stops vapour leaving."
+   ],
+   "answer": "A",
+   "correctNote": "A. The more vapour in the air outside, the slower vapour leaves the leaf.",
+   "wrong": [
+    {
+     "opt": "B",
+     "code": "M7",
+     "text": "thinks humidity makes the plant lose more water."
+    },
+    {
+     "opt": "C",
+     "code": "M7",
+     "text": "thinks only light matters."
+    },
+    {
+     "opt": "D",
+     "code": "M6",
+     "text": "thinks the leaf stops losing vapour."
+    }
+   ],
+   "reasonLooks": [
+    "A reasoning: \"damp air already holds a lot of vapour, so less vapour leaves the leaf.\"",
+    "B reasoning: \"damp makes it wetter\" (M7).",
+    "C reasoning: \"only the sun matters\" (M7).",
+    "D reasoning: \"the bag stops all loss\" (M6)."
+   ],
+   "ifs": [
+    "About 8 in 10 show A with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose B, C or D: 3-minute reteach. Hang a damp cloth in dry air and in a closed bag. Ask which dries first. Say: the drier the air, the faster vapour leaves. Then ask one similar question about wind."
+   ],
+   "prepostCheck": "Pre/post 4a ii and 4a iii are true/false lines on wind and humidity. This gives the numbers for dry and damp air and asks for the reason, from the lesson's own test.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 8,
+   "lessonId": "ARES-L-A9SSX6S3",
+   "phaseTag": "EXPLAIN",
+   "when": "After the pooled class data are explained, before the claim-evidence-reasoning on the shaded sukuma wiki.",
+   "nextActivity": "the claim-evidence-reasoning writing",
+   "bigIdea": "A plant wilts when the leaves lose water faster than the roots supply it; damp soil does not stop that.",
+   "code": "M1",
+   "codeText": "thinks a plant wilts only because the soil is dry, or that watering protects it all day",
+   "question": "On a cool, cloudy, calm afternoon the same maize in the same soil does not wilt. Why?",
+   "options": [
+    "Watering in the morning protects the plant all day when the weather is mild.",
+    "The soil holds more water on cloudy days, so there is more to drink.",
+    "The leaves lose water slowly, so the roots can keep up with them.",
+    "In cloudy weather a leaf loses no water at all, so nothing needs replacing."
+   ],
+   "answer": "C",
+   "correctNote": "C. Cool, cloudy, calm air slows water loss so the roots can replace it.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M1",
+     "text": "thinks watering protects the plant all day."
+    },
+    {
+     "opt": "B",
+     "code": "M1",
+     "text": "thinks it depends only on the water in the soil."
+    },
+    {
+     "opt": "D",
+     "code": "M7",
+     "text": "thinks a leaf stops losing water without sun."
+    }
+   ],
+   "reasonLooks": [
+    "C reasoning: \"less sun, wind and heat means slower loss, so the roots keep up.\"",
+    "A reasoning: \"watered in the morning, so safe\" (M1).",
+    "B reasoning: \"more water in the soil\" (M1).",
+    "D reasoning: \"no sun, no water loss\" (M7)."
    ],
    "ifs": [
     "About 8 in 10 show C with a reason: say the answer and reason in one sentence, then move on.",
-    "Many choose A, B or D: 3-minute reteach. Show the potometer bubble moving when a shoot with no roots is used. Ask: \"Where is the push? Where is the water going?\" Then ask one similar question: shoot with leaves removed."
+    "Many choose A, B or D: 3-minute reteach. Use the class data. Ask: \"In which conditions did loss go up? What happens to the supply from the roots?\" Then ask one similar question about the sukuma wiki shaded by the mango tree."
    ],
-   "prepostCheck": "Pre/post item 6 compares three learner claims using potometer data. This asks what a shoot with no roots shows, a new scenario.",
+   "prepostCheck": "Pre/post item 1 asks why the maize wilts at 2 p.m. on a hot, dry, windy day. This is the reverse: a cool, cloudy day with no wilting, so it needs the same idea in a new situation.",
    "teacherCheck": ""
   },
   {
@@ -281,22 +662,22 @@
    "when": "After the bark-ringing experiment results, before the direct instruction on the pressure-flow idea.",
    "nextActivity": "the direct instruction on the pressure-flow idea",
    "bigIdea": "Phloem carries sugar from the leaves to the rest of the plant. Cutting the phloem stops sugar reaching the roots, while xylem keeps carrying water.",
-   "code": "M9",
-   "codeText": "thinks ringing a tree cuts off its water, so the leaves above wilt at once (also M3)",
+   "code": "M3",
+   "codeText": "thinks sugar only moves down or by gravity, or that xylem carries food; or that ringing cuts off the water",
    "question": "A ring of bark is cut all the way round a young tree trunk. A few weeks later, what happens to the roots?",
    "options": [
-    "Nothing, because the roots make their own food.",
+    "Nothing, because the roots get their sugar from the water in the soil.",
     "The roots slowly starve, because sugar from the leaves cannot pass the ring.",
     "The leaves wilt at once, so the roots die first.",
-    "The roots grow faster, because the ring keeps all water in the trunk."
+    "Nothing, because sugar falls by gravity past the ring."
    ],
    "answer": "B",
-   "correctNote": "B. The phloem is cut, so sugar made in the leaves cannot reach the roots.",
+   "correctNote": "B. Phloem in the bark carries sugar down; the ring cut it.",
    "wrong": [
     {
      "opt": "A",
      "code": "M3",
-     "text": "thinks roots do not depend on the leaves."
+     "text": "thinks the xylem brings food to the roots."
     },
     {
      "opt": "C",
@@ -305,26 +686,29 @@
     },
     {
      "opt": "D",
-     "code": "SF",
-     "text": "an idea unrelated to the experiment."
+     "code": "M3",
+     "text": "thinks sugar moves down because of gravity."
     }
    ],
    "reasonLooks": [
     "B reasoning: \"the phloem carries sugar down and the ring cut it.\"",
-    "A reasoning: \"roots feed themselves\" (M3).",
+    "A reasoning: \"roots feed on the water they take up\" (M3).",
     "C reasoning: \"the ring cuts off the water\" (M9).",
-    "D reasoning: a reason unrelated to the experiment (SF)."
+    "D reasoning: \"sugar just falls down\" (M3)."
    ],
    "ifs": [
     "About 8 in 10 show B with a reason: say the answer and reason in one sentence, then move on.",
-    "Many choose A or C: 3-minute reteach. Use the ringed branch photographs: \"Where did the bulge form? What stopped there?\" Say: xylem inside the wood still carries water, so leaves stay green for a while; the phloem in the bark carries sugar down. Then ask one similar question about a ringed fruit branch."
+    "Many choose A, C or D: 3-minute reteach. Use the ringed branch photographs: \"Where did the bulge form? What stopped there?\" Say: the xylem in the wood still carries water, so leaves stay green for a while; the phloem in the bark carries sugar down. Then ask one similar question about a ringed fruit branch."
    ],
-   "prepostCheck": "Pre/post item 5 asks why a bulge forms above the ring. This asks what happens below it, to the roots.",
+   "prepostCheck": "Pre/post item 5 asks why a bulge forms above the ring, and 5a ii/iii. This asks what happens below it, to the roots.",
    "teacherCheck": ""
   }
  ],
  "findings": [
-  "L2 has no pre/post code (a gap in the pre/post set).",
-  "L4 CFU assumes active transport is taught in the lesson: teacher check."
+  "v2 codes with no CFU: none in the table; every code M1 to M9 has at least one CFU in a lesson that teaches it. M2 is also tied to L7 (active uptake of ions and root pressure); the L7 guttation CFU uses M6 and M8 only, so M2 is checked in L4.",
+  "M1 is tied to L1, L6, L8 and L10; L1 is a launch and L10 a capstone, so M1 sits in the L8 CFU only.",
+  "L6 has no CFU with M7 (the effect of conditions): that idea is in L8, where the factors are tested. L9 uses no SF option; its wrong options are M3, M9, M3.",
+  "Rule 7: every CFU differs from the v2 item as stated in prepostCheck; several (L4 M2, L8 M1) are close to the pre/post idea but reverse the situation.",
+  "Teachers to decide: L5 asks about sorghum (not named in the lesson); L7 guttation CFU is optional; L3 asks whether the diagram shows continuous xylem and phloem into the roots."
  ]
 }
