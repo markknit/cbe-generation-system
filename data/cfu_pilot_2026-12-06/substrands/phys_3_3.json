@@ -1,0 +1,501 @@
+{
+ "module": "phys_3_3",
+ "subject": "Physics",
+ "unit": "Introduction to Electronics",
+ "prepost": "Physics_Introduction_to_Electronics_v2",
+ "status": "DRAFT_V2",
+ "lessons": [
+  {
+   "lesson": 1,
+   "lessonId": "ARES-L-4D1V4YZE",
+   "title": "Which Materials Light the Bulb? Launching the Phenomenon",
+   "duration": "80 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 2,
+   "lessonId": "ARES-L-JQA7KY7T",
+   "title": "Classifying Conductors, Insulators and Semiconductors",
+   "duration": "80 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 3,
+   "lessonId": "ARES-L-D04VZHH6",
+   "title": "Intrinsic Semiconductors",
+   "duration": "40 minutes: Predict 5, Observe 14, Explain 10, Driving Question Board 3, Model Building 8",
+   "cfu": true
+  },
+  {
+   "lesson": 4,
+   "lessonId": "ARES-L-C5NFHZK3",
+   "title": "Doping",
+   "duration": "80 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 5,
+   "lessonId": "ARES-L-V12CGXAZ",
+   "title": "PhET Simulation",
+   "duration": "80 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 6,
+   "lessonId": "ARES-L-G1Q4YY78",
+   "title": "Superconductors and MRI Magnets",
+   "duration": "80 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 7,
+   "lessonId": "ARES-L-Y2PDSM63",
+   "title": "Case Studies and the Final Answer to the Driving Question",
+   "duration": "80 minutes",
+   "cfu": false,
+   "reason": "Case studies and final answer: the CER chain and the final model are the check; v2 gives this lesson no line of its own."
+  }
+ ],
+ "cfus": [
+  {
+   "lesson": 1,
+   "lessonId": "ARES-L-4D1V4YZE",
+   "phaseTag": "MODEL",
+   "when": "After the five-material results are compared with the prediction tally, before learners draw their first model.",
+   "nextActivity": "the first model drawing",
+   "bigIdea": "Insulators such as plastic have electrons in their atoms; the electrons just cannot move freely from atom to atom, so the bulb stays off.",
+   "code": "M1",
+   "codeText": "thinks plastic, glass or wood have no electrons (also M3 for the diode)",
+   "question": "Learners draw the PVC cover of the cable. Which drawing best fits the bulb test?",
+   "options": [
+    "Atoms with no electrons at all, so nothing is there to carry current.",
+    "Atoms with electrons that stay near their atoms and cannot move through the plastic.",
+    "Electrons that move freely as in copper, but the colour of the plastic blocks them.",
+    "Electrons that move freely, but in one direction only, as in the diode."
+   ],
+   "answer": "B",
+   "correctNote": "B. The plastic has electrons, but they are held in place, so the bulb stays off.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M1",
+     "text": "thinks an insulator has no electrons."
+    },
+    {
+     "opt": "C",
+     "code": "SF",
+     "text": "an idea about colour unrelated to the bulb test."
+    },
+    {
+     "opt": "D",
+     "code": "M3",
+     "text": "treats the plastic like the diode, which passes current one way."
+    }
+   ],
+   "reasonLooks": [
+    "B reasoning: \"all atoms have electrons; in plastic they cannot move, so no current.\"",
+    "A reasoning: \"no electrons, so no current\" (M1).",
+    "C reasoning: a reason about colour (SF).",
+    "D reasoning: \"plastic is like the diode\" (M3)."
+   ],
+   "ifs": [
+    "About 8 in 10 show the correct option with a sound reason: say the answer and reason in one sentence and move on.",
+    "Many choose a wrong option: 3-minute reteach. Hold up the strip and ask: \"Is plastic made of atoms? What do atoms contain? What stops the electrons carrying current?\" Then ask one similar question about glass."
+   ],
+   "prepostCheck": "Pre/post item 1 (1a ii) has a True/False line that plastic, glass and dry wood have no electrons, and 1b A and 3b A use the same idea in words. This asks which model drawing fits the bulb test and names no material list.",
+   "teacherCheck": "L1 is a launch lesson; teachers may prefer to skip this CFU and rely on the L2 ones."
+  },
+  {
+   "lesson": 2,
+   "lessonId": "ARES-L-JQA7KY7T",
+   "phaseTag": "EXPLAIN",
+   "when": "After the resistivity table is used to sort materials, before the CER explanation of the PVC cable.",
+   "nextActivity": "the CER explanation",
+   "bigIdea": "An insulator lets almost no current through, not exactly none. A very small current does not make it a conductor.",
+   "code": "M2",
+   "codeText": "thinks an insulator lets exactly zero current through",
+   "question": "A sensitive meter finds 0.000 000 001 A through a plastic strip. What does this show?",
+   "options": [
+    "The meter is reading the current in the air, not in the strip.",
+    "The meter must be wrong, because an insulator lets exactly no current through.",
+    "Plastic is a semiconductor, because it let some current through.",
+    "Plastic is an insulator: it lets almost no current through, but not exactly none."
+   ],
+   "answer": "D",
+   "correctNote": "D. An insulator has a very high resistivity, so a tiny current can still flow.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "SF",
+     "text": "an idea unrelated to the reading."
+    },
+    {
+     "opt": "B",
+     "code": "M2",
+     "text": "thinks an insulator carries exactly zero current."
+    },
+    {
+     "opt": "C",
+     "code": "M3",
+     "text": "thinks any small current makes it a semiconductor."
+    }
+   ],
+   "reasonLooks": [
+    "D reasoning: \"plastic resists very strongly, so only a tiny current flows.\"",
+    "A reasoning: a reason about air (SF).",
+    "B reasoning: \"zero means zero\" (M2).",
+    "C reasoning: \"a small current means semiconductor\" (M3)."
+   ],
+   "ifs": [
+    "About 8 in 10 show the correct option with a sound reason: say the answer and reason in one sentence and move on.",
+    "Many choose a wrong option: 3-minute reteach. Point to the resistivity of PVC (10^13 ohm metre or more) next to copper. Ask: \"Is that infinite? Is it zero current?\" Then ask one similar question about dry wood."
+   ],
+   "prepostCheck": "Pre/post item 1 (1a iii, 1c A) states in words that plastic lets no current through at all. This gives a measured current of a billionth of an amp and asks what it shows; no True/False statement.",
+   "teacherCheck": "The bulb test in L1 cannot show a tiny current; teachers decide whether a meter reading is a fair thing to give Grade 10 learners."
+  },
+  {
+   "lesson": 2,
+   "lessonId": "ARES-L-JQA7KY7T",
+   "phaseTag": "EXPLAIN",
+   "when": "After learners place silicon on the resistivity scale between copper and glass, before the CER explanation.",
+   "nextActivity": "the CER explanation",
+   "bigIdea": "A semiconductor has a resistivity between a conductor and an insulator. It is not a conductor, not an insulator and not a superconductor.",
+   "code": "M3",
+   "codeText": "mixes up the groups (conductor, insulator, semiconductor, superconductor)",
+   "question": "Pure silicon has a resistivity of 2.3 x 10^3 ohm metre, between copper and glass. Which group is it?",
+   "options": [
+    "A semiconductor, because it lies between the conductors and the insulators.",
+    "An insulator, because its resistivity is far higher than the resistivity of copper.",
+    "A conductor, because its resistivity is much lower than that of glass.",
+    "A superconductor, because its resistivity is very low next to glass."
+   ],
+   "answer": "A",
+   "correctNote": "A. Silicon sits between copper and glass, so it is a semiconductor.",
+   "wrong": [
+    {
+     "opt": "B",
+     "code": "M3",
+     "text": "puts silicon in the insulator group."
+    },
+    {
+     "opt": "C",
+     "code": "M3",
+     "text": "puts silicon in the conductor group."
+    },
+    {
+     "opt": "D",
+     "code": "M3",
+     "text": "mixes up semiconductor and superconductor."
+    }
+   ],
+   "reasonLooks": [
+    "A reasoning: \"between the low value of copper and the very high value of glass, so a semiconductor.\"",
+    "B reasoning: \"much higher than copper, so an insulator\" (M3).",
+    "C reasoning: \"much lower than glass, so a conductor\" (M3).",
+    "D reasoning: \"very low, so a superconductor\" (M3)."
+   ],
+   "ifs": [
+    "About 8 in 10 show the correct option with a sound reason: say the answer and reason in one sentence and move on.",
+    "Many choose a wrong option: 3-minute reteach. Put the resistivity scale on the board with the three zones. Ask: \"Where is copper? Where is glass? Where does silicon fall?\" Then ask one similar question about germanium (0.46 ohm metre)."
+   ],
+   "prepostCheck": "Pre/post item 1 (1b B, 1b C, 1c B) uses resistivity of plastic and copper, and 6a i asks about groups from data. This asks to place a named material (silicon) from one resistivity value and offers the superconductor option.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 3,
+   "lessonId": "ARES-L-D04VZHH6",
+   "phaseTag": "EXPLAIN",
+   "when": "After the thermistor and silicon data are interpreted, before the energy band diagram is drawn.",
+   "nextActivity": "the energy band drawing",
+   "bigIdea": "Warming frees more electrons in a semiconductor, so its conductivity rises; cooling does the opposite. A metal conducts slightly less when it is warm.",
+   "code": "M4",
+   "codeText": "thinks warming (or cooling) has the same effect on every material",
+   "question": "A silicon chip is cooled from 25 C to 0 C. What happens to how well it conducts?",
+   "options": [
+    "It conducts the same, because temperature has no effect on a semiconductor.",
+    "It conducts better, because cooling helps current flow as it does in copper.",
+    "It conducts less, because fewer electrons gain enough energy to cross the gap.",
+    "It conducts better, because cooling makes the energy gap smaller."
+   ],
+   "answer": "C",
+   "correctNote": "C. Fewer electrons cross the gap at a lower temperature, so conduction falls.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M4",
+     "text": "thinks temperature has the same (no) effect on every material."
+    },
+    {
+     "opt": "B",
+     "code": "M4",
+     "text": "thinks cooling helps every material in the way it helps a metal."
+    },
+    {
+     "opt": "D",
+     "code": "M5",
+     "text": "thinks cooling makes the gap smaller."
+    }
+   ],
+   "reasonLooks": [
+    "C reasoning: \"colder means fewer electrons with enough energy to cross.\"",
+    "A reasoning: \"temperature does not matter\" (M4).",
+    "B reasoning: \"cooling makes every material conduct better\" (M4).",
+    "D reasoning: \"the gap changes with temperature\" (M5)."
+   ],
+   "ifs": [
+    "About 8 in 10 show the correct option with a sound reason: say the answer and reason in one sentence and move on.",
+    "Many choose a wrong option: 3-minute reteach. Return to the thermistor table (10 to 3.6 kilo-ohm) and run it backwards. Ask: \"What did warming do? What will cooling do? Does the gap change?\" Then ask one similar question about copper."
+   ],
+   "prepostCheck": "Pre/post item 2 (2a i to 2c) warms a thermistor and a copper coil; item 6 has a table of two parts. This cools a silicon chip and asks about conduction, with no data.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 3,
+   "lessonId": "ARES-L-D04VZHH6",
+   "phaseTag": "EXPLAIN",
+   "when": "After pairs explain why copper, glass, silicon and germanium differ, before the DQB.",
+   "nextActivity": "the Driving Question Board",
+   "bigIdea": "The size of the energy gap decides how many electrons can cross at room temperature: 0 eV for a metal, small for a semiconductor, very large for an insulator.",
+   "code": "M5",
+   "codeText": "thinks a bigger energy gap means more free electrons, or that a metal has a large gap",
+   "question": "Diamond has an energy gap of about 5.5 eV. How does it behave at room temperature?",
+   "options": [
+    "It conducts well, because a bigger energy gap gives more free electrons.",
+    "It is an insulator, because almost no electrons can cross such a large gap.",
+    "It is a metal, because metals have large gaps and many free electrons.",
+    "It is a semiconductor, because every material with an energy gap is one."
+   ],
+   "answer": "B",
+   "correctNote": "B. A gap of 5.5 eV is very large, so almost no electrons cross and diamond is an insulator.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M5",
+     "text": "thinks a bigger gap means more free electrons."
+    },
+    {
+     "opt": "C",
+     "code": "M5",
+     "text": "thinks a metal has a large gap."
+    },
+    {
+     "opt": "D",
+     "code": "M3",
+     "text": "thinks every material with a gap is a semiconductor."
+    }
+   ],
+   "reasonLooks": [
+    "B reasoning: \"glass is above 5 eV and does not conduct, so diamond is the same.\"",
+    "A reasoning: \"bigger gap, more electrons\" (M5).",
+    "C reasoning: \"metals have big gaps\" (M5).",
+    "D reasoning: \"gap means semiconductor\" (M3)."
+   ],
+   "ifs": [
+    "About 8 in 10 show the correct option with a sound reason: say the answer and reason in one sentence and move on.",
+    "Many choose a wrong option: 3-minute reteach. Put the four energy gaps on the board in order. Ask: \"Which material has the smallest gap? Which conducts best? Where does 5.5 eV fit?\" Then ask one similar question with 0.3 eV."
+   ],
+   "prepostCheck": "Pre/post item 3 (3a to 3c) uses copper, germanium, silicon and glass with a silicon chip. This gives a new material (diamond, not in the unit tables) and asks how it behaves.",
+   "teacherCheck": "Diamond is not in the unit's evidence cards; teachers may swap it for another insulator they have used (e.g. PVC, with a gap above 5 eV)."
+  },
+  {
+   "lesson": 4,
+   "lessonId": "ARES-L-C5NFHZK3",
+   "phaseTag": "EXPLAIN",
+   "when": "After learners explain n-type and p-type with the 25-atom grid, before the CER explanation.",
+   "nextActivity": "the CER explanation",
+   "bigIdea": "In p-type silicon each boron atom leaves a hole (a missing electron). The holes are the majority carriers; the silicon stays neutral.",
+   "code": "M7",
+   "codeText": "muddles holes and the two types (a hole is an added particle, p-type has extra electrons)",
+   "question": "A piece of p-type silicon is connected to a cell. What carries most of the current?",
+   "options": [
+    "The positive charge of the piece, because p-type silicon is charged.",
+    "Extra electrons that the boron atoms add to the silicon.",
+    "Extra positive particles that the boron atoms add to the silicon.",
+    "Holes: places where an electron is missing, which move as neighbours fill them."
+   ],
+   "answer": "D",
+   "correctNote": "D. Boron has 3 outer electrons, so it leaves holes, and the holes are the majority carriers.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M6",
+     "text": "thinks doped silicon is electrically charged."
+    },
+    {
+     "opt": "B",
+     "code": "M7",
+     "text": "thinks p-type has extra electrons."
+    },
+    {
+     "opt": "C",
+     "code": "M7",
+     "text": "thinks a hole is an added particle."
+    }
+   ],
+   "reasonLooks": [
+    "D reasoning: \"boron has 3 outer electrons, so a hole is left, and holes carry the current.\"",
+    "A reasoning: \"p-type is positive\" (M6).",
+    "B reasoning: \"p-type has extra electrons\" (M7).",
+    "C reasoning: \"boron adds positive particles\" (M7)."
+   ],
+   "ifs": [
+    "About 8 in 10 show the correct option with a sound reason: say the answer and reason in one sentence and move on.",
+    "Many choose a wrong option: 3-minute reteach. Use the grid again with the boron counter and its empty circle. Ask: \"Is anything added or is something missing? Is the piece charged overall?\" Then ask one similar question about n-type."
+   ],
+   "prepostCheck": "Pre/post item 4 (4a ii, 4b, 4c) is about phosphorus (n-type), boron making n-type, and neutrality. This is about p-type: what carries the current, with a different cell-connected situation.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 4,
+   "lessonId": "ARES-L-C5NFHZK3",
+   "phaseTag": "OBSERVE",
+   "when": "After the data card (pure silicon 2.3 x 10^3 ohm metre; doped about thousands of times better) is read, before the Explain phase.",
+   "nextActivity": "the Explain phase",
+   "bigIdea": "Doping raises the conductivity of silicon by a factor of many thousands. It adds carriers; it does not clean the silicon or make it a metal.",
+   "code": "M8",
+   "codeText": "thinks doping cleans silicon or makes it conduct less (also M3)",
+   "question": "Pure silicon: 2300 ohm metre. After doping: 5 ohm metre (sample data). What do these values show?",
+   "options": [
+    "Doping made the silicon purer, so it now resists less.",
+    "Doping made the silicon conduct less, because the number got smaller.",
+    "Doping made the silicon conduct far better, because there are more free carriers.",
+    "Doped silicon is now a metal conductor, because its resistivity fell."
+   ],
+   "answer": "C",
+   "correctNote": "C. A much lower resistivity means the doped silicon conducts far better.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M8",
+     "text": "thinks doping makes silicon purer."
+    },
+    {
+     "opt": "B",
+     "code": "M8",
+     "text": "thinks doping makes silicon conduct less."
+    },
+    {
+     "opt": "D",
+     "code": "M3",
+     "text": "mixes up groups: doped silicon is still a semiconductor."
+    }
+   ],
+   "reasonLooks": [
+    "C reasoning: \"lower resistivity means better conduction, from more carriers.\"",
+    "A reasoning: \"doping cleans it\" (M8).",
+    "B reasoning: \"a smaller number means less\" (M8).",
+    "D reasoning: \"it is now a metal\" (M3)."
+   ],
+   "ifs": [
+    "About 8 in 10 show the correct option with a sound reason: say the answer and reason in one sentence and move on.",
+    "Many choose a wrong option: 3-minute reteach. Return to the resistivity scale from Lesson 2. Ask: \"Is a lower resistivity a better or worse conductor? How far did it fall? Is 5 ohm metre as low as copper?\" Then ask one similar question with 0.5 ohm metre."
+   ],
+   "prepostCheck": "Pre/post item 4 (4a iv, 4b B) says phosphorus makes silicon conduct much better and offers 'removes impurities'. This gives resistivity values before and after doping and asks what they show, so learners read data instead of choosing a mechanism.",
+   "teacherCheck": "The doped value (5 ohm metre) is invented sample data; the plan gives only 'thousands of times'."
+  },
+  {
+   "lesson": 5,
+   "lessonId": "ARES-L-V12CGXAZ",
+   "phaseTag": "EXPLAIN",
+   "when": "After groups mark predictions 'supported' or 'not supported', before the CER frame.",
+   "nextActivity": "the CER frame",
+   "bigIdea": "In the simulation, raising the temperature with the gap fixed puts more electrons in the upper band, so the semiconductor conducts better.",
+   "code": "M5",
+   "codeText": "gets the energy gap wrong (warming makes it bigger, a bigger gap means more electrons) (also M4)",
+   "question": "The gap is fixed at 1.1 eV and the temperature is raised from 300 K to 400 K. What does the simulation show?",
+   "options": [
+    "More electrons reach the upper band, so the current rises.",
+    "The gap gets wider, so fewer electrons cross and the current falls.",
+    "Fewer electrons reach the upper band, as warming lowers conduction in all materials.",
+    "More electrons reach the upper band, because a wider gap lets more electrons through."
+   ],
+   "answer": "A",
+   "correctNote": "A. The gap does not change; warming gives more electrons enough energy to cross.",
+   "wrong": [
+    {
+     "opt": "B",
+     "code": "M5",
+     "text": "thinks warming makes the gap wider."
+    },
+    {
+     "opt": "C",
+     "code": "M4",
+     "text": "thinks warming reduces conduction in every material."
+    },
+    {
+     "opt": "D",
+     "code": "M5",
+     "text": "thinks a wider gap gives more electrons."
+    }
+   ],
+   "reasonLooks": [
+    "A reasoning: \"the gap is fixed; more energy, more electrons cross.\"",
+    "B reasoning: \"warming widens the gap\" (M5).",
+    "C reasoning: \"warming always lowers conduction\" (M4).",
+    "D reasoning: \"a wider gap lets more through\" (M5)."
+   ],
+   "ifs": [
+    "About 8 in 10 show the correct option with a sound reason: say the answer and reason in one sentence and move on.",
+    "Many choose a wrong option: 3-minute reteach. Re-run Investigation 2 on the screen and let learners watch the dots. Ask: \"Did the gap change? What did the temperature change?\" Then ask one similar question about cooling."
+   ],
+   "prepostCheck": "Pre/post item 3 (3a to 3c) compares materials with different gaps at room temperature; item 2 (2b, 2c) explains a thermistor. This keeps the gap fixed and raises the temperature in the simulation, so the question is about what the simulation shows, not about a named material.",
+   "teacherCheck": "Needs the PhET simulation (or its screen shots). Without it teachers may use Lesson 3's thermistor table instead."
+  },
+  {
+   "lesson": 6,
+   "lessonId": "ARES-L-G1Q4YY78",
+   "phaseTag": "EXPLAIN",
+   "when": "After the corrected resistance against temperature graph is drawn, before the MRI explanation.",
+   "nextActivity": "the MRI explanation",
+   "bigIdea": "A superconductor has zero resistance only below its critical temperature. Above it, it has resistance again; it is not a very good copper.",
+   "code": "M9",
+   "codeText": "thinks a superconductor is a very good conductor at any temperature",
+   "question": "The YBCO disc (Tc about 92 K) warms from 77 K to 120 K and the floating magnet falls. Why?",
+   "options": [
+    "The disc is a superconductor at any temperature; the magnet fell for another reason.",
+    "Above Tc the disc has resistance again, so it can no longer levitate the magnet.",
+    "The disc turns into a semiconductor, which cannot levitate a magnet.",
+    "The disc was always a copper-like conductor, and the cold only held the magnet."
+   ],
+   "answer": "B",
+   "correctNote": "B. 120 K is above Tc, so the zero resistance (and the levitation) is lost.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M9",
+     "text": "thinks a superconductor works at any temperature."
+    },
+    {
+     "opt": "C",
+     "code": "M3",
+     "text": "thinks the disc changes into a semiconductor."
+    },
+    {
+     "opt": "D",
+     "code": "M9",
+     "text": "thinks a superconductor is just a good conductor like copper."
+    }
+   ],
+   "reasonLooks": [
+    "B reasoning: \"120 K is above 92 K, so the disc is no longer a superconductor.\"",
+    "A reasoning: \"it is a superconductor always\" (M9).",
+    "C reasoning: \"it becomes a semiconductor\" (M3).",
+    "D reasoning: \"it is just a good conductor like copper\" (M9)."
+   ],
+   "ifs": [
+    "About 8 in 10 show the correct option with a sound reason: say the answer and reason in one sentence and move on.",
+    "Many choose a wrong option: 3-minute reteach. Mark 77 K and 120 K on the class graph with Tc at 92 K. Ask: \"Where is the disc at each temperature? What is the resistance there?\" Then ask one similar question with mercury (Tc 4.2 K) at 6 K."
+   ],
+   "prepostCheck": "Pre/post item 5 (5a i, 5b, 5c) is about NbTi at 4.2 K in liquid helium below 9.2 K and says copper is a superconductor. This asks what happens when a YBCO disc warms above its Tc, a different material and a different direction of change.",
+   "teacherCheck": ""
+  }
+ ],
+ "findings": [
+  "Codes with no CFU: none. M1: L1; M2: L2; M3: L1, L2, L4, L5, L6 (as wrong options); M4: L3, L5; M5: L3, L5; M6: L4 (as a wrong option); M7: L4; M8: L4; M9: L6.",
+  "Nine CFUs for seven lessons (six have one or two; L7 none). L1 is a launch lesson and its CFU (M1, with M3 diode) may be dropped; M1 is the only code on which L1 depends.",
+  "v2 unclear point: M3 is a very wide code (wrong group names, 'half conductor', high resistivity as a good conductor, semiconductor is superconductor, and the diode). A class tally on M3 cannot say which of these is the problem. M6 has no CFU of its own, only as a wrong option in the L4 p-type question, because v2 already tests neutrality directly (4a iii) and a second neutral-charge CFU would repeat it.",
+  "The diode: v2 tests the diode only as a wrong idea (M3, 1a i). The diode is beyond KICD, so the CFUs use it only as an option in L1.",
+  "L3 and L5 both test M5 and M4 for warming and the gap from different sides (cooling a chip in L3; warming with a fixed gap in the simulation in L5); teachers may drop one.",
+  "L2 CFU on a measured tiny current (M2) needs teachers' judgement: the plan says insulators allow 'almost no current rather than none' but does not use a meter reading."
+ ]
+}
