@@ -63,6 +63,7 @@ table(['Subject','Lessons revised','What changed'],[
  ['Biology','1.3 L3, L7','Practical parts re-timed so each phase fits its minutes.'],
  ['Physics','3.2 L5, L8, L9; 1.4 L8; 4.2 L3, L4, L6','Over-full lessons trimmed or re-timed; optional items moved to homework (for example the Mars and Jupiter T²/r³ calculation in 4.2 L4).'],
  ['Mathematics','3.1 L16; 2.3 L5 (partly), L8','Content trimmed to fit. In 2.3 L5, the Wanjiku question and the Consolidation Check are now a printed take-home sheet marked before Lesson 6.'],
+ ['Mathematics (your list of 2 December)','2.2 L3; 2.5 L5; 2.6 L10; 2.8 L7','Your answers are applied. 2.2 L3 and 2.8 L7: an optional line (shared device, projector or geometry app; a video or vector game). 2.5 L5: nonagon and decagon examples added (a real content change; its Quick Check was updated). 2.6 L10: the project is out-of-class work. No unit was removed.'],
  ['Biology, Physics, Mathematics','also 1.2, 2.3 (Bio); 3.2 (Phys); 3.2, 2.6 (Maths)','Smaller fixes: iodine fallback; KSh 25 labelled as an assumed teaching figure; estimate labels; several lessons re-timed.'],
 ],[1.3,2.3,3.3])
 P('Quick Check quizzes were rewritten for the 11 lessons whose content changed. A reader checked each against the revised lesson; a few questions were then corrected by hand.')
@@ -108,7 +109,7 @@ P('5. Paper pre/post assessments',True,12)
 B('22 sub-strand sets are built (Biology, Chemistry and Physics). All pass our format checks.')
 B('The five newest sets (Physics 1.2, 1.3, 1.4 and 3.1; Biology 3.3) were read independently for keys, science and match with the lessons: every key was worked by hand, none was wrong.')
 B('Design decision (Mark, 6 December): the three-part question form is kept as in the approved Physics Pressure set.')
-B('No set has yet been reviewed by a teacher. We need that before any school uses one. Mathematics sets wait for the Mathematics instructions; General Science, Essential Mathematics and Core Mathematics are not started.')
+B('No set has yet been reviewed by a teacher. We need that before any school uses one. Mathematics paper tests are not built yet; General Science, Essential Mathematics and Core Mathematics are not started.')
 
 P('6. How to reply',True,12)
 P('Return this document with the boxes ticked, or reply with the question numbers. Please say who answered. We apply nothing further until we have your answer; items you tick "Agree" are applied exactly as written.')
