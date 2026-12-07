@@ -31,7 +31,7 @@ NEW = {
  "M7": ("The rate of respiration keeps rising with temperature, or temperature makes no difference.",
         "Temperature investigation with yeast; best temperature; enzymes damaged by heat (L9).", "Rate keeps rising, or temperature does not matter"),
  "M8": ("Energy requirement depends on one thing only (age or size), or is the same for people who eat the same food.",
-        "Age, activity, body size and physiological state (L8, L10).", "Energy need depends on one thing only"),
+        "Age, activity, body size and physiological state (L8).", "Energy need depends on one thing only"),
  "M9": ("Breathing and pulse rise in exercise for the wrong reason (to cool the body, or because the lungs are short of air), not to bring oxygen to the muscles so that they can release energy.",
         "The anchoring step-up data: breathing and pulse rise because working muscle cells need more oxygen to release energy (L1); the oxygen journey and the heart as pump (L5); the Final Explanation of the body's response to exercise (L12).",
         "Breathing and pulse rise only to cool the body, not to bring oxygen to muscles"),
@@ -75,7 +75,7 @@ def extra_guide(d):
     # KICD / lesson table
     edit_row(d, "Question", "4  The Burning Legs", 1, "d) describe the process of aerobic and anaerobic respiration; KICD content: oxygen debt; link to f) (breathing and pulse rise in exercise to bring oxygen to the muscles, line 4a iii)", head1="KICD")
     edit_row(d, "Question", "4  The Burning Legs", 2, "L1, L6, L7, L12", head1="KICD")
-    edit_row(d, "Question", "6  Two Workers", 2, "L1, L8, L10", head1="KICD")
+    edit_row(d, "Question", "6  Two Workers", 2, "L1, L8", head1="KICD")
     # Q-by-Q notes
     sub(d, "with the blood carrying the air (M2).", "with the blood carrying the air (also M1).", 1)
     sub(d, "(M3; the unit names both), or that a bigger chest gives a higher pressure (M4).", "(M2; the unit names both), or that a bigger chest gives a higher pressure (also M2).", 1)
@@ -110,7 +110,7 @@ def extra_log(d):
     add_para_after(d, "v2 changes",
         "Code changes (v1 to v2): v1 had 12 codes, over the cap of 9, so they were merged. New M1 = v1 M1 + M2 (respiratory surface and organ); new M2 = v1 M3 + M4 (breathing movements, pressure and volume); new M3 = v1 M5; new M4 = v1 M6; new M5 = v1 M7 + M8 + M9 (anaerobic respiration and oxygen debt; v1 M8 and M9 each rested on one option); new M6 = v1 M10; new M7 = v1 M11; new M8 = v1 M12; new M9 = exercise response (breathing and pulse rise for the wrong reason). The numbers are renumbered, so v1 and v2 tallies are not comparable for renumbered codes: a v1 M7 is not a v2 M7. Compare v1 and v2 by the tally of the merged group, not by number. Every wrong option still carries exactly one code.")
     add_para_after(d, "Code changes",
-        "Lesson coverage in v2, by lessonId: ARES-L-TCTDVJQX (L1, step-up anchor): lines 4a iii and 6b C (M9). ARES-L-KJFAS3C9 (L2) and ARES-L-457P6AEM (L3): Q1. ARES-L-2X59GK3Z (L4): Q2. ARES-L-GH6RN3GT (L5): Q3. ARES-L-K3ZPCP3Y (L6): Q3 b and c, 4a i, 4b D. ARES-L-KB48PGDG (L7): 4a ii, 4b, 4c. ARES-L-3V9TSRF3 (L8): Q5 and Q6. ARES-L-12D6H3YH (L9): Q7. ARES-L-P0QP49ZW (L10): Q6 (energy requirement); substrate concentration, oxygen availability and surface area are not tested. ARES-L-T3ATJ62Z (L11, project): not on paper. ARES-L-90YJ63PX (L12, summative): its core idea, why breathing and pulse rise in exercise, by lines 4a iii and 6b C; the end-to-end written explanation is the Final Explanation, not this test.")
+        "Lesson coverage in v2, by lessonId: ARES-L-TCTDVJQX (L1, step-up anchor): lines 4a iii and 6b C (M9). ARES-L-KJFAS3C9 (L2) and ARES-L-457P6AEM (L3): Q1. ARES-L-2X59GK3Z (L4): Q2. ARES-L-GH6RN3GT (L5): Q3. ARES-L-K3ZPCP3Y (L6): Q3 b and c, 4a i, 4b D. ARES-L-KB48PGDG (L7): 4a ii, 4b, 4c. ARES-L-3V9TSRF3 (L8): Q5 and Q6. ARES-L-12D6H3YH (L9): Q7. ARES-L-P0QP49ZW (L10): no line (energy requirement is taught in Lesson 8, not Lesson 10); substrate concentration, oxygen availability and surface area are not tested. ARES-L-T3ATJ62Z (L11, project): not on paper. ARES-L-90YJ63PX (L12, summative): its core idea, why breathing and pulse rise in exercise, by lines 4a iii and 6b C; the end-to-end written explanation is the Final Explanation, not this test.")
     add_para_after(d, "• Q6 tests energy requirement",
         "• v2: lines 4a iii and 6b C test 'breathing and pulse rise to cool the body' as the wrong idea. Does the unit's wording (Lessons 1 and 12: oxygen for energy release) make 'to cool the body' a fair wrong answer, or would the teacher prefer another common idea (for example 'the lungs are short of air')?")
     add_para_after(d, "• v2: lines 4a iii",
