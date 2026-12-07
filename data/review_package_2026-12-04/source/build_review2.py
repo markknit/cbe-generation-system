@@ -78,6 +78,7 @@ for t in ['Every item already carries a recommended answer, and that answer is a
           'In the last column tick Accept (the recommended answer stays as it is), Change (write what you want in the space) or Comment. If you have no objection, "Accept" is enough.',
           'Each row says whether the recommended answer is already in the lesson text, is only partly there, or still waits for your answer. Nothing is final until you have answered.',
           'Items marked CONFIRM depend on your knowledge of your school, lab or learners. Items marked CHECKED were verified against the lesson text. Items marked NEW came up while we revised the pre/post tests and wrote the CFUs.',
+          'Shading: the number cell of each item is yellow for CONFIRM and NEW (we need your answer) and green for CHECKED (we already verified it; you only need to object if you disagree). Every item in the numbered tables is shaded. The Mathematics lesson-check tables near the end are not shaded, because they are a list of lessons to tick OK or Change, not items with a tag. Light blue is only the table header row. The red, amber and green headings show Priority A, B and C.',
           'Lesson numbers are the numbers in each sub-strand\'s lesson sequence. Timings are in minutes. Where a lesson is an 80-minute double, we say so.']:
     d.add_paragraph(t, style='List Bullet')
 tb = d.add_table(rows=1, cols=5); tb.style = 'Table Grid'
@@ -117,7 +118,7 @@ def table(rows):
             p = r[2].add_paragraph(); x = p.add_run('Lesson text: ' + it['lesson_text']); x.italic = True; x.font.size = Pt(8)
         r[3].text = it['answer']; r[4].text = it['question']
         r[5].text = '☐ Accept\n☐ Change\n☐ Comment\n\n____________\n____________'
-        shade(r[0], 'FFF2CC' if it['tag'] in ('CONFIRM', 'NEW') else 'E2EFDA')
+        shade(r[0], 'FFE699' if it['tag'] in ('CONFIRM', 'NEW') else 'C6E0B4')
         for c in r:
             for p in c.paragraphs:
                 for run in p.runs:
