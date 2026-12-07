@@ -73,12 +73,32 @@ cnt = lambda s, p: sum(1 for x in items if x['subject'] == s and x['prio'] == p)
 
 para('Grade 10: Questions for Teachers, Round 2', True, 16)
 para('Mathematics, Biology, Chemistry and Physics. Prepared by SeaVuria with Claude (AI), for teacher review. 6 December 2026. This replaces the 4 December list.', False, 9, '555555')
+para('Colour key', True, 11)
+kt = d.add_table(rows=1, cols=2); kt.style = 'Table Grid'; kt.autofit = False
+for i, h in enumerate(['Colour', 'What it means']):
+    c = kt.rows[0].cells[i]; c.text = h; c.paragraphs[0].runs[0].bold = True; shade(c, 'D9E2F3')
+for fill, label, txt in [('C00000', 'Red heading', 'Priority A: a safety risk, an invented or unverified fact stated as true, or a science error. Answer these first.'),
+                         ('BF8F00', 'Amber heading', 'Priority B: the lesson or test is hard to use as written (timing, scope, materials, repeated activities).'),
+                         ('548235', 'Green heading', 'Priority C: wording, labels, level, or a point where we only ask you to confirm. Items where we found no problem are here too.'),
+                         ('FFE699', 'Yellow number cell', 'CONFIRM or NEW: we need your answer. It depends on your school, lab or learners, or it came up while we revised the tests and CFUs.'),
+                         ('C6E0B4', 'Green number cell', 'CHECKED: we already verified it against the lesson text. Object only if you disagree.'),
+                         ('D9E2F3', 'Light blue', 'Table header row only. No meaning.'),
+                         ('FFFFFF', 'No colour', 'Mathematics lesson-check tables at the end: tick OK or Change for each lesson.')]:
+    r = kt.add_row().cells; r[0].text = label; r[1].text = txt; shade(r[0], fill)
+    if fill in ('C00000', '548235', 'BF8F00'):
+        for run in r[0].paragraphs[0].runs: run.font.color.rgb = RGBColor(255, 255, 255); run.bold = True
+kt.columns[0].width = Inches(1.6); kt.columns[1].width = Inches(8.0)
+for row in kt.rows:
+    row.cells[0].width = Inches(1.6); row.cells[1].width = Inches(8.0)
+    for c in row.cells:
+        for pp in c.paragraphs:
+            for run in pp.runs: run.font.size = Pt(9)
+para('')
 para('How to use this document', True, 11)
 for t in ['Every item already carries a recommended answer, and that answer is already in the current lesson plans, tests and Checks for Understanding (CFUs). You do not have to type anything to agree. You only need to act where you disagree.',
           'In the last column tick Accept (the recommended answer stays as it is), Change (write what you want in the space) or Comment. If you have no objection, "Accept" is enough.',
           'Each row says whether the recommended answer is already in the lesson text, is only partly there, or still waits for your answer. Nothing is final until you have answered.',
           'Items marked CONFIRM depend on your knowledge of your school, lab or learners. Items marked CHECKED were verified against the lesson text. Items marked NEW came up while we revised the pre/post tests and wrote the CFUs.',
-          'Shading: the number cell of each item is yellow for CONFIRM and NEW (we need your answer) and green for CHECKED (we already verified it; you only need to object if you disagree). Every item in the numbered tables is shaded. The Mathematics lesson-check tables near the end are not shaded, because they are a list of lessons to tick OK or Change, not items with a tag. Light blue is only the table header row. The red, amber and green headings show Priority A, B and C.',
           'Lesson numbers are the numbers in each sub-strand\'s lesson sequence. Timings are in minutes. Where a lesson is an 80-minute double, we say so.']:
     d.add_paragraph(t, style='List Bullet')
 tb = d.add_table(rows=1, cols=5); tb.style = 'Table Grid'
