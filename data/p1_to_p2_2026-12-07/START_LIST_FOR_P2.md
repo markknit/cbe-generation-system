@@ -94,6 +94,22 @@ released the 1.3 and 1.5 holds (Q1, Q3 to Q5, kept the 34-lesson split). Its cav
 - Chemistry titles and subtitles may change (TIMING-06). Ids and paths will not.
 - chem_2_1 and chem_3_1: no unit-specific holds beyond the general caveats.
 
+## 4a. CFUs and coordination issue #25 (`markknit/cbe-coordination-system`)
+
+#25 proposes an optional `checksForUnderstanding` field in each lesson (schema 1.2.0 to 1.3.0), so
+decks copy CFUs from the lesson data. Status as of 2026-12-07:
+- **Not agreed.** `needs:p2` and `needs:p3` are still set. P2 has not replied. P1 will not change the
+  contract or the lesson data until P2 and P3 reply. P2: can decks read this shape (two-slide layout,
+  notes order from the guide)? Please answer on #25.
+- **Until then, read CFUs from the draft files** (`data/cfu_pilot_2026-12-06/substrands/<module>.json`),
+  not from `_data.json`. They will not appear in `_data.json` before 1.3.0 is agreed.
+- **Lesson3 (David) is now a reader of `*_data.json`.** It rejects unknown fields, so a 1.3.0 file
+  sent before Lesson3 accepts it would be refused. P1 will name Lesson3 in the 1.3.0 change issue and
+  attach one sample file (Biology 3.1). No work for P2.
+- #25's rollout order: Biology 3.1 L3 pilot, teacher check, then Biology and Physics; Chemistry after
+  its structural answers; Maths after its pre/post. The 255 CFUs in section 1 cover more than #25's
+  first step; that is drafting only, not release.
+
 ## 5. P2's own open items (carried from `STATUS.md`, Presentations row)
 
 - Teacher check of the 12 pilot decks, and a PowerPoint Presenter View check.
