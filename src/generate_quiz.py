@@ -186,18 +186,28 @@ def quiz_path(data_path: str, suffix: str = "") -> str:
 
 def load_quiz_file(path: str, data: dict) -> dict:
     if os.path.exists(path):
-        return json.load(open(path))
+        qf = json.load(open(path))
+        # permanent IDs (issue 23): stamp the unit ID on an existing file too
+        if data["META"].get("unitId") and "unitId" not in qf.get("meta", {}):
+            qf["meta"] = {"unitId": data["META"]["unitId"], **qf["meta"]}
+        return qf
     M = data["META"]
     return {"quizSchemaVersion": "1.0.0",
-            "meta": {"subject": M["subject"], "grade": M["grade"], "substrandId": M["substrand_id"],
+            "meta": {**({"unitId": M["unitId"]} if M.get("unitId") else {}), "subject": M["subject"], "grade": M["grade"], "substrandId": M["substrand_id"],
                      "substrandName": M["substrand_name"], "filePrefix": M["filePrefix"]},
             "lessons": []}
+
+
+def quiz_id_for(lesson_id: str) -> str:
+    """Stable quiz ID derived from the lesson's permanent ID: ARES-L-XXXXXXXX -> ARES-Q-XXXXXXXX (one Quick Check per lesson)."""
+    return "ARES-Q-" + lesson_id.split("ARES-L-", 1)[1]
 
 
 def save_lesson(path: str, data: dict, lesson: dict, quiz: list, model: str, usage: dict):
     qf = load_quiz_file(path, data)
     qf["lessons"] = [L for L in qf["lessons"] if L["number"] != lesson["number"]]
-    qf["lessons"].append({"number": lesson["number"], "title": lesson["title"], "model": model,
+    qf["lessons"].append({**({"lessonId": lesson["lessonId"], "quizId": quiz_id_for(lesson["lessonId"])} if lesson.get("lessonId") else {}),
+                          "number": lesson["number"], "title": lesson["title"], "model": model,
                           "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                           "quiz": quiz})
     qf["lessons"].sort(key=lambda L: L["number"])

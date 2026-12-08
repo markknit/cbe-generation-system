@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-WZHBM54C",
   "subject": "Biology",
   "grade": 11,
   "substrand_id": "3.2",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-D3TR9CR0",
     "number": 1,
     "title": "The Empty Skin on the Maize Leaf: Two Ways Insects Grow",
     "duration": "80 minutes (double lesson)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-5E7F1WDD",
     "number": 2,
     "title": "Stepwise Growth: Why Hard-Shelled Animals Grow in Jumps",
     "duration": "80 minutes (double lesson)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-MDSFDXCJ",
     "number": 3,
     "title": "Growth Curves: Why Do Vertebrates and Soft-Bodied Animals Grow Smoothly in an S-Shape While Insects with Hard Shells Grow in Steps?",
     "duration": "80 minutes (double lesson)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-FD09MT0M",
     "number": 4,
     "title": "Hormones as the Control Switches of Moulting and Metamorphosis",
     "duration": "80 minutes (double lesson)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-8FEA1XVK",
     "number": 5,
     "title": "The Chemical Switch: How Juvenile Hormone Decides Whether an Insect Stays Young or Becomes an Adult",
     "duration": "80 minutes (double lesson)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-XHWP7P1G",
     "number": 6,
     "title": "Final Explanation: Controlled Growth, Metamorphosis and Survival in Kenyan Insects",
     "duration": "80 minutes (double lesson)",
@@ -519,6 +526,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

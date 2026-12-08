@@ -1264,7 +1264,7 @@ def derive_summary_table(unit: dict, lessons: list, substrand_id: str, substrand
 # ── Data file writer ──────────────────────────────────────────────────────────
 
 # Version of ares-contract.schema.json that generated files declare conformance to.
-SCHEMA_VERSION = '1.1.0'   # contract revision R1, see CONTRACT_CHANGELOG.md
+SCHEMA_VERSION = '1.2.0'   # contract revision R2 (permanent IDs), see CONTRACT_CHANGELOG.md
 
 
 def write_data_file(output_name: str, meta: dict, unit: dict,
@@ -1305,6 +1305,15 @@ def write_data_file(output_name: str, meta: dict, unit: dict,
             if isinstance(_stl, dict) and 'number' in _stl:
                 _stl['number'] = _coerce_int(_stl['number'])
 
+    # Permanent IDs (contract R2, issue 23). Regenerating the SAME module keeps its unitId. Lesson IDs are
+    # NOT carried over by position: a regeneration may split, merge or reorder lessons, so each carry-forward is
+    # an explicit decision (node scripts/ids.js assign <module> <n>=<lessonId>, recorded in the change-notice).
+    if output_path.exists() and not meta.get('unitId'):
+        import re as _re
+        _m = _re.search(r'"unitId":\s*"(ARES-U-[0-9A-HJKMNP-TV-Z]{8})"', output_path.read_text(encoding='utf-8'))
+        if _m:
+            meta = {'unitId': _m.group(1), **meta}
+
     def js_val(obj):
         """Convert Python object to JS-compatible string."""
         return json.dumps(obj, indent=2, ensure_ascii=False)
@@ -1342,6 +1351,9 @@ def write_data_file(output_name: str, meta: dict, unit: dict,
         f.write(f"module.exports = {{ schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE }};\n")
 
     print(f"  Written: {output_path}")
+    if not os.environ.get('CBE_GEN_OUT_DIR'):
+        print(f"  NEXT (permanent IDs, issue 23): node scripts/ids.js mint {output_name} --write   "
+              f"(mints IDs for new units/lessons only; for a regeneration, first read 'scripts/ids.js assign')")
     return output_path
 
 

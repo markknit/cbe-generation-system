@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-9GKNT6QZ",
   "subject": "Biology",
   "grade": 11,
   "substrand_id": "1.4",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-J8AGY4QH",
     "number": 1,
     "title": "From Newborn to Teenager: Where Do All the New Cells Come From?",
     "duration": "80 minutes (double lesson)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-Z46JG0XH",
     "number": 2,
     "title": "What Is Cell Division? Meaning of Cell Division and the Structure of the Chromosome",
     "duration": "80 minutes (double lesson)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-C2Q1SDJE",
     "number": 3,
     "title": "Types of Cell Division: Mitosis and Its Stages",
     "duration": "80 minutes (double lesson)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-V2WZ4RPS",
     "number": 4,
     "title": "Meiosis and Its Stages: Why Do Sperm and Egg Cells Have 23 Chromosomes?",
     "duration": "80 minutes (double lesson)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-E8SXD0Y5",
     "number": 5,
     "title": "Significance of Mitosis and Meiosis: Case Studies from Growth, Healing, Roots and Offspring",
     "duration": "80 minutes (double lesson: 2 x 40 minutes)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-ZEADV7YC",
     "number": 6,
     "title": "Budding and Binary Fission: Making New Cells and Organisms from One Parent",
     "duration": "80 minutes (double lesson)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-F9RNKME6",
     "number": 7,
     "title": "Microscope Practical on Mitosis: Catching Growth in Action in Onion Root Tips",
     "duration": "80 minutes (double lesson)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-FNWQXAG3",
     "number": 8,
     "title": "Why Cell Division Matters: From Baby to Teenager, and Bananas from a Test Tube",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-49WD7S7X",
     "number": 9,
     "title": "Consolidation and Digital Animations: Comparing Mitosis and Meiosis to Explain Growth",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -580,6 +590,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-TDP5B184",
     "number": 10,
     "title": "Final Model and Return to the Phenomenon: How Does the Body Make the Billions of New Cells Needed for Growth?",
     "duration": "80 minutes (double lesson: 2 x 40 minutes)",
@@ -787,6 +798,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

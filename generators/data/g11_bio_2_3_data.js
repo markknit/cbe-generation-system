@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-VN4YY7N5",
   "subject": "Biology",
   "grade": 11,
   "substrand_id": "2.3",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-9WHG2VVP",
     "number": 1,
     "title": "Where Do Plant Wastes Go? Gum, Droplets and Falling Leaves",
     "duration": "80 minutes (double lesson: 2 x 40 min)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-CJHEF8ZK",
     "number": 2,
     "title": "How Do Plants Get Rid of Wastes? Nature Walk, Exudation and Guttation Evidence",
     "duration": "2 double lessons (approximately 80-90 minutes each)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-6TQEVPPF",
     "number": 3,
     "title": "Where Do the Wastes Go? Shedding Old Leaves and Locking Away Crystals",
     "duration": "80 minutes (double lesson)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-9TW696JX",
     "number": 4,
     "title": "Cash from Waste: Categorising Plant Excretory Products and Their Value in Kenya",
     "duration": "80 minutes (double lesson)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-D0MYDXJB",
     "number": 5,
     "title": "Who Profits from Plant Wastes? Community Uses, Alkaloid Risks and the Final Explanation",
     "duration": "120 minutes (double lesson of 2 x 60 minutes; interviews and poster preparation done as homework in the preceding week)",
@@ -452,6 +458,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

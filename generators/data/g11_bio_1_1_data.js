@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-WRZT67ZA",
   "subject": "Biology",
   "grade": 11,
   "substrand_id": "1.1",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-5R56KRCV",
     "number": 1,
     "title": "Introduction to Taxonomy and Classification: Why Do Our Groupings Differ?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-STWRW6Z6",
     "number": 2,
     "title": "Importance of Classification: Why Do We Need to Identify Organisms Correctly?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-AST2VAXW",
     "number": 3,
     "title": "Taxonomic Units: From Kingdom to Species",
     "duration": "40 minutes (one lesson; extend to a double lesson if card-making is needed)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-W616BQQS",
     "number": 4,
     "title": "Hierarchy of Classification: Climbing the Taxonomic Staircase",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-P0HPD04D",
     "number": 5,
     "title": "Scientific Names and Binomial Nomenclature: One Name for Every Organism",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-5XAS074T",
     "number": 6,
     "title": "Applying Binomial Nomenclature: Naming Our Local Organisms the Same Way Everywhere",
     "duration": "40 minutes (single lesson; extend to a double period if the school walk is included)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-CX14VT3J",
     "number": 7,
     "title": "Five Kingdoms of Living Organisms",
     "duration": "80 minutes (double lesson: 2 x 40 minutes)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-ADEK2S3A",
     "number": 8,
     "title": "Classification into the Five Kingdoms and Importance of Taxonomy: Our Final Explanation",
     "duration": "80 minutes (double lesson)",
@@ -653,6 +662,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

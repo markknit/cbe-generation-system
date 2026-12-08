@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-RZ5YEZ03",
   "subject": "Biology",
   "grade": 11,
   "substrand_id": "1.3",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-CAEWPZ5J",
     "number": 1,
     "title": "Why classify organisms?",
     "duration": "80 minutes (2 x 40-minute lessons)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-N19F8XQZ",
     "number": 2,
     "title": "Kingdom Plantae — Bryophyta",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-JVSBZEB4",
     "number": 3,
     "title": "Pteridophyta and Spermatophyta",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-PCN8B3F4",
     "number": 4,
     "title": "Using Dichotomous Keys",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-5HHSEK0T",
     "number": 5,
     "title": "Kingdom Animalia — major phyla",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-8JCVG5ZQ",
     "number": 6,
     "title": "Classes of Kingdom Animalia",
     "duration": "80 minutes (double lesson)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-MC6W2PNE",
     "number": 7,
     "title": "Dichotomous keys for animals and viruses",
     "duration": "80 minutes (double lesson)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-ZM3P7MAX",
     "number": 8,
     "title": "Synthesis and explanation",
     "duration": "80 minutes (2 x 40 min lessons)",
@@ -653,6 +662,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

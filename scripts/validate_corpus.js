@@ -44,6 +44,12 @@ const filter = process.argv[2] || '';
 // All errors come from the shared contract, the same check build_docs.js run()
 // makes before rendering and patch_lesson.js makes before writing a lesson.
 const { nonEmpty, checkModule } = require('../generators/lib/lesson_contract');
+// Permanent IDs (contract R2, issue 23): format + ledger + non-reuse. Skipped for another data dir
+// (CBE_DATA_DIR, e.g. the revised corpus) or when CBE_ALLOW_NO_IDS is set.
+const lessonIds = require('../generators/lib/lesson_ids');
+const CHECK_IDS = !process.env.CBE_DATA_DIR && !process.env.CBE_ALLOW_NO_IDS;
+const ledger = CHECK_IDS ? lessonIds.loadLedger() : null;
+const loaded = [];
 
 function checkFile(file) {
   const errors = [], warnings = [];
@@ -55,7 +61,11 @@ function checkFile(file) {
     return { name, errors: [`${name}: failed to load — ${e.message}`], warnings, lessons: 0 };
   }
 
-  for (const e of checkModule(mod, { requireDocs: true })) errors.push(`${name} ${e}`);
+  for (const e of checkModule(mod, { requireDocs: true, requireIds: false })) errors.push(`${name} ${e}`);
+  if (CHECK_IDS) {
+    for (const e of lessonIds.checkModuleIds(mod, name, ledger)) errors.push(`${name} ${e}`);
+    loaded.push({ stem: name, mod });
+  }
 
   const lessons = Array.isArray(mod.LESSONS) ? mod.LESSONS : [];
   lessons.forEach((l, i) => {
@@ -85,6 +95,8 @@ for (const f of files) {
   allErrors.push(...r.errors);
   allWarnings.push(...r.warnings);
 }
+
+if (CHECK_IDS && !filter) for (const e of lessonIds.checkCorpusIds(loaded)) allErrors.push(`corpus ${e}`);
 
 console.log(`Validated ${files.length} data files / ${totalLessons} lessons`
           + (filter ? ` (filter: "${filter}")` : ''));

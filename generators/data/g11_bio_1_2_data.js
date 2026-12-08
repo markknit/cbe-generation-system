@@ -6,6 +6,7 @@
  */
 
 const META = {
+  "unitId": "ARES-U-YMF0KD15",
   "subject": "Biology",
   "grade": 11,
   "substrand_id": "1.2",
@@ -40,6 +41,7 @@ const UNIT = {
 
 const LESSONS = [
   {
+    "lessonId": "ARES-L-FKK1S742",
     "number": 1,
     "title": "Where Have the Fish Gone? Launching Our Investigation into Ecosystems",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -100,6 +102,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-QJTYYH0G",
     "number": 2,
     "title": "Who Lives Where? Habitat Classification and Adaptations in a Kenyan River and Beyond",
     "duration": "40 minutes (single lesson; extend to 80 minutes if a double period is available)",
@@ -160,6 +163,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-AQKRFM29",
     "number": 3,
     "title": "Counting Life: Characteristics of Populations and Direct Counting in the School Compound",
     "duration": "40 minutes",
@@ -220,6 +224,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-RANCWB6W",
     "number": 4,
     "title": "Quadrat Sampling: Is the Distribution of Grass and Weeds Uniform Across the School Field?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -280,6 +285,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-54HETZ36",
     "number": 5,
     "title": "Belt Transect Across a Changing Habitat: How Does Plant Population Change as Conditions Change?",
     "duration": "80 minutes (double lesson)",
@@ -340,6 +346,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-XQFAZ46V",
     "number": 6,
     "title": "How Many Fish Are Left? Capture-Recapture Simulation to Estimate Population Size",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -400,6 +407,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-KJ7Y7JSR",
     "number": 7,
     "title": "Factors Affecting Population Size: Why Are the Fish Disappearing?",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -460,6 +468,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-ZVM1SG98",
     "number": 8,
     "title": "Nitrogen and Carbon Cycles: How Nutrients Move and Why Algae Boom in Our River",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -520,6 +529,7 @@ const LESSONS = [
     }
   },
   {
+    "lessonId": "ARES-L-0NFM0GPA",
     "number": 9,
     "title": "Pollution, Garbage Rivers and Restoring Our River: The Final Explanation",
     "duration": "80 minutes (2 x 40-minute periods)",
@@ -720,6 +730,6 @@ const SUMMARY_TABLE = {
   ]
 };
 
-const schemaVersion = '1.1.0';
+const schemaVersion = '1.2.0';
 
 module.exports = { schemaVersion, META, UNIT, LESSONS, FINAL_EXPLANATION, SUMMARY_TABLE };

@@ -1,6 +1,7 @@
 {
  "quizSchemaVersion": "1.0.0",
  "meta": {
+  "unitId": "ARES-U-B8G4F4X9",
   "subject": "Physics",
   "grade": 10,
   "substrandId": "1.1",
@@ -9,104 +10,829 @@
  },
  "lessons": [
   {
-   "number": 2,
-   "title": "What is Pressure? Force and Area on Flour",
+   "lessonId": "ARES-L-PC44N752",
+   "quizId": "ARES-Q-PC44N752",
+   "number": 1,
+   "title": "Anchoring Phenomenon and What Is Pressure? The Sharp and Blunt Knife, Force, Area and P = F/A",
    "model": "claude-sonnet-5-5",
-   "generatedAt": "2026-10-05T03:52:35+00:00",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
    "quiz": [
     {
-     "prompt": "A 2 kg brick (weight 20 N) is placed gently on flour, first on its large face and then on its small face. Which statement about the force the brick presses on the flour with is correct?",
+     "prompt": "Mama Wanjiru cuts food in her Kisumu kitchen with two knives of the same size and shape. Which of these is kept the SAME for both knives?",
      "choices": [
-      "The force is greater on the small face because it is narrower.",
-      "The force is 20 N on both faces because the weight does not change.",
-      "The force is greater on the large face because it is bigger.",
-      "The force on the small face is zero because the brick is balanced."
+      "Whether the food is cut or only squashed",
+      "The thickness of the knife edge",
+      "The sharpness of the knife",
+      "The push on the knife, 40 N"
+     ],
+     "correctIndex": 3,
+     "rationale": "The setup fixes the push at 40 N for both knives, with the same person, food, size and shape. The edge thickness, the sharpness and the result are what differ.",
+     "phase": "predict",
+     "placement": "Predict: Mama Wanjiru story and written predictions for the two knives"
+    },
+    {
+     "prompt": "In the knife demonstration, a tomato is cut with a sharp knife (edge about 0.1 mm thick) and then with a blunt knife (edge about 1 mm thick). Which of these is DIFFERENT between the two knives?",
+     "choices": [
+      "The thickness of the edge touching the food",
+      "The size of the push",
+      "The person using the knife",
+      "The kind of food being cut"
+     ],
+     "correctIndex": 0,
+     "rationale": "The edge thickness is about 0.1 mm for the sharp knife and about 1 mm for the blunt knife. The push, the person and the food are the same in the Same / Different chart.",
+     "phase": "observe",
+     "placement": "Part A: knife demonstration and 'Same / Different' chart"
+    },
+    {
+     "prompt": "A learner says, \"The sharp knife cut the tomato because Mama Wanjiru pushed harder on it.\" During the demonstration the force meter read 40 N for the sharp knife and 40 N for the blunt knife. What does this reading show?",
+     "choices": [
+      "The force meter cannot be used to compare pushes",
+      "The blunt knife was pushed harder, because it squashed the tomato",
+      "The push was the same for both knives, so the learner's claim is not supported",
+      "The sharp knife was pushed harder, because it cut the tomato"
+     ],
+     "correctIndex": 2,
+     "rationale": "Equal readings of 40 N show the push was the same, so a bigger push cannot be the reason for the different results. The reading is observed evidence against the claim.",
+     "phase": "observe",
+     "placement": "Part A: force meter or kitchen scale reading at 40 N for each knife"
+    },
+    {
+     "prompt": "In the flour investigation, a brick has a mass of 2 kg. Take g = 10 N/kg. What is the weight of the brick?",
+     "choices": [
+      "20 N",
+      "2 N",
+      "200 N",
+      "12 N"
+     ],
+     "correctIndex": 0,
+     "rationale": "Weight W = mg = 2 kg x 10 N/kg = 20 N. The brick's weight stays 20 N whichever face it rests on.",
+     "phase": "observe",
+     "placement": "Part B: brick on flour, noting that the weight is the same each time",
+     "check": "2*10"
+    },
+    {
+     "prompt": "A group lowers the same 2 kg brick onto flour three times, once on its large face, once on its medium face and once on its small face. They smooth the flour between trials. What is the ONLY thing they change from one trial to the next?",
+     "choices": [
+      "The weight of the brick",
+      "The mass of the flour",
+      "The brick, using a different one each time",
+      "The face of the brick that rests on the flour"
+     ],
+     "correctIndex": 3,
+     "rationale": "The same brick and the same flour are used and the weight stays 20 N. Only the face touching the flour, and so its area, changes, which keeps the test fair.",
+     "phase": "observe",
+     "placement": "Part B: brick on flour, controlling variables with the brick handler, measurer, recorder and reporter"
+    },
+    {
+     "prompt": "A 2 kg brick measures 20 cm x 10 cm x 5 cm. It is placed gently on flour on each of its three faces in turn. The small face is 10 cm x 5 cm and the large face is 20 cm x 10 cm. Which result should the groups record for the dent depths?",
+     "choices": [
+      "The medium face makes the deepest dent",
+      "The small face makes the deepest dent and the large face the shallowest",
+      "All three faces make dents of exactly the same depth",
+      "The large face makes the deepest dent"
      ],
      "correctIndex": 1,
-     "rationale": "The force is the brick's weight, W = mg = 2 x 10 = 20 N, however the brick is placed. Only the contact area changes.",
-     "phase": "predict",
-     "placement": "Predict: brick placed on the large, medium and small face on the tray of flour"
-    },
-    {
-     "prompt": "The large face of a brick measures 20 cm by 10 cm, so its area is 200 cm2. Given that 1 m2 = 10,000 cm2, what is this area in m2?",
-     "choices": [
-      "0.02 m2",
-      "0.002 m2",
-      "0.2 m2",
-      "2 m2"
-     ],
-     "correctIndex": 0,
-     "rationale": "Divide by 10,000 to change cm2 to m2: 200 / 10,000 = 0.02 m2.",
+     "rationale": "The brick's weight is 20 N on every face, yet the small face (50 cm2) makes the deepest dent and the large face (200 cm2) the shallowest. Groups whose dents are not in this order should repeat the test.",
      "phase": "observe",
-     "placement": "Observe: converting each face area from cm2 to m2 in the data table",
-     "check": "200/10000"
+     "placement": "Part B: brick on flour, measuring dent depth for the large, medium and small faces"
     },
     {
-     "prompt": "A 2 kg brick (g = 10 N/kg) rests on its small face, which has an area of 0.005 m2. What pressure does it exert on the flour?",
+     "prompt": "A class studies two knives of the same size and shape, pushed with the same 40 N force into the same food. One knife has a sharp edge about 0.1 mm thick and the other a blunt edge about 1 mm thick. Which statement is supported by what the class observed?",
      "choices": [
-      "4,000 Pa",
-      "1,000 Pa",
-      "0.1 Pa",
-      "0.00025 Pa"
+      "The sharp knife was pushed with a bigger force than the blunt knife",
+      "The push was the same, so the difference in results must come from something else, such as the edge",
+      "The person pushing the blunt knife was weaker",
+      "The sharp knife is heavier than the blunt knife"
      ],
-     "correctIndex": 0,
-     "rationale": "F = mg = 2 x 10 = 20 N. P = F/A = 20 / 0.005 = 4,000 Pa.",
-     "phase": "observe",
-     "placement": "Observe: calculating P = F/A for each face of the brick",
-     "check": "20/0.005"
-    },
-    {
-     "prompt": "The same brick of weight 20 N makes the deepest dent in flour when it rests on its small face. What is the best explanation?",
-     "choices": [
-      "The small face makes the brick heavier.",
-      "The small face pushes with a bigger force than the large face.",
-      "The same 20 N is spread over a smaller area, so the pressure is greater.",
-      "Force and pressure are the same thing, so the dent depends only on the force."
-     ],
-     "correctIndex": 2,
-     "rationale": "The weight is 20 N on every face, but a smaller area gives a larger force per unit area, so the pressure is greater and the dent is deeper.",
+     "correctIndex": 1,
+     "rationale": "The measured push was 40 N for both knives, so force cannot be the difference. The only difference found was the edge, so the cause must lie there.",
      "phase": "explain",
-     "placement": "Explain: claim-evidence-reasoning statement on why the small face sinks deepest"
+     "placement": "Explain: using evidence from the Same / Different chart to start the CER explanation 'same force, different area'"
     },
     {
-     "prompt": "A force of 30 N acts at right angles on a surface of area 0.5 m2. What is the pressure on the surface?",
+     "prompt": "A learner draws an initial model of the sharp knife and the blunt knife pressing on a tomato, each pushed with 40 N. What should the force arrows on the two knives show?",
      "choices": [
-      "0.017 Pa",
-      "30 Pa",
-      "60 Pa",
-      "15 Pa"
+      "No arrow on the blunt knife, because it does not cut",
+      "The same 40 N arrow on both knives",
+      "A longer arrow on the sharp knife, because it cuts",
+      "A longer arrow on the blunt knife, because it squashes more"
      ],
-     "correctIndex": 2,
-     "rationale": "P = F/A = 30 / 0.5 = 60 Pa.",
-     "phase": "explain",
-     "placement": "Explain: quick calculation check (30 N on 0.5 m2)",
-     "check": "30/0.5"
-    },
-    {
-     "prompt": "Which statement correctly defines pressure and its unit?",
-     "choices": [
-      "Pressure is the force multiplied by the area, measured in pascals.",
-      "Pressure is the total force on a surface, measured in newtons.",
-      "Pressure is the mass of an object, measured in kilograms.",
-      "Pressure is the force acting at right angles per unit area, measured in pascals where 1 Pa = 1 N/m2."
-     ],
-     "correctIndex": 3,
-     "rationale": "Pressure is force acting normally per unit area, P = F/A, and its unit is the pascal (1 Pa = 1 N/m2). It is not the same as force.",
-     "phase": "explain",
-     "placement": "Explain: writing the definition of pressure as P = F/A with the unit Pa"
-    },
-    {
-     "prompt": "Mama Wanjiru pushes with the same 40 N force on a sharp knife and on a blunt knife. The sharp knife cuts a tomato easily. Using what you learnt from the brick on flour, what is the best explanation?",
-     "choices": [
-      "The pressure is the same for both knives because the force is the same.",
-      "The sharp knife has a bigger force on the tomato than the blunt knife.",
-      "The sharp knife has a larger contact area, so it cuts better.",
-      "The sharp edge has a much smaller contact area, so the same force gives a greater pressure."
-     ],
-     "correctIndex": 3,
-     "rationale": "The force is the same, but the sharp edge touches the food over a much smaller area, so P = F/A is greater. This is the same idea as the brick's small face.",
+     "correctIndex": 1,
+     "rationale": "The push was measured as 40 N for both knives, so the force arrows must be equal. The difference in the drawing should be in the edges, not the force.",
      "phase": "model",
-     "placement": "Model: revising the Lesson 1 knife model with 'same force, small area, P = F/A'"
+     "placement": "Model Building: initial model drawing of the two knives on a tomato"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-8RA2D223",
+   "quizId": "ARES-Q-8RA2D223",
+   "number": 2,
+   "title": "Pressure in Liquids and Depth: The Can with Holes and the Dam Wall",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "quiz": [
+    {
+     "prompt": "Mama Wanjiru in Kisumu pushes with the same 40 N force on a sharp knife and on a blunt knife. The sharp knife slices a tomato easily, but the blunt knife only squashes it. Why?",
+     "choices": [
+      "The sharp knife has a smaller edge area, so the same force gives a larger pressure",
+      "The sharp knife has a larger area, so the pressure is spread out more",
+      "The sharp knife gives the tomato a bigger force than the blunt knife",
+      "The blunt knife is pushed with a smaller force than the sharp knife"
+     ],
+     "correctIndex": 0,
+     "rationale": "Pressure = force / area. The force is the same (40 N), but the sharp edge has a much smaller area, so the pressure on the tomato is larger.",
+     "phase": "predict",
+     "placement": "Predict: recall of Mama Wanjiru's knives (same force of 40 N, different area)"
+    },
+    {
+     "prompt": "A tin is filled with water. It has three small holes at 5 cm, 10 cm and 15 cm below the water surface. All the tape is removed at the same time. Which jet of water squirts out the farthest?",
+     "choices": [
+      "The jet from the 15 cm hole, because the water is deepest there",
+      "All three jets land the same distance away",
+      "The jet from the 10 cm hole, because it is in the middle",
+      "The jet from the 5 cm hole, because it is closest to the air"
+     ],
+     "correctIndex": 0,
+     "rationale": "The lowest hole (15 cm deep) has the greatest pressure, so its jet pushes out the farthest. The idea that the top hole is farthest because it is near the air is a common misconception.",
+     "phase": "observe",
+     "placement": "Observe: groups remove all three tapes at once and measure the jet distances"
+    },
+    {
+     "prompt": "For water in a can, the pressure is 500 Pa at a depth of 5 cm and 1,500 Pa at a depth of 15 cm. How many times larger is the pressure at 15 cm than at 5 cm?",
+     "choices": [
+      "1,000 times",
+      "2 times",
+      "10 times",
+      "3 times"
+     ],
+     "correctIndex": 3,
+     "rationale": "Divide the pressures: 1,500 Pa / 500 Pa = 3. The pressure at 15 cm is 3 times the pressure at 5 cm.",
+     "phase": "observe",
+     "placement": "Observe: teacher introduces the pressure values 500 Pa, 1,000 Pa and 1,500 Pa for the three depths",
+     "check": "1500/500"
+    },
+    {
+     "prompt": "Water in Masinga Dam is 30 m deep. The water pressure is 100 kPa at a depth of 10 m and 300 kPa at the base. Where does the dam wall need to be strongest?",
+     "choices": [
+      "At the base, where the pressure is largest",
+      "It needs the same strength everywhere because the water is the same",
+      "At the top, where the pressure is smallest",
+      "At a depth of 10 m only"
+     ],
+     "correctIndex": 0,
+     "rationale": "The base has the greatest pressure (300 kPa), so the wall must be thickest and strongest there.",
+     "phase": "observe",
+     "placement": "Observe: dam diagram comparing 100 kPa at 10 m with 300 kPa at the base"
+    },
+    {
+     "prompt": "Why is the water pressure greater at a deeper point in a liquid?",
+     "choices": [
+      "There is more water above a deeper point, so more weight presses down there",
+      "The holes at the bottom of a container are always bigger",
+      "Deeper water is closer to the air, which pushes harder",
+      "Deeper water is a different kind of liquid"
+     ],
+     "correctIndex": 0,
+     "rationale": "A deeper point has a taller column of water above it. This extra water has more weight, so the pressure there is larger.",
+     "phase": "explain",
+     "placement": "Explain: claim-evidence-reasoning paragraph on why pressure increases with depth"
+    },
+    {
+     "prompt": "Water in a can is pulled down by gravity, yet it squirts sideways out of a hole in the wall of the can. What does this show?",
+     "choices": [
+      "The can must have been tilted so the water could flow sideways",
+      "Liquid pressure acts only downwards, so the sideways jet is caused by the tape",
+      "Water only pushes sideways when the hole is near the top",
+      "Liquid pressure acts on the container walls and pushes outwards through any opening"
+     ],
+     "correctIndex": 3,
+     "rationale": "A liquid presses on the walls of its container. When a hole is opened, the water pushes outwards through it, so the jet leaves sideways.",
+     "phase": "explain",
+     "placement": "Explain: question (b) on why water pushes sideways out of the holes"
+    },
+    {
+     "prompt": "A group draws a model of a dam wall holding back water 30 m deep. Which drawing best shows the idea that liquid pressure increases with depth?",
+     "choices": [
+      "Arrows pointing only downwards, with a wall of the same thickness",
+      "Longer arrows near the top, with the wall thicker at the top",
+      "Arrows of the same length at every depth, with a wall of the same thickness",
+      "Longer arrows near the base, with the wall thicker at the base"
+     ],
+     "correctIndex": 3,
+     "rationale": "Pressure is larger at greater depth, so the arrows are longer near the base. The wall is built thicker at the bottom to withstand this.",
+     "phase": "model",
+     "placement": "Model Building: revised class model with the can of water and the dam wall"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-6F6ZKXGS",
+   "quizId": "ARES-Q-6F6ZKXGS",
+   "number": 3,
+   "title": "Factors Affecting Pressure in Liquids: Depth, Density and Direction",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "quiz": [
+    {
+     "prompt": "Three identical cans each have a hole 10 cm below the surface. They are filled to the same level with water, salt water and cooking oil. You want to predict which liquid pushes hardest on the side of its can at this depth. Which prediction best uses what you learned in this lesson?",
+     "choices": [
+      "Salt water pushes hardest, because it is the densest liquid",
+      "All three push the same, because the depth is the same",
+      "Cooking oil pushes hardest, because it is thick and heavy-looking",
+      "Water pushes hardest, because it is the most common liquid"
+     ],
+     "correctIndex": 0,
+     "rationale": "At the same depth, pressure increases with density. Salt water (1,030 kg/m3) is denser than water (1,000 kg/m3) and oil (920 kg/m3), so it gives the largest pressure.",
+     "phase": "predict",
+     "placement": "Predict: three identical cans with a hole at 10 cm filled with water, salt water and cooking oil"
+    },
+    {
+     "prompt": "A wide basin and a thin tall tube both hold water to the same depth of 10 cm. The basin holds far more water. A learner says, 'The basin has more water, so the pressure at its bottom is greater.' What is the best response?",
+     "choices": [
+      "Correct: more water always gives more pressure at the bottom",
+      "Wrong: the thin tube gives greater pressure because the water is squeezed into a small space",
+      "Wrong: the pressure at the bottom is the same in both, because it depends on depth and not on the amount of water",
+      "Correct: a wider container spreads the pressure and makes it larger"
+     ],
+     "correctIndex": 2,
+     "rationale": "At the same depth in the same liquid the pressure is the same, about 1,000 Pa, whatever the container shape or amount of water.",
+     "phase": "predict",
+     "placement": "Predict: wide basin and thin tall tube filled to the same depth"
+    },
+    {
+     "prompt": "Three bottles each have a hole at 10 cm depth and contain water, salt water and cooking oil. The three streams land at about the same distance. What does this tell you about using jets to compare liquids?",
+     "choices": [
+      "The three liquids must have exactly the same pressure",
+      "Density has no effect on the pressure in a liquid",
+      "The jet from the oil must be broken",
+      "Jets are not good for comparing the pressure of different liquids at the same depth, so a pressure gauge is needed"
+     ],
+     "correctIndex": 3,
+     "rationale": "In the investigation the jets landed at about the same place, so they cannot show the effect of density. A U-tube pressure gauge showed the differences.",
+     "phase": "observe",
+     "placement": "Investigation A (density): bottles with a hole at 10 cm and the U-tube pressure gauge"
+    },
+    {
+     "prompt": "A U-tube pressure gauge is lowered to 10 cm depth in water, in salt water and in cooking oil. In which order are the pressures, from largest to smallest?",
+     "choices": [
+      "Salt water, water, cooking oil",
+      "Water, cooking oil, salt water",
+      "Cooking oil, water, salt water",
+      "Water, salt water, cooking oil"
+     ],
+     "correctIndex": 0,
+     "rationale": "The pressures at 10 cm are 1,030 Pa for salt water, 1,000 Pa for water and 920 Pa for cooking oil, matching their densities.",
+     "phase": "observe",
+     "placement": "Investigation A (density): table of pressures at 10 cm"
+    },
+    {
+     "prompt": "In an experiment, learners compare water, salt water and cooking oil using a pressure gauge. They keep the gauge at the same depth of 10 cm in every liquid. Why do they keep the depth the same?",
+     "choices": [
+      "So that only the liquid changes, making it a fair test of density",
+      "Because depth has no effect on liquid pressure",
+      "So that the liquids all give the same pressure",
+      "So that less liquid is used"
+     ],
+     "correctIndex": 0,
+     "rationale": "A fair test changes one variable (the liquid) and controls the others (depth), so any difference in pressure is due to density.",
+     "phase": "observe",
+     "placement": "Investigation A: teacher asks 'Keep the depth the same. Only the liquid changes. Why do we do that?'"
+    },
+    {
+     "prompt": "A bottle of water has three holes at the same depth of 10 cm. One faces sideways, one is angled and one faces down. What is observed?",
+     "choices": [
+      "The sideways hole gives the strongest stream",
+      "The angled hole gives the weakest pressure",
+      "The streams or readings are the same size in every direction",
+      "The downward hole gives the strongest stream because gravity pulls down"
+     ],
+     "correctIndex": 2,
+     "rationale": "At the same depth, the pressure in a liquid acts equally in all directions, so the streams or readings are the same.",
+     "phase": "observe",
+     "placement": "Investigation C (direction): bottle with three holes at the same 10 cm depth"
+    },
+    {
+     "prompt": "At 10 cm depth, the pressure in water is 1,000 Pa and in cooking oil it is 920 Pa. Why is the pressure in oil smaller?",
+     "choices": [
+      "Oil has less depth than water",
+      "Oil is less dense than water (920 kg/m3 compared with 1,000 kg/m3)",
+      "Oil pushes only upwards",
+      "Oil is in a different shaped container"
+     ],
+     "correctIndex": 1,
+     "rationale": "Depth is the same, so the difference comes from density. Oil is less dense, so it gives a smaller pressure at the same depth.",
+     "phase": "explain",
+     "placement": "Explain question 1: which liquid gave the largest pressure at 10 cm and why"
+    },
+    {
+     "prompt": "A diver in Lake Victoria at Kisumu swims from 2 m depth down to 5 m depth. What happens to the water pressure on the diver?",
+     "choices": [
+      "It increases, because pressure in a liquid increases with depth",
+      "It stays the same, because the water is the same lake",
+      "It decreases, because there is more water above",
+      "It stays the same, because pressure acts equally in all directions"
+     ],
+     "correctIndex": 0,
+     "rationale": "Liquid pressure increases with depth. Equal pressure in all directions applies only at the same depth, so it does not mean pressure stays constant as depth changes.",
+     "phase": "explain",
+     "placement": "Explain: diver in Lake Victoria at Kisumu feels more pressure deeper down"
+    },
+    {
+     "prompt": "Which list names the factors that DO change the pressure at a point in a liquid, and the ones that do NOT?",
+     "choices": [
+      "Change it: direction and amount of liquid. Do not change it: depth and density",
+      "Change it: depth and density. Do not change it: container shape and amount of liquid",
+      "Change it: container shape and depth. Do not change it: density and direction",
+      "Change it: amount of liquid and density. Do not change it: depth and shape"
+     ],
+     "correctIndex": 1,
+     "rationale": "The evidence showed pressure depends on depth and density. Container shape and amount of liquid made no difference at the same depth.",
+     "phase": "model",
+     "placement": "Model building: list 'what matters' and 'what does not matter'"
+    },
+    {
+     "prompt": "In a model of a container of liquid, arrows show the pressure. Which drawing is correct?",
+     "choices": [
+      "Arrows pointing only downwards, all of equal length",
+      "Arrows longer sideways than downwards at the same depth",
+      "Arrows pointing only downwards, longer near the surface",
+      "Arrows of equal length in all directions at the same depth, and longer arrows lower down"
+     ],
+     "correctIndex": 3,
+     "rationale": "Pressure acts equally in all directions at the same depth and increases with depth, so arrows are equal at one depth and longer lower down.",
+     "phase": "model",
+     "placement": "Model building: arrows showing pressure at different depths and directions"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-1EMN1G07",
+   "quizId": "ARES-Q-1EMN1G07",
+   "number": 4,
+   "title": "Applying P = ρgh: Deriving the Liquid Pressure Equation and Calculating Pressure in Lake Victoria and Dams",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "quiz": [
+    {
+     "prompt": "A column of water 10 m high stands on a base of 1 m² and gives a pressure of 100,000 Pa at the bottom. A second column of water is also 10 m high but stands on a base of 2 m². It holds twice as much water. What is the pressure at the bottom of the second column?",
+     "choices": [
+      "200,000 Pa, because there is twice as much water",
+      "400,000 Pa, because both the weight and the area have doubled",
+      "50,000 Pa, because the force is shared between two square metres",
+      "100,000 Pa, the same, because the extra weight is spread over twice the area"
+     ],
+     "correctIndex": 3,
+     "rationale": "Weight doubles to 200,000 N but the area also doubles to 2 m², so P = 200,000 / 2 = 100,000 Pa. The area cancels.",
+     "phase": "observe",
+     "placement": "Part A: Building the water column (comparing the 1 m² and 2 m² bases)"
+    },
+    {
+     "prompt": "A column of water has a base area of 2 m² and a height of 10 m. The density of water is 1,000 kg/m³ and g = 10 N/kg. What is the weight of the water in the column?",
+     "choices": [
+      "2,000 N",
+      "20,000 N",
+      "100,000 N",
+      "200,000 N"
+     ],
+     "correctIndex": 3,
+     "rationale": "V = 2 x 10 = 20 m³, m = 1,000 x 20 = 20,000 kg, W = 20,000 x 10 = 200,000 N.",
+     "phase": "observe",
+     "placement": "Part A: Building the water column (steps V, m, W for the 2 m² base)",
+     "check": "1000*2*10*10"
+    },
+    {
+     "prompt": "In the derivation, learners reach W = ρAhg for the weight of a water column with base area A and height h. They then use P = F/A with F = W. What happens next, and what does it show?",
+     "choices": [
+      "A cancels, leaving P = ρgh, so the pressure depends only on density and depth",
+      "Nothing cancels, so P = ρA²hg and a wider column gives more pressure",
+      "h cancels, leaving P = ρg, so the pressure depends only on density",
+      "ρ cancels, leaving P = Ahg, so the pressure depends on the size of the column"
+     ],
+     "correctIndex": 0,
+     "rationale": "P = W/A = ρAhg / A = ρgh. The area A cancels, so only ρ, g and h matter.",
+     "phase": "observe",
+     "placement": "Part A: Building the water column (doing the derivation with letters)"
+    },
+    {
+     "prompt": "Using ρ = 1,000 kg/m³ and g = 10 N/kg, what is the pressure from the water alone at a depth of 40 m in Lake Victoria?",
+     "choices": [
+      "4 kPa",
+      "4,000 kPa",
+      "40 kPa",
+      "400 kPa"
+     ],
+     "correctIndex": 3,
+     "rationale": "P = ρgh = 1,000 x 10 x 40 = 400,000 Pa. Dividing by 1,000 gives 400 kPa.",
+     "phase": "observe",
+     "placement": "Part B: Using the equation (Lake Victoria at 10 m, 20 m and 40 m)",
+     "check": "1000*10*40/1000"
+    },
+    {
+     "prompt": "Lake A is 5 km wide and Lake B is 50 km wide. Both contain fresh water. At a point 20 m below the surface in each lake, how does the pressure from the water compare?",
+     "choices": [
+      "Greater in Lake B, because it holds more water",
+      "Cannot be compared unless the volume of each lake is known",
+      "The same in both lakes, because P = ρgh depends only on density and depth",
+      "Greater in Lake A, because the water is more squeezed together"
+     ],
+     "correctIndex": 2,
+     "rationale": "P = ρgh has no width or total volume in it. Both lakes have the same ρ, g and h, so the pressure is the same.",
+     "phase": "explain",
+     "placement": "Task 2: Explain why the pressure does not depend on the width of Lake Victoria"
+    },
+    {
+     "prompt": "A farmer in a Kenyan market stores cooking oil with density 920 kg/m³ in a tall tank. Using g = 10 N/kg, what is the pressure from the oil alone at a depth of 10 m?",
+     "choices": [
+      "920 kPa",
+      "9.2 kPa",
+      "92 kPa",
+      "100 kPa"
+     ],
+     "correctIndex": 2,
+     "rationale": "P = ρgh = 920 x 10 x 10 = 92,000 Pa = 92 kPa. The 100 kPa answer comes from using the density of water by mistake.",
+     "phase": "explain",
+     "placement": "Task 4: short practice (cooking oil, ρ = 920 kg/m³, at 10 m depth)",
+     "check": "920*10*10/1000"
+    },
+    {
+     "prompt": "The wall of a dam such as Masinga is built thicker at the bottom than at the top. Which explanation is correct?",
+     "choices": [
+      "The water at the bottom has a greater density than the water at the top",
+      "The water at the top pushes harder because it is closer to the air",
+      "Pressure increases with depth (P = ρgh), so the water pushes harder on the wall at the bottom",
+      "The dam holds more water sideways at the bottom, so the pressure is the same everywhere"
+     ],
+     "correctIndex": 2,
+     "rationale": "Pressure P = ρgh grows with depth h, as the column of water above is taller and heavier. A thicker base wall can withstand the larger pressure (for example 300 kPa at 30 m compared with 100 kPa at 10 m).",
+     "phase": "explain",
+     "placement": "Task 1: Explain why the wall of a dam like Masinga is built thicker at the bottom"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-QQXA3ZZP",
+   "quizId": "ARES-Q-QQXA3ZZP",
+   "number": 5,
+   "title": "Atmospheric Pressure and Its Effects",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-12-05T01:40:29+00:00",
+   "quiz": [
+    {
+     "prompt": "A plastic cup is filled to the brim with water. A piece of cardboard is placed on top, and the cup is turned upside down while the card is held. When the hand is removed, the water stays in the cup and the card does not fall. What holds the cardboard up?",
+     "choices": [
+      "Air pushing up on the cardboard from outside the cup",
+      "The water sticking the cardboard to the cup like glue",
+      "Suction inside the cup pulling the cardboard upwards",
+      "Nothing is pushing up; the cardboard is too light to fall"
+     ],
+     "correctIndex": 0,
+     "rationale": "Air has weight and the atmosphere presses on all surfaces, so air pushes upward on the card with a force much greater than the weight of the water. Suction does not pull; something outside has to push.",
+     "phase": "observe",
+     "placement": "Demonstration 1, card-and-glass"
+    },
+    {
+     "prompt": "A little water is boiled in an empty soda can until steam fills it. The can is quickly turned upside down into a basin of cold water and collapses with a bang. Why does the can collapse?",
+     "choices": [
+      "The air pressure inside falls as the steam cools, so the air outside pushes the can in",
+      "The hot steam pulls the sides of the can together",
+      "The cold water sucks the sides of the can inwards",
+      "The cold water makes the metal shrink and break"
+     ],
+     "correctIndex": 0,
+     "rationale": "The steam pushed air out. When it cooled, the pressure inside dropped, so the higher atmospheric pressure outside pushed the can in. The word 'suction' hides the push from outside.",
+     "phase": "observe",
+     "placement": "Demonstration 2, collapsing can"
+    },
+    {
+     "prompt": "Amina drinks uji through a straw. She sucks and the uji rises up the straw into her mouth. Which statement best explains why the uji rises?",
+     "choices": [
+      "The straw is narrow, so the uji climbs up on its own",
+      "Sucking lowers the pressure in the straw, so air pressure on the uji in the cup pushes it up the straw",
+      "Sucking removes the weight of the uji, so it floats up",
+      "Her mouth pulls the uji upwards with a suction force"
+     ],
+     "correctIndex": 1,
+     "rationale": "Sucking lowers the pressure inside the straw. The atmospheric pressure acting on the surface of the uji outside the straw is higher, so it pushes the uji up.",
+     "phase": "observe",
+     "placement": "Demonstration 3, drinking straw"
+    },
+    {
+     "prompt": "On a matatu journey from Mombasa (101 kPa) to Nairobi (83 kPa), a passenger's ears pop. What is the best explanation?",
+     "choices": [
+      "The air pressure outside gets lower, so the higher pressure trapped in the middle ear pushes out until it equalises",
+      "The matatu's speed pulls air out of the ear by suction",
+      "The air pressure outside gets higher and pushes the eardrum into the head",
+      "The air in Nairobi has no weight, so the ear empties"
+     ],
+     "correctIndex": 0,
+     "rationale": "Atmospheric pressure decreases with altitude. The air trapped in the middle ear is at a higher pressure than the air outside, so it pushes out until the pressures are equal.",
+     "phase": "observe",
+     "placement": "Data card: ears popping and Kenyan altitude data"
+    },
+    {
+     "prompt": "A glass has a mouth area of 40 cm² (0.004 m²). The air pressure at Mombasa is 101,000 Pa. What is the force of the air pushing up on the cardboard covering the glass mouth? (F = P × A)",
+     "choices": [
+      "404 N",
+      "40.4 N",
+      "4,040 N",
+      "25,250,000 N"
+     ],
+     "correctIndex": 0,
+     "rationale": "F = P × A = 101,000 Pa × 0.004 m² = 404 N. This is much greater than the 2.5 N weight of 250 g of water, so the cardboard stays.",
+     "phase": "explain",
+     "placement": "Step 2: calculate the force of air on the glass mouth",
+     "check": "101000*0.004"
+    },
+    {
+     "prompt": "Mama Wanjiru pushes with the same force of 40 N on a sharp knife and on a blunt knife. The air presses on both knives with the same atmospheric pressure. What explains why the sharp knife cuts better?",
+     "choices": [
+      "The blunt knife has less atmospheric pressure acting on it",
+      "The sharp knife has a much smaller area at its edge, so the same force gives a greater pressure",
+      "The sharp knife has more air pressing on it",
+      "The air pushes harder on the tomato when the sharp knife is used"
+     ],
+     "correctIndex": 1,
+     "rationale": "Air presses equally on both knives, so atmospheric pressure is not the difference. The force is the same (40 N) but the area differs, and P = F/A gives a higher pressure for the smaller area.",
+     "phase": "explain",
+     "placement": "Step 3: Does the air press equally on Mama Wanjiru's sharp and blunt knives?"
+    },
+    {
+     "prompt": "At Kisumu, the air pressure is about 89 kPa. A diver goes 10 m down in Lake Victoria, where the water alone causes a pressure of 100 kPa. What is the total pressure on the diver, including the air above the lake?",
+     "choices": [
+      "189 kPa",
+      "100 kPa",
+      "8,900 kPa",
+      "11 kPa"
+     ],
+     "correctIndex": 0,
+     "rationale": "The air above the lake also presses on the water surface, so the pressures add: 89 kPa + 100 kPa = 189 kPa.",
+     "phase": "explain",
+     "placement": "Return to the Lesson 4 DQB question 'Does the air above the lake add to the pressure?'",
+     "check": "89+100"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-VY3FST42",
+   "quizId": "ARES-Q-VY3FST42",
+   "number": 6,
+   "title": "Transmission of Pressure in Fluids: Pascal's Principle in Syringes, Hydraulic Jacks and Brakes",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-11-25T06:23:22+00:00",
+   "quiz": [
+    {
+     "prompt": "Two water-filled syringes, one small and one large, are joined by a short tube with no air in it. A learner pushes the small plunger in by 4 cm and measures how far the large plunger moves out. Which result is correct?",
+     "choices": [
+      "The large plunger does not move because water cannot be pushed",
+      "The large plunger moves out more than 4 cm",
+      "The large plunger moves out 4 cm, the same distance",
+      "The large plunger moves out about 1 cm, less than the small plunger moved in"
+     ],
+     "correctIndex": 3,
+     "rationale": "The same volume of water leaves the small syringe and enters the large one. The large piston has more area, so it moves a shorter distance. The small plunger moves farther.",
+     "phase": "observe",
+     "placement": "Test 3: compare how far each plunger moves (ruler measurement with the two linked syringes)"
+    },
+    {
+     "prompt": "In a workshop hydraulic jack, a 50 N effort pushes on a small piston of area 5 cm² (0.0005 m²). What is the pressure on the small piston?",
+     "choices": [
+      "25,000 Pa",
+      "100,000 Pa (100 kPa)",
+      "250 Pa",
+      "10 Pa"
+     ],
+     "correctIndex": 1,
+     "rationale": "P = F / A = 50 N / 0.0005 m² = 100,000 Pa, which is 100 kPa.",
+     "phase": "explain",
+     "placement": "Step 1: calculate the pressure on the small piston (P = F / A)",
+     "check": "50/0.0005"
+    },
+    {
+     "prompt": "In a hydraulic jack, the water is enclosed and the pressure on the small piston is 100 kPa. The large piston has 20 times the area of the small piston. What is the pressure on the large piston?",
+     "choices": [
+      "100 kPa, the same as on the small piston",
+      "2,000 kPa, because the area is 20 times bigger",
+      "0 kPa, because the large piston is not pushed directly",
+      "5 kPa, because the area is bigger"
+     ],
+     "correctIndex": 0,
+     "rationale": "Pascal's principle: pressure applied to an enclosed fluid is transmitted equally in all directions. The pressure is the same on both pistons, but the forces are different because the areas are different.",
+     "phase": "explain",
+     "placement": "Step 2: state that the enclosed water transmits pressure equally (Pascal's principle)"
+    },
+    {
+     "prompt": "A hydraulic jack has a small piston of area 5 cm² and a large piston of area 100 cm². A 50 N effort is applied to the small piston. Using F1/A1 = F2/A2, what load force acts on the large piston?",
+     "choices": [
+      "1,000 N",
+      "50 N",
+      "10 N",
+      "2,500 N"
+     ],
+     "correctIndex": 0,
+     "rationale": "F2 = F1 × A2 / A1 = 50 N × 100 cm² / 5 cm² = 1,000 N. The pressure is 100 kPa on both pistons and the area is 20 times bigger, so the force is 20 times bigger.",
+     "phase": "explain",
+     "placement": "Steps 3-5: find the force on the large piston and show F1/A1 = F2/A2",
+     "check": "50*100/5"
+    },
+    {
+     "prompt": "In a matatu's hydraulic brakes, a driver's foot pushes the master piston (area 2 cm²) with a force of 300 N. The brake fluid transmits the pressure to a wheel piston of area 10 cm². What force acts on the wheel piston?",
+     "choices": [
+      "1,500 N",
+      "60 N",
+      "300 N",
+      "6,000 N"
+     ],
+     "correctIndex": 0,
+     "rationale": "The pressure is the same in the fluid, so F2 = F1 × A2 / A1 = 300 N × 10 cm² / 2 cm² = 1,500 N. The wheel piston has 5 times the area, so it gets 5 times the force.",
+     "phase": "explain",
+     "placement": "Step 8: hydraulic brakes (master piston and wheel piston calculation)",
+     "check": "300*10/2"
+    },
+    {
+     "prompt": "A mechanic bleeds air out of a matatu's brake lines. Why is this done?",
+     "choices": [
+      "Air can be squeezed but liquid cannot, so air in the fluid gives a soft pedal and weaker braking",
+      "Air changes the pressure in the fluid so that it is not transmitted equally in all directions at all",
+      "Air is heavier than brake fluid and makes the wheels turn slowly",
+      "Air makes the brake fluid freeze"
+     ],
+     "correctIndex": 0,
+     "rationale": "Air is compressible, so part of the pedal push goes into squeezing the air bubbles instead of transmitting pressure through the fluid. This gives a soft pedal and weaker braking.",
+     "phase": "explain",
+     "placement": "Step 8: why a mechanic bleeds air out of the brake lines"
+    },
+    {
+     "prompt": "A matatu tyre carries a load of 10,000 N and is inflated to 250 kPa (250,000 Pa). Using W = P × A, what area of the tyre touches the road?",
+     "choices": [
+      "0.4 m²",
+      "0.04 m²",
+      "4 m²",
+      "0.025 m²"
+     ],
+     "correctIndex": 1,
+     "rationale": "A = W / P = 10,000 N / 250,000 Pa = 0.04 m² (400 cm²). If the pressure is not raised for a heavier load, more rubber touches the road, so the tyre flexes and heats more and can burst.",
+     "phase": "explain",
+     "placement": "Step 9: tyre pressure and vehicle loading (W = P × A)",
+     "check": "10000/250000"
+    },
+    {
+     "prompt": "A learner compares the two situations in this unit. With the knives, the same 40 N force on different areas gave different pressures. In the hydraulic jack, which statement is correct?",
+     "choices": [
+      "The pressure and the force are the same on both pistons",
+      "The jack creates extra energy, so the load force is bigger",
+      "The same pressure acts on both pistons, but the areas differ, so the forces are different",
+      "The same force acts on both pistons, so the pressures are different"
+     ],
+     "correctIndex": 2,
+     "rationale": "In the jack the pressure (100 kPa) is the same in the enclosed fluid and the area differs, so the force differs (50 N and 1,000 N). The knives are the opposite case: the same force on different areas gives different pressures. The jack does not create energy, because the small piston moves farther.",
+     "phase": "dqb",
+     "placement": "Driving Question Board: 'How does the jack help us think about the knives? What is the same? What is different?'"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-1NEMR851",
+   "quizId": "ARES-Q-1NEMR851",
+   "number": 7,
+   "title": "Applications and Consolidation: Siphon, Dams, Hydraulics, Water Pumps and the Final Explanation of the Knife Phenomenon",
+   "model": "claude-sonnet-5-5",
+   "generatedAt": "2026-12-05T01:39:15+00:00",
+   "quiz": [
+    {
+     "prompt": "Mama Wanjiru pushes with the same 40 N force on a sharp knife and on a blunt knife. The sharp knife cuts a tomato but the blunt knife only squashes it. Which statement best explains the difference?",
+     "choices": [
+      "The blunt knife has a smaller area, so it gives a smaller pressure.",
+      "The sharp knife has more force on the tomato.",
+      "The blunt knife has less pressure because the person pushes less.",
+      "The sharp knife has a smaller edge area, so it gives a greater pressure."
+     ],
+     "correctIndex": 3,
+     "rationale": "The force is the same (40 N) on both knives. The sharp edge has a smaller area, so P = F/A gives a greater pressure on the food.",
+     "phase": "predict",
+     "placement": "Predict Card: 'The sharp knife cuts better because...'"
+    },
+    {
+     "prompt": "A blunt knife edge has an area of 5 x 10^-5 m² and Mama Wanjiru pushes with 40 N. Food gives way (is cut) at about 2 MPa. What happens to the food?",
+     "choices": [
+      "The pressure is 2 MPa, so the food is cut slowly.",
+      "The pressure is 0.8 MPa, which is less than 2 MPa, so the food is cut.",
+      "The pressure is 0.8 MPa, which is less than 2 MPa, so the food is only squashed.",
+      "The pressure is 8 MPa, so the food is cut."
+     ],
+     "correctIndex": 2,
+     "rationale": "P = F/A = 40 / 0.00005 = 800,000 Pa = 0.8 MPa. This is below the 2 MPa needed to cut the food, so it is only squashed.",
+     "phase": "explain",
+     "placement": "Part 2: Final Explanation of the knife phenomenon (Claim-Evidence-Reasoning)",
+     "check": "40/(5*10**-5)/10**6"
+    },
+    {
+     "prompt": "A dam holds water of density 1,000 kg/m³. Take g = 10 N/kg. What is the pressure of the water at the base of the dam, 30 m below the surface?",
+     "choices": [
+      "30 kPa",
+      "300 kPa",
+      "100 kPa",
+      "900 kPa"
+     ],
+     "correctIndex": 1,
+     "rationale": "P = rho g h = 1,000 x 10 x 30 = 300,000 Pa = 300 kPa. This is 3 times the pressure at 10 m, so the wall is thicker at the bottom.",
+     "phase": "observe",
+     "placement": "Station B: Dam (Masinga-type dam, 30 m deep)",
+     "check": "1000*10*30/1000"
+    },
+    {
+     "prompt": "A siphon tube full of water joins a high bucket to a lower basin, and water flows through it. The outlet end is then raised until it is at the same level as the water surface in the bucket. What happens, and why?",
+     "choices": [
+      "The flow stops because there is no longer a difference in depth.",
+      "The water flows backwards into the bucket.",
+      "The flow stops because atmospheric pressure disappears.",
+      "The water flows faster because the tube is shorter."
+     ],
+     "correctIndex": 0,
+     "rationale": "A siphon works because of atmospheric pressure and a difference in liquid levels. When both ends are at the same level there is no depth difference, so the flow stops.",
+     "phase": "observe",
+     "placement": "Station A: Siphon (raising the outlet to the water surface level)"
+    },
+    {
+     "prompt": "In Mzee Otieno's hydraulic jack the small piston has an area of 5 cm² and the large piston has an area of 100 cm². An effort of 50 N is applied to the small piston. Using F1/A1 = F2/A2, what load can the large piston lift?",
+     "choices": [
+      "100 N",
+      "50 N",
+      "250 N",
+      "1,000 N"
+     ],
+     "correctIndex": 3,
+     "rationale": "F2 = F1 x A2/A1 = 50 x 100/5 = 1,000 N. The pressure is transmitted equally through the fluid (Pascal's principle) and the area is 20 times bigger.",
+     "phase": "observe",
+     "placement": "Station C: Hydraulic jack model (two syringes and Mzee Otieno's jack)",
+     "check": "50*100/5"
+    },
+    {
+     "prompt": "Atmospheric pressure at sea level is about 101,000 Pa. Water has a density of 1,000 kg/m³ and g = 10 N/kg. Using P = rho g h, what is the greatest height to which atmospheric pressure alone can push water up a pipe in a lift pump?",
+     "choices": [
+      "101 m",
+      "1.01 m",
+      "1,010 m",
+      "10.1 m"
+     ],
+     "correctIndex": 3,
+     "rationale": "h = P/(rho g) = 101,000 / (1,000 x 10) = 10.1 m, which is about 10 m. A lift pump must therefore be within about 10 m of the water.",
+     "phase": "explain",
+     "placement": "Part 1: 'Because...' chain for the lift pump (atmospheric pressure and P = rho g h)",
+     "check": "101000/(1000*10)"
+    },
+    {
+     "prompt": "In a lift pump, the handle is lifted and the piston rises. Which statement correctly explains why water enters the barrel?",
+     "choices": [
+      "The piston sucks the water up because the pump pulls it.",
+      "The pressure in the barrel falls below atmospheric pressure, so atmospheric pressure on the water outside pushes water up through the inlet valve.",
+      "The inlet valve closes and the water is pushed up by the piston.",
+      "The piston valve opens and the water is pushed in from the spout."
+     ],
+     "correctIndex": 1,
+     "rationale": "On the upstroke the pressure in the barrel drops below atmospheric pressure, the inlet valve opens, and atmospheric pressure pushes the water up. The pump does not 'suck' the water.",
+     "phase": "observe",
+     "placement": "Station D: Water pumps (working the lift pump by hand and tracing the water)"
+    },
+    {
+     "prompt": "A village needs water from a borehole where the water is 40 m below the ground. Which pump is suitable, and why?",
+     "choices": [
+      "A lift pump, because it has a delivery pipe.",
+      "A force pump, because the piston pushes the water through an outlet valve under greater pressure.",
+      "A lift pump, because atmospheric pressure can push water up 40 m.",
+      "A bicycle pump, because it makes air pressure higher."
+     ],
+     "correctIndex": 1,
+     "rationale": "Atmospheric pressure can lift water only about 10 m, so a lift pump will not work at 40 m. A force pump pushes the water out through an outlet valve, so it can raise water from a deep borehole or to a tank.",
+     "phase": "explain",
+     "placement": "Part 1: 'Because...' chain for the force pump and community water supply"
+    },
+    {
+     "prompt": "A learner blocks the outlet of a bicycle pump with a finger and pushes the handle in. The handle becomes harder to push. Why?",
+     "choices": [
+      "Atmospheric pressure disappears inside the barrel.",
+      "The piston reduces the volume of the trapped air, so its pressure rises.",
+      "The area of the piston becomes smaller.",
+      "The trapped air becomes lighter, so the piston is heavier."
+     ],
+     "correctIndex": 1,
+     "rationale": "Pushing the piston in reduces the volume of the trapped air, so its pressure increases and the handle is harder to push. When this pressure is greater than the tyre pressure, the valve opens.",
+     "phase": "explain",
+     "placement": "Part 1: 'Because...' chain for the bicycle pump (bicycle pump demonstration with the outlet blocked)"
+    },
+    {
+     "prompt": "Mama Wanjiru's sharp knife edge has an area of 5 x 10^-6 m² and she pushes with 40 N. What is the pressure on the food, and how does it compare with the 2 MPa needed to cut?",
+     "choices": [
+      "80 MPa, which is much greater than 2 MPa, so it cuts.",
+      "8 MPa, which is greater than 2 MPa, so it cuts.",
+      "0.8 MPa, which is less than 2 MPa, so it only squashes.",
+      "8 MPa, which is less than 2 MPa, so it only squashes."
+     ],
+     "correctIndex": 1,
+     "rationale": "P = F/A = 40 / 0.000005 = 8,000,000 Pa = 8 MPa. This is greater than 2 MPa, so the food is cut.",
+     "phase": "end",
+     "placement": "Final Class Model: sharp and blunt knife edges with the 2 MPa threshold line",
+     "check": "40/(5*10**-6)/10**6"
     }
    ]
   }

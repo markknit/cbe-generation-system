@@ -18,6 +18,16 @@
       "Read(//home/markk/ares/cbe-generation-system/data/outputs/**/*.docx)",
       "Read(//home/markk/ares/cbe-generation-system/data/outputs/**/*.pdf)",
       "Read(//home/markk/ares/cbe-generation-system/data/outputs/docx/**)"
+    ],
+    "allow": [
+      "Bash(node scripts/validate_corpus.js)",
+      "Bash(node scripts/validate_corpus.js *)",
+      "Bash(python3 scripts/check_resource_links.py)",
+      "Bash(python3 scripts/check_resource_links.py *)",
+      "Bash(python3 scripts/validate_quiz.py)",
+      "Bash(python3 scripts/validate_quiz.py *)",
+      "Bash(python3 scripts/check_codex_usage.py --read-only)",
+      "Bash(pdfinfo *)"
     ]
   },
   "hooks": {

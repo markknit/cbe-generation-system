@@ -1512,8 +1512,9 @@
         "energy",
         "gap",
         "doping",
-        "junction",
         "diode",
+        "car",
+        "wiring",
         "critical",
         "temperature",
         "class",
@@ -1523,16 +1524,16 @@
         "bands",
         "band",
         "type",
+        "junction",
         "superconductors",
         "solar",
         "cells",
         "photovoltaic",
-        "effect",
-        "case",
-        "studies"
+        "effect"
       ],
       "phrases": [
         "energy gap",
+        "car wiring",
         "critical temperature",
         "conductors insulators semiconductors",
         "energy bands band gap",
@@ -1556,18 +1557,6 @@
         "detail_weight": 1.66
       },
       "observe.video": {
-        "picked": "06 P N Junctions And Diodes",
-        "fit": "fits",
-        "score": 28.34,
-        "core_hits": [],
-        "detail_hits": [
-          "junction",
-          "diode",
-          "diode junction"
-        ],
-        "detail_weight": 1.29
-      },
-      "explain.video": {
         "picked": "03 Intrinsic And Extrinsic Semi Conductors",
         "fit": "fits",
         "score": 28.25,
@@ -1577,7 +1566,7 @@
         ],
         "detail_weight": 1
       },
-      "dqb.video": {
+      "explain.video": {
         "picked": "05 Doping A Semiconductor",
         "fit": "fits",
         "score": 44.13,
@@ -1589,17 +1578,26 @@
         ],
         "detail_weight": 1.66
       },
-      "model.video": {
-        "picked": "06 P N Junctions And Diodes",
+      "dqb.video": {
+        "picked": "03 Intrinsic And Extrinsic Semi Conductors",
         "fit": "fits",
-        "score": 28.34,
+        "score": 28.25,
         "core_hits": [],
         "detail_hits": [
-          "junction",
-          "diode",
-          "diode junction"
+          "conductor"
         ],
-        "detail_weight": 1.29
+        "detail_weight": 1
+      },
+      "model.video": {
+        "picked": "Conductors and insulators",
+        "fit": "partial",
+        "score": 72.08,
+        "core_hits": [],
+        "detail_hits": [
+          "conductor",
+          "insulator"
+        ],
+        "detail_weight": 1.83
       },
       "predict.reading": {
         "picked": "Electric Conductors and Insulators (Flexbook)",
@@ -1660,13 +1658,13 @@
       }
     },
     "video_pool": {
-      "passed": 7,
+      "passed": 6,
       "runners_up": [
-        "06 P N Junctions And Diodes",
         "03 Intrinsic And Extrinsic Semi Conductors",
         "Conductors and insulators",
         "07 Conductors And Insulators",
-        "02 Conductors Insulators And Semi Conductors"
+        "02 Conductors Insulators And Semi Conductors",
+        "01 Conductors Insulators And Semi Conductors"
       ],
       "rejected_sample": [
         [
@@ -1686,28 +1684,28 @@
           "below relevance gate"
         ],
         [
+          "Tiberio’s Room",
+          "below relevance gate"
+        ],
+        [
           "Cells and organisms",
           "below relevance gate"
         ],
         [
+          "Concave Mirrors Have A Converging Effect On Light. There Are Applied Scientific Experiments In Car",
+          "web file not on reference image"
+        ],
+        [
           "Cell theory",
-          "below relevance gate"
-        ],
-        [
-          "Types of studies",
-          "below relevance gate"
-        ],
-        [
-          "Types of statistical studies",
           "below relevance gate"
         ]
       ],
       "rejected_by_reason": {
-        "below relevance gate": 140,
-        "web file not on reference image": 1,
-        "judged off-topic (independent reviewer)": 2,
-        "excluded: answer/exam material": 4,
-        "kolibri node not available on reference image": 21
+        "below relevance gate": 131,
+        "web file not on reference image": 2,
+        "excluded: answer/exam material": 5,
+        "kolibri node not available on reference image": 23,
+        "judged off-topic (independent reviewer)": 2
       }
     },
     "reading_pool": {
@@ -1753,9 +1751,9 @@
       ],
       "rejected_by_reason": {
         "judged off-topic (independent reviewer)": 1,
-        "below relevance gate": 43,
-        "excluded: answer/exam material": 148,
-        "kolibri node not available on reference image": 1
+        "below relevance gate": 51,
+        "excluded: answer/exam material": 141,
+        "kolibri node not available on reference image": 2
       }
     }
   }
