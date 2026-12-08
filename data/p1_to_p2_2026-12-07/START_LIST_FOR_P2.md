@@ -11,7 +11,7 @@ Nothing in this list has been posted to the coordination repo. Mark decides whet
 until the Grade 10 revision is signed off. This list assumes Mark lifts the hold for the units in
 section 1 only. If he does not, P2 should not start.
 
-## 1. Units that can start now (24 units, 246 lessons, 255 CFUs drafted)
+## 1. Units that can start now (25 units, 259 lessons, 267 CFUs drafted)
 
 No open structural question touches these units. Contract 1.2.0 is unchanged; `unitId` and `lessonId`
 are permanent and none of these will be renumbered by anything now open.
@@ -19,7 +19,7 @@ are permanent and none of these will be renumbered by anything now open.
 | Subject | Modules (repo names) | Lessons |
 |---|---|---|
 | Biology (8) | bio_1_2, bio_1_3, bio_2_1, bio_2_2, bio_2_3, bio_3_1, bio_3_2, bio_3_3 | 85 |
-| Physics (11) | phys_1_1, 1_2, 1_3, 1_4, 1_5, 2_1, 3_1, 3_3, 3_4, 4_1, 4_2 | 84 |
+| Physics (12) | phys_1_1, 1_2, 1_3, 1_4, 1_5, 2_1, 3_1, 3_2, 3_3, 3_4, 4_1, 4_2 | 97 |
 | Chemistry (5) | chem_1_2, chem_1_3, chem_1_5, chem_2_1, chem_3_1 | 77 |
 
 Suggested order: Biology and Physics first. Build Chemistry 1.5 last (see caveats).
@@ -30,7 +30,6 @@ P1 believes this is repo `bio_1_3` (12 lessons). P2 to confirm before building b
 
 | Unit | Why | Expected release |
 |---|---|---|
-| phys_3_2 Current Electricity (12 lessons) | Metre-bridge practical and Lesson 9 split are undecided. If a lesson is added after L8, L9 to L12 become L10 to L13 and one new `lessonId` is minted. P1 will open an issue before doing that. | Physics teacher answer, expected 2026-12-07 |
 | chem_1_4 Chemical Bonding (13 lessons) | Teachers gave conflicting answers (Q6: no new lesson, Q8: add one after L9). Mark is asking them again. No pre/post set or CFUs exist yet. | Chemistry teacher answer, expected 2026-12-07 |
 | All Mathematics (14 units) | The Maths pre/post guide and pilot are with teachers. No CFUs. Mark has not lifted the hold on Maths decks. | After Maths review |
 | chem_1_1 Introduction to Chemistry | Removed from the pre/post and CFU sets (Introduction sub-strands are not built unless SeaVuria asks). Lesson plans still exist. | Not scheduled |
@@ -77,6 +76,7 @@ released the 1.3 and 1.5 holds (Q1, Q3 to Q5, kept the 34-lesson split). Its cav
 - phys_4_1 and phys_4_2: facts flagged NEEDS_SOURCE (Lewis Glacier areas, Lake Victoria rise, Kenya
   sector percentages, KSA founding and launch years, Sputnik size, CME speed). Do not put these on
   slides as facts until a teacher gives a source. phys_4_2 L3 video choice is also open (PHYS-05).
+- phys_3_2 (13 lessons, from 2026-12-08, issue #27): new L9 Combined Circuits and new L10 Cells and Internal Resistance (both 40 min); old L10 to L12 are now L11 to L13, with the same `lessonId`s. Build only after P1 reports the change is on `main`. Internal-resistance readings are illustrative (PHYS-17). The V = E - Ir equation is stated in L10 Model Building; the teacher should say it before the CFU.
 - phys_3_1: the internal numbering differs from KICD numbering. Check before naming files.
 - phys_1_4 L8, phys_4_2 L3/L4/L6: retimed on 2026-12-05. Use the current data.
 - PHYS-N-16 awaits the Physics lead.
@@ -125,7 +125,7 @@ decks copy CFUs from the lesson data. Status as of 2026-12-07:
 
 ## 6. What P1 will send P2 when answers come back
 
-- Physics 3.2 decision: either "no change" (phys_3_2 released) or a coordination issue before any renumbering.
+- Physics 3.2: decided 2026-12-08 (issue #27). P1 will tell P2 when the change is on `main`; do not build `phys_3_2` before that.
 - Chemistry 1.4 decision: released with a count of lessons, or a new lesson with an issue first.
 - Each non-structural batch of edits, as a content-only change note with the modules touched.
 - Maths: guide outcome, then pre/post sets, then CFUs, then a go for Maths decks.
