@@ -38,3 +38,12 @@ Question to put back to the teachers: Q6 says do not add a lesson, Q8 says add o
 | TIMING-02 | Agree | APPLY (chem_1_3 L13 retime). |
 | TIMING-05 | Agree | APPLY where minutes are stated; rest needs input. |
 | TIMING-06 | Agree | Titles and subtitles only (Mark); ids and paths unchanged. |
+
+## Update 2026-12-08: teachers' answers to the four open Chemistry questions (relayed by Mark)
+
+| Item | Teachers' answer | P1 action |
+|---|---|---|
+| Q6 / Q8 / CHEM-01 (chem_1_4) | Do not add a new lesson; build the structures inside each bond-type lesson. | **Resolved: 13 lessons stay.** Checked the lesson plans: L3 builds a NaCl lattice model, L4 has Lewis structures and a graphite/diamond panel, L6 has a labelled metallic bonding diagram, L10 is Resultant Structures. No lesson edit made. Teachers to confirm this already meets "infuse structure building in each bond lesson". chem_1_4 pre/post set and CFUs released for building. |
+| CHEM-TIMING-06 (numbering) | KICD design: 2.1 Acids and Bases, 2.2 Introduction to Salts. Option marked: hold; raise an issue. | No change to ids or paths. Coordination issue #28 opened (needs:p2, needs:p3). Printed subtitles already follow KICD (2026-12-06). |
+| CHEM-REAGENT-05 | Keep silver nitrate. Teacher note: lead(II) nitrate is often the reagent in KNEC marking schemes; safety precautions will be followed. | Silver nitrate kept (as decided 2026-12-06). The note is ambiguous: it may mean KNEC schemes name lead(II) nitrate. Open: ask whether learners must know that reagent for the exam (knowledge only; learners do not handle it). |
+| CHEM-08 (Mg in chlorine, L13 and L18), CHEM-05 (Li/Na in water four times) | Keep both as now (chlorine is easier to prepare than to store). | No change. |
