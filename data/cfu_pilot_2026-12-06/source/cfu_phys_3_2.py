@@ -92,7 +92,7 @@ cfus = [
   ifs=IFS(0, "Use the class table: 0.30 A in each branch, 0.90 A at the pack. Ask: \"What did each bulb do when we unscrewed one? What does the ammeter at the pack show?\" Then ask one similar question with the fourth tube blown."),
   pre="Pre/post item 1 (1b, 1c) asks why three tubes stay lit when one blows; item 5 (5a ii) says three parallel bulbs have a larger total resistance than one. This asks for the current from the pack after a bulb is removed, a number.",
   teacher=""),
- dict(n=9, tag='EXPLAIN', when="After the six-step reduction of the mixed circuit on mini whiteboards is compared with the measured values, before the Driving Question Board.", next="the Driving Question Board",
+ dict(n=9, tag='EXPLAIN', when="After the six-step reduction of the mixed circuit on mini whiteboards, before the cells explanation.", next="the explanation of cells in series and parallel",
   big="Reduce a mixed circuit in steps: first the parallel pair (turn 1/R over), then add the series part, then use I = V/R.",
   code="M7", codeText="adds every resistor as if all were in series (also calc)",
   q="A 6 ohm resistor is in series with two 6 ohm resistors in parallel, on a 9 V pack. Current from the pack?",
@@ -103,7 +103,7 @@ cfus = [
   ifs=IFS(0, "Redo the reduction on the board in the same six steps with the lesson's 30 ohm bulbs. Ask: \"What is the pair? What do we add next?\" Then ask one similar question with a 12 ohm series resistor."),
   pre="Pre/post item 6 (6a, 6b) asks for the effective resistance of 4 ohms in series with 6 and 3 ohms in parallel. This uses different values (6, 6, 6) and asks for the current from a 9 V pack, which needs one more step (I = V/R).",
   teacher=""),
- dict(n=10, tag='EXPLAIN', when="After learners analyse the V-I graph (intercept = e.m.f., gradient = r) and check one point with E = I(R + r), before the Driving Question Board.", next="the Driving Question Board",
+ dict(n=9, tag='OBSERVE', when="After the internal resistance graph is analysed (intercept gives the e.m.f.), before the solar home example.", next="the solar home system example",
   big="A cell has internal resistance, so its terminal p.d. is e.m.f. minus Ir. The terminal p.d. falls when the cell supplies current.",
   code="M6", codeText="thinks a cell always gives its e.m.f. across its terminals, with no internal resistance",
   q="A cell has e.m.f. 1.5 V and internal resistance 0.5 ohm. It supplies 0.20 A. What does a voltmeter across it read?",
@@ -113,8 +113,8 @@ cfus = [
   reasons=["A reasoning: \"V = E - Ir = 1.5 - 0.20 x 0.5 = 1.4 V.\"","B reasoning: \"e.m.f. never changes, so the voltmeter reads 1.5 V\" (M6).","C reasoning: \"current adds to the p.d.\" (M6).","D reasoning: \"the bulb uses up e.m.f.\" (M2)."],
   ifs=IFS(0, "Go back to the class graph. Ask: \"What is the p.d. at zero current? What happens to it as the current rises? What does the slope represent?\" Then ask one similar question with 0.40 A."),
   pre="Pre/post item 4 (4a to 4c) gives a 1.5 V dry cell that reads 1.2 V when joined to a bulb and asks why. This gives the internal resistance and the current and asks for the reading, so learners must use V = E - Ir.",
-  teacher="V = E - Ir is stated in the Model Building phase; the Explain phase gives the intercept, the gradient, the lost volts Ir and E = I(R + r). The CFU uses V = E - Ir, so say it aloud before the question."),
- dict(n=11, tag='EXPLAIN', when="After learners write the claim-evidence-reasoning explanation using P = IV, before the cost problems.", next="the cost problems",
+  teacher="Check that V = E - Ir is taught explicitly in the internal-resistance step (the intercept and slope are in the plan). If a Lesson 9 split is decided, this CFU belongs to the cells lesson and the mixed-circuit CFU above to the other."),
+ dict(n=10, tag='EXPLAIN', when="After learners write the claim-evidence-reasoning explanation using P = IV, before the cost problems.", next="the cost problems",
   big="Power (energy per second) is current times p.d. A bulb is brighter when the product IV is larger, not just the current or just the p.d.",
   code="M8", codeText="thinks brightness depends on the current alone, or that power is energy stored in the bulb",
   q="Bulb X has 12 V and 2.0 A. Bulb Y has 6 V and 3.0 A. Which transfers more energy each second?",
@@ -125,7 +125,7 @@ cfus = [
   ifs=IFS(0, "Return to the series and parallel table. Ask: \"What are I and V for each? What is P for each? Why not use current alone?\" Then ask one similar question with 3 V and 4 A against 12 V and 1 A."),
   pre="Pre/post item 5 (5a to 5c) compares one series bulb and one parallel bulb on the same pack (0.10 A, 3.0 V and 0.30 A, 9.0 V). This compares two different bulbs with different p.d.s and currents and asks which has the larger power.",
   teacher=""),
- dict(n=12, tag='EXPLAIN', when="After the class CER explanation (20.8 A is more than the 13 A fuse), before the three application questions (nail, circuit breaker, earthing).", next="the three application questions",
+ dict(n=11, tag='EXPLAIN', when="After the calculation of 20.8 A against the 13 A fuse, before the three application questions.", next="the three application questions",
   big="A fuse blows when the total current through it is larger than its rating. Many appliances on one socket are a danger only if their total current is too large.",
   code="M9", codeText="thinks a fuse blows because of the voltage, or that any number of appliances on one socket is the danger",
   q="A bulb (0.42 A) and a phone charger (0.05 A) share one socket with a 13 A fuse. Will the fuse blow?",
@@ -138,16 +138,15 @@ cfus = [
   teacher="Check the fuse idea is in the lesson plan only for domestic wiring (not in KICD); v2 also tests it, so keep."),
 ]
 none = {1: "Launch: predictions and the first explanation are the check; no big idea is finished.",
- 13: "Capstone: the Final Explanation and the model comparison are the check; no new big idea is introduced."}
+ 12: "Capstone: the Final Explanation and the model comparison are the check; no new big idea is introduced."}
 find = [
- "Codes with no CFU: none. M1: L3, L7, L8; M2: L4, L7, L10; M3: L2, L8; M4: L5, L6; M5: L5; M6: L10; M7: L8, L9; M8: L11; M9: L12; calc: L7, L9; SF: as wrong options.",
- "Eleven lessons have CFUs (L7 has two); L1 and L13 have none. The unit has 13 lessons since the Lesson 9 split (L9 mixed circuits, L10 cells and internal resistance; old L10-L12 are now L11-L13; lessonIds unchanged for those, L10 is new). L7 has two CFUs because v2 ties M1 and M2 to this lesson. Teachers may drop one.",
- "Lesson 9 (mixed circuit) and Lesson 10 (cells, internal resistance) each have one CFU, mapped from the old Lesson 9. L10 also teaches series/parallel cells and the 12 V solar system (eight 1.5 V cells), but the v2 code list has no code for these, so no CFU is added for them (no new codes invented).",
- "Metre bridge: not in the lesson plan, so no CFU and no code (v2 has no code for the balance condition).",
+ "Codes with no CFU: none. M1: L3, L7, L8; M2: L4, L7, L9; M3: L2, L8; M4: L5, L6; M5: L5; M6: L9; M7: L8, L9; M8: L10; M9: L11; calc: L7, L9; SF: as wrong options.",
+ "Twelve CFUs for 12 lessons (10 lessons have one or two; 1 and 12 none). Lessons 7 and 9 have two each because the v2 coverage table ties several codes to them. Teachers may drop one.",
+ "Structural question unanswered (metre bridge, and the split of Lesson 9): these CFUs use the current 12 lessons and lessonIds. If Lesson 9 is split, the mixed-circuit CFU (M7/calc) goes to the mixed-circuit lesson and the cells CFU (M6) to the cells lesson; the lessonIds do not change but the lesson numbers 10 to 12 shift. A metre-bridge lesson would need its own CFU and a new code decision (v2 has no code for the balance condition).",
  "v2 unclear point: M1 mixes three ideas (current used up, battery gives a fixed current, passed on) in one code. A class tally on M1 cannot say which one is the problem. M4 also includes 'thicker wire resists more' and 'depends on current'; the CFU in L5 uses M4 for 'depends on the p.d.', which is in the code text only through 'or the p.d.'.",
  "L5 CFU uses the filament-lamp V/I values from the plan (about 12.5 and 26 ohms); the v2 item 7 has the same idea with a current table. The ideas are linked on purpose, the data and the question are different.",
  "L8 CFU stem asks for 0.60 A; it relies on the three-identical-bulb demo (0.30 A each) being done in class.",
- "L10 internal resistance: V = E - Ir appears in the Model Building phase, and the Explain phase gives the graph, lost volts Ir and E = I(R + r); say the equation before the CFU.",
+ "L9 internal resistance: the lesson plan text mentions the intercept and graph; confirm V = E - Ir is stated for learners (teachers decide).",
 ]
 make('phys_3_2', 'Physics', 'Current Electricity', 'Physics_Current_Electricity_v2', none, cfus, find)
 f = H + 'substrands/phys_3_2.json'; j = json.load(open(f)); j['status'] = 'DRAFT_V2'; json.dump(j, open(f, 'w'), indent=1, ensure_ascii=False)

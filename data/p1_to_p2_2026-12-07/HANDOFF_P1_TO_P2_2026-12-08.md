@@ -6,7 +6,7 @@ Authority: Mark said on 2026-12-08 that P2 may start on anything that is not blo
 the units in section 1 only. Mark's approval is still needed for the budget beyond a first batch, and before anything
 goes to teacher Drive folders (see section 7).
 
-## 1. Build these (25 units, 259 lessons, 267 CFUs)
+## 1. Build these (25 units, 258 lessons, 267 CFUs)
 
 | Subject | KICD no. | Repo module | Unit | unitId | Lessons | CFUs |
 |---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ goes to teacher Drive folders (see section 7).
 | Physics | 1.5 | phys_1_5 | Moments of Equilibrium | ARES-U-E8W8B39W | 6 | 10 |
 | Physics | 2.1 | phys_2_1 | Properties of Waves | ARES-U-B2QMTTJD | 12 | 12 |
 | Physics | 3.1 | phys_3_1 | Radioactivity and Stability of Isotopes | ARES-U-AG5643JF | 7 | 11 |
-| Physics | 3.2 | phys_3_2 | Current Electricity | ARES-U-HN7PGAX8 | 13 | 12 |
+| Physics | 3.2 | phys_3_2 | Current Electricity | ARES-U-HN7PGAX8 | 12 | 12 |
 | Physics | 3.3 | phys_3_3 | Introduction to Electronics | ARES-U-80C56AHZ | 7 | 9 |
 | Physics | 3.4 | phys_3_4 | Electrostatics | ARES-U-P3KAEX37 | 9 | 10 |
 | Physics | 4.1 | phys_4_1 | Greenhouse Effect and Climate Change | ARES-U-HFM0YJ1E | 6 | 9 |
@@ -54,8 +54,7 @@ Suggested order: Biology and Physics first; Chemistry after; chem_1_5 last (sect
 - **Permanent IDs.** `unitId` = `ARES-U-` + 8 characters. `lessonId` = `ARES-L-` + 8 characters. Quiz ID = `ARES-Q-<suffix>`.
   They are minted once (ledger `data/id_ledger.json`, tool `scripts/ids.js`) and never change or get reused. Lesson
   numbers can change (a lesson can be split or renumbered); the `lessonId` does not.
-- **Join on `lessonId`, never on lesson number.** Physics 3.2 shows why: its Lesson 9 was split on 2026-12-08, so old L10-12
-  are now L11-13 with the same `lessonId`s, and a new L10 has `ARES-L-RP25AY1C`.
+- **Join on `lessonId`, never on lesson number.** Lesson numbers can change; `lessonId`s do not. (Physics 3.2 was split into 13 lessons on 2026-12-08 and the split was reversed the same day on the Physics leads' answer; `ARES-L-RP25AY1C` is retired in the ledger. Rebuild nothing from the 13-lesson version.)
 - **Carry both IDs in every deck file** (coordination issues 15 and 23). Name files with the KICD number and unit title.
 - **Where each piece lives (all keyed by `lessonId`):**
 
@@ -70,7 +69,7 @@ Suggested order: Biology and Physics first; Chemistry after; chem_1_5 last (sect
   (misconception code from the pre/post set), `question`, `options` (A-D), `answer`, `correctNote`, `wrong` (one code per wrong option),
   `reasonLooks`, `ifs` (what the teacher does at about 8 in 10 correct, and when many choose wrong), `prepostCheck`, `teacherCheck`.
 - **Rules for decks:** one MCQ per CFU; two slides per CFU; speaker notes about 100 words. A lesson can have 0, 1 or 2 CFUs
-  (for example phys_3_2: L1 and L13 have none, L7 has two). Place a CFU where its `when` says. A CFU never repeats a pre/post item.
+  (for example phys_3_2: L1 and L12 have none, L7 and L9 have two). Place a CFU where its `when` says. A CFU never repeats a pre/post item.
 - **Do not copy CFUs into lesson data.** Issue #25 (optional `checksForUnderstanding` field, schema 1.3.0) is not agreed.
   `needs:p2` and `needs:p3` are still set and P2 has not replied. Please answer on #25: can decks read this shape? Until then read the
   draft files above. Lesson3 (David) reads `*_data.json` strictly and refuses unknown fields, so nothing changes in lesson data until 1.3.0 is agreed.
@@ -96,7 +95,7 @@ Suggested order: Biology and Physics first; Chemistry after; chem_1_5 last (sect
 - bio_1_2: blood glucose data have no source. Keep labelled illustrative.
 
 **Physics**
-- phys_3_2 (13 lessons, issue #27, on `main` since `c68c4af9`): new L9 Combined Circuits and new L10 Cells and Internal Resistance, both 40 min (an assumption pending teacher check). V = E - Ir is stated only in L10 Model Building; the teacher should say it before the CFU. Internal-resistance readings are illustrative (PHYS-17).
+- phys_3_2 (12 lessons, as before): Physics leads decided 2026-12-08 (Option A) to keep Lesson 9 as ONE 80-minute lesson. `main` was restored to the 12-lesson version; if you merged `main` between `c68c4af9` and the reversal commit, discard anything built from the 13-lesson plan. L9 now says: if time runs short, move the solar home system discussion to homework; the 1.0 A safety limit stays. The metre bridge stays a teacher-led practical in a spare period with its own worksheet (draft, `data/outputs/v2/Physics/SS3.2_Current_Electricity/practical/`); do NOT make a slide for it and do not add it to the deck sequence. Internal-resistance readings are illustrative (PHYS-17); V = E - Ir is stated in L9 Model Building; the teacher should say it before the CFU.
 - phys_4_1 and phys_4_2: facts flagged NEEDS_SOURCE (Lewis Glacier areas, Lake Victoria rise, Kenya sector percentages, KSA founding and launch years, Sputnik size, CME speed). Do not show them as facts. phys_4_2 L3 video choice open (PHYS-05).
 - phys_3_1: internal numbering may differ from KICD numbering. Check before naming files.
 - phys_1_4 L8 and phys_4_2 L3/L4/L6 were retimed on 2026-12-05; use current data.
