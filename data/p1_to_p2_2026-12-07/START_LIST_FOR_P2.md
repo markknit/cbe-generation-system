@@ -1,3 +1,5 @@
+> SUPERSEDED 2026-12-08 by `HANDOFF_P1_TO_P2_2026-12-08.md`. Use that file.
+
 # P1 to P2 (copy to P0): units that can start for presentation generation
 
 Date: 2026-12-07. From: P1 (lesson plans, CFUs, pre/post). To: P2. Copy: P0.

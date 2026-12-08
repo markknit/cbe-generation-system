@@ -3088,3 +3088,6 @@ report.js: P1 context 23%, 5h 100%, weekly (Claude) 17%; Codex weekly window 3% 
 - Wrote `PrePost_Assessment_Build_Guide_Maths_DRAFT_v0.3.docx` (repo root; replaces v0.2): cluster testing, Core 40 min / Essential 30 min from one question set, the sample's question types, one written item, per-cluster misconception codes. **The unit-to-cluster mapping is P1's proposal** (math_2_8 Vectors and math_2_6 Circle parts are unclear); the leads must confirm.
 - Not built: any other cluster, any CFU. Pilot `math_1_2` v2 stays a draft. `prepost_check.py` does not fit the Maths design; a Maths checker is needed first.
 - **Waiting on:** the leads' reply on clusters and sample comments; Mark's review of v0.3.
+
+## Updates — 2026-12-08 (P2 handoff written)
+- Wrote `data/p1_to_p2_2026-12-07/HANDOFF_P1_TO_P2_2026-12-08.md` for P2 (25 units, 259 lessons, 267 CFUs; do-not-build list; numbering and join rules; file locations; CFU shape and deck rules; caveats; #25 status; cost). The earlier start list is marked superseded. Mark said P2 may start on anything not blocked; budget beyond a first batch and any Drive delivery still need his approval.
