@@ -6,7 +6,7 @@ Authority: Mark said on 2026-12-08 that P2 may start on anything that is not blo
 the units in section 1 only. Mark's approval is still needed for the budget beyond a first batch, and before anything
 goes to teacher Drive folders (see section 7).
 
-## 1. Build these (25 units, 258 lessons, 267 CFUs)
+## 1. Build these (26 units, 271 lessons, 278 CFUs)
 
 | Subject | KICD no. | Repo module | Unit | unitId | Lessons | CFUs |
 |---|---|---|---|---|---|---|
@@ -32,18 +32,18 @@ goes to teacher Drive folders (see section 7).
 | Physics | 4.2 | phys_4_2 | Introduction to Space Physics | ARES-U-0GB9AHMN | 8 | 11 |
 | Chemistry | 1.2 | chem_1_2 | The Atom | ARES-U-7YK2GDEW | 9 | 11 |
 | Chemistry | 1.3 | chem_1_3 | The Periodic Table | ARES-U-7PSVF3C2 | 16 | 17 |
+| Chemistry | 1.4 | chem_1_4 | Chemical Bonding | ARES-U-QFS7SY7H | 13 | 11 |
 | Chemistry | 1.5 | chem_1_5 | Periodicity | ARES-U-FXSZEXTM | 34 | 15 |
 | Chemistry | 2.1 | chem_2_1 | Introduction to Salts | ARES-U-4JK52F6R | 8 | 9 |
 | Chemistry | 3.1 | chem_3_1 | Acids and Bases | ARES-U-WMXG5N1H | 10 | 9 |
 
-Suggested order: Biology and Physics first; Chemistry after; chem_1_5 last (section 5).
+Suggested order: Biology and Physics first; Chemistry after; chem_1_5 last (section 5). Updated 2026-12-08 evening: chem_1_4 is now released (see section 5).
 "KICD no." is the sub-strand number to use on documents. Repo module names go in the build log only.
 
 ## 2. Do NOT build
 
 | Unit | Why |
 |---|---|
-| chem_1_4 Chemical Bonding | Structure question open (teachers gave conflicting answers). No CFUs. Wait for P1's notice. |
 | All Mathematics (14 units) | Teachers changed the design on 2026-12-08 (cluster tests, Core and Essential papers). Guide v0.3 is a draft; no Maths CFUs or sets exist. Pilot `math_1_2` is a held draft. |
 | chem_1_1 Introduction to Chemistry | Introduction sub-strands are not built unless SeaVuria asks. |
 | General Science, Essential Maths, Core Maths | Out of scope this round. |
@@ -102,6 +102,9 @@ Suggested order: Biology and Physics first; Chemistry after; chem_1_5 last (sect
 - PHYS-N-16 awaits the Physics lead. phys_3_3, phys_3_4 and others: PHYS-17 (invented readings) is a teacher-choice item. Keep labels.
 
 **Chemistry**
+- chem_1_4 (13 lessons, 11 CFUs; released 2026-12-08): Chemistry teachers chose NO new lesson, and Mark confirmed for them that the existing lessons already build the structures (L3 NaCl lattice model, L4 Lewis structures and graphite panel, L6 metallic diagram, L10 resultant structures). CFUs cover L2, 3, 4, 6, 8, 9, 10, 11, 13; none for L1, 5, 7, 12. Open items: L5 iodine note says both "loose stopper" and "sealed container" (SoW owner to decide; iodine is a teacher demonstration or video only, never a learner activity); L8 control beaker must use distilled or rain water; the Q7 melting-point row for solid X is invented ("sample data"); KICD says 26 lessons, the unit has 13. Do not show lattice energy, London dispersion, dipole-dipole forces, bond angles or coordination numbers.
+- **Chemistry numbering (issue #28):** name files with the KICD number: Acids and Bases (chem_3_1) is 2.1 and Introduction to Salts (chem_2_1) is 2.2. Keep `unitId` in each file. Do not rename repo folders.
+- Silver nitrate stays for the chloride test (teachers' note says KNEC schemes may name lead(II) nitrate; learners do not handle it). Keep chlorine and Li/Na demonstrations as written.
 - chem_1_5 (34 lessons): wording changes decided but not yet applied in L3, L4, L17, L18, L28, L29, L30. Build these lessons last or wait for P1's notice. 12 of 34 lessons have no pre/post line; only 15 CFUs cover 34 lessons. Silver nitrate stays.
 - chem_1_3: L13 retime pending. Property tables are labelled "illustrative values". The pre/post line 4a ii uses strontium (beyond the first 20 elements); it does not affect decks.
 - Chemistry titles may change; IDs and paths will not.
