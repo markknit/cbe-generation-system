@@ -76,7 +76,7 @@ released the 1.3 and 1.5 holds (Q1, Q3 to Q5, kept the 34-lesson split). Its cav
 - phys_4_1 and phys_4_2: facts flagged NEEDS_SOURCE (Lewis Glacier areas, Lake Victoria rise, Kenya
   sector percentages, KSA founding and launch years, Sputnik size, CME speed). Do not put these on
   slides as facts until a teacher gives a source. phys_4_2 L3 video choice is also open (PHYS-05).
-- phys_3_2 (13 lessons, from 2026-12-08, issue #27): new L9 Combined Circuits and new L10 Cells and Internal Resistance (both 40 min); old L10 to L12 are now L11 to L13, with the same `lessonId`s. Build only after P1 reports the change is on `main`. Internal-resistance readings are illustrative (PHYS-17). The V = E - Ir equation is stated in L10 Model Building; the teacher should say it before the CFU.
+- phys_3_2 (13 lessons, from 2026-12-08, issue #27): new L9 Combined Circuits and new L10 Cells and Internal Resistance (both 40 min); old L10 to L12 are now L11 to L13, with the same `lessonId`s. The change is on `main` (`c68c4af9`, pushed 2026-12-08); merge `main` into `presentations` first. Internal-resistance readings are illustrative (PHYS-17). The V = E - Ir equation is stated in L10 Model Building; the teacher should say it before the CFU.
 - phys_3_1: the internal numbering differs from KICD numbering. Check before naming files.
 - phys_1_4 L8, phys_4_2 L3/L4/L6: retimed on 2026-12-05. Use the current data.
 - PHYS-N-16 awaits the Physics lead.
