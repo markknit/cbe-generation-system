@@ -921,7 +921,7 @@
    "lessonId": "ARES-L-8553PSCC",
    "quizId": "ARES-Q-8553PSCC",
    "number": 9,
-   "title": "Combined Circuits and Cells: Reducing a Mixed Circuit and Powering Homes from Kisumu to Kericho",
+   "title": "Combined Circuits: Reducing a Mixed Circuit Step by Step",
    "model": "claude-sonnet-5-5",
    "generatedAt": "2026-12-05T22:14:10+00:00",
    "quiz": [
@@ -982,6 +982,42 @@
      "check": "9/(30+30)"
     },
     {
+     "prompt": "In many Kenyan homes with a 12 V solar system, the lights are wired in parallel. Why is this a good choice?",
+     "choices": [
+      "The current is the same in every light, so all of them are equally bright",
+      "The 12 V is shared between the lights, so each one gets less and the battery lasts longer",
+      "Connecting lights in parallel adds up the e.m.f. to make the battery 12 V",
+      "Each light gets the full 12 V, and if one light fails the others stay lit"
+     ],
+     "correctIndex": 3,
+     "rationale": "In parallel, each branch has the full battery p.d. and works independently, so one failed light does not break the other branches. This is unlike an old series string of Christmas lights, which goes dark when one bulb fails.",
+     "phase": "model",
+     "placement": "Model: adding Achieng's 12 V solar home system and explaining why home lights are wired in parallel"
+    }
+   ]
+  },
+  {
+   "lessonId": "ARES-L-RP25AY1C",
+   "quizId": "ARES-Q-RP25AY1C",
+   "number": 10,
+   "title": "Cells and Internal Resistance: Powering Homes from Kisumu to Kericho",
+   "model": "claude-sonnet-5-5 (4 questions carried from the old Lesson 9 quiz; 1 question added 2026-12-08 by Claude Code)",
+   "generatedAt": "2026-12-08T06:54:17+00:00",
+   "quiz": [
+    {
+     "prompt": "A voltmeter across a new 1.5 V cell reads 1.5 V with nothing else connected. The cell is then connected to a bulb so that a current flows. What will the voltmeter across the cell most likely read now?",
+     "choices": [
+      "Exactly 1.5 V",
+      "More than 1.5 V",
+      "Slightly less than 1.5 V",
+      "0 V"
+     ],
+     "correctIndex": 2,
+     "rationale": "A real cell has a small internal resistance r. When a current I flows, a p.d. Ir is lost inside the cell, so the terminal p.d. V = E - Ir is slightly less than the e.m.f. of 1.5 V. It does not rise above E, and it is not zero while the cell still works.",
+     "phase": "predict",
+     "placement": "Predict: will the voltmeter still read 1.5 V while the cell drives a current?"
+    },
+    {
      "prompt": "Achieng's family solar home system in Kisumu uses a 12 V battery. Each dry cell has an e.m.f. of 1.5 V. How many dry cells connected in series would give 12 V?",
      "choices": [
       "12",
@@ -1032,28 +1068,15 @@
      ],
      "correctIndex": 2,
      "rationale": "The graph follows V = E - Ir, which matches y = c + mx. The intercept on the V axis (where I = 0) is the e.m.f. E, and the gradient is -r.",
-     "phase": "observe",
-     "placement": "Observe: internal resistance investigation, plotting V against I and extending the line to the V axis"
-    },
-    {
-     "prompt": "In many Kenyan homes with a 12 V solar system, the lights are wired in parallel. Why is this a good choice?",
-     "choices": [
-      "The current is the same in every light, so all of them are equally bright",
-      "The 12 V is shared between the lights, so each one gets less and the battery lasts longer",
-      "Connecting lights in parallel adds up the e.m.f. to make the battery 12 V",
-      "Each light gets the full 12 V, and if one light fails the others stay lit"
-     ],
-     "correctIndex": 3,
-     "rationale": "In parallel, each branch has the full battery p.d. and works independently, so one failed light does not break the other branches. This is unlike an old series string of Christmas lights, which goes dark when one bulb fails.",
-     "phase": "model",
-     "placement": "Model: adding Achieng's 12 V solar home system and explaining why home lights are wired in parallel"
+     "phase": "explain",
+     "placement": "Explain: plotting V against I from the internal resistance readings and extending the line to the V axis"
     }
    ]
   },
   {
    "lessonId": "ARES-L-Z7QQSZZH",
    "quizId": "ARES-Q-Z7QQSZZH",
-   "number": 10,
+   "number": 11,
    "title": "Electrical Energy and Power: Why Series Bulbs Glow Dim and What the Tubes Cost",
    "model": "claude-sonnet-5-5",
    "generatedAt": "2026-12-05T19:45:53+00:00",
@@ -1187,7 +1210,7 @@
   {
    "lessonId": "ARES-L-X8SJQWQD",
    "quizId": "ARES-Q-X8SJQWQD",
-   "number": 11,
+   "number": 12,
    "title": "Domestic Wiring and Safety: Why the Fuse Blows When a Socket Is Overloaded",
    "model": "claude-sonnet-5-5",
    "generatedAt": "2026-11-25T06:23:22+00:00",
@@ -1304,7 +1327,7 @@
   {
    "lessonId": "ARES-L-QASQMAAB",
    "quizId": "ARES-Q-QASQMAAB",
-   "number": 12,
+   "number": 13,
    "title": "Model Revision and Application: Why the Other Tubes Stay Lit and Why Series Bulbs Glow Dim",
    "model": "claude-sonnet-5-5",
    "generatedAt": "2026-12-05T19:43:47+00:00",
