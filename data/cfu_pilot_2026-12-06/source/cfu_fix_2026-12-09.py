@@ -9,6 +9,7 @@ import sys, json
 H = '/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/'
 # module: [(lesson, code, text that starts the CFU's 'when', reason)]
 RESERVE = {
+ 'chem_3_1': [(4, 'M3', 'After groups finish the data card and th', "RESERVED 2026-12-09 on Mark's decision (P1 recommendation): the CFU asks why lemon juice has the lower pH than vinegar, which is the answer to the pairs' CER prompt, and costs 5 of 40 minutes while Observe is already cut. The CER is the check. If wanted later, swap in a transfer item (for example pH 3.5 against pH 5).")],
  'bio_3_1': [(3, 'M3', 'After Explain Phase Part A (th', "HELD 2026-12-09 (issue #31): teacherCheck says the Biology lead must confirm the aphid and surface-poison claim before release; no confirmation on file. Not built into decks until confirmed.")],
  'bio_2_1': [(4, 'M8', 'After the evidence reading', "40-minute lesson allows 1 CFU. M1 (water is a raw material) is kept: the guided discussion that builds the equation depends on it. M8 (chlorophyll is not used up) also clashes with the lesson plan, which lists chlorophyll among the four raw materials; teacher check before any use.")],
  'bio_2_3': [(2, 'M2', 'After the guided reading', "40-minute lesson allows 1 CFU. M1 (stomata, the main site of gas exchange) is kept: the label cards and the connect-back questions depend on it. Pneumatophores are a side example.")],
@@ -35,6 +36,11 @@ for m in (sys.argv[1:] or RESERVE):
         assert len(hit) == 1, (m, lesson, code)
         c = hit[0]; j['cfus'].remove(c); c['reserveReason'] = why; rs.append(c)
     if not rs: del j['reserveCfus']
+    # lessons table: a lesson with no remaining CFU must say so (the docx builder reads it)
+    have = {c['lessonId'] for c in j['cfus']}
+    for l in j.get('lessons', []):
+        if l.get('cfu') and l.get('lessonId') not in have and l.get('lesson') not in {c['lesson'] for c in j['cfus']}:
+            l['cfu'] = False; l['reason'] = l.get('reason') or 'Its only CFU is held in reserveCfus (see reserveReason).'
     # keep key order: reserveCfus right after cfus
     out = {}
     for k, v in j.items():
