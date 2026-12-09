@@ -1,0 +1,267 @@
+{
+ "unitId": "ARES-U-CW66Y5EG",
+ "module": "math_2_6",
+ "version": "v3",
+ "core": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 40
+ },
+ "essential": {
+  "lines": 17,
+  "points": 20,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Mixes up radius and diameter: uses the diameter where the radius is needed (a circle of diameter 14 cm is treated as radius 14 cm), or doubles the radius.",
+  "M2": "Uses the wrong fraction of the circle for a sector: turns the fraction upside down (360/90), divides the angle by 180, or ignores the angle and gives the whole circle; or reads an area as an angle.",
+  "M3": "Rings: subtracts the radii before squaring, π(R − r)² instead of π(R² − r²), or gives only the outer circle.",
+  "M4": "Mixes up area and circumference: uses 2πr or πd for an area.",
+  "M5": "Confuses a segment with a sector or a triangle: gives the sector area, adds the triangle to the sector, or gives the triangle alone; or confuses a sector with a segment.",
+  "M6": "Mixes up the minor and major parts: finds the major segment by adding the minor segment to the circle, gives the minor segment itself, or gives the angle of the other part (360° minus the angle).",
+  "M7": "Annular sector: applies the angle fraction to only one of the two circles, (θ/360)πR² − πr².",
+  "M8": "Common region of two circles: takes one segment only, or adds the two sectors or the two circles, or subtracts.",
+  "M9": "Thinks area grows in step with the radius or with the angle alone: doubling the radius doubles the area, or equal angles give equal sector areas whatever the radius.",
+  "calc": "An arithmetic slip, or an operation unrelated to the idea being tested."
+ },
+ "items": {
+  "D1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "M4",
+    "D": "calc"
+   },
+   "lessons": "L1",
+   "outcome": "2.6 b"
+  },
+  "D2": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M2",
+    "B": "M2",
+    "D": "calc"
+   },
+   "lessons": "L2",
+   "outcome": "2.6 b"
+  },
+  "D3": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M2",
+    "C": "M1",
+    "D": "M4"
+   },
+   "lessons": "L2",
+   "outcome": "2.6 b"
+  },
+  "D4": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M2",
+    "B": "M4",
+    "C": "M1"
+   },
+   "lessons": "L2–L3",
+   "outcome": "2.6 b, f"
+  },
+  "D5": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M2",
+    "C": "M2",
+    "D": "M6"
+   },
+   "lessons": "L2",
+   "outcome": "2.6 b"
+  },
+  "N1": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M3",
+    "B": "M3",
+    "D": "calc"
+   },
+   "lessons": "L1, L3",
+   "outcome": "2.6 a"
+  },
+  "N2": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M3",
+    "B": "M3",
+    "C": "M4"
+   },
+   "lessons": "L1",
+   "outcome": "2.6 a"
+  },
+  "N3": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M7",
+    "C": "M2",
+    "D": "M3"
+   },
+   "lessons": "L4",
+   "outcome": "2.6 c"
+  },
+  "G1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M5",
+    "C": "M5",
+    "D": "calc"
+   },
+   "lessons": "L5",
+   "outcome": "2.6 d"
+  },
+  "G2": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M5",
+    "B": "M1",
+    "D": "M2"
+   },
+   "lessons": "L5",
+   "outcome": "2.6 d"
+  },
+  "G3": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M6",
+    "B": "M6",
+    "C": "calc"
+   },
+   "lessons": "L6",
+   "outcome": "2.6 d"
+  },
+  "L1": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M8",
+    "C": "calc",
+    "D": "M8"
+   },
+   "lessons": "L7–L8",
+   "outcome": "2.6 e"
+  },
+  "L2": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M8",
+    "C": "M8",
+    "D": "M8"
+   },
+   "lessons": "L7",
+   "outcome": "2.6 e"
+  },
+  "E1": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "F",
+    "T",
+    "F",
+    "T"
+   ],
+   "wrong": {
+    "i": "M5",
+    "ii": "M2",
+    "iii": "M1",
+    "iv": "M2"
+   },
+   "lessons": "L2, L5",
+   "outcome": "2.6 b, d"
+  },
+  "E2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M6",
+    "C": "M6",
+    "D": "calc"
+   },
+   "lessons": "L6",
+   "outcome": "2.6 d"
+  },
+  "S1": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M9",
+   "lessons": "L1–L2",
+   "outcome": "Understanding check (2.6 b)"
+  },
+  "S2": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M5",
+   "lessons": "L5",
+   "outcome": "Understanding check (2.6 d)"
+  },
+  "S3": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M2",
+   "lessons": "L2",
+   "outcome": "Understanding check (2.6 b)"
+  },
+  "S4": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M9",
+   "lessons": "L2–L3",
+   "outcome": "Understanding check (2.6 b)"
+  },
+  "W1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M2",
+    "B": "M2",
+    "D": "calc"
+   },
+   "lessons": "L2",
+   "outcome": "2.6 b"
+  },
+  "W2": {
+   "paper": "both",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "lessons": "L2",
+   "outcome": "2.6 b"
+  }
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "unitId": "ARES-U-RMM3PZ0P",
+ "module": "math_1_2",
+ "version": "v3",
+ "core": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 40
+ },
+ "essential": {
+  "lines": 17,
+  "points": 20,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Uses the wrong operation on the exponents: multiplies them when powers of the same base are multiplied (2³ × 2⁴ = 2¹²), adds them in a power of a power ((3²)³ = 3⁵), or divides them in a quotient (3⁸ ÷ 3² = 3⁴).",
+  "M2": "Works on the bases as well as the exponents: multiplies or divides the bases (2³ × 2⁴ = 4⁷; 3⁸ ÷ 3² = 1⁶).",
+  "M3": "Thinks a power of zero gives 0 (or the base itself): 7⁰ = 0.",
+  "M4": "Thinks a negative index gives a negative number (5⁻² = −25), or that the minus sign does nothing.",
+  "M5": "Treats a fractional index as multiplying or dividing by the fraction, or ignores part of it (27^(2/3) = 18 or 3).",
+  "M6": "Mixes up the laws of logarithms: the log of a sum is the sum of the logs, the log of a quotient is the quotient of the logs, the log of a power is a power of the log.",
+  "M7": "Reads a power as multiplication by the exponent (5³ = 15; 3² = 6).",
+  "M8": "Misunderstands what a logarithm is: counts the digits (log 10 000 = 5), divides the number by 10, or gives the number itself.",
+  "M9": "Believes a power always makes a number bigger (cubing or squaring never makes it smaller).",
+  "calc": "An arithmetic slip, or an operation unrelated to the idea being tested."
+ },
+ "items": {
+  "I1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M1",
+    "B": "M2",
+    "D": "M1"
+   },
+   "lessons": "L2",
+   "outcome": "1.2 b, c"
+  },
+  "I2": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M1",
+    "C": "M2",
+    "D": "M7"
+   },
+   "lessons": "L2",
+   "outcome": "1.2 b"
+  },
+  "I3": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M3",
+    "C": "M3",
+    "D": "M7"
+   },
+   "lessons": "L2",
+   "outcome": "1.2 b, c"
+  },
+  "I4": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M1",
+    "B": "M2",
+    "C": "M1"
+   },
+   "lessons": "L2",
+   "outcome": "1.2 b, c"
+  },
+  "I5": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "M7",
+    "D": "calc"
+   },
+   "lessons": "L3",
+   "outcome": "1.2 b, c"
+  },
+  "I6": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M1",
+    "B": "M7",
+    "D": "calc"
+   },
+   "lessons": "L1, L3",
+   "outcome": "1.2 a, c"
+  },
+  "I7": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M7",
+    "B": "calc",
+    "C": "calc"
+   },
+   "lessons": "L1–L3",
+   "outcome": "1.2 a, c"
+  },
+  "I8": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M7",
+    "B": "M4",
+    "C": "M4"
+   },
+   "lessons": "L3",
+   "outcome": "1.2 c"
+  },
+  "I9": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M5",
+    "C": "M5",
+    "D": "M5"
+   },
+   "lessons": "L3",
+   "outcome": "1.2 c"
+  },
+  "I10": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "F",
+    "T",
+    "F",
+    "T"
+   ],
+   "wrong": {
+    "i": "M3",
+    "ii": "M7",
+    "iii": "M2",
+    "iv": "M1"
+   },
+   "lessons": "L2",
+   "outcome": "1.2 b, c"
+  },
+  "I11": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M1",
+    "C": "M1",
+    "D": "M7"
+   },
+   "lessons": "L3",
+   "outcome": "1.2 c"
+  },
+  "I12": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M1",
+    "B": "M1",
+    "D": "M2"
+   },
+   "lessons": "L2",
+   "outcome": "1.2 c"
+  },
+  "L1": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M8",
+    "C": "M8",
+    "D": "calc"
+   },
+   "lessons": "L4",
+   "outcome": "1.2 d"
+  },
+  "L2": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M8",
+    "B": "M6",
+    "D": "M6"
+   },
+   "lessons": "L6",
+   "outcome": "1.2 f"
+  },
+  "L3": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M6",
+    "C": "M6",
+    "D": "M6"
+   },
+   "lessons": "L6",
+   "outcome": "1.2 f"
+  },
+  "L4": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M6",
+    "B": "M6",
+    "C": "M6"
+   },
+   "lessons": "L7",
+   "outcome": "1.2 f"
+  },
+  "S1": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M9",
+   "lessons": "L1–L3",
+   "outcome": "Understanding check (1.2 a, c)"
+  },
+  "S2": {
+   "paper": "core",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M4",
+   "lessons": "L3",
+   "outcome": "Understanding check (1.2 c)"
+  },
+  "S3": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M1",
+   "lessons": "L2",
+   "outcome": "Understanding check (1.2 b)"
+  },
+  "S4": {
+   "paper": "core",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M6",
+   "lessons": "L6",
+   "outcome": "Understanding check (1.2 f)"
+  },
+  "S5": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M3",
+   "lessons": "L2",
+   "outcome": "Understanding check (1.2 b)"
+  },
+  "W1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M1",
+    "C": "M1",
+    "D": "calc"
+   },
+   "lessons": "L2",
+   "outcome": "1.2 b"
+  },
+  "W2": {
+   "paper": "both",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "lessons": "L2",
+   "outcome": "1.2 b"
+  }
+ }
+}

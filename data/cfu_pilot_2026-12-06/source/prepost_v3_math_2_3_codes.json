@@ -1,0 +1,374 @@
+{
+ "unitId": "ARES-U-EW9VN9TM",
+ "module": "math_2_3",
+ "version": "v3",
+ "core": {
+  "lines": 20,
+  "points": 23,
+  "minutes": 40
+ },
+ "essential": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Treats a rotation as a reflection: thinks the image is a mirror image (left and right swapped), or uses a reflection in an axis as the rotation rule.",
+  "M2": "Treats a rotation as a slide: thinks the image keeps the same orientation and has only moved to a new place.",
+  "M3": "Mixes up clockwise and anticlockwise: uses the clockwise rule for an anticlockwise turn (or the reverse), or thinks the two directions give the same result every time.",
+  "M4": "Thinks a rotation changes the object: a different size or shape, or different parts turn through different angles.",
+  "M5": "Uses a wrong coordinate rule: swaps the coordinates without the sign change, or puts the minus sign on the wrong coordinate.",
+  "M6": "Gets a half-turn or the centre wrong: changes the sign of only one coordinate for 180°, uses the 180° rule for another angle, or uses the origin rule when the centre is not the origin (or forgets to move back).",
+  "M7": "Misunderstands the centre of rotation: thinks the centre moves, must be inside the shape, is the midpoint of an object point and its image, or that points move to different distances from it.",
+  "M8": "Gives the wrong order of rotational symmetry: counts the wrong thing (mirror lines, all positions, faces) or says a regular shape has no rotational symmetry.",
+  "M9": "Mixes up direct and opposite congruence: thinks a rotated image must be flipped over to fit its object.",
+  "calc": "An arithmetic slip, or an idea unrelated to the one being tested."
+ },
+ "items": {
+  "P1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "M4",
+    "D": "M2"
+   },
+   "stem": "A triangle is rotated 90° clockwise about a point O. Which statement about its image is correct?",
+   "opts": [
+    "It is a mirror image of the triangle, with left and right swapped",
+    "It has exactly the same size and shape",
+    "It is bigger, because it has moved round the point O",
+    "It faces the same way but has slid to a new place"
+   ],
+   "lessons": "L1–L2",
+   "outcome": "a) properties of rotation"
+  },
+  "P3": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M7",
+    "B": "M4",
+    "C": "M7"
+   },
+   "stem": "A flat shape is turned about a fixed point P. Which statement is correct?",
+   "opts": [
+    "Every point moves to a new place, including P",
+    "Points far from P turn through a bigger angle than points near P",
+    "The point of the shape nearest to P is the only one that stays fixed",
+    "P stays fixed; all other points turn through the same angle"
+   ],
+   "lessons": "L1–L2",
+   "outcome": "a) properties of rotation"
+  },
+  "P4": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M3",
+    "C": "calc",
+    "D": "M2"
+   },
+   "stem": "The minute hand of the clock on a tower in Nairobi moves from 12:00 to 12:30. Which turn about the centre of the clock describes this?",
+   "opts": [
+    "A turn of 180° clockwise",
+    "A turn of 180° anticlockwise",
+    "A turn of 30° clockwise",
+    "A slide across the face of the clock"
+   ],
+   "lessons": "L1",
+   "outcome": "a) properties of rotation (real life)"
+  },
+  "P5": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M3",
+    "B": "M3",
+    "D": "calc"
+   },
+   "stem": "A shape is turned 90° clockwise about a point O. Which turn about O brings it back to where it started?",
+   "opts": [
+    "90° clockwise",
+    "270° anticlockwise",
+    "90° anticlockwise",
+    "180° clockwise"
+   ],
+   "lessons": "L2",
+   "outcome": "a) properties of rotation"
+  },
+  "T1": {
+   "paper": "both",
+   "kind": "tf",
+   "key": [
+    "T",
+    "F",
+    "F",
+    "T"
+   ],
+   "wrong": {
+    "i": "M4",
+    "ii": "M3",
+    "iii": "M1",
+    "iv": "M7"
+   },
+   "stem": "Decide whether each statement is True or False.",
+   "opts": null,
+   "lessons": "L2",
+   "outcome": "a) properties of rotation"
+  },
+  "C1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M6",
+    "B": "M5",
+    "D": "M6"
+   },
+   "stem": "The point P(4, 1) is rotated 180° about the origin O. What is its image?",
+   "opts": [
+    "(−4, 1)",
+    "(1, 4)",
+    "(−4, −1)",
+    "(4, −1)"
+   ],
+   "lessons": "L4",
+   "outcome": "b) rotate on the Cartesian plane"
+  },
+  "C2": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M3",
+    "C": "M5",
+    "D": "M1"
+   },
+   "stem": "Which working correctly rotates A(2, 5) through 90° anticlockwise about the origin O?",
+   "opts": [
+    "A(2, 5) → A′(5, −2)",
+    "A(2, 5) → A′(−5, 2)",
+    "A(2, 5) → A′(5, 2)",
+    "A(2, 5) → A′(−2, 5)"
+   ],
+   "lessons": "L4",
+   "outcome": "b) rotate on the Cartesian plane"
+  },
+  "C3": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M3",
+    "C": "M1",
+    "D": "M5"
+   },
+   "stem": "The point Q(−3, 2) is rotated 90° clockwise about the origin O. What is its image?",
+   "opts": [
+    "(2, 3)",
+    "(−2, −3)",
+    "(−3, −2)",
+    "(2, −3)"
+   ],
+   "lessons": "L4",
+   "outcome": "b) rotate on the Cartesian plane"
+  },
+  "C4": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M6",
+    "B": "M3",
+    "C": "M5"
+   },
+   "stem": "The point P(6, 2) is rotated 90° anticlockwise about the point C(3, 1). What is its image?",
+   "opts": [
+    "(−2, 6)",
+    "(4, −2)",
+    "(4, 4)",
+    "(2, 4)"
+   ],
+   "lessons": "L4",
+   "outcome": "b) rotate on the Cartesian plane (centre not the origin)"
+  },
+  "C5": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M3",
+    "B": "M5",
+    "D": "M6"
+   },
+   "stem": "A point is rotated 270° anticlockwise about the origin O. Which rule gives the image of (x, y)?",
+   "opts": [
+    "(x, y) → (−y, x)",
+    "(x, y) → (y, x)",
+    "(x, y) → (y, −x)",
+    "(x, y) → (−x, −y)"
+   ],
+   "lessons": "L4",
+   "outcome": "b) rotate on the Cartesian plane"
+  },
+  "C6": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M3",
+    "C": "M6",
+    "D": "M5"
+   },
+   "stem": "The point P(3, −1) is rotated 90° anticlockwise about the origin O. What is its image?",
+   "opts": [
+    "(1, 3)",
+    "(−1, −3)",
+    "(−3, 1)",
+    "(−1, 3)"
+   ],
+   "lessons": "L4",
+   "outcome": "b) rotate on the Cartesian plane"
+  },
+  "Y1": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M7",
+    "C": "M7",
+    "D": "M7"
+   },
+   "stem": "A rotation maps point A to point A′. On which line must the centre of rotation lie?",
+   "opts": [
+    "On the perpendicular bisector of AA′",
+    "Somewhere on the straight line through A and A′",
+    "Exactly at the midpoint of the line joining A and A′",
+    "Anywhere on the page, because every point can be a centre"
+   ],
+   "lessons": "L5",
+   "outcome": "c) centre and angle of rotation"
+  },
+  "Y3": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M8",
+    "B": "M8",
+    "D": "M8"
+   },
+   "stem": "What is the order of rotational symmetry of a regular hexagon?",
+   "opts": [
+    "3",
+    "12",
+    "6",
+    "1"
+   ],
+   "lessons": "L6",
+   "outcome": "d) order of rotational symmetry of plane figures"
+  },
+  "Y5": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M8",
+    "C": "M8",
+    "D": "M8"
+   },
+   "stem": "A square-based pyramid is turned about the axis from its apex to the centre of its base. What is its order of rotational symmetry about this axis?",
+   "opts": [
+    "1",
+    "4",
+    "2",
+    "5"
+   ],
+   "lessons": "L6",
+   "outcome": "e) axis and order of rotational symmetry in solids"
+  },
+  "Y6": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M4",
+    "B": "M9",
+    "C": "M4"
+   },
+   "stem": "Which statement about a figure and its image after a rotation is correct?",
+   "opts": [
+    "They are not congruent, because turning changes the shape",
+    "They are oppositely congruent: one must be flipped over to fit",
+    "They are congruent only when the angle of rotation is 90°",
+    "They are directly congruent, with no flipping needed"
+   ],
+   "lessons": "L7",
+   "outcome": "f) deduce congruence from rotation"
+  },
+  "S1": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M4",
+   "stem": "A rotation changes the size of a shape.",
+   "opts": null,
+   "lessons": "L2",
+   "outcome": "Understanding check (a)"
+  },
+  "S2": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M7",
+   "stem": "The centre of rotation lies inside the shape being rotated.",
+   "opts": null,
+   "lessons": "L3",
+   "outcome": "Understanding check (a, c)"
+  },
+  "S3": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M3",
+   "stem": "A rotation of 180° about a point gives the same image whether it is clockwise or anticlockwise.",
+   "opts": null,
+   "lessons": "L2",
+   "outcome": "Understanding check (a)"
+  },
+  "W1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M6",
+    "C": "M6",
+    "D": "calc"
+   },
+   "stem": "Who is right?",
+   "opts": [
+    "Otieno",
+    "Wanjiru",
+    "Both of them",
+    "Neither of them"
+   ],
+   "lessons": "L4",
+   "outcome": "b) rotate on the Cartesian plane"
+  },
+  "W2": {
+   "paper": "both",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "stem": null,
+   "opts": null,
+   "lessons": "L4",
+   "outcome": "b) rotate on the Cartesian plane"
+  }
+ }
+}

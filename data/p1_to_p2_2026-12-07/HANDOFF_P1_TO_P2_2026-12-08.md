@@ -44,7 +44,7 @@ Suggested order: Biology and Physics first; Chemistry after; chem_1_5 last (sect
 
 | Unit | Why |
 |---|---|
-| All Mathematics (14 units) | Teachers changed the design on 2026-12-08 (cluster tests, Core and Essential papers). Guide v0.3 is a draft; no Maths CFUs or sets exist. Pilot `math_1_2` is a held draft. |
+| ~~All Mathematics~~ | **RELEASED 2026-12-09.** All 14 Maths units may be built from the KEEP rows of `CFU_PLACEMENT_PLAN_2026-12-09.csv`. Teachers have not reviewed yet; a unit may be reworked (change notice will follow). |
 | chem_1_1 Introduction to Chemistry | Introduction sub-strands are not built unless SeaVuria asks. |
 | General Science, Essential Maths, Core Maths | Out of scope this round. |
 | Grade 11 | Not in scope. |
@@ -68,8 +68,7 @@ Suggested order: Biology and Physics first; Chemistry after; chem_1_5 last (sect
 - **CFU shape** (each entry): `lessonId`, `phaseTag`, `when` (where in the lesson), `nextActivity`, `bigIdea`, `code` and `codeText`
   (misconception code from the pre/post set), `question`, `options` (A-D), `answer`, `correctNote`, `wrong` (one code per wrong option),
   `reasonLooks`, `ifs` (what the teacher does at about 8 in 10 correct, and when many choose wrong), `prepostCheck`, `teacherCheck`.
-- **Rules for decks:** one MCQ per CFU; two slides per CFU; speaker notes about 100 words. A lesson can have 0, 1 or 2 CFUs
-  (for example phys_3_2: L1 and L12 have none, L7 and L9 have two). Place a CFU where its `when` says. A CFU never repeats a pre/post item.
+- **Rules for decks: SUPERSEDED by `CFU_DESIGN_HANDOFF_P1_TO_P2_2026-12-09.md` (40-minute lesson = 1 CFU; 80-minute = at most 2; build only the KEEP rows of the placement plan).** One MCQ per CFU; two slides per CFU; speaker notes about 100 words. Place a CFU where its `when` says. A CFU never repeats a pre/post item.
 - **Do not copy CFUs into lesson data.** Issue #25 (optional `checksForUnderstanding` field, schema 1.3.0) is not agreed.
   `needs:p2` and `needs:p3` are still set and P2 has not replied. Please answer on #25: can decks read this shape? Until then read the
   draft files above. Lesson3 (David) reads `*_data.json` strictly and refuses unknown fields, so nothing changes in lesson data until 1.3.0 is agreed.
@@ -115,7 +114,7 @@ Suggested order: Biology and Physics first; Chemistry after; chem_1_5 last (sect
 - Content-only change notes per batch of teacher answers, naming the modules touched.
 - Chemistry 1.4 decision (released as-is, or a new lesson with an issue first).
 - Notice when chem_1_5 wording changes are applied.
-- Maths: guide outcome, then sets and CFUs, then a go for Maths decks. Not before.
+- Maths: all 14 units released 2026-12-09 (see the CFU design handoff).
 - Please post on the coordination repo (label `needs:p1`) when you find a data problem or need an interface change.
 
 ## 7. Your own open items (from `STATUS_PRESENTATIONS.md` and `STATUS.md`)

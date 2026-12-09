@@ -1,0 +1,393 @@
+{
+ "unitId": "ARES-U-R4K22G5J",
+ "module": "math_2_5",
+ "version": "v3",
+ "core": {
+  "lines": 20,
+  "points": 23,
+  "minutes": 40
+ },
+ "essential": {
+  "lines": 17,
+  "points": 20,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Uses a sloping side as the height: multiplies by a slant side instead of the perpendicular height.",
+  "M2": "Gets the ½ wrong: leaves it out (triangle, rhombus, trapezium) or uses it twice.",
+  "M3": "Gets the area formula with an angle wrong: leaves out sin C, or leaves out the ½.",
+  "M4": "Gets Heron’s formula wrong: uses the perimeter or the mean of the sides for s, stops at s, or leaves out the square root.",
+  "M5": "Counts the triangles or uses the angles of a polygon wrongly: as many triangles as sides, one triangle for the whole polygon, or the interior angle for the angle at the centre.",
+  "M6": "Gets a scale or unit conversion wrong: multiplies the area by the scale instead of the scale squared, or forgets to square the unit of a tile.",
+  "M7": "Mixes up the quadrilateral formulas: multiplies the parallel sides of a trapezium, or treats a rhombus as a square.",
+  "M8": "Adds a part that should be taken away in a composite shape (or ignores it).",
+  "M9": "Confuses area with perimeter: adds the lengths of the sides, or gives an answer in length units.",
+  "calc": "An arithmetic slip, or an idea unrelated to the one being tested."
+ },
+ "items": {
+  "A1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "M2",
+    "D": "M9"
+   },
+   "stem": "A triangle has base 12 m, a sloping side of 10 m, and a perpendicular height of 8 m. Which working gives its area?",
+   "opts": [
+    "½ × 12 × 10 = 60 m²",
+    "½ × 12 × 8 = 48 m²",
+    "12 × 8 = 96 m²",
+    "12 + 10 + 8 = 30 m²"
+   ],
+   "lessons": "L1",
+   "outcome": "area of a triangle (base and height)"
+  },
+  "A2": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M3",
+    "B": "M3",
+    "C": "M2"
+   },
+   "stem": "A triangular solar panel has two sides of 8 m and 6 m, with an angle of 30° between them. Use sin 30° = 1/2. What is its area?",
+   "opts": [
+    "24 m²",
+    "48 m²",
+    "6 m²",
+    "12 m²"
+   ],
+   "lessons": "L3",
+   "outcome": "b) area of a triangle given two sides and the included angle"
+  },
+  "A3": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M4",
+    "C": "M9",
+    "D": "M4"
+   },
+   "stem": "A triangle has sides 13 cm, 14 cm and 15 cm. What is its area, using Heron’s formula?",
+   "opts": [
+    "84 cm²",
+    "7 056 cm²",
+    "42 cm²",
+    "21 cm²"
+   ],
+   "lessons": "L6",
+   "outcome": "c) area of a triangle using Heron’s formula"
+  },
+  "D2": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M2",
+    "B": "M2",
+    "D": "calc"
+   },
+   "stem": "A triangular plot has a base of 20 m and a perpendicular height of 15 m. One bag of fertiliser covers 10 m². How many bags are needed for the plot?",
+   "opts": [
+    "30",
+    "7.5",
+    "15",
+    "150"
+   ],
+   "lessons": "L1",
+   "outcome": "g) area in real life (a farming plot)"
+  },
+  "B1": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M2",
+    "B": "M1",
+    "C": "M7"
+   },
+   "stem": "A trapezium has parallel sides of 9 m and 5 m, a perpendicular distance of 4 m between them, and a sloping side of 5 m. What is its area?",
+   "opts": [
+    "56 m²",
+    "35 m²",
+    "22.5 m²",
+    "28 m²"
+   ],
+   "lessons": "L2",
+   "outcome": "d) area of quadrilaterals"
+  },
+  "B2": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M1",
+    "B": "M2",
+    "D": "M9"
+   },
+   "stem": "A parallelogram has base 10 cm, a sloping side of 6 cm and a perpendicular height of 5 cm. What is its area?",
+   "opts": [
+    "60 cm²",
+    "25 cm²",
+    "50 cm²",
+    "32 cm²"
+   ],
+   "lessons": "L2",
+   "outcome": "d) area of quadrilaterals"
+  },
+  "E1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M3",
+    "B": "M2",
+    "C": "M9"
+   },
+   "stem": "A parallelogram has adjacent sides of 10 cm and 6 cm, and the angle between them is 30°. Use sin 30° = 1/2. What is its area?",
+   "opts": [
+    "60 cm²",
+    "15 cm²",
+    "32 cm²",
+    "30 cm²"
+   ],
+   "lessons": "L2–L3",
+   "outcome": "d) area of a parallelogram from two sides and the angle"
+  },
+  "E3": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M2",
+    "C": "M7",
+    "D": "M9"
+   },
+   "stem": "A rhombus has sides of 13 cm and a perpendicular height of 12 cm. What is its area?",
+   "opts": [
+    "78 cm²",
+    "156 cm²",
+    "169 cm²",
+    "52 cm²"
+   ],
+   "lessons": "L2",
+   "outcome": "d) area of a rhombus"
+  },
+  "C1": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M5",
+    "C": "M5",
+    "D": "M5"
+   },
+   "stem": "A heptagon (7 sides) is divided into triangles by drawing diagonals from one vertex. How many triangles are formed?",
+   "opts": [
+    "5",
+    "7",
+    "6",
+    "4"
+   ],
+   "lessons": "L4",
+   "outcome": "e), f) polygons by decomposition into triangles"
+  },
+  "C2": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M5",
+    "B": "M2",
+    "D": "M9"
+   },
+   "stem": "A regular octagon has sides of 5 m and an apothem of 6 m (the distance from the centre to the middle of a side). It is divided into 8 equal triangles from the centre. What is its area?",
+   "opts": [
+    "15 m²",
+    "240 m²",
+    "120 m²",
+    "40 m²"
+   ],
+   "lessons": "L5",
+   "outcome": "e) area of a regular octagon"
+  },
+  "C3": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M5",
+    "C": "M5",
+    "D": "calc"
+   },
+   "stem": "A regular octagon is divided into 8 equal triangles that meet at its centre. What is the angle at the centre in each triangle?",
+   "opts": [
+    "135°",
+    "45°",
+    "22.5°",
+    "90°"
+   ],
+   "lessons": "L5",
+   "outcome": "e) area of a regular octagon"
+  },
+  "E2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M5",
+    "C": "M2",
+    "D": "M9"
+   },
+   "stem": "A regular hexagon has sides of 4 cm and an apothem of 3.5 cm. It is divided into 6 equal triangles from the centre. What is its area?",
+   "opts": [
+    "42 cm²",
+    "7 cm²",
+    "84 cm²",
+    "24 cm²"
+   ],
+   "lessons": "L5",
+   "outcome": "area of a regular hexagon"
+  },
+  "C4": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M8",
+    "B": "M8",
+    "C": "M9"
+   },
+   "stem": "A plot is a rectangle 20 m by 14 m with a rectangular corner 8 m by 5 m removed. What is the area of the plot?",
+   "opts": [
+    "320 m²",
+    "280 m²",
+    "68 m²",
+    "240 m²"
+   ],
+   "lessons": "L7",
+   "outcome": "f) area of composite and irregular polygons"
+  },
+  "C5": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M6",
+    "C": "M6",
+    "D": "calc"
+   },
+   "stem": "A plan of a shamba is drawn to the scale 1 cm to 4 m. On the plan its area is 25 cm². What is its real area?",
+   "opts": [
+    "400 m²",
+    "100 m²",
+    "6.25 m²",
+    "1 600 m²"
+   ],
+   "lessons": "L6",
+   "outcome": "f), g) scale and area of an irregular polygon"
+  },
+  "D1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M6",
+    "C": "M6",
+    "D": "M6"
+   },
+   "stem": "A rectangular floor 12 m by 8 m is covered with square tiles of side 0.5 m. How many tiles are needed?",
+   "opts": [
+    "192",
+    "384",
+    "96",
+    "1 536"
+   ],
+   "lessons": "L5",
+   "outcome": "g) area in real life (tiling)"
+  },
+  "F1": {
+   "paper": "both",
+   "kind": "tf",
+   "key": [
+    "F",
+    "T",
+    "F",
+    "T"
+   ],
+   "wrong": {
+    "i": "M1",
+    "ii": "M2",
+    "iii": "M9",
+    "iv": "M5"
+   },
+   "stem": "Decide whether each statement is True or False.",
+   "opts": null,
+   "lessons": "L1, L2, L4",
+   "outcome": "area of triangles and polygons"
+  },
+  "S1": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M1",
+   "stem": "The perpendicular height of a triangle is one of its sides.",
+   "opts": null,
+   "lessons": "L1",
+   "outcome": "Understanding check (triangles)"
+  },
+  "S2": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M9",
+   "stem": "The area of a polygon is found by adding the lengths of its sides.",
+   "opts": null,
+   "lessons": "L1–L2",
+   "outcome": "Understanding check (area)"
+  },
+  "S3": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M5",
+   "stem": "Two different ways of splitting the same polygon into triangles give the same total area.",
+   "opts": null,
+   "lessons": "L4",
+   "outcome": "Understanding check (decomposition)"
+  },
+  "W1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M2",
+    "C": "M2",
+    "D": "calc"
+   },
+   "stem": "Who is right?",
+   "opts": [
+    "Wanjiru",
+    "Otieno",
+    "Both of them",
+    "Neither of them"
+   ],
+   "lessons": "L2",
+   "outcome": "d) area of quadrilaterals (rhombus)"
+  },
+  "W2": {
+   "paper": "both",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "stem": null,
+   "opts": null,
+   "lessons": "L2",
+   "outcome": "d) area of quadrilaterals (rhombus)"
+  }
+ }
+}
