@@ -98,7 +98,7 @@ cfus = [
    "Draw two layers with short lines inside and dotted lines between. Ask: \"Which lines are strong? Which are weak? Which break when the pencil is drawn across paper?\" Then ask one similar question about the diamond structure.",
    "Pre/post items 5a and 5b ask why graphite conducts and diamond does not. This asks why graphite is soft and rubs off, a different property.",
    "Lesson 9 names the weak forces as van der Waals forces; the CFU says only 'forces between layers' because KICD gives van der Waals forces without detail."),
- C(10, 'EXPLAIN', "After learners write their CER paragraphs on the aluminium and graphite rods, before the teacher reveals what Mystery Material X is.", "the reveal of Mystery Material X",
+ C(10, 'EXPLAIN', "After the five pair presentations and the class listening grid, before learners write their CER paragraph on the aluminium and graphite rods (Mystery Material X is not yet revealed).", "the CER paragraph on the aluminium and graphite rods",
    "Mystery X is extremely hard with a very high melting point. That fits a giant covalent structure, where strong bonds hold every atom in place in all directions.",
    "M9", "thinks a use follows from a property the substance does not have, such as hardness from conduction",
    "Mystery Material X is very hard and melts at a very high temperature. Why is it good for a grinding wheel?",

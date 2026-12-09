@@ -1,6 +1,7 @@
 import sys; sys.path.insert(0, '/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source')
 from mkjson_nm import make
-from cfu_common_v2 import C
+from cfu_math_common import coverage
+from cfu_common_v2 import C, split_reserve
 cfus = [
  C(2, 'EXPLAIN', "After the teacher shows the nested sets (natural numbers, integers, rational numbers, real numbers) and asks which cards are natural numbers, before pairs re-sort their 12 cards.", "pairs re-sorting their 12 cards onto the paper Venn diagram",
    "Natural numbers are the counting numbers 1, 2, 3 and so on. Whole numbers add 0, and integers add the negative whole numbers. So 0 is a whole number and an integer but not a natural number.",
@@ -135,10 +136,13 @@ cfus = [
    "Pre/post item R4 divides 5 litres by a quarter and statement S4 asks whether a number is bigger than its reciprocal. This compares two divisions, 8 ÷ 2 and 8 ÷ 0.5.",
    "8 ÷ 0.5 and 5 ÷ 1/4 are the same type; the CFU uses different numbers and asks for a comparison."),
 ]
+# 40-minute rule (Mark, 2026-12-09): ONE CFU per 40-minute lesson; the other is kept in reserveCfus, not built into decks.
+cfus, reserve = split_reserve(cfus, {(2, '28 cm wide'): "40-minute lesson allows 1 CFU. Kept: natural numbers vs whole numbers (M4), because the pairs' re-sorting onto the Venn diagram and the model depend on the nested sets. This prime/composite CFU is a side topic (the plan gives it only a few minutes) and the next activity does not depend on it.", (3, 'difference between them'): "40-minute lesson allows 1 CFU. Kept: which decimal cannot be a fraction (M1), because Block 2 (recurring decimals as fractions) depends on knowing a repeating decimal is rational. This CFU comes straight after the pairs' Decimal Detective work and before the definitions are given, so the next activity (the teacher's definitions) does not depend on it.", (5, 'gets smaller'): '40-minute lesson allows 1 CFU. Kept: how to check a reciprocal by multiplying (M7), because the Reciprocal Layer of the model and the partner multiply-back check depend on number x reciprocal = 1. The pattern (smaller number, bigger reciprocal) is useful but no next activity depends on it.', (8, 'Which is bigger'): "40-minute lesson allows 1 CFU. Kept: litres per km from km per litre (M8), because the debrief and the rule 'a rate and its reciprocal describe the same situation' depend on it. This CFU comes after the rule is stated, before an open discussion that does not depend on it."},
+    {})
 none = {1: "Launch: the predictions, the Number Sort Card and the first model are the check; the pre/post items I1, I2 and I6 already test the 22/7 and π idea, so a CFU would repeat them."}
 findings = [
- "11 CFUs for 8 lessons; Lesson 1 has none (reason in the lesson list). Lessons 2, 3, 5 and 8 have two CFUs each; Lessons 4, 6 and 7 have one.",
- "Codes used as wrong options: M1 L3 (x3), L4, L7; M2 L3, L4 (x2), L7; M4 L2; M5 L2; M6 L5; M7 L5 (x2), L8; M8 L5, L6, L8 (x3); calc as needed. M3 and M9 are not used (the pre/post set covers them: roots in I1 and I4, 0 and 1 in R8 and S5).",
+ "7 CFUs for 8 lessons in the cfus list (what decks build); Lesson 1 has none (reason in the lesson list), Lessons 2 to 8 have one each. Lessons 2, 3, 5 and 8 are 40 minutes and had two; the other CFU of each is in reserveCfus with the reason (40-minute rule, 2026-12-09).",
+ coverage(cfus) + " (Built CFUs only; reserve CFUs are not counted.)" + " M3 and M9 are not used here: the pre/post set covers them (roots in I1 and I4, 0 and 1 in R8 and S5). M5 is only in the reserve prime/composite CFU.",
  "Tables (L6) and calculators (L7) are not tested in the pre/post set; the CFUs for these lessons ask only about meaning (a ten times bigger number, a rounded display) and need no printed table.",
- "Teachers to decide: the natural-number convention (L2 CFU 1); whether the prime/composite CFU (L2) is wanted given the lesson spends little time on it; whether 0.1234567891011… (L3) is too far from the lesson's numbers."]
-make('math_1_1', 'Mathematics', 'Real Numbers', 'Mathematics_Real_Numbers_v3', none, cfus, findings)
+ "Teachers to decide: the natural-number convention (L2); whether 0.1234567891011… (L3) is too far from the lesson's numbers. The prime/composite CFU (L2) is in reserveCfus."]
+make('math_1_1', 'Mathematics', 'Real Numbers', 'Mathematics_Real_Numbers_v3', none, cfus, findings, reserve=reserve)

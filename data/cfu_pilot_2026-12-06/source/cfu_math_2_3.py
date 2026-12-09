@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0, '/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source')
 from cfu_math_common import make, check, coverage
-from cfu_common_v2 import C
+from cfu_common_v2 import C, split_reserve
 cfus = [
  C(1, 'OBSERVE', "After groups measure the distance from the pin to the arrow tip at each of the four clock positions, before the teacher introduces the words centre, angle and direction.", "introducing the words centre, angle and direction",
    "In a rotation every point stays the same distance from the fixed centre. The tip of the arrow moves along a circle and the arrow does not change length.",
@@ -135,13 +135,16 @@ cfus = [
    "Pre/post item P4 asks for the turn from 12:00 to 12:30 in words. This puts the clock on coordinates and asks for a point after 12:15, which no pre/post line asks.",
    "The lesson gives the 12:00 data as a coordinate grid; check that the tip at 12:00 is on the positive y-axis in the class grid."),
 ]
+# 40-minute rule (Mark, 2026-12-09): ONE CFU per 40-minute lesson; the other is kept in reserveCfus, not built into decks.
+cfus, reserve = split_reserve(cfus, {(2, 'Which single clockwise turn'): '40-minute lesson allows 1 CFU. Kept: lengths are kept in a rotation (M4), because the Class List of Properties and later lessons (construction, angle at the centre, congruence) depend on it. The anticlockwise-clockwise equivalence is a secondary property.', (4, 'A mark at (3, 1)'): '40-minute lesson allows 1 CFU. Kept: rotate (5, 1) by 90° anticlockwise (M5), because the problems that follow (P(3, −2), the Kasarani football, translate-back) all use the four rules. Two turns in a row come after the rules are secure.', (6, 'A windmill has 3 identical blades'): "40-minute lesson allows 1 CFU. Kept: smallest turn of an equilateral triangle (M8), because Tasks A to C depend on 360° ÷ n. This windmill CFU repeats Task B and comes directly after the learner's own written task (rule 4)."},
+    {(2, 'Side AB'): {'when': 'After groups finish the observation table and the one-minute gallery walk, before the class discussion that builds the Class List of Properties of Rotation.', 'next': 'the whole-class discussion writing the Class List of Properties of Rotation'}})
 none = {}
 findings = [
- "11 CFUs for 8 lessons: Lessons 2, 4 and 6 have two each; Lessons 1, 3, 5, 7 and 8 have one each. No lesson is without a CFU.",
- coverage(cfus),
+ "8 CFUs for 8 lessons in the cfus list (what decks build): one per lesson. Lessons 2, 4 and 6 are 40 minutes and had two; the other CFU of each is in reserveCfus with the reason (40-minute rule, 2026-12-09). No lesson is without a CFU.",
+ coverage(cfus) + ' (Built CFUs only; the reserve CFUs are not counted.)',
  "No CFU repeats a pre/post item (difflib ratio below 0.80, see the validation printed by the builder). Ideas overlap where the lesson requires it (rotation rules, order of symmetry, congruence) but with different points, figures and wrong options.",
  "Lesson 3 (construction) CFU asks only about the distance OA′; the construction itself is not a paper skill. Lesson 5 CFU asks about the angle, not the perpendicular bisectors (pre/post Y1).",
  "Teachers to decide: whether Lesson 4 should have a CFU for the non-origin centre (pre/post C4 tests it); whether Lesson 7 should use the KICD wording for congruence; whether Lesson 8 needs a CFU at all (it is a capstone).",
 ]
 if __name__ == '__main__':
-    make('math_2_3', 'Mathematics', 'Rotation', 'Mathematics_Rotation_v3', none, cfus, findings)
+    make('math_2_3', 'Mathematics', 'Rotation', 'Mathematics_Rotation_v3', none, cfus, findings, reserve=reserve)

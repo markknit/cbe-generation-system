@@ -56,6 +56,15 @@ def build_docx(j, out):
                  ['Reasoning prompt', 'I chose ___ because ___.'], ['If many miss it', c['ifs'][1] if len(c['ifs']) > 1 else c['ifs'][0]]]
         table(d, rows, [0.2, 0.8], content_w=cw)
         d.add_paragraph('Pre/post check: ' + c['prepostCheck'] + (' Teacher check: ' + c['teacherCheck'] if c.get('teacherCheck') else ''))
+    if j.get('reserveCfus'):
+        d.add_heading('Reserve CFUs (not built into decks)', 2)
+        d.add_paragraph('A 40-minute lesson allows one CFU. These were drafted as a second CFU and are kept here so nothing is lost; the cfus list above is what the decks build.')
+        for c in j['reserveCfus']:
+            d.add_heading(f"L{c['lesson']} reserve ({c['when'][0].lower() + c['when'][1:].rstrip('.')})", 2)
+            rows = [['Why held back', c['reserveReason']], ['Big idea checked', c['bigIdea']], ['Misconception targeted', f"{c['code']}: {c['codeText']}"], ['Question', c['question']]]
+            rows += [[k, o] for k, o in zip('ABCD', c['options'])]
+            rows += [['Answer', c['answer']]]
+            table(d, rows, [0.2, 0.8], content_w=cw)
     d.add_heading('Findings for Mark', 2)
     for f in j.get('findings', []): d.add_paragraph(f, style='List Number')
     d.add_paragraph('Each CFU follows the guide: Kenyan context, plain English, only taught vocabulary, four options, each wrong option tied to one code. Teachers should check the level.')

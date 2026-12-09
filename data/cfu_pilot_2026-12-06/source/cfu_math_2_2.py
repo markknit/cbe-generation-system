@@ -1,4 +1,5 @@
 import sys; sys.path.insert(0, '/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source')
+from cfu_common_v2 import split_reserve
 from mkjson_nm import make
 from cfu_math_helper import make_K
 K = make_K('math_2_2')
@@ -70,9 +71,12 @@ cfus = [
    "Count the squares of a triangle and of its mirror image on grid paper. Ask: \"Are the areas the same? Why?\" Then ask one similar question about a perimeter of 30 cm.",
    "Pre/post items R1 and S4 ask about the length of a lorry's image and whether a reflected triangle is congruent; this asks for the area of a reflected triangle.", ""),
 ]
+# 40-minute rule (Mark, 2026-12-09): ONE CFU per 40-minute lesson; the other is kept in reserveCfus, not built into decks.
+cfus, reserve = split_reserve(cfus, {(1, 'Only one of these four shapes'): "40-minute lesson allows 1 CFU. Kept: lines of symmetry of an equilateral triangle (M1), because the class table and the definition of a line of symmetry depend on correct fold counts. This flag-shape CFU sits directly after the learners' individual written flag task.", (3, 'Reflect (−4, 3)'): '40-minute lesson allows 1 CFU. Kept: reflect in y = x (M5), because the Reflection Rules Reference Card needs all four rules and swapping the coordinates in y = x is the hardest. The y-axis case is the easiest and is already in the Predict.', (4, 'A figure is reflected in the line m'): '40-minute lesson allows 1 CFU. Kept: equal distance from the mirror line (M3), because the Properties Card and the model annotation depend on it. The invariant point is a smaller idea that no next activity depends on.', (7, 'Triangle A, area'): '40-minute lesson allows 1 CFU. Kept: what shows two triangles are congruent (M8), because the congruence tests applied in the Explain worked example and the model proof depend on it. A reflected triangle having the same area was settled in earlier lessons.'},
+    {(3, 'y = x'): {'when': 'After pairs finish the four-grid Reflection Investigation (y-axis, x-axis, y = x, y = −x), before learners complete the Reflection Rules Reference Card on their own.', 'next': 'learners completing the Reflection Rules Reference Card individually'}})
 none = {8: "Final explanation: learners explain the Matatu Mirror Mystery in their own words, so the poster is the check; the pre/post set already tests reflection and congruence (R1, S4, W1, W2)."}
-findings = ["11 CFUs for 8 lessons; Lesson 8 has none. Lessons 1, 3, 4 and 7 have two each; Lessons 2, 5 and 6 have one.",
- "Codes used as wrong options: M1, M2, M3, M4, M5, M6, M7, M8 and calc. M9 is not used (it is the x = 4 item in the pre/post W1 and W2).",
+findings = ["7 CFUs for 8 lessons in the cfus list (what decks build); Lesson 8 has none. Lessons 1, 3, 4 and 7 are 40 minutes and had two; the other CFU of each is in reserveCfus with the reason (40-minute rule, 2026-12-09).",
+ "Codes used as wrong options (built CFUs only): M1, M2, M3, M4, M5, M6, M7, M8 and calc. M9 is not used (it is the x = 4 item in the pre/post W1 and W2).",
  "The Lesson 6 CFU tests the ruler and set square step in words, because constructions are not on the pre/post paper; teachers should still check the drawing in class.",
- "Essential scope: the Lesson 7 CFUs (congruence tests) and the Lesson 5 equation CFU follow the Core lessons only; the Essential plan has no congruence tests or mirror-line equations."]
-make('math_2_2', 'Mathematics', 'Reflection and Congruence', 'Mathematics_Reflection_and_Congruence_v3', none, cfus, findings)
+ "Essential scope: the Lesson 7 CFU (congruence tests) and the Lesson 5 equation CFU follow the Core lessons only; the Essential plan has no congruence tests or mirror-line equations."]
+make('math_2_2', 'Mathematics', 'Reflection and Congruence', 'Mathematics_Reflection_and_Congruence_v3', none, cfus, findings, reserve=reserve)

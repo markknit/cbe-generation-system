@@ -57,7 +57,7 @@ cfus = [
   "Return to the graph: \"At which temperature is the volume lowest? What happens to the volume on each side of that point?\" Then ask one similar question about water cooled from 6 °C to 2 °C.",
   "Pre/post item 1 (1a iii) is a True/False line that water is densest at 4 °C so it expands from 4 °C to 0 °C. This asks for the whole pattern from 8 °C to 0 °C in one question, with no 4 °C clue in the stem.",
   "This is close to v2 1a iii (same idea). Teachers decide whether to keep it or drop it if learners already meet the idea in the pre/post."),
- mk(5, 'OBSERVE', "After Card A (expansion joints on a bridge) is read, before the groups share their cards.", "the groups sharing their cards",
+ mk(5, 'OBSERVE', "After the groups have shared their cards, so that every group has heard Card A (the bridge expansion gap), before the whole-class worked example on the Kisumu steel beam.", "the whole-class worked example on the Kisumu steel beam",
   "A longer structure expands more, so it needs a larger gap: ΔL = αL₀ΔT is proportional to L₀.", "M5", "thinks the amount of expansion does not depend on the original length",
   "A 10 m concrete bridge deck needs a 5 mm gap. What gap does a 40 m deck need, in the same climate?",
   "20 mm", "A. Four times the length expands four times as much, so 4 × 5 = 20 mm.", "the expansion is in proportion to the length: 4 times longer, 4 times the gap.",

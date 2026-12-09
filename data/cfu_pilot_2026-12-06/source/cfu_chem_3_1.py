@@ -28,7 +28,7 @@ cfus = [
   "Draw the 0 to 14 scale with water at 7 and the five products from the class table. Ask: \"Which side is lemon juice on? What is its pH?\" Then ask one similar question with pH 5 and pH 12.",
   "Pre/post item 1 (1a ii, 1a iii) is about water as neutral and soap turning red litmus blue; item 6 (6a ii) uses the claim 'a low pH number means a base'. This gives two new liquids with two pH values and asks which is the acid.",
   ""),
- mk(4, 'EXPLAIN', "After pairs write the claim-evidence-reasoning that answers Otieno, before the DQB review.", "the Driving Question Board",
+ mk(4, 'OBSERVE', "After groups finish the data card and the particle simulation or paper model (the H+ counts for lemon juice, vinegar and water), before pairs write the claim-evidence-reasoning that answers Otieno.", "pairs writing the claim-evidence-reasoning that answers Otieno",
   "An acid releases H+ ions in water. The lower the pH, the more H+ ions.",
   "M3", "gives the wrong cause for acid behaviour (OH- ions, or sugar or oil)",
   "Lemon juice (pH 2.0) is more acidic than vinegar (pH 2.8). Why does lemon juice have the lower pH?",
