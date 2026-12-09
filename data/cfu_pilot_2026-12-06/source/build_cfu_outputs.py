@@ -90,11 +90,11 @@ def code_label(j, code):
 def notes(j, c):
     """Speaker notes of about 100 words per slide (teachers read them mid-lesson). The full detail stays in the Word document."""
     wrong = ' '.join(f"{w['opt']} = {code_label(j, w['code'])}, {clip(w['text'].rstrip('.'), 14)}." for w in c['wrong'])
-    na = (f"2 min. Checking: {clip(c['bigIdea'], 22)}\n"
+    na = (f"1.5 min. Checking: {clip(c['bigIdea'], 22)}\n"
           "Show the slide. 30 seconds of silent thinking, then everyone holds up A to D together. Note the pattern. Do not give the answer.\n"
           f"Correct: {clip(c['correctNote'], 22)}\nWrong answers: {wrong}")
     ifs = c['ifs']
-    nb = ("3 min. Pairs say: \"I chose __ because __.\" Hear one learner from each answer group, wrong groups first.\n"
+    nb = ("2.5 min. Pairs say: \"I chose __ because __.\" Hear one learner from each answer group, wrong groups first.\n"
           f"Listen for: {clip(c['reasonLooks'][0], 20)} A right letter with a guess for a reason is NOT YET.\n"
           f"If: {clip(ifs[0], 20)} {clip(ifs[1], 32) if len(ifs) > 1 else ''}\nThen: {c['nextActivity']}.")
     return na, nb
