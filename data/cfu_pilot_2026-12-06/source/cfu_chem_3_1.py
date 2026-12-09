@@ -17,7 +17,7 @@ cfus = [
   "Go back to the class results table. Ask: \"Which test gave us the answer: smell or litmus? What did the soap solution do to red litmus?\" Then ask one similar question about a liquid that turns blue litmus red.",
   "Pre/post item 1 (1a i, 1b, 1c) asks whether liquids can be sorted by looking, and the best way to test baking soda solution. This gives a strong-smelling cleaner with a litmus result and asks what to conclude, including whether it is safe to taste.",
   "Option C is kept because the unit names 'bases are safe' as a misconception; the build log asks whether a taste option is wise."),
- mk(3, 'EXPLAIN', "After groups complete the classification table with the pH column, before the DQB sticky notes.", "the Driving Question Board",
+ mk(3, 'EXPLAIN', "After groups complete the classification table with the pH column (all five liquids placed with their evidence), before groups answer questions (a) to (c) and write the claim-evidence-reasoning statement.", "groups answering questions (a) to (c) and writing the claim-evidence-reasoning statement",
   "A pH below 7 is acidic, 7 is neutral and above 7 is basic. A higher number does not mean more acidic.",
   "M2", "reads the pH scale or indicator colours the wrong way round (a high pH means acidic)",
   "Liquid P has pH 9 and liquid R has pH 3. Which is the acid?",
