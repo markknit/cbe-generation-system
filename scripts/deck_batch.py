@@ -463,8 +463,10 @@ def drop_stale_decks(job):
     if marker not in stem: return
     prefix = stem.split(marker)[0] + marker
     for f in sorted(os.listdir(d)):
+        fp = os.path.join(d, f)
+        if os.path.isdir(fp): continue  # <deck>_aids/ folders belong to the current deck (crashed v4 runs, 2026-12-09)
         if f.startswith(prefix) and f.split(".")[0] != stem:
-            os.remove(os.path.join(d, f)); print(f"  removed stale file from an earlier title: {f}", flush=True)
+            os.remove(fp); print(f"  removed stale file from an earlier title: {f}", flush=True)
 
 
 def finish(job, review):
