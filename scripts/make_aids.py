@@ -69,6 +69,8 @@ def main():
         decks = glob.glob(os.path.join(deck_root, subj, sub, f"*_L{n}_*.pptx"))
         deck = decks[0]; base = deck[:-5] + "_aids"
         os.makedirs(base, exist_ok=True)
+        for old in os.listdir(base):   # files of an earlier authoring (other titles) must not sit beside the new ones
+            if os.path.isfile(os.path.join(base, old)): os.remove(os.path.join(base, old))
         r = subprocess.run(["node", os.path.join(ROOT, "generators/presentations/build_aids.js"), dp, str(n), sp, ap, base], cwd=ROOT, capture_output=True, text=True)
         print(r.stdout.strip() or r.stderr.strip()[-400:])
         # reference figures: the figure/diagram slides of the deck as a PDF (hidden slides are skipped by the export)
