@@ -20,7 +20,7 @@ cfus = [
    ("The lowest hole is nearest the table, so gravity pulls its water harder.", "SF", "an idea unrelated to depth.", "gravity is stronger near the table")],
   "Return to the table: \"Which hole had 500 Pa and which had 1 500 Pa? Which jet went farther?\" Then ask one similar question about a bucket with holes at 10 cm and 30 cm.",
   "Pre/post item 1 (1a, 1b, 1c) uses the Masinga dam wall. This uses the jets from the can with holes, with no dam."),
- mk(3, 'OBSERVE', "After the U-tube gauge readings in water, salt water and cooking oil at 10 cm, before the claim-evidence-reasoning explanation.", "the claim-evidence-reasoning explanation",
+ mk(3, 'OBSERVE', "After Investigations A to C are recorded (the U-tube readings in water, salt water and cooking oil at 10 cm are the evidence), before groups build their explanations and write the claim-evidence-reasoning statement.", "the explanations and the claim-evidence-reasoning statement",
   "At the same depth a denser liquid gives a greater pressure. The kind of liquid matters, not only the depth.", "M3", "thinks only depth counts and the kind of liquid does not matter (also M2)",
   "At 10 cm depth, which gives more pressure: water or cooking oil?",
   "Water: it is denser, so the same depth gives more pressure.", "A. Water is denser than oil, so at the same depth it gives the greater pressure.", "1 030, 1 000 and 920 Pa in the data: the denser the liquid, the greater the pressure.",

@@ -1,4 +1,5 @@
 import sys; sys.path.insert(0, '/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source')
+from cfu_common_v2 import split_reserve
 from mkjson_nm import make
 from cfu_math_helper import make_K
 K = make_K('math_1_3')
@@ -70,9 +71,12 @@ cfus = [
    "Draw the plot with the path round it and mark 2 m at the left and at the right. Ask: \"How much is added to the length?\" Then ask one similar question about a 3 m path.",
    "Pre/post item E5 uses a path of width w; this uses a numerical path (2 m) and asks only the outer length.", ""),
 ]
+# 40-minute rule (Mark, 2026-12-09): ONE CFU per 40-minute lesson; the other is kept in reserveCfus, not built into decks.
+cfus, reserve = split_reserve(cfus, {(1, 'shed'): '40-minute lesson allows 1 CFU. Kept: area of the garden as x(x + 4) (M2), because modelling (x + 3)(x + 5) with area tiles and the rest of the unit depend on x times x = x squared and on expanding. This shed CFU checks writing a length from words, which the next activity (a rule for any width, with the length x + 3 given) does not need.', (3, '9y²'): '40-minute lesson allows 1 CFU. Kept: the quickest way to find 75² − 25² (M4), because learners use the identity next. Recognising 9y² − 4 is not used anywhere in the lesson.', (4, 'x² − x − 12'): '40-minute lesson allows 1 CFU. Kept: factorise x² + 9x + 20 (M3), because the Factorising Recipe (product c, sum b) depends on it. This CFU asks about a negative last term, which the lesson reaches only in the last practice item, so the next activity does not depend on it.', (7, 'A path 2 m wide'): "40-minute lesson allows 1 CFU. Kept: reject a negative root (M7), because the 'Keep or reject?' table depends on it. This path CFU would stop groups in the middle of the three-stage Observe task and the next activity does not depend on it."},
+    {(3, '75² − 25²'): {'when': 'After the class works 52² − 48² = (52 − 48)(52 + 48) = 400 with the identity, before learners try 75² − 25² and 105² − 95² themselves.', 'next': 'learners using the identity on 75² − 25² and 105² − 95²'}, (7, 'square plot'): {'when': "After groups factorise the mandazi, path and ball equations and find both roots, before they complete the 'Keep or reject?' table.", 'next': "the 'Keep or reject?' table for each root"}})
 none = {8: "Synthesis lesson: learners design and present a plot, so the work is the check; the pre/post set already tests forming and solving (E-items, W1)."}
-findings = ["11 CFUs for 8 lessons; Lesson 8 has none (reason in the list). Lessons 1, 3, 4 and 7 have two each; Lessons 2, 5 and 6 have one.",
- "Codes used as wrong options: M1, M2, M3, M4, M5, M7, M8, M9, plus calc. M6 is not used because the pre/post W1 item covers it and a short CFU cannot show why the product must be 0 without repeating W1.",
- "Teachers to check: the L7 CFU on a path gives the number (2 m); the lesson may use a letter width.",
+findings = ["7 CFUs for 8 lessons in the cfus list (what decks build); Lesson 8 has none (reason in the list). Lessons 1, 3, 4 and 7 are 40 minutes and had two; the other CFU of each is in reserveCfus with the reason (40-minute rule, 2026-12-09).",
+ "Codes used as wrong options (built CFUs): M1, M2, M3, M4, M5, M7, M9, plus calc. M8 is the main code of the reserve L1 and L7 CFUs. M6 is not used because the pre/post W1 item covers it and a short CFU cannot show why the product must be 0 without repeating W1.",
+ "Teachers to check: the kept L7 CFU (a square plot, x² = 144) is not one of the lesson's three contexts (mandazi tray, path, ball); it tests the same 'keep or reject' idea. The path CFU (numeric 2 m width, lesson uses a letter w) is in reserveCfus.",
  "The mandazi tray and the thrown ball of Lesson 7 are not used in any CFU (they are in the pre/post items or need more than one line)."]
-make('math_1_3', 'Mathematics', 'Quadratic Expressions and Equations', 'Mathematics_Quadratic_Expressions_and_Equations_v3', none, cfus, findings)
+make('math_1_3', 'Mathematics', 'Quadratic Expressions and Equations', 'Mathematics_Quadratic_Expressions_and_Equations_v3', none, cfus, findings, reserve=reserve)

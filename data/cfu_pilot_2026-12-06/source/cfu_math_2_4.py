@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0, '/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source')
 from cfu_math_common import make, check, coverage
-from cfu_common_v2 import C
+from cfu_common_v2 import C, split_reserve
 cfus = [
  C(1, 'OBSERVE', "After groups work out opposite ÷ hypotenuse for their three triangles with the same 40° angle, before the class discusses the pattern.", "the class discussion of the pattern in the ratios",
    "For a fixed acute angle the ratio of two sides is nearly the same in every right-angled triangle, so it depends on the angle and not on the size of the triangle.",
@@ -135,13 +135,16 @@ cfus = [
    "Pre/post items A1 and A5 ask for the working and the answer for a mast at 35° and 60°. This uses a tower at 45° where tan 45° = 1, with different wrong options.",
    "At 45° the answer equals the distance. The unit’s Nakuru mast needs tan 50°, which needs a table or calculator; the CFU avoids it."),
 ]
+# 40-minute rule (Mark, 2026-12-09): ONE CFU per 40-minute lesson; the other is kept in reserveCfus, not built into decks.
+cfus, reserve = split_reserve(cfus, {(2, 'A table gives sin 40°'): '40-minute lesson allows 1 CFU. Kept: naming 8/17 as a ratio (M2), because choosing tan in the guided mast problem depends on it. The sin + cos sum is a side point about table values.', (4, 'sin θ = 5/13'): '40-minute lesson allows 1 CFU. Kept: tan 50° from sin 50° and cos 50° (M6), because it checks tan = sin ÷ cos directly, which the practice problems and the model depend on. The 5/13 CFU adds a missing-side step and nearly repeats practice Problem A.', (5, 'with sides 1, √3'): "40-minute lesson allows 1 CFU. Kept: sin 30° from the 1, √3, 2 triangle (M5), placed before the individual written Part A, because Part A and the mast re-solve depend on reading a ratio from the sides. This tan 60° CFU would come directly after the learners' written Part A (rule 4).", (6, 'A ramp 12 m long'): "40-minute lesson allows 1 CFU. Kept: which ratio equals 5/12 for a road (M8), because the pairs' four-problem set depends on choosing the ratio from a situation. This ramp-angle CFU would come after the pairs' written working, and the discussion on choosing a ratio is teacher-led."},
+    {(2, '8 cm, 15 cm'): {'when': 'After the teacher defines SOH-CAH-TOA and learners copy the three definitions, before the class works the mast problem together.', 'next': 'the guided mast problem (choosing tan 50°)'}, (4, 'sin 50° ≈ 0.766'): {'when': "After the teacher's proof of tan θ = sin θ ÷ cos θ and learners annotate it, before the three graduated practice problems.", 'next': 'the three graduated practice problems'}, (6, 'A road rises 5 m'): {'when': "After the teacher's narrated Nakuru mast worked example, before pairs start the four-problem set.", 'next': 'pairs solving the four problems'}})
 none = {8: "Synthesis and the final Nakuru mast calculation (needs tan 50° from a table or calculator, which the pre/post set does not test); a CFU would repeat the pre/post ideas or need a table."}
 findings = [
- "11 CFUs for 8 lessons: Lessons 2, 4, 5 and 6 have two each; Lessons 1, 3 and 7 have one each; Lesson 8 has none (reason in the lesson list).",
- coverage(cfus),
+ "7 CFUs for 8 lessons in the cfus list (what decks build): Lessons 1 to 7 have one each; Lesson 8 has none (reason in the lesson list). Lessons 2, 4, 5 and 6 are 40 minutes and had two; the other CFU of each is in reserveCfus with the reason (40-minute rule, 2026-12-09).",
+ coverage(cfus) + ' (Built CFUs only; the reserve CFUs are not counted.)',
  "No CFU repeats a pre/post item (difflib ratio below 0.80, validation printed by the builder). Ideas overlap where the lesson requires it (ratios, identity, special angles); the CFUs use different triangles (8-15-17, 5-12-13, the 1, √3, 2 triangle), table values, or ask a different step (a name, a working, a measured pattern).",
- "Values that come from tables in the lessons (0.64, 0.77, 0.766, 0.643) appear only in Lesson 2 and Lesson 4 CFUs and are the lesson’s own figures; the pre/post set uses no tables.",
- "Teachers to decide: whether the Lesson 4 table-value CFU should stay (it is lesson content, but tables are not allowed on the pre/post paper); whether Lesson 1 needs a CFU on naming the sides before the ratio data.",
+ "Values that come from tables in the lessons (0.766, 0.643) appear only in the Lesson 4 CFU and are the lesson’s own figures; the pre/post set uses no tables. The Lesson 2 table-value CFU (0.64, 0.77) is in reserveCfus.",
+ "Teachers to decide: whether the kept Lesson 4 table-value CFU should stay (it is lesson content, but tables are not allowed on the pre/post paper); whether Lesson 1 needs a CFU on naming the sides before the ratio data.",
 ]
 if __name__ == '__main__':
-    make('math_2_4', 'Mathematics', 'Trigonometry 1', 'Mathematics_Trigonometry_1_v3', none, cfus, findings)
+    make('math_2_4', 'Mathematics', 'Trigonometry 1', 'Mathematics_Trigonometry_1_v3', none, cfus, findings, reserve=reserve)

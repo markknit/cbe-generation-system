@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0, '/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source')
 from cfu_phys_common import mk, finish
 cfus = [
- mk(3, 'EXPLAIN', "After the Claim-Evidence-Reasoning statement on the law of reflection, before the closing check on the normal.", "the end of the lesson",
+ mk(3, 'OBSERVE', "After the three stations (plane mirror, ripples, sound ray at the cliff) and the table of i and r are complete, before learners write the Claim-Evidence-Reasoning statement.", "writing the Claim-Evidence-Reasoning statement",
   "The angle of reflection equals the angle of incidence, and both are measured from the normal, not from the surface.",
   "M2", "gives the reflected angle no rule, or measures it from the surface instead of the normal",
   "A ray hits a flat mirror and makes 30 degrees with the mirror surface. What is its angle of reflection?",
@@ -101,7 +101,7 @@ cfus = [
   "\"when it stops, the waves are no longer bunched up, so I hear the siren's own pitch.\"",
   "Use the chalk-line model: ask Amina to stand still and clap once a second. Ask: \"What is the spacing between the rings now? How often does a ring reach Otieno?\" Then ask about the same siren moving away.",
   "Pre/post item 6 (6a ii, 6a iii, 6b, 6c) uses the ambulance approaching and moving away. This uses the stopped ambulance and asks what is heard, with no True/False statement."),
- mk(11, 'EXPLAIN', "After the group CER on FM radio is written, before the ultrasound comparison.", "the ultrasound comparison",
+ mk(11, 'OBSERVE', "After Part A (FM radio: the carrier and voice-signal graphs and the 91.0 MHz wavelength), before Part B (ultrasound).", "Part B, the ultrasound pulse-echo data card",
   "In FM the voice changes the frequency of the carrier wave. The height stays the same, and the radio wave needs no air.",
   "M7", "thinks the voice changes the height of the carrier in FM, or that the air carries the voice",
   "The 91.0 MHz carrier is squeezed and stretched with its height fixed. What is the voice changing?",

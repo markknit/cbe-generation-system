@@ -41,17 +41,15 @@ Source: `data/cfu_pilot_2026-12-06/substrands/<module>.json`, joined on `lessonI
 
 Do not invent CFUs, change wording, or add CFUs the plan below does not list. Do not copy CFUs into lesson data (#25 is still open).
 
-## 4. Which CFUs to build now: `CFU_PLACEMENT_PLAN_2026-12-09.csv`
+## 4. Which CFUs to build now: `CFU_PLACEMENT_PLAN_2026-12-09.csv` (UPDATED 2026-12-09 evening, P1 fixes applied)
 
-One row per CFU (433 rows, 40 units). P1 ran the rules against the CFU files and lesson lengths from `*_data.json`:
+One row per CFU (433 rows, 40 units).
 
-- **`KEEP` (371): build it.**
-- **`HOLD` (62): do not build yet.** Two reasons, written in the `reason` column:
-  - 50 CFUs are the second CFU in a 40-minute lesson (rule 2 allows 1). P1 built them before the 40-minute limit was applied.
-  - 12 CFUs sit right after a scored CER (rule 4). P1 will re-place them. The ones affected: bio_1_2 L6, bio_2_1 L8, chem_1_3 L2 and L4, chem_1_4 L10, chem_3_1 L4, phys_2_1 L3 and L11, phys_3_2 L6 and L10, phys_3_4 L7 and L9.
-- Where a 40-minute lesson has two CFUs, the plan keeps the first and holds the second. That is a default only; P1 will confirm which one to keep per lesson (the one that carries the big idea the next activity depends on) and send changes.
-- The count rule is a minimum check only. P1 has not checked every `KEEP` row's position against rule 3 or the 15-minute gap. If a `KEEP` CFU looks misplaced when you read the lesson, build the deck without it and report it as a `needs:p1` item.
-- Maths: 118 KEEP, 37 HOLD (most Maths lessons are 40 minutes and P1 had built two per lesson).
+- **`BUILD` (383): build it.** These are exactly the `cfus` list in each `substrands/<module>.json`.
+- **`RESERVE (do not build)` (50):** now in a separate `reserveCfus` list in the same JSON, with a `reserveReason`. They are second CFUs in 40-minute lessons (rule 2 allows 1). Do not build them. P1 chose which CFU to keep per lesson by reading the lesson (the one whose idea the next activity depends on). Mark can swap any pair.
+- **After-CER CFUs: fixed.** The 12 that sat after a scored CER were moved to before the CER (`when`, `nextActivity`, `phaseTag` changed; question and options unchanged): bio_1_2 L6, bio_2_1 L8, chem_1_3 L2 and L4, chem_1_4 L10, chem_3_1 L4, phys_2_1 L3 and L11, phys_3_2 L6 and L10, phys_3_4 L7 and L9. The first-listed CFU-versus-CER duplications in chem_1_3 L4 and chem_3_1 L4 are flagged for Mark in `teacherCheck`.
+- Machine check run: no 40-minute lesson has more than one BUILD CFU and no 80-minute lesson more than two; no BUILD `when` has CER before the "before" clause. P1 estimated the 15-minute gaps from the lesson phase times; they are approximate. If a BUILD CFU still looks misplaced when you read the lesson, build the deck without it and report it as a `needs:p1` item.
+- Maths: 118 BUILD, 37 RESERVE.
 
 ## 5. Maths is released
 

@@ -1,6 +1,7 @@
 import sys; sys.path.insert(0, '/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source')
 from mkjson_nomanifest import make
-from cfu_common_v2 import C
+from cfu_math_common import coverage
+from cfu_common_v2 import C, split_reserve
 PP = 'Mathematics_Indices_and_Logarithms_v3'
 cfus = [
  C(1, 'OBSERVE', "After pairs complete the powers of 2 table up to 2¹⁰ by doubling, before the teacher formalises base and exponent.", "formalising base and exponent in index notation",
@@ -136,15 +137,18 @@ cfus = [
    "Pre/post items L2 to L4 test one law at a time. This asks learners to set up a combined line, which no pre/post line does.",
    "Lesson 8 is not reached by any pre/post line; this CFU sets up the line and does not need a table reading."),
 ]
+# 40-minute rule (Mark, 2026-12-09): ONE CFU per 40-minute lesson; the other is kept in reserveCfus, not built into decks.
+cfus, reserve = split_reserve(cfus, {(2, 'factors of 5'): "40-minute lesson allows 1 CFU. Kept: why 6 to the power 0 is 1 (M3), because it checks the quotient law, which the zero index law and the application set (quotient and zero index items) depend on. This product-law CFU sits right after the groups' discovery worksheet; the teacher-led class then writes the law, so the next activity does not depend on it.", (3, 'Which value is 2⁻³'): '40-minute lesson allows 1 CFU. Kept: 25 to the power 1/2 (M5), placed after the tiered set, because the Index Laws page update (three new rows) depends on the fractional index being a root. This negative-index CFU would stop groups in the middle of the Station B to C worksheet and Station C does not depend on it.', (4, 'Tomato juice'): "40-minute lesson allows 1 CFU. Kept: log10 x = 3 means 10 cubed = x (M8), because the conversion table, the characteristic and mantissa and the table reading depend on it. This pH CFU comes before the definition is stated, so the next activity (the teacher's definition) does not depend on it."},
+    {(3, '25^(1/2)'): {'when': 'After the tiered problem set and the whole-class rule audit, before learners add the three new rows to the Index Laws page of the model.', 'next': 'updating the Index Laws page of the concept map'}, (4, 'Which statement says the same thing'): {'when': 'After the teacher writes log₁₀ x = n ↔ 10ⁿ = x and the class completes the two worked examples, before learners do the four-item rapid conversion table.', 'next': 'learners completing the four-item rapid conversion table, then Part B on the characteristic and mantissa'}})
 none = {
  1: "Covered by the CFU at the powers of 2 table (L1 has one CFU).",
 }
 none = {}
 findings = [
- "11 CFUs for 8 lessons: Lesson 1 has 1, Lessons 2 to 4 have 2 each (L2: expanded factors and the zero index; L3: negative and fractional index; L4: negative log in the pH context and log-to-index form), Lessons 5, 6, 7, 8 have 1 each. Every lesson has at least one CFU, including Lessons 5 and 8, which no pre/post line reaches.",
- "Codes M1 to M8 and calc are used as wrong options (M6 in L6, L7 and L8; M7 in L1 to L5; M8 in L4 to L6). M9 (powers always make bigger) is not used: no lesson activity targets it.",
+ "8 CFUs for 8 lessons in the cfus list (what decks build): one per lesson. Lessons 2 to 4 are 40 minutes and had two (L2: expanded factors and the zero index; L3: negative and fractional index; L4: negative log in the pH context and log-to-index form); the kept one is in cfus and the other is in reserveCfus with the reason (40-minute rule, 2026-12-09). Every lesson has a CFU, including Lessons 5 and 8, which no pre/post line reaches.",
+ coverage(cfus) + " (Built CFUs only; reserve CFUs are not counted.)" + " M9 (powers always make bigger) is not used: no lesson activity targets it.",
  "No CFU uses a table reading, a calculator or a four-figure value; the L5 and L8 CFUs are conceptual (meaning of the antilogarithm and the set-up of a combined line).",
  "L8 uses decimals (2.374, 0.8163, 54.72) because the lesson's Problem A uses them; the CFU only sets up the line, it does not ask for a value.",
- "Teachers to decide: whether L1 needs a CFU (the lesson is a launch); whether the L8 line with four decimals is too long for a slide; whether the Essential classes meet L3 CFUs (negative and fractional indices are Core only in the pre/post set).",
+ "Teachers to decide: whether L1 needs a CFU (the lesson is a launch); whether the L8 line with four decimals is too long for a slide; whether the Essential classes meet the L3 CFU (fractional indices are Core only in the pre/post set).",
 ]
-make('math_1_2', 'Mathematics', 'Indices and Logarithms', PP, none, cfus, findings)
+make('math_1_2', 'Mathematics', 'Indices and Logarithms', PP, none, cfus, findings, reserve=reserve)

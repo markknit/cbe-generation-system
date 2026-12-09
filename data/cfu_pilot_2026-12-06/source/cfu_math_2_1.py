@@ -1,4 +1,5 @@
 import sys; sys.path.insert(0, '/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source')
+from cfu_common_v2 import split_reserve
 from mkjson_nm import make
 from cfu_math_helper import make_K
 K = make_K('math_2_1')
@@ -70,9 +71,12 @@ cfus = [
    "Draw a 1 by 1 square and a 2 by 2 square. Ask: \"How many times bigger is the area?\" Then ask one similar question about an area 9 times as big.",
    "Pre/post items V2 and R1 give volume and area ratios of two similar objects; this goes from the area factor to the length factor for one photo.", ""),
 ]
+# 40-minute rule (Mark, 2026-12-09): ONE CFU per 40-minute lesson; the other is kept in reserveCfus, not built into decks.
+cfus, reserve = split_reserve(cfus, {(1, 'A triangle has sides 3 cm'): '40-minute lesson allows 1 CFU. Kept: new width of the reduced photo (M1), because finding missing sides by the same ratio is what the guided example that follows uses. This 3-4-5 CFU comes before the two conditions are stated and no next activity depends on it.', (2, 'Point A is 3 cm'): "40-minute lesson allows 1 CFU. Kept: linear scale factor from 5 cm to 20 cm (M3), because the L.S.F formula, the 1/200 plan calculation and the model depend on it. The distance of A' from O is not used by the next activities (the lesson measures sides, not distances from O).", (4, 'Enlarge (2, 5)'): '40-minute lesson allows 1 CFU. Kept: negative scale factor (M4), because Problem 2 on the task cards needs the image on the other side of the centre. The positive-factor rule is demonstrated step by step first and was met earlier in the unit.', (7, 'A plan uses 1 cm'): '40-minute lesson allows 1 CFU. Kept: from an area 4 times as big to the linear scale factor (M8), because the group problem cards and the synthesis question depend on moving between area and length factors. Reading a real length from a plan scale was taught in Lessons 2 and 4.'},
+    {(4, '−3'): {'when': "After the teacher's two demonstrations (scale factor 2, then −2) and the learners' colour comparison of the two images, before pairs start the task cards.", 'next': 'pairs working the two task-card problems (centre C(1, 2) with factor 3; centre O with factor −2)'}, (7, 'A photo is enlarged'): {'when': "After groups finish their problem cards (map, plan, model), before spokespeople report each card's solution and the scale factor used.", 'next': "spokespeople reporting their card's solution and scale factor"}})
 none = {8: "Final explanation and presentations: learners present their models, so the work is the check; the pre/post set already tests the scale factors (A1, A2, V1, V2, R1)."}
-findings = ["11 CFUs for 8 lessons; Lesson 8 has none. Lessons 1, 2, 4 and 7 have two each; Lessons 3, 5 and 6 have one.",
- "Codes used as wrong options: M1, M2, M3, M4, M5, M6, M7, M8, M9 and calc.",
+findings = ["7 CFUs for 8 lessons in the cfus list (what decks build); Lesson 8 has none. Lessons 1, 2, 4 and 7 are 40 minutes and had two; the other CFU of each is in reserveCfus with the reason (40-minute rule, 2026-12-09).",
+ "Codes used as wrong options (built CFUs only): M1 to M8 and calc. M9 is only in the reserve CFUs.",
  "Scale factors are positive in every CFU except the Lesson 4 negative-factor CFU, in line with the Essential plan (positive factors only); teachers to check that the negative-factor CFU is not given to Essential classes.",
  "Teachers to check: the tank in Lesson 6 of the lesson plan is not used; the CFU uses a model car so as not to repeat the pre/post W1 tank item."]
-make('math_2_1', 'Mathematics', 'Similarity and Enlargement', 'Mathematics_Similarity_and_Enlargement_v3', none, cfus, findings)
+make('math_2_1', 'Mathematics', 'Similarity and Enlargement', 'Mathematics_Similarity_and_Enlargement_v3', none, cfus, findings, reserve=reserve)
