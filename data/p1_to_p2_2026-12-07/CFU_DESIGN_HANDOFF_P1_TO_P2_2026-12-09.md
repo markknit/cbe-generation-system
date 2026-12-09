@@ -45,7 +45,7 @@ Do not invent CFUs, change wording, or add CFUs the plan below does not list. Do
 
 One row per CFU (433 rows, 40 units).
 
-- **`BUILD` (383): build it.** These are exactly the `cfus` list in each `substrands/<module>.json`.
+- **`BUILD` (380 as of 2026-12-09 evening; the CSV is authoritative): build it.** These are exactly the `cfus` list in each `substrands/<module>.json`.
 - **`RESERVE (do not build)` (50):** now in a separate `reserveCfus` list in the same JSON, with a `reserveReason`. They are second CFUs in 40-minute lessons (rule 2 allows 1). Do not build them. P1 chose which CFU to keep per lesson by reading the lesson (the one whose idea the next activity depends on). Mark can swap any pair.
 - **After-CER CFUs: fixed.** The 12 that sat after a scored CER were moved to before the CER (`when`, `nextActivity`, `phaseTag` changed; question and options unchanged): bio_1_2 L6, bio_2_1 L8, chem_1_3 L2 and L4, chem_1_4 L10, chem_3_1 L4, phys_2_1 L3 and L11, phys_3_2 L6 and L10, phys_3_4 L7 and L9. The first-listed CFU-versus-CER duplications in chem_1_3 L4 and chem_3_1 L4 are flagged for Mark in `teacherCheck`.
 - Machine check run: no 40-minute lesson has more than one BUILD CFU and no 80-minute lesson more than two; no BUILD `when` has CER before the "before" clause. P1 estimated the 15-minute gaps from the lesson phase times; they are approximate. If a BUILD CFU still looks misplaced when you read the lesson, build the deck without it and report it as a `needs:p1` item.
@@ -59,3 +59,7 @@ All 14 Maths units are released for decks from the `KEEP` rows. Maths teachers h
 
 - Post on the coordination repo (label `needs:p1`) for any CFU you cannot place, any `KEEP` that looks wrong, and any lesson where the 15-minute gap fails.
 - Send Mark, before rebuilding the other decks, the same thing CFU-updates asks for: for the first lesson you rebuild, the list of big ideas, where each CFU goes, and the slide layout. Suggested: Biology Animal Nutrition Lesson 7, the worked example.
+
+## 7. Open questions and pending reviews
+
+See `CFU_OPEN_QUESTIONS_2026-12-09.md` (summary) and `CFU_OPEN_QUESTIONS_2026-12-09.csv` (184 teacher checks, one row each, with who answers). Build now; carry the notes in your build log; do not put them on slides. All 380 BUILD CFUs are drafted by P1 and not teacher-reviewed.
