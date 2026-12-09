@@ -1,0 +1,412 @@
+{
+ "unitId": "ARES-U-Q347E62V",
+ "module": "math_2_7",
+ "version": "v3",
+ "core": {
+  "lines": 20,
+  "points": 23,
+  "minutes": 40
+ },
+ "essential": {
+  "lines": 17,
+  "points": 20,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Confuses surface area with volume: thinks equal surface area means equal volume, or uses a volume for the covering (or the reverse).",
+  "M2": "Uses the slant height where the vertical height is needed (volume), or the vertical height where the slant height is needed (surface area).",
+  "M3": "Gets the ⅓ wrong: leaves it out for a cone or a pyramid, or uses it for a prism.",
+  "M4": "Gets a formula wrong by the powers: πr² for the surface of a sphere, r not squared in a cone, 4πr³ for the volume of a sphere.",
+  "M5": "Uses the diameter as the radius.",
+  "M6": "Gets a composite solid or a frustum wrong: counts the joined face, leaves a part out, or adds when a part should be taken away.",
+  "M7": "Gets the faces wrong: leaves out the base, counts only one of each pair of faces, or adds a base to a roof that has none.",
+  "M8": "Gets a capacity or percentage conversion wrong: 1 m³ is 1 000 litres, 1 000 cm³ is 1 litre; or takes the wrong share of the capacity.",
+  "M9": "Gets the curved surface of a cone wrong: 2πrl, πr²l, or the base area.",
+  "calc": "An arithmetic slip, or an idea unrelated to the one being tested."
+ },
+ "items": {
+  "SA1": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "M7",
+    "D": "M7"
+   },
+   "stem": "A closed rectangular box measures 6 cm by 4 cm by 3 cm. What is its total surface area?",
+   "opts": [
+    "72 cm²",
+    "108 cm²",
+    "54 cm²",
+    "216 cm²"
+   ],
+   "lessons": "L1",
+   "outcome": "a) surface area of prisms"
+  },
+  "SA2": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M2",
+    "B": "M7",
+    "D": "calc"
+   },
+   "stem": "A pyramid-shaped roof has a square base of side 10 m. Its vertical height is 12 m and its slant height is 13 m. How much iron sheet covers the four sloping faces?",
+   "opts": [
+    "240 m²",
+    "360 m²",
+    "260 m²",
+    "130 m²"
+   ],
+   "lessons": "L2",
+   "outcome": "a) surface area of pyramids (real life)"
+  },
+  "SA3": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M9",
+    "B": "M9",
+    "C": "M9"
+   },
+   "stem": "Take π = 22/7. A cone has base radius 7 cm and slant height 10 cm. What is its curved surface area?",
+   "opts": [
+    "440 cm²",
+    "1 540 cm²",
+    "154 cm²",
+    "220 cm²"
+   ],
+   "lessons": "L3",
+   "outcome": "a) surface area of cones"
+  },
+  "SA4": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M4",
+    "C": "M4",
+    "D": "M5"
+   },
+   "stem": "Take π = 22/7. A football is a sphere of radius 7 cm. What is its surface area?",
+   "opts": [
+    "616 cm²",
+    "154 cm²",
+    "308 cm²",
+    "2 464 cm²"
+   ],
+   "lessons": "L4",
+   "outcome": "a) surface area of spheres"
+  },
+  "SA5": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M6",
+    "B": "M6",
+    "C": "M6"
+   },
+   "stem": "Take π = 22/7. A container is a cylinder of radius 7 cm and height 8 cm with a hemisphere of the same radius joined on top. The base is closed. What is the outer surface area of the whole container?",
+   "opts": [
+    "968 cm²",
+    "506 cm²",
+    "660 cm²",
+    "814 cm²"
+   ],
+   "lessons": "L4",
+   "outcome": "b) surface area of composite solids"
+  },
+  "V1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M3",
+    "C": "M5",
+    "D": "calc"
+   },
+   "stem": "Take π = 22/7. A cone has a base radius of 7 cm and a vertical height of 9 cm. What is its volume?",
+   "opts": [
+    "1 386 cm³",
+    "462 cm³",
+    "1 848 cm³",
+    "154 cm³"
+   ],
+   "lessons": "L6",
+   "outcome": "c) volume of cones"
+  },
+  "V2": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M3",
+    "B": "M2",
+    "D": "calc"
+   },
+   "stem": "A square-based pyramid has a base of side 12 m, a vertical height of 8 m and a slant height of 10 m. What is its volume?",
+   "opts": [
+    "1 152 m³",
+    "480 m³",
+    "384 m³",
+    "96 m³"
+   ],
+   "lessons": "L5",
+   "outcome": "c) volume of pyramids"
+  },
+  "V3": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M8",
+    "B": "M8",
+    "D": "M8"
+   },
+   "stem": "A rectangular tank has a volume of 2.4 m³. How many litres of water can it hold when it is full?",
+   "opts": [
+    "240",
+    "24 000",
+    "2 400",
+    "2.4"
+   ],
+   "lessons": "L5–L7",
+   "outcome": "c), e) volume and capacity in real life"
+  },
+  "V4": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M2",
+    "C": "M3",
+    "D": "M4"
+   },
+   "stem": "A cone has base radius 3 cm, vertical height 4 cm and slant height 5 cm. Which working gives its volume?",
+   "opts": [
+    "⅓ × π × 3² × 4",
+    "⅓ × π × 3² × 5",
+    "π × 3² × 4",
+    "⅓ × π × 3 × 4"
+   ],
+   "lessons": "L6",
+   "outcome": "c) volume of cones"
+  },
+  "V5": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M6",
+    "C": "M6",
+    "D": "M6"
+   },
+   "stem": "A cone of height 12 cm and base radius 6 cm has a small cone of height 4 cm and base radius 2 cm cut off its top, leaving a frustum. Which working gives the volume of the frustum?",
+   "opts": [
+    "⅓π(6²)(12) − ⅓π(2²)(4)",
+    "⅓π(6²)(12) + ⅓π(2²)(4)",
+    "⅓π(6² − 2²)(12 − 4)",
+    "⅓π(6 − 2)²(12 − 4)"
+   ],
+   "lessons": "L6",
+   "outcome": "c) volume of frustums"
+  },
+  "SV1": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "M4",
+    "D": "M4"
+   },
+   "stem": "A sphere has a radius of 6 cm. What is its volume? Leave your answer in terms of π.",
+   "opts": [
+    "144π cm³",
+    "288π cm³",
+    "864π cm³",
+    "48π cm³"
+   ],
+   "lessons": "L6",
+   "outcome": "c) volume of spheres"
+  },
+  "CV1": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M3",
+    "B": "M6",
+    "D": "M6"
+   },
+   "stem": "Take π = 22/7. A solid is a cylinder of radius 7 cm and height 10 cm with a cone of the same radius and height 6 cm on top. What is its volume?",
+   "opts": [
+    "2 464 cm³",
+    "1 232 cm³",
+    "1 848 cm³",
+    "1 540 cm³"
+   ],
+   "lessons": "L7",
+   "outcome": "d) volume of composite solids"
+  },
+  "E1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M8",
+    "C": "M8",
+    "D": "M8"
+   },
+   "stem": "A cone-shaped tank has a volume of 3 000 litres. It is filled to 80% of its volume. How many litres of water does it hold?",
+   "opts": [
+    "600",
+    "2 400",
+    "3 750",
+    "3 000"
+   ],
+   "lessons": "L6–L7",
+   "outcome": "e) capacity and usable fill"
+  },
+  "E2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M3",
+    "B": "M3",
+    "C": "calc"
+   },
+   "stem": "A pyramid and a prism have the same base and the same vertical height. The prism holds 90 litres. How many litres does the pyramid hold?",
+   "opts": [
+    "270",
+    "90",
+    "10",
+    "30"
+   ],
+   "lessons": "L5",
+   "outcome": "c) volume of pyramids and prisms"
+  },
+  "E3": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M3",
+    "C": "M5",
+    "D": "calc"
+   },
+   "stem": "Take π = 22/7. A cone-shaped container has a base radius of 7 cm and a vertical height of 15 cm. What is its capacity in cm³?",
+   "opts": [
+    "2 310",
+    "770",
+    "3 080",
+    "154"
+   ],
+   "lessons": "L6",
+   "outcome": "c) volume and capacity of cones"
+  },
+  "E4": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M6",
+    "C": "M6",
+    "D": "M6"
+   },
+   "stem": "A big cone has a volume of 270 cm³. A small cone of volume 10 cm³ is cut off its top. What is the volume of the frustum that is left?",
+   "opts": [
+    "260 cm³",
+    "280 cm³",
+    "27 cm³",
+    "2 700 cm³"
+   ],
+   "lessons": "L6",
+   "outcome": "c) volume of frustums"
+  },
+  "F1": {
+   "paper": "both",
+   "kind": "tf",
+   "key": [
+    "F",
+    "T",
+    "T",
+    "F"
+   ],
+   "wrong": {
+    "i": "M1",
+    "ii": "M2",
+    "iii": "M8",
+    "iv": "M3"
+   },
+   "stem": "Decide whether each statement is True or False.",
+   "opts": null,
+   "lessons": "L1, L2, L5",
+   "outcome": "a), c) surface area and volume"
+  },
+  "S1": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M1",
+   "stem": "Two solids with the same surface area have the same volume.",
+   "opts": null,
+   "lessons": "L1, L5",
+   "outcome": "Understanding check (a, c)"
+  },
+  "S2": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M3",
+   "stem": "A cone holds one third of the amount that a cylinder with the same base and the same height holds.",
+   "opts": null,
+   "lessons": "L6",
+   "outcome": "Understanding check (c)"
+  },
+  "S3": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M2",
+   "stem": "The volume of a pyramid is found using its slant height.",
+   "opts": null,
+   "lessons": "L5",
+   "outcome": "Understanding check (c)"
+  },
+  "W1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M1",
+    "B": "M1",
+    "C": "calc"
+   },
+   "stem": "Who is right?",
+   "opts": [
+    "Wanjiru",
+    "Both of them",
+    "Neither of them",
+    "Otieno"
+   ],
+   "lessons": "L1, L5",
+   "outcome": "a), c) surface area is not volume"
+  },
+  "W2": {
+   "paper": "both",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "stem": null,
+   "opts": null,
+   "lessons": "L1, L5",
+   "outcome": "a), c) surface area is not volume"
+  }
+ }
+}

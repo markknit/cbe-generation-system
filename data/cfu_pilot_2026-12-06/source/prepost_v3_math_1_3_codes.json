@@ -1,0 +1,386 @@
+{
+ "unitId": "ARES-U-38N2HYA8",
+ "module": "math_1_3",
+ "version": "v3",
+ "core": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 40
+ },
+ "essential": {
+  "lines": 17,
+  "points": 20,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Squares a bracket term by term or gets the middle term wrong: (x + 3)² = x² + 9, or (a + b)² = a² + b².",
+  "M2": "Expands by multiplying only some of the terms, or doubles instead of squaring: x(x + 5) = x² + 5; (x + 3)² = 2x + 6.",
+  "M3": "Factorises by looking at the last number only, or gets the signs wrong: x² + 7x + 12 = (x + 2)(x + 6); x² + 2x − 15 = (x − 5)(x + 3).",
+  "M4": "Mixes up the identities: a² − b² = (a − b)², or 52² − 48² = 52 − 48.",
+  "M5": "Does not reverse the sign when solving: (x + 4)(x − 3) = 0 gives x = 4 or x = −3.",
+  "M6": "Thinks a product equal to a number other than 0 can be split into factors equal to that number (x(x + 2) = 15 gives x = 15 or x + 2 = 15), or does not know why the product must be 0.",
+  "M7": "Does not use the situation: keeps a negative length, gives only one of the two solutions, or says an equation always has two.",
+  "M8": "Forms the expression wrongly from words: “4 more than” as 4x, or a path of width w adds w (not 2w) to each side.",
+  "M9": "Ignores the number in front of x² or leaves a common factor in the answer: 2x² + 7x + 3 = (x + 1)(x + 3); 3x² + 6x = x(3x + 6).",
+  "calc": "An arithmetic slip, or an operation unrelated to the idea being tested."
+ },
+ "items": {
+  "I1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M8",
+    "B": "M2",
+    "D": "calc"
+   },
+   "lessons": "L1",
+   "outcome": "1.3 a",
+   "stem": "A rectangular plot is x metres wide. It is 5 metres longer than it is wide. Which expression gives its area in square metres?",
+   "options": [
+    "5x²",
+    "x² + 5",
+    "x² + 5x",
+    "4x + 10"
+   ]
+  },
+  "I2": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M1",
+    "C": "M2",
+    "D": "calc"
+   },
+   "lessons": "L2",
+   "outcome": "1.3 b, c",
+   "stem": "(x + 3)² = ?",
+   "options": [
+    "x² + 6x + 9",
+    "x² + 9",
+    "2x + 6",
+    "x² + 12x + 9"
+   ]
+  },
+  "I3": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M1",
+    "B": "M2",
+    "C": "M2"
+   },
+   "lessons": "L2",
+   "outcome": "1.3 b, c",
+   "stem": "Which working gives the correct answer to I2?",
+   "options": [
+    "(x + 3)² = x² + 3² = x² + 9",
+    "(x + 3)² = x² + 2 × 3 = x² + 6",
+    "(x + 3)² = 2 × (x + 3) = 2x + 6",
+    "(x + 3)(x + 3) = x² + 6x + 9"
+   ]
+  },
+  "I4": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M3",
+    "B": "M3",
+    "D": "M3"
+   },
+   "lessons": "L4",
+   "outcome": "1.3 d",
+   "stem": "Factorise  x² + 7x + 12.",
+   "options": [
+    "(x + 2)(x + 6)",
+    "(x + 1)(x + 12)",
+    "(x + 3)(x + 4)",
+    "(x − 3)(x − 4)"
+   ]
+  },
+  "I5": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M9",
+    "C": "M3",
+    "D": "M9"
+   },
+   "lessons": "L5",
+   "outcome": "1.3 d",
+   "stem": "Factorise  2x² + 7x + 3.",
+   "options": [
+    "(x + 1)(x + 3)",
+    "(2x + 1)(x + 3)",
+    "(2x + 3)(x + 1)",
+    "2(x + 1)(x + 3)"
+   ]
+  },
+  "I6": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M4",
+    "C": "M4",
+    "D": "M3"
+   },
+   "lessons": "L3",
+   "outcome": "1.3 b, d",
+   "stem": "Factorise  x² − 49.",
+   "options": [
+    "(x − 7)²",
+    "(x − 7)(x + 7)",
+    "(x + 7)²",
+    "(x − 49)(x + 1)"
+   ]
+  },
+  "I7": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M4",
+    "C": "M4",
+    "D": "M4"
+   },
+   "lessons": "L3",
+   "outcome": "1.3 c",
+   "stem": "Use a² − b² = (a − b)(a + b) to work out 52² − 48².",
+   "options": [
+    "16",
+    "400",
+    "4",
+    "10 000"
+   ]
+  },
+  "I8": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M3",
+    "B": "M3",
+    "D": "M3"
+   },
+   "lessons": "L4",
+   "outcome": "1.3 d",
+   "stem": "Factorise  x² + 2x − 15.",
+   "options": [
+    "(x − 5)(x + 3)",
+    "(x + 5)(x + 3)",
+    "(x + 5)(x − 3)",
+    "(x − 15)(x + 1)"
+   ]
+  },
+  "I9": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "T",
+    "F",
+    "T",
+    "F"
+   ],
+   "wrong": {
+    "i": "M2",
+    "ii": "M1",
+    "iii": "M4",
+    "iv": "M5"
+   },
+   "lessons": "L2–L4, L6",
+   "outcome": "1.3 b, c, f",
+   "stem": "Decide whether each statement is True or False."
+  },
+  "E1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M5",
+    "C": "M7",
+    "D": "M5"
+   },
+   "lessons": "L6",
+   "outcome": "1.3 f",
+   "stem": "The solutions of (x + 4)(x − 3) = 0 are",
+   "options": [
+    "x = −4 or x = 3",
+    "x = 4 or x = −3",
+    "x = −4 only",
+    "x = 4 or x = 3"
+   ]
+  },
+  "E2": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M2",
+    "B": "M8",
+    "C": "calc"
+   },
+   "lessons": "L7",
+   "outcome": "1.3 e, g",
+   "stem": "A tray holds 45 mandazi in rows. There are x rows and 4 more columns than rows. Which equation is correct?",
+   "options": [
+    "x² + 4 = 45",
+    "4x² = 45",
+    "x + (x + 4) = 45",
+    "x² + 4x = 45"
+   ]
+  },
+  "E3": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M5",
+    "C": "M7",
+    "D": "M7"
+   },
+   "lessons": "L6, L7",
+   "outcome": "1.3 f, g",
+   "stem": "A rectangle has width w metres and length (w + 2) metres. Its area is 24 square metres, and (w + 6)(w − 4) = 0. What is the width?",
+   "options": [
+    "4 m",
+    "6 m",
+    "4 m or −6 m",
+    "−6 m"
+   ]
+  },
+  "E4": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M5",
+    "B": "M3",
+    "C": "M7"
+   },
+   "lessons": "L6",
+   "outcome": "1.3 f",
+   "stem": "The solutions of x² − 5x + 6 = 0 are",
+   "options": [
+    "x = −2 or x = −3",
+    "x = 6 or x = −1",
+    "x = 2 only",
+    "x = 2 or x = 3"
+   ]
+  },
+  "E5": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M8",
+    "C": "calc",
+    "D": "M8"
+   },
+   "lessons": "L7",
+   "outcome": "1.3 e, g",
+   "stem": "A path of width w metres goes all round a plot that is 12 m long and 8 m wide. Which expression gives the length of the outer rectangle in metres?",
+   "options": [
+    "12 + 2w",
+    "12 + w",
+    "12 + 2 × 8",
+    "12w"
+   ]
+  },
+  "E6": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M9",
+    "C": "M9",
+    "D": "M9"
+   },
+   "lessons": "L5",
+   "outcome": "1.3 d",
+   "stem": "Factorise  3x² + 6x.",
+   "options": [
+    "x(3x + 6)",
+    "3x(x + 2)",
+    "3(x² + 2x)",
+    "3x(x + 6)"
+   ]
+  },
+  "S1": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M1",
+   "lessons": "L2",
+   "outcome": "Understanding check (1.3 b)",
+   "stem": "For any numbers a and b, (a + b)² = a² + b²."
+  },
+  "S2": {
+   "paper": "core",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M4",
+   "lessons": "L3",
+   "outcome": "Understanding check (1.3 b)",
+   "stem": "For any numbers a and b, (a + b)(a − b) = a² − b²."
+  },
+  "S3": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M6",
+   "lessons": "L6",
+   "outcome": "Understanding check (1.3 f)",
+   "stem": "If two numbers multiply to give 0, then at least one of them is 0."
+  },
+  "S4": {
+   "paper": "core",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M7",
+   "lessons": "L6",
+   "outcome": "Understanding check (1.3 f)",
+   "stem": "A quadratic equation has two different solutions."
+  },
+  "S5": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M7",
+   "lessons": "L6, L7",
+   "outcome": "Understanding check (1.3 g)",
+   "stem": "The width of a rectangle can be a negative solution of an equation."
+  },
+  "W1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M6",
+    "C": "M6",
+    "D": "calc"
+   },
+   "lessons": "L6",
+   "outcome": "1.3 f",
+   "stem": "Who is right?",
+   "options": [
+    "Wanjiru",
+    "Otieno",
+    "Both of them",
+    "Neither of them"
+   ]
+  },
+  "W2": {
+   "paper": "both",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "lessons": "L6",
+   "outcome": "1.3 f"
+  }
+ }
+}

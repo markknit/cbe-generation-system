@@ -1,0 +1,386 @@
+{
+ "unitId": "ARES-U-H3QM5F10",
+ "module": "math_2_2",
+ "version": "v3",
+ "core": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 40
+ },
+ "essential": {
+  "lines": 17,
+  "points": 20,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Counts lines of symmetry wrongly: counts the diagonals of a rectangle (4 lines), gives a shape with no matching halves one line, or thinks every shape has at least one.",
+  "M2": "Treats reflection as a slide: puts the image on the same side of the mirror line, or thinks every point moves (a point on the mirror line stays where it is).",
+  "M3": "Gets the distances wrong: puts the image 6 cm from the mirror when the point is 3 cm away, measures the image from the object instead of from the mirror line, or does not use the perpendicular.",
+  "M4": "Changes the wrong coordinate (or both): reflecting (3, 2) in the y-axis gives (3, −2) or (−3, −2).",
+  "M5": "Mixes up the rules for y = x and y = −x: for y = x changes the signs instead of swapping; for y = −x swaps without the signs or negates both; or swaps the coordinates for an axis.",
+  "M6": "Gives the wrong mirror line: the line through the object and its image, a line with the same direction as the segment joining them, or y = a for x = a.",
+  "M7": "Thinks the image is not the same size or not congruent to the object: a lorry looks smaller in the mirror, or a flipped figure is only “equal in area”.",
+  "M8": "Uses the wrong conditions for congruent triangles: thinks three equal angles, two equal angles, or two sides and an angle not between them are enough.",
+  "M9": "Treats every mirror line like an axis: reflects in x = 4 by changing the sign of x.",
+  "calc": "An arithmetic slip, or an operation unrelated to the idea being tested."
+ },
+ "items": {
+  "I1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "M1",
+    "D": "calc"
+   },
+   "lessons": "L1",
+   "outcome": "2.2 a",
+   "stem": "How many lines of symmetry does a rectangle that is not a square have?",
+   "options": [
+    "4",
+    "2",
+    "1",
+    "3"
+   ]
+  },
+  "I2": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M1",
+    "B": "M1",
+    "D": "M1"
+   },
+   "lessons": "L1",
+   "outcome": "2.2 a",
+   "stem": "Which letter of the alphabet has exactly one line of symmetry?",
+   "options": [
+    "F",
+    "H",
+    "A",
+    "Z"
+   ]
+  },
+  "I3": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M4",
+    "C": "M4",
+    "D": "M5"
+   },
+   "lessons": "L3",
+   "outcome": "2.2 c",
+   "stem": "The point (3, 2) is reflected in the y-axis. What is the image?",
+   "options": [
+    "(−3, 2)",
+    "(3, −2)",
+    "(−3, −2)",
+    "(2, 3)"
+   ]
+  },
+  "I4": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M5",
+    "B": "M4",
+    "C": "M5"
+   },
+   "lessons": "L3",
+   "outcome": "2.2 c",
+   "stem": "The point (1, 5) is reflected in the line y = x. What is the image?",
+   "options": [
+    "(−1, −5)",
+    "(1, −5)",
+    "(−5, −1)",
+    "(5, 1)"
+   ]
+  },
+  "I5": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M5",
+    "C": "M4",
+    "D": "M4"
+   },
+   "lessons": "L3",
+   "outcome": "2.2 c",
+   "stem": "Which working gives the correct answer to I4?",
+   "options": [
+    "Swap the coordinates: (1, 5) → (5, 1)",
+    "Change both signs: (1, 5) → (−1, −5)",
+    "Change the sign of y: (1, 5) → (1, −5)",
+    "Change the sign of x: (1, 5) → (−1, 5)"
+   ]
+  },
+  "I6": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M2",
+    "C": "M3",
+    "D": "M3"
+   },
+   "lessons": "L4",
+   "outcome": "2.2 b",
+   "stem": "A point P is 3 cm from a mirror line. Where is its image P′?",
+   "options": [
+    "3 cm from the mirror line, on the same side as P",
+    "3 cm from the mirror line, on the other side",
+    "6 cm from the mirror line, on the other side",
+    "3 cm from P, on the other side of the mirror line"
+   ]
+  },
+  "I7": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M4",
+    "B": "M4",
+    "D": "M5"
+   },
+   "lessons": "L3",
+   "outcome": "2.2 c",
+   "stem": "The point (−3, 2) is reflected in the x-axis. What is the image?",
+   "options": [
+    "(3, 2)",
+    "(3, −2)",
+    "(−3, −2)",
+    "(−2, −3)"
+   ]
+  },
+  "I8": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M6",
+    "C": "M6",
+    "D": "M3"
+   },
+   "lessons": "L4, L5",
+   "outcome": "2.2 b, d",
+   "stem": "A point P and its image P′ are reflections in the mirror line m. Which statement is correct?",
+   "options": [
+    "m is the perpendicular bisector of PP′",
+    "m is the straight line that passes through both P and P′",
+    "m is parallel to the line PP′, halfway along it",
+    "m is nearer to P than to P′"
+   ]
+  },
+  "I9": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M5",
+    "C": "M5",
+    "D": "M4"
+   },
+   "lessons": "L3",
+   "outcome": "2.2 c",
+   "stem": "The point (2, 3) is reflected in the line y = −x. What is the image?",
+   "options": [
+    "(−2, −3)",
+    "(−3, −2)",
+    "(3, 2)",
+    "(−2, 3)"
+   ]
+  },
+  "I10": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "T",
+    "F",
+    "F",
+    "T"
+   ],
+   "wrong": {
+    "i": "M7",
+    "ii": "M2",
+    "iii": "M1",
+    "iv": "M3"
+   },
+   "lessons": "L1, L4",
+   "outcome": "2.2 a, b",
+   "stem": "Decide whether each statement is True or False."
+  },
+  "R1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M7",
+    "B": "M7",
+    "C": "M7"
+   },
+   "lessons": "L4, L6",
+   "outcome": "2.2 b, f",
+   "stem": "A lorry is 8 m long. How long is its image in a flat mirror?",
+   "options": [
+    "4 m",
+    "16 m",
+    "It depends on how far the lorry is from the mirror",
+    "8 m"
+   ]
+  },
+  "E1": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M6",
+    "C": "M6",
+    "D": "M6"
+   },
+   "lessons": "L5",
+   "outcome": "2.2 d",
+   "stem": "P(1, 2) and its image P′(5, 2) are reflections in a mirror line. What is the equation of the mirror line?",
+   "options": [
+    "y = 2",
+    "x = 3",
+    "x = 6",
+    "y = 3"
+   ]
+  },
+  "E2": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M6",
+    "B": "M6",
+    "D": "M6"
+   },
+   "lessons": "L5",
+   "outcome": "2.2 d",
+   "stem": "A(0, 4) and its image A′(4, 0) are reflections in a mirror line. What is the equation of the mirror line?",
+   "options": [
+    "y = −x + 4",
+    "y = 2",
+    "y = x",
+    "y = x + 4"
+   ]
+  },
+  "E3": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M4",
+    "C": "M5",
+    "D": "M6"
+   },
+   "lessons": "L3",
+   "outcome": "2.2 d",
+   "stem": "A point (2, 3) and its image (−2, 3) are reflections in a mirror line. What is the mirror line?",
+   "options": [
+    "The x-axis",
+    "The y-axis",
+    "The line y = x",
+    "The line y = 3"
+   ]
+  },
+  "C1": {
+   "paper": "core",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M8",
+    "B": "M8",
+    "C": "M8"
+   },
+   "lessons": "L7",
+   "outcome": "2.2 e",
+   "stem": "Which information is enough to show that two triangles are congruent?",
+   "options": [
+    "Three equal angles",
+    "Two equal angles",
+    "Two equal sides and an angle not between them",
+    "Three equal sides"
+   ]
+  },
+  "S1": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M1",
+   "lessons": "L1",
+   "outcome": "Understanding check (2.2 a)",
+   "stem": "A plane shape has at least one line of symmetry."
+  },
+  "S2": {
+   "paper": "core",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M1",
+   "lessons": "L1",
+   "outcome": "Understanding check (2.2 a)",
+   "stem": "A triangle has exactly two lines of symmetry."
+  },
+  "S3": {
+   "paper": "both",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M3",
+   "lessons": "L4",
+   "outcome": "Understanding check (2.2 b)",
+   "stem": "A point and its image are the same distance from the mirror line."
+  },
+  "S4": {
+   "paper": "core",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M7",
+   "lessons": "L2, L7",
+   "outcome": "Understanding check (2.2 b, e)",
+   "stem": "A triangle and its reflection in a mirror line are congruent."
+  },
+  "S5": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M2",
+   "lessons": "L4",
+   "outcome": "Understanding check (2.2 b)",
+   "stem": "The image of a point lies on the same side of the mirror line as the point."
+  },
+  "W1": {
+   "paper": "both",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M9",
+    "C": "M9",
+    "D": "calc"
+   },
+   "lessons": "L4, L6",
+   "outcome": "2.2 c",
+   "stem": "Who is right?",
+   "options": [
+    "Wanjiru",
+    "Otieno",
+    "Both of them",
+    "Neither of them"
+   ]
+  },
+  "W2": {
+   "paper": "both",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "lessons": "L4, L6",
+   "outcome": "2.2 c"
+  }
+ }
+}
