@@ -70,6 +70,12 @@ def clip(t, n):
     return t if len(w) <= n else " ".join(w[:n]).rstrip(",;:") + "..."
 
 
+# CFU time (Mark, 2026-12-09): 4 minutes in all, Part 1 timer 1:30 and Part 2 timer 2:30 (the approved template v3 had 2:00 and 3:00).
+# Slide minutes are whole numbers, so the two slides count 2 + 2 = 4 and the model's 5-minute placement slide gives 1 minute back
+# to a neighbour in the same phase (see give_back), so the lesson total and the phase totals stay as authored.
+PART1_TIMER, PART2_TIMER = "1:30", "2:30"
+
+
 def part_slides(base, c):
     """The two spec slides for one CFU (Part 1 ANSWER, Part 2 REASON), notes in the fixed order of the approved template
     (CFU design handoff 2026-12-09, rule 7). `base` is the slide the model placed (phase, position)."""
@@ -80,9 +86,10 @@ def part_slides(base, c):
     do1 = 'Show the slide. Give 30 seconds of silent thinking. Say "show me" so everyone holds up a letter card (or 1 to 4 fingers) at once. Scan the cards and note roughly how many show the correct answer. Do not say which is correct yet.'
     look1 = f"Correct answer: {clip(c['correctNote'], 30)}"
     tag = f"Targets misconception {c['code']}: {clip(c['codeText'], 24)}"
-    next1 = "Go straight to the next slide (Why did you choose that?). Do not reveal the answer until after slide 2."
-    one = dict(common, title="Check for understanding", cfu_about=clip(c["bigIdea"], 8), minutes=2, time_note="",
-               timers=[{"label": "Think, then show", "time": "2:00"}], cfu={**cfu, "part": 1},
+    next1 = ("Go straight to the next slide (Why did you choose that?). Do not reveal the answer until after slide 2. "
+             "If about 8 in 10 learners show the correct answer, you may give the answer and the reason in one sentence and skip slide 2.")
+    one = dict(common, title="Check for understanding", cfu_about=clip(c["bigIdea"], 8), minutes=2, time_note="1.5 min",
+               timers=[{"label": "Think, then show", "time": PART1_TIMER}], cfu={**cfu, "part": 1},
                notes=dict(ordered=[["BIG IDEA BEING CHECKED", [clip(c["bigIdea"], 40)]], ["DO", [do1]], ["LOOK FOR", [look1]],
                                    ["WHAT EACH WRONG ANSWER MEANS", [tag] + wrong], ["NEXT", [next1]]],
                           do=[do1], say=[], wait_time="30 seconds of silent thinking.", look_for=[look1, tag] + wrong,
@@ -92,24 +99,76 @@ def part_slides(base, c):
     looks = [clip(x, 26) for x in (c.get("reasonLooks") or [])]
     reteach = [clip(x, 70) for x in ifs[:2]]
     ifl = reteach + ["The class is split: pair a correct learner with an incorrect one for 1 minute to convince each other, then show again.", f"When the check is done, go on to: {c['nextActivity']}."]
-    two = dict(common, title="Why did you choose that?", cfu_about="", minutes=3, time_note="",
-               timers=[{"label": "Talk, share, show again", "time": "3:00"}], cfu={**cfu, "part": 2},
+    two = dict(common, title="Why did you choose that?", cfu_about="", minutes=2, time_note="2.5 min",
+               timers=[{"label": "Talk, share, show again", "time": PART2_TIMER}], cfu={**cfu, "part": 2},
                notes=dict(ordered=[["PURPOSE", [purpose]], ["DO", [do2]], ["LOOK FOR", looks], ["IF…", ifl]],
                           do=[do2], say=[], wait_time="", look_for=looks, if_then=ifl, why_this_works="", answer_key=[], science_note=""))
     return [one, two]
 
 
 def collapse(slides):
-    """Undo expand(): one placement slide per CFU again (what the model authors), so a repair round can re-expand without doubling."""
+    """Undo expand(): one placement slide per CFU again (what the model authors), so a repair round can re-expand without doubling.
+    Also takes back the minute that expand() gave to a neighbouring slide (recorded in the Part 2 slide's cfu.returned)."""
+    slides = [dict(s) for s in slides]
     out = []
-    for sl in slides:
+    for i, sl in enumerate(slides):
         c = sl.get("cfu")
         if not c:
             out.append(sl)
         elif c.get("part") == 1:
             keep = {k: v for k, v in sl.items() if k != "cfu"}
             out.append(dict(keep, minutes=5, time_note="5 min: question, then reasons", timers=[{"label": "Answer, then reason", "time": "5:00"}]))
+        elif c.get("part") == 2 and c.get("returned"):
+            r = c["returned"]
+            rng = range(i + 1, len(slides)) if r["side"] == "after" else range(i - 2, -1, -1)
+            for j in rng:
+                t = slides[j]
+                if not t.get("cfu") and t["title"] == r["title"] and t["phase"] == sl["phase"]:
+                    t["minutes"] -= 1; break
     return out
+
+
+def give_back(out):
+    """Part 1 + Part 2 count 4 minutes, the placement slide counted 5: give the minute back to the nearest slide of the same phase,
+    first the one after the CFU (so every 'STOP at minute N' stays where it was), else the one before. If the phase has no other slide,
+    Part 2 keeps it (3 minutes on the slide, 2:30 on its timer). Returns how many went before the CFU (their stop minute moves by 1)."""
+    moved_before = 0
+    for i, sl in enumerate(out):
+        c = sl.get("cfu")
+        if not c or c.get("part") != 2 or c.get("returned"): continue
+        ph = sl["phase"]
+        j = next((k for k in range(i + 1, len(out)) if not out[k].get("cfu") and out[k]["phase"] == ph), None)
+        side = "after"
+        if j is None:
+            j = next((k for k in range(i - 2, -1, -1) if not out[k].get("cfu") and out[k]["phase"] == ph), None); side = "before"
+        if j is None:
+            sl["minutes"] += 1; continue
+        out[j]["minutes"] += 1
+        c["returned"] = {"side": side, "title": out[j]["title"]}
+        moved_before += side == "before"
+    return moved_before
+
+
+def stop_minutes(spec):
+    """The minute each CFU starts, counted the way build_deck.js does for the glance slide."""
+    at = spec.get("unit_map_minutes", 0) + spec.get("goals_minutes", 0) + (spec["safety"]["minutes"] if spec.get("safety", {}).get("rules") else 0)
+    stops = []
+    for sl in spec["slides"]:
+        if sl.get("check_for_understanding") and not (sl.get("cfu") or {}).get("part") == 2: stops.append(at)
+        at += sl["minutes"]
+    return stops
+
+
+def fix_stop_text(spec):
+    """The model writes 'STOP at minute N' in its glance rows. When expand() gave the minute back to the slide BEFORE a CFU, that stop moved
+    by 1: rewrite N to the computed minute when N is exactly one less (idempotent: a correct N is left alone)."""
+    if "glance" not in spec: return
+    stops = stop_minutes(spec)
+    for r in spec["glance"].get("rows", []):
+        def fix(m):
+            n = int(m.group(2))
+            return m.group(1) + str(n + 1) if (n not in stops and n + 1 in stops) else m.group(0)
+        r["what"] = re.sub(r"(STOP at minute )(\d+)", fix, r["what"])
 
 
 def expand(spec, cfus):
@@ -123,7 +182,9 @@ def expand(spec, cfus):
             out += part_slides(sl, by_id[cid]); placed.append(cid)
         else:   # no id: an ordinary slide; unknown or repeated id: kept as an ordinary slide, the validator reports it (C8)
             out.append(dict(sl, check_for_understanding=False))
+    give_back(out)
     spec["slides"] = out
+    fix_stop_text(spec)
     spec["cfu_expected"] = sorted(by_id)
     spec["cfu_held"] = sorted(c["id"] for c in cfus if holds(c))
     return spec

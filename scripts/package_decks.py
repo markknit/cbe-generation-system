@@ -5,8 +5,8 @@
 
 Layout (Mark, 2026-12-09):
   <Subject>/<SubStrand>/PrePost_Exam/                      P1's pre/post set for the sub-strand (question booklet(s), answer sheet(s), teacher guide)
-  <Subject>/<SubStrand>/_Whole_substrand_lesson_plan_documents/   P1's sequence, summary table, final explanation (+ teacher key), docx and pdf
-  <Subject>/<SubStrand>/Lesson_NN_<title>/Lesson_plan/     that lesson's pages cut from P1's lesson-sequence PDF, plus its Quick Check and Answer Key
+  <Subject>/<SubStrand>/Lesson_plans/                      the sub-strand's lesson plans kept together as ONE unit (Mark, 2026-12-09): P1's lesson sequence, summary table, final explanation (+ teacher key), docx and pdf
+  <Subject>/<SubStrand>/Lesson_NN_<title>/Quick_Check/     that lesson's Quick Check and Answer Key (P1's per-lesson files)
   <Subject>/<SubStrand>/Lesson_NN_<title>/Presentation/    <deck>.pptx, <deck>.pdf, Teacher_aids/ (teacher notes, handouts, reference figures)
   _json_for_lesson_editor/<Subject>/<SubStrand>/L01.spec.json, .aids.json, .buildlog.json, .layout.json, .ids.json   (all json, for the lesson-plan editor only)
 The pipeline's own folders (data/outputs/presentations_<tag>, data/presentations_specs_<tag>) are left untouched.
@@ -97,27 +97,22 @@ def main():
                 # whole-sub-strand lesson plan documents
                 seq_pdf = None
                 if v2dir:
-                    wdir = os.path.join(sdir, "_Whole_substrand_lesson_plan_documents"); os.makedirs(wdir)
+                    wdir = os.path.join(sdir, "Lesson_plans"); os.makedirs(wdir)
                     for f in sorted(glob.glob(os.path.join(v2dir, "*.docx"))): shutil.copy2(f, wdir)
                     for f in sorted(glob.glob(os.path.join(pdfdir, "*.pdf"))):
                         shutil.copy2(f, wdir)
-                        if f.endswith("_CBE_LessonSequence.pdf"): seq_pdf = f
-                ranges = lesson_pdf_pages(seq_pdf)[0] if seq_pdf else {}
                 for deck in sorted(glob.glob(os.path.join(sub_dir, "*.pptx"))):
                     base = os.path.basename(deck)[:-5]
                     m = re.search(r"_L(\d+)_(.+)$", base)
                     ln, title = int(m.group(1)), m.group(2)
                     ldir = os.path.join(sdir, f"Lesson_{ln:02d}_{title}")
-                    pdir, plan = os.path.join(ldir, "Presentation"), os.path.join(ldir, "Lesson_plan")
+                    pdir, plan = os.path.join(ldir, "Presentation"), os.path.join(ldir, "Quick_Check")
                     os.makedirs(pdir); os.makedirs(plan)
                     shutil.copy2(deck, pdir)
                     if not a.no_pdf and not to_pdf(deck, pdir): gaps.append(f"{subj}/{sub} L{ln}: PDF export failed")
                     aids = deck[:-5] + "_aids"
                     if os.path.isdir(aids):
                         shutil.copytree(aids, os.path.join(pdir, "Teacher_aids"))
-                    if ln in ranges:
-                        cut_pdf(seq_pdf, *ranges[ln], os.path.join(plan, f"Lesson_{ln:02d}_lesson_plan.pdf"))
-                    else: gaps.append(f"{subj}/{sub} L{ln}: lesson pages not found in the sequence PDF")
                     for f in sorted(glob.glob(os.path.join(v2dir or "", "quiz", f"*_L{ln}_*"))) if v2dir else []:
                         if f.endswith((".docx", ".pptx")): shutil.copy2(f, plan)
                     jdir = os.path.join(jroot, subj, sub)
@@ -136,8 +131,8 @@ def main():
                     n += 1
     open(os.path.join(out, "README.txt"), "w").write(
         "Teacher package. Subject / sub-strand / (PrePost_Exam, one folder per lesson).\n"
-        "Lesson folder: Lesson_plan (that lesson's pages of the lesson sequence, its Quick Check and Answer Key) and Presentation (.pptx, .pdf, Teacher_aids).\n"
-        "_Whole_substrand_lesson_plan_documents: the full sequence, summary table and final explanation (Word and PDF) for the sub-strand.\n"
+        "Lesson_plans: the sub-strand's lesson sequence, summary table and final explanation (Word and PDF), kept together as one unit.\n"
+        "Lesson folder: Quick_Check (that lesson's Quick Check and Answer Key) and Presentation (.pptx, .pdf, Teacher_aids).\n"
         "PrePost_Exam: P1's pre/post set (draft, not teacher-reviewed); the Maths set carries both the Core and Essential papers.\n"
         "_json_for_lesson_editor holds every json file (deck specs, aids, build logs, layout reports, ids). It is for the lesson-plan editor only.\n"
         "Built by scripts/package_decks.py from the pipeline folders; do not edit by hand.\n")

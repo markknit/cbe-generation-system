@@ -45,7 +45,7 @@ function composeNotes(n, o = {}) {
   const L = [];
   const sec = (label, items) => { const v = (Array.isArray(items) ? items : [items]).filter(s => s && String(s).trim()); if (v.length) { L.push('', label, ...v.map(s => (Array.isArray(items) ? '• ' + s : s))); } };
   if (o.phaseHeader) L.push(o.phaseHeader);
-  if (o.time !== undefined) L.push(`TIME: ${plural(o.time)}${o.timeNote ? ' ' + o.timeNote : ''}`);
+  if (o.time !== undefined) L.push(/^\d+(\.\d+)? min$/.test(o.timeNote || '') ? `TIME: ${o.timeNote}` : `TIME: ${plural(o.time)}${o.timeNote ? ' ' + o.timeNote : ''}`);   // CFU slides: 'TIME: 1.5 min' / 'TIME: 2.5 min' (P1, 2026-12-09)
   if (n.ordered) { for (const [label, items] of n.ordered) sec(label, items); if (o.resourceLines && o.resourceLines.length) sec('RESOURCE LINKS (plain URLs, for printed copies)', o.resourceLines); return L.join('\n').replace(/^\n+/, ''); }   // CFU slides: the fixed order of the approved template
   if (o.lead) sec(o.lead.label, o.lead.items);
   sec('DO', n.do); sec('SAY', n.say);
@@ -198,7 +198,7 @@ function build(dataPath, lessonNo, specPath, outPath) {
     const boxH = Math.min(1.05, Math.max(0.62 * K, heightIn(rq, 14, qw, false) + 0.16)), qh = boxH - 0.06;
     s.addShape(pptx.ShapeType.rect, { x: 0.4 * K, y: 1.22 * K, w: 7.0 * K, h: boxH, fill: { color: 'F1F2F4' }, line: { color: 'D9DCE1', width: 1 } });
     s.addText(rq, { x: 0.55 * K, y: 1.22 * K, w: qw, h: boxH, fontFace: CFG.font, fontSize: fitPt(rq, qw, qh, pts), italic: true, color: T.ink, margin: 0, valign: 'middle', fit: 'none' });
-    cfuTimer(s, (sl.timers && sl.timers[0]) || { time: '3:00', label: 'Talk, share, show again' }, 0.95 * K, 0.89 * K);
+    cfuTimer(s, (sl.timers && sl.timers[0]) || { time: '2:30', label: 'Talk, share, show again' }, 0.95 * K, 0.89 * K);
     s.addText([{ text: 'I chose ', options: { color: T.ink } }, { text: '____', options: { color: CFU_HEX } }, { text: ' because ', options: { color: T.ink } }, { text: '_______________________', options: { color: CFU_HEX } }, { text: ' .', options: { color: T.ink } }],
       { x: 0.4 * K, y: 2.05 * K, w: 9.2 * K, h: 0.75 * K, fontFace: CFG.font, fontSize: 37, bold: true, margin: 0, valign: 'middle', fit: 'none' });
     const steps = [['1', 'Tell your partner', '1 min', 'Use the sentence. Say your reason, not just the letter.'], ['2', 'Share with the class', '1 min', 'Your teacher asks one person from each answer group.'], ['3', 'Show me again', '30 sec', 'Changed your mind? Show your new answer.']];
@@ -221,7 +221,7 @@ function build(dataPath, lessonNo, specPath, outPath) {
     const qText = isPh ? '[Question: write after pre/post is finished]' : (q.question || '');
     const qw = 7.0 * K, qh = 0.95 * K;
     s.addText(qText, { x: 0.4 * K, y: 0.95 * K, w: qw, h: qh, fontFace: CFG.font, fontSize: fitPt(qText, qw, qh, [27, 25, 23, 21, 20, 19, 18, 17, 16, 15], true), bold: true, color: isPh ? T.muted : T.ink, margin: 0, valign: 'top', fit: 'none' });
-    cfuTimer(s, (sl.timers && sl.timers[0]) || { time: '2:00', label: 'Think, then show' }, 0.95 * K, 0.85 * K);
+    cfuTimer(s, (sl.timers && sl.timers[0]) || { time: '1:30', label: 'Think, then show' }, 0.95 * K, 0.85 * K);
     s.addText('PART 1 OF 2: ANSWER', { x: 0.4 * K, y: 1.95 * K, w: 7.0 * K, h: 0.25 * K, fontFace: CFG.font, fontSize: 13, bold: true, color: CFU_HEX, margin: 0, charSpacing: 1 });
     const opts = ['A', 'B', 'C', 'D'].map((L, i) => ({ L, text: isPh ? '[answer option]' : ((q.options || [])[i] || '') }));
     const tw = 3.5 * K, th = 0.95 * K - 0.12;
