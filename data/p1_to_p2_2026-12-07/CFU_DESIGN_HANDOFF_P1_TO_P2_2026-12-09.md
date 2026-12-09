@@ -59,3 +59,7 @@ All 14 Maths units are released for decks from the `KEEP` rows. Maths teachers h
 
 - Post on the coordination repo (label `needs:p1`) for any CFU you cannot place, any `KEEP` that looks wrong, and any lesson where the 15-minute gap fails.
 - Send Mark, before rebuilding the other decks, the same thing CFU-updates asks for: for the first lesson you rebuild, the list of big ideas, where each CFU goes, and the slide layout. Suggested: Biology Animal Nutrition Lesson 7, the worked example.
+
+## 7. Open questions and pending reviews
+
+See `CFU_OPEN_QUESTIONS_2026-12-09.md` (summary) and `CFU_OPEN_QUESTIONS_2026-12-09.csv` (184 teacher checks, one row each, with who answers). Build now; carry the notes in your build log; do not put them on slides. All 380 BUILD CFUs are drafted by P1 and not teacher-reviewed.
