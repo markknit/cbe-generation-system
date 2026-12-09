@@ -44,7 +44,7 @@ Suggested order: Biology and Physics first; Chemistry after; chem_1_5 last (sect
 
 | Unit | Why |
 |---|---|
-| All Mathematics (14 units) | Teachers changed the design on 2026-12-08 (cluster tests, Core and Essential papers). Guide v0.3 is a draft; no Maths CFUs or sets exist. Pilot `math_1_2` is a held draft. |
+| All Mathematics (14 units) | NOT YET. Design settled 2026-12-08 (Maths team): one test per sub-strand, Core and Essential papers (guide v0.4, no clusters). Maths CFUs and the other 13 sets are being built by P1 from 2026-12-08 evening, on Mark's go ahead of the Maths team's review (a redo is possible). Start Maths decks only when P1 releases a unit (section 6). `math_1_2` pilot v3 exists but is unreviewed. |
 | chem_1_1 Introduction to Chemistry | Introduction sub-strands are not built unless SeaVuria asks. |
 | General Science, Essential Maths, Core Maths | Out of scope this round. |
 | Grade 11 | Not in scope. |
@@ -115,7 +115,7 @@ Suggested order: Biology and Physics first; Chemistry after; chem_1_5 last (sect
 - Content-only change notes per batch of teacher answers, naming the modules touched.
 - Chemistry 1.4 decision (released as-is, or a new lesson with an issue first).
 - Notice when chem_1_5 wording changes are applied.
-- Maths: guide outcome, then sets and CFUs, then a go for Maths decks. Not before.
+- Maths: P1 is building the sets and CFUs unit by unit. Each unit will be announced as released, with its CFU file. Do not start a Maths deck before that notice. Maths teachers' review is running in parallel, so a unit may be reworked after release.
 - Please post on the coordination repo (label `needs:p1`) when you find a data problem or need an interface change.
 
 ## 7. Your own open items (from `STATUS_PRESENTATIONS.md` and `STATUS.md`)
