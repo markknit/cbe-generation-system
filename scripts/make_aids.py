@@ -57,12 +57,14 @@ def main():
         n = int(re.match(r"L(\d+)", fn).group(1))
         if only and f"L{n}" not in only: continue
         spec = json.load(open(sp)); ap = sp.replace(".spec.json", ".aids.json")
-        dp = glob.glob(os.path.join(ROOT, "data/outputs/v2", "*", sub, "*_data.json"))[0]
+        import stamp_ids
+        dp = stamp_ids.data_for("Mathematics" if subj in ("Maths", "Mathematics") else subj, sub)  # by subject, not glob order (Core Maths shares folder names)
+        uid, lid = stamp_ids.ids_for(dp, n)
         if force or not os.path.exists(ap):
             body = oe.responses_body(model, SYSTEM, build_user(dp, n, spec), SCHEMA, "aids", effort="high", max_output_tokens=60000)
             out, u = oe.parse_response(oe.create_response(body))
             c = oe.cost(u); total += c
-            json.dump(out, open(ap, "w"), indent=1, ensure_ascii=False)
+            json.dump({"unitId": uid, "lessonId": lid, **out}, open(ap, "w"), indent=1, ensure_ascii=False)
             print(f"L{n}: {len(out['aids'])} aid(s) ~${c:.2f}  {[x['kind'] for x in out['aids']]} {out['no_aid_reason'][:80]}")
         decks = glob.glob(os.path.join(deck_root, subj, sub, f"*_L{n}_*.pptx"))
         deck = decks[0]; base = deck[:-5] + "_aids"

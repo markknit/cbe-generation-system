@@ -479,6 +479,10 @@ def finish(job, review):
     json.dump(log, open(os.path.join(spec_dir, f"L{n}.buildlog.json"), "w"), indent=1, ensure_ascii=False)
     majors = [f for f in review["findings"] if f["severity"] == "major"]
     drop_stale_decks(job)
+    import stamp_ids  # unitId + lessonId at the top level of the spec (issue 23); the deck build already checked them against the ledger
+    uid, lid = stamp_ids.ids_for(job["data"], n)
+    bad = stamp_ids.problems(uid, lid) or stamp_ids.stamp(job["spec_path"], uid, lid)
+    if bad: print("  ID problem: " + "; ".join(bad), flush=True)
     job["stage"] = "done"; job["total_usd"] = total; job["clean"] = not job["problems"] and not majors
     if job["clean"]:  # the hash marks a good result, so a later `plan` can skip this lesson
         open(os.path.join(spec_dir, f"L{n}.inputhash"), "w").write(job["hash"])

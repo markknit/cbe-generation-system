@@ -57,12 +57,33 @@ function composeNotes(n, o = {}) {
   return L.join('\n').replace(/^\n+/, '');
 }
 
+function checkIds(data, lesson, spec) {
+  const unitId = data.META.unitId, lessonId = lesson.lessonId;
+  const bad = [];
+  if (!/^ARES-U-[0-9A-HJKMNP-TV-Z]{8}$/.test(unitId || '')) bad.push(`META.unitId missing or malformed (${unitId})`);
+  if (!/^ARES-L-[0-9A-HJKMNP-TV-Z]{8}$/.test(lessonId || '')) bad.push(`lessonId missing or malformed (${lessonId})`);
+  const lp = path.join(__dirname, '..', '..', 'data', 'id_ledger.json');
+  if (fs.existsSync(lp)) {
+    const led = JSON.parse(fs.readFileSync(lp, 'utf8')), L = (led.lessons || {})[lessonId], U = (led.units || {})[unitId];
+    if (!U || U.status !== 'active') bad.push(`unit ${unitId} is not active in data/id_ledger.json`);
+    if (!L || L.status !== 'active') bad.push(`lesson ${lessonId} is not active in data/id_ledger.json`);
+    else if (L.unitId !== unitId) bad.push(`lesson ${lessonId} belongs to unit ${L.unitId} in the ledger, not ${unitId}`);
+  } else bad.push('data/id_ledger.json not found');
+  if (spec.lessonId && spec.lessonId !== lessonId) bad.push(`spec was authored for ${spec.lessonId}, the lesson data says ${lessonId}`);
+  if (spec.unitId && spec.unitId !== unitId) bad.push(`spec unitId ${spec.unitId} differs from the lesson data ${unitId}`);
+  if (bad.length) throw new Error('ID check failed: ' + bad.join('; '));
+  return { unitId, lessonId };
+}
+
 function build(dataPath, lessonNo, specPath, outPath) {
   const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
   require('./lib/figures').setBW(/^math/i.test(String(data.META.subject)));   // Maths diagrams print in black and white
   const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
   const lesson = data.LESSONS.find(l => l.number === lessonNo);
   if (!lesson) throw new Error(`lesson ${lessonNo} not in ${dataPath}`);
+  // IDs (coordination issue 23): the deck is tied to the lesson by lessonId, never by lesson number. Fail the build if the IDs are
+  // missing, not active in P1's ledger, or the spec was authored for a different lesson.
+  const ids = checkIds(data, lesson, spec);
   const meta = data.META, nLessons = data.LESSONS.length, lessonLen = lessonLength(lesson);
   const attr = deckAttribution();
   const res = resourceIndex(lesson);
@@ -538,7 +559,7 @@ function build(dataPath, lessonNo, specPath, outPath) {
 
   report.notes_count = notesOf.length;
   return pptx.write({ outputType: 'nodebuffer' }).then(async buf => {
-    const out = await withNotes(buf, notesOf);
+    const out = await withNotes(buf, notesOf, ids);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, out);
     fs.writeFileSync(outPath.replace(/\.pptx$/, '.layout.json'), JSON.stringify(report, null, 1));
@@ -570,7 +591,7 @@ async function dedupeMedia(zip) {
   for (const f of remap.keys()) zip.remove('ppt/media/' + f);
   return remap.size;
 }
-async function withNotes(buf, notesOf) {
+async function withNotes(buf, notesOf, ids) {
   const zip = await JSZip.loadAsync(buf);
   for (let i = 0; i < notesOf.length; i++) {
     const p = `ppt/notesSlides/notesSlide${i + 1}.xml`;
@@ -586,7 +607,7 @@ async function withNotes(buf, notesOf) {
     zip.file(p, xml);
   }
   await dedupeMedia(zip);
-  await require('./lib/normalise').normaliseOfficeZip(zip);   // fixed dates: same content, same bytes (issue 30)
+  await require('./lib/normalise').normaliseOfficeZip(zip, { keywords: `${ids.unitId} ${ids.lessonId}` });   // IDs in docProps keywords; fixed dates: same content, same bytes (issue 30)
   return zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', platform: 'UNIX' });
 }
 
