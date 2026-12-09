@@ -57,7 +57,7 @@ def main():
         n = int(re.match(r"L(\d+)", fn).group(1))
         if only and f"L{n}" not in only: continue
         spec = json.load(open(sp)); ap = sp.replace(".spec.json", ".aids.json")
-        dp = glob.glob(os.path.join(ROOT, "data/outputs/v2", subj, sub, "*_data.json"))[0]
+        dp = glob.glob(os.path.join(ROOT, "data/outputs/v2", "*", sub, "*_data.json"))[0]
         if force or not os.path.exists(ap):
             body = oe.responses_body(model, SYSTEM, build_user(dp, n, spec), SCHEMA, "aids", effort="high", max_output_tokens=60000)
             out, u = oe.parse_response(oe.create_response(body))

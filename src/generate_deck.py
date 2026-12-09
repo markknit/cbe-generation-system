@@ -25,6 +25,7 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from deck_spec_schema import SPEC_A, SPEC_B, REVIEW, merge  # noqa: E402
+import cfu_data  # noqa: E402
 
 CFG = yaml.safe_load(open(os.path.join(ROOT, "config", "deck_generation.yaml")))
 USAGE_LOG = os.path.join(ROOT, "logs", "deck_usage.jsonl")
@@ -141,12 +142,11 @@ Code does these for you; do NOT write them: footer text, logos, phase colours, f
 6. STUDENT SLIDES vs NOTES. Slides face students: short, plain English, one idea per slide, big text. Aim for at most ~35 words of student text per slide (tables and cards excepted); bullet items under 12 words; table cells short. Everything the teacher needs (what to do, say, look for, answers) goes in notes. A student-facing slide never contains teacher instructions or answers.
 7. BIG IDEAS AND CHECKS FOR UNDERSTANDING (Manual section 8, 'Check for Understanding (CFU) Placement and Alignment' and its steps 1-7, binding). 
 STEP 1 BIG IDEAS FIRST: before writing any slide, read the lesson's learning outcomes and write big_ideas: 1 or 2 strings, ONE SENTENCE each, the ideas students must understand before the lesson can go on. A big idea is something the rest of the lesson depends on; facts, vocabulary and the steps of an activity are NOT big ideas. If the lesson has no idea that later work depends on, give the single most important one anyway. big_ideas is shown to the teacher on the hidden glance slide.
-STEP 2 HOW MANY: ONE CFU per big idea, so the number of CFU slides never exceeds len(big_ideas). lesson_length_minutes under 60 = exactly 1 CFU; 60 or more = at most 2. Never put two CFUs within 15 minutes of each other (count minutes from the start of the first slide). If you want more checks you are checking facts: turn them into discussion prompts in the notes (say) of the slide they belong to. Discussion questions are NOT CFUs and never get their own slide.
+STEP 2 HOW MANY: the number of CFUs is FIXED by `cfus_to_place` in the input (0, 1 or 2, drafted by the lesson-plan team and already written). Place exactly one CFU slide for each entry, no more and no fewer; if the list is empty, the lesson has NO CFU slide (do not invent one). Do not write a question yourself. If you want more checks you are checking facts: turn them into discussion prompts in the notes (say) of the slide they belong to. Discussion questions are NOT CFUs and never get their own slide.
 STEP 3 WHERE: put the CFU right after the activity that builds a big idea has finished and BEFORE the next activity that depends on it. Test: if half the class got this wrong, would the next activity fall apart? NEVER put a CFU after or for: predictions; partner talk; Driving Question Board notes and votes; written work the teacher already collects and scores (Claim-Evidence-Reasoning, the short written explanation, the Final Explanation): that work is the check.
 STEP 4 (exit ticket) is NOT authored here; do not add one.
-STEP 5 HOW: a separate slide titled 'Check for understanding' (check_for_understanding true, 3 minutes in the timer, 2-3 minutes in time_note), placed in the phase of the slide before it. Set cfu_about to a short phrase naming the idea checked (for example 'digestion vs absorption'; empty string on every other slide). The code draws the banner, letter options and timer.
-There is NO pre/post assessment or misconception list yet, so write NO CFU question: the slide's single text block says exactly 'PLACEHOLDER CFU - write after pre/post is finished.' 
-STEP 6 NOTES IN THIS ORDER: do = 'Show the slide. Give 30 seconds of silent thinking. Say "show me." Scan the cards; count roughly how many are correct.'; look_for = the correct answer and reasoning for the big idea, as the criterion only; say = 'MISCONCEPTIONS: what each wrong answer reveals. Targets Misconception #__: to be assigned from the unit list after the pre/post is finished.'; if_then has THREE entries: (a) 'Most students (about 8 in 10) are correct: say the right answer and why in one sentence, then move on to <next slide title>.' (b) 'Many are wrong: do a 3-5 minute reteach. <a SPECIFIC reteach move for this big idea, using the lesson's own materials>' (c) 'The class is split: pair a correct student with an incorrect one for 1 minute to convince each other, then show again.'
+STEP 5 HOW: for each entry of `cfus_to_place`, add ONE slide titled 'Check for understanding' at the position its `when` and `next_activity` describe (right after the activity that builds the idea, before the activity that depends on it; `phase_tag` is a hint, use the phase of the slide before it). Set check_for_understanding true, cfu_id to the entry's id (C1, C2), cfu_about to a short phrase naming the idea, minutes 5, blocks an empty list, and leave notes empty (empty lists and empty strings). The code replaces your slide by the two real CFU slides (Part 1 the question and answer choices; Part 2 'Why did you choose that?'), with the question, choices and notes written by the lesson-plan team, and takes their 5 minutes from your slide. `question_for_context_only` is there so you place the slide sensibly: never copy it. Do NOT place a CFU slide after predictions, partner talk, Driving Question Board notes or votes, or written work the teacher collects and scores. Take the 5 minutes from the activity around it so the lesson total is unchanged.
+STEP 6 NOTES: written by the lesson-plan team and inserted by the code, so you write none for CFU slides.
 Every other slide has check_for_understanding false. Set student_task true on any slide where students write, draw, fill in, sort or label: it then needs a model answer in answer_key (worked calculations with units where relevant).
 8. PHASES. Slides run Predict, then Observe, then Explain, then Driving Question Board (phase "dqb"), then Model Building, each phase contiguous, in the SoW's order. Use ALL five phases. Predict: individual silent writing first, then pair talk, with a timer slide and a sharing slide ("BEFORE - Our Predictions", no corrections). Observe: record only what is seen/measured; for practicals a demonstration slide with numbered steps then a "Your turn" slide, with a recording format (table with units in headings or drawing guide). Explain: students return to predictions, build the explanation with small questions, name the idea AFTER they understand it, end with a short written explanation (Claim-Evidence-Reasoning or sentence starters). DQB: evidence notes use something seen or measured today; include a class vote. Model Building: ONE model revised in a new colour each lesson, list the revisions, ask for evidence, end with a one-sentence prediction for the next lesson.
 9. TIMERS. Put a timer (label + m:ss) on slides with timed silent tasks, as the SoW states them. Timers are not slide minutes.
@@ -204,6 +204,11 @@ def micrograph_library():
     return {k: v["alt"] for k, v in json.load(open(p)).items()}
 
 
+MATHS_RULES = ("This is a MATHEMATICS lesson: these rules add to the manual. (1) Every figure and diagram is printed in black and white: use the figure families (grid, geometry, numberline, graph); tell lines and shapes apart by dash style and labels, never by colour words. "
+               "Illustrations are scene-setting pictures only; never put a mathematical diagram, graph or worked result in one. (2) Write powers with superscript characters (2³, x⁻², 10⁻³), logarithm bases as subscripts (log₂ 8) and a fraction as a/b; use only notation the lessons so far have introduced. "
+               "(3) Where the lesson plan has learners use a calculator or a table of values, say so in DO and in the materials. Give worked values exactly as the lesson plan has them; never invent a number. (4) Kenyan contexts, plain English, British spelling.")
+
+
 def drivingQ(u):
     s = str(u.get("drivingQuestion", ""))
     m = re.search(r'DRIVING QUESTION:\s*["\u201c]([^"\u201d]+)["\u201d]', s, re.I)
@@ -226,6 +231,8 @@ def payload(data, lesson, resources, tpl_labels, data_path=None):
         "diagram_templates_and_allowed_labels": tpl_labels,
         "figure_families_you_may_use": figure_docs(),
         "required_figures": required_figures(data_path, lesson["number"]),
+        "cfus_to_place": [cfu_data.placement(c) for c in cfu_data.cfus_for(lesson.get("lessonId", "")) if not cfu_data.holds(c)],
+        **({"mathematics_rules": MATHS_RULES} if str(data["META"].get("subject", "")).lower().startswith("math") else {}),
         "icon_names_you_may_use": icon_names(),
         "existing_illustrations_reuse_these_ids_when_they_fit": art_catalogue(),
         "micrograph_library_real_photographs_id_to_what_it_shows": micrograph_library(),
@@ -288,7 +295,7 @@ B_PROBLEM = re.compile(r"glance|unit map|goals|key word|title slide|S11|S12|S7\b
 
 def part_a_of(spec):
     return {"unit_map_minutes": spec["unit_map_minutes"], "goals_minutes": spec["goals_minutes"], "safety_minutes": spec["safety"]["minutes"], "hero": spec.get("hero", {"art_id": "", "prompt": "", "alt": "", "icon": ""}), "big_ideas": spec.get("glance", {}).get("big_ideas", []),
-            "summary_minutes": spec["summary"]["minutes"], "slides": spec["slides"], "figure_coverage": spec.get("figure_coverage", []), "build_log": spec["build_log"]}
+            "summary_minutes": spec["summary"]["minutes"], "slides": cfu_data.collapse(spec["slides"]), "figure_coverage": spec.get("figure_coverage", []), "build_log": spec["build_log"]}
 
 
 def msgs_a(pay_text, fix=None, prev=None):
@@ -296,7 +303,7 @@ def msgs_a(pay_text, fix=None, prev=None):
     base = {"type": "text", "text": pay_text, "cache_control": {"type": "ephemeral"}}
     tail = ""
     if fix:
-        tail = ("\n\n# PREVIOUS ATTEMPT (your Part A, which has problems)\n" + json.dumps({k: prev.get(k, []) for k in ("big_ideas", "unit_map_minutes", "goals_minutes", "hero", "slides", "figure_coverage")} | {"safety_minutes": prev["safety"]["minutes"], "summary_minutes": prev["summary"]["minutes"]}, ensure_ascii=False) +
+        tail = ("\n\n# PREVIOUS ATTEMPT (your Part A, which has problems)\n" + json.dumps({k: (cfu_data.collapse(prev.get(k, [])) if k == "slides" else prev.get(k, [])) for k in ("big_ideas", "unit_map_minutes", "goals_minutes", "hero", "slides", "figure_coverage")} | {"safety_minutes": prev["safety"]["minutes"], "summary_minutes": prev["summary"]["minutes"]}, ensure_ascii=False) +
                 "\n\n# PROBLEMS TO FIX (fix every one; change nothing else that is correct; return the COMPLETE corrected Part A)\n" + json.dumps(fix, ensure_ascii=False, indent=1))
     return [base, {"type": "text", "text": "Build the deck spec for this lesson only. Follow the manual exactly.\n\n" + PART_A + tail}]
 
@@ -313,6 +320,15 @@ def msgs_b(pay_text, a, fix=None):
     return [base, {"type": "text", "text": b_msg}]
 
 
+def lesson_id(data_path, lesson_no):
+    return next((l.get("lessonId", "") for l in json.load(open(data_path, encoding="utf8"))["LESSONS"] if l["number"] == lesson_no), "")
+
+
+def merge_with_cfus(a, b, data_path, lesson_no):
+    """merge(), then replace the model's CFU placements by the two P1 CFU slides (question, options and notes copied from the file)."""
+    return cfu_data.expand(merge(a, b), cfu_data.cfus_for(lesson_id(data_path, lesson_no)))
+
+
 def author_spec(client, sysm, pay_text, fix=None, prev=None, tag="", redo="AB"):
     """Two structured calls (A: slides, B: the rest) -> merged spec. Returns (spec, usages)."""
     usages = []
@@ -323,7 +339,11 @@ def author_spec(client, sysm, pay_text, fix=None, prev=None, tag="", redo="AB"):
         usages.append({"step": "author-A", **u})
     b, u = call(client, CFG["model"], sysm, msgs_b(pay_text, a, fix), SPEC_B, f"author-B {tag}")
     usages.append({"step": "author-B", **u})
-    return merge(a, b), usages
+    try:
+        lid = json.loads(pay_text.split("\n", 1)[1])["THIS_LESSON_FROM_THE_SOW"].get("lessonId", "")
+    except Exception:
+        lid = ""
+    return cfu_data.expand(merge(a, b), cfu_data.cfus_for(lid)), usages
 
 
 def run(cmd):

@@ -153,6 +153,42 @@ def plan(a):
     print(f"planned {len(st['jobs'])} lesson(s): {c}  run={a.run}")
 
 
+def fix_from_state(a):
+    """Like `fix`, but the problems are the validator problems and major review findings a lesson had in an EARLIER run (--audit is that run's state.json)."""
+    st = load(a.run); old = json.load(open(a.audit))["jobs"]
+    for key, job in st["jobs"].items():
+        o = old.get(key)
+        sp = os.path.join(prior_spec_dir(job) or "", f"L{job['lesson']}.spec.json")
+        if not o or not os.path.exists(sp) or job["stage"] != "A":
+            continue
+        majors = [f for f in (o.get("review") or {}).get("findings", []) if f["severity"] == "major"]
+        texts = list(o.get("problems", [])) + [f["problem"] + " Fix: " + (f.get("fix") or "") + " (slide: " + f["slide"] + ")" for f in majors]
+        if not texts:
+            continue
+        job.update(spec=json.load(open(sp, encoding="utf8")), round=1, fix={"validator_and_layout_problems": list(o.get("problems", [])), "review_major_findings": majors}, redo="AB", stage="A", problems=texts)
+        job["rounds"].append({"round": 0, "problems": texts, "review": None})
+        print(f"  {key}: repair from earlier findings ({len(majors)} major, {len(o.get('problems', []))} problem(s))")
+    save(a.run, st)
+
+
+def fix_from_audit(a):
+    """Start a repair round for planned lessons from an audit file (scripts/audit_cfu_placement.py --json): the saved spec goes back to
+    author-A with the audit's verdict as the problem to fix. Plan the run first with --force and the same --lessons."""
+    st = load(a.run)
+    audit = json.load(open(a.audit))
+    for key, job in st["jobs"].items():
+        mine = [r for r in audit if r["lesson"] == job["lesson"] and r["verdict"] != "ok" and r.get("data", job["data"]) == job["data"]]
+        sp = os.path.join(prior_spec_dir(job) or "", f"L{job['lesson']}.spec.json")
+        if not mine or not os.path.exists(sp):
+            job["stage"] = "done"; job["note"] = "no audit finding"; continue
+        texts = [f"CFU {r['cfu']} (misconception {r['code']}) is misplaced at minute {r['minute']}: it must come right after the slide '{r['follows_slide']}' "
+                 f"(where the activity the lesson-plan team named finishes) and before the next activity. {r['reason']} Move that CFU placement slide there; keep every other slide's order and the lesson total minutes." for r in mine]
+        job.update(spec=json.load(open(sp, encoding="utf8")), round=1, fix={"validator_and_layout_problems": texts, "review_major_findings": []}, redo="AB", stage="A", problems=texts)
+        job["rounds"].append({"round": 0, "problems": texts, "review": None})
+        print(f"  {key}: repair from audit ({len(mine)} CFU placement(s))")
+    save(a.run, st)
+
+
 def prior_spec_dir(job):
     data, lesson = paths(job)
     meta = data["META"]
@@ -287,7 +323,7 @@ def collect(run, st):
             if stage == "A":
                 job["a"] = obj; job["stage"] = "B"
             elif stage == "B":
-                job["spec"] = merge(job["a"], obj); job["stage"] = "build" if st["config"].get("skip_art") else "art"
+                job["spec"] = gd.cfu_data.expand(merge(job["a"], obj), gd.cfu_data.cfus_for(gd.lesson_id(job["data"], job["lesson"]))); job["stage"] = "build" if st["config"].get("skip_art") else "art"
             else:
                 job["review"] = obj; job["stage"] = "judge"
         for custom, m in b["meta"].items():  # a request missing from the results must not hang forever
@@ -418,6 +454,19 @@ def start_repair(job, problems, majors):
         job["spec"] = prev_spec; job["stage"] = "A"  # msgs_a gets fix + the previous spec
 
 
+def drop_stale_decks(job):
+    """A lesson whose title changed between runs gets a new file name; remove the old deck and its side files (.layout.json, .quizlinks.csv, ...)."""
+    dp = job.get("deck_path")
+    if not dp or not os.path.exists(dp): return
+    d, stem = os.path.dirname(dp), os.path.basename(dp).split(".")[0]
+    marker = f"_L{job['lesson']}_"
+    if marker not in stem: return
+    prefix = stem.split(marker)[0] + marker
+    for f in sorted(os.listdir(d)):
+        if f.startswith(prefix) and f.split(".")[0] != stem:
+            os.remove(os.path.join(d, f)); print(f"  removed stale file from an earlier title: {f}", flush=True)
+
+
 def finish(job, review):
     spec_dir = os.path.dirname(job["spec_path"])
     n = job["lesson"]
@@ -427,6 +476,7 @@ def finish(job, review):
            "model": None}
     json.dump(log, open(os.path.join(spec_dir, f"L{n}.buildlog.json"), "w"), indent=1, ensure_ascii=False)
     majors = [f for f in review["findings"] if f["severity"] == "major"]
+    drop_stale_decks(job)
     job["stage"] = "done"; job["total_usd"] = total; job["clean"] = not job["problems"] and not majors
     if job["clean"]:  # the hash marks a good result, so a later `plan` can skip this lesson
         open(os.path.join(spec_dir, f"L{n}.inputhash"), "w").write(job["hash"])
@@ -483,7 +533,8 @@ def alldone(st):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["plan", "step", "run", "status"])
+    ap.add_argument("cmd", choices=["plan", "step", "run", "status", "fix"])
+    ap.add_argument("--audit", default="", help="fix: audit_cfu_placement.py --json file")
     ap.add_argument("--run", required=True)
     ap.add_argument("--data", action="append", default=[])
     ap.add_argument("--lessons", default="")
@@ -503,6 +554,8 @@ def main():
         if not a.data:
             sys.exit("plan needs --data")
         plan(a)
+    elif a.cmd == "fix":
+        (fix_from_state if a.audit.endswith("state.json") else fix_from_audit)(a)
     elif a.cmd == "status":
         status(load(a.run))
     elif a.cmd == "step":

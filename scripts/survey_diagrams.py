@@ -26,6 +26,7 @@ import generate_deck as gd  # noqa: E402
 OUT = os.path.join(ROOT, "data", "presentations_specs", "_survey")
 MAN = os.path.join(OUT, "manifest.json")
 RES = os.path.join(OUT, "survey.jsonl")
+MAN_ADD = os.path.join(OUT, "manifest_append.json")   # --append runs: survey a few more lessons without touching survey.jsonl
 MODEL = "claude-sonnet-5-5"
 
 KINDS = ["cell_or_organism_structure", "organ_or_body_system", "force_or_motion_diagram", "circuit_diagram",
@@ -81,6 +82,8 @@ def submit(a):
     for f, d, l in lessons(a.grade, a.subject):
         if a.lesson and l["number"] != a.lesson:
             continue
+        if a.only and a.only not in f:
+            continue
         if a.limit and a.per_subject:
             s = d["META"]["subject"]
             if seen_subj.get(s, 0) >= a.limit:
@@ -105,8 +108,8 @@ def submit(a):
     ids = []
     for ch in chunks:
         ids.append(cl.messages.batches.create(requests=ch).id)
-    json.dump({"batches": ids, "lessons": man, "submitted": time.time(), "model": MODEL}, open(MAN, "w"), indent=1)
-    if os.path.exists(RES):
+    json.dump({"batches": ids, "lessons": man, "submitted": time.time(), "model": MODEL}, open(MAN_ADD if a.append else MAN, "w"), indent=1)
+    if os.path.exists(RES) and not a.append:
         os.remove(RES)
     print(f"submitted {len(reqs)} lesson(s) in {len(ids)} batch(es): {ids}")
 
@@ -115,7 +118,7 @@ def collect(a):
     import anthropic
     gd.load_env()
     cl = anthropic.Anthropic()
-    m = json.load(open(MAN))
+    m = json.load(open(MAN_ADD if a.append else MAN))
     done = True
     for b in m["batches"]:
         bb = cl.messages.batches.retrieve(b)
@@ -125,7 +128,7 @@ def collect(a):
         return
     n_ok = n_err = 0
     cost = 0.0
-    with open(RES, "w") as out:
+    with open(RES, "a" if a.append else "w") as out:
         for b in m["batches"]:
             for r in cl.messages.batches.results(b):
                 info = m["lessons"][r.custom_id]
@@ -173,6 +176,8 @@ if __name__ == "__main__":
     ap.add_argument("--subject", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--lesson", type=int, default=0, help="only this lesson number (for test samples)")
+    ap.add_argument("--only", default="", help="only lesson files whose path contains this text (e.g. SS1.2_Indices)")
+    ap.add_argument("--append", action="store_true", help="add these lessons to survey.jsonl instead of replacing it")
     ap.add_argument("--per-subject", action="store_true", help="--limit applies per subject")
     a = ap.parse_args()
     {"submit": submit, "collect": collect, "summary": summary}[a.cmd](a)

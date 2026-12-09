@@ -20,10 +20,10 @@ const { iconPath, unknownIconPrefixes } = require('../generators/presentations/l
 const { artPath } = require('../generators/presentations/lib/art');
 const quizLinks = require('../generators/presentations/lib/quizlinks');
 
-const NOTE_ORDER = ['PHASE', 'TIME', 'DO', 'SAY', 'WAIT TIME', 'LOOK FOR', 'IF…', 'WHY THIS WORKS', 'ANSWER KEY', 'SCIENCE NOTE FOR YOU', 'RESOURCE LINKS', 'TEACHER REFLECTION'];
+const NOTE_ORDER = ['PHASE', 'TIME', 'PURPOSE', 'BIG IDEA BEING CHECKED', 'DO', 'SAY', 'WAIT TIME', 'LOOK FOR', 'WHAT EACH WRONG ANSWER MEANS', 'IF…', 'NEXT', 'WHY THIS WORKS', 'ANSWER KEY', 'SCIENCE NOTE FOR YOU', 'RESOURCE LINKS', 'TEACHER REFLECTION'];
 const BUILDER_RE = /\b(build[- ]log|source review|lesson-plan criterion|the (deck )?spec(ification)?\b|schema|validator|(retain|keep)[^.]{0,60}(unchanged|as supplied|as recorded))/i;
 const US_SPELL = /\b(color|colors|colored|specialization|specialized|aluminum|center|centers|meter(?!s? reading)|liter|fiber|organize[sd]?|analyze[sd]?|behavior|favorite|neighbor|gray|recognize[sd]?|summarize[sd]?|catalog)\b/i;
-const LABEL_RE = /^(TIME:|DO$|SAY$|WAIT TIME$|LOOK FOR$|IF…$|WHY THIS WORKS$|ANSWER KEY$|SCIENCE NOTE FOR YOU$|RESOURCE LINKS|TEACHER REFLECTION$|[A-Z][A-Z ]+ PHASE \(|DRIVING QUESTION BOARD \()/;
+const LABEL_RE = /^(TIME:|PURPOSE$|BIG IDEA BEING CHECKED$|WHAT EACH WRONG ANSWER MEANS$|NEXT$|DO$|SAY$|WAIT TIME$|LOOK FOR$|IF…$|WHY THIS WORKS$|ANSWER KEY$|SCIENCE NOTE FOR YOU$|RESOURCE LINKS|TEACHER REFLECTION$|[A-Z][A-Z ]+ PHASE \(|DRIVING QUESTION BOARD \()/;
 
 const dec = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 const texts = xml => [...xml.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map(m => dec(m[1]));
@@ -100,7 +100,7 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
     for (let k = 1; k < idxs.length; k++) if (idxs[k] < idxs[k - 1]) { E('S2', i + 1, `notes labels out of order: ${labs.join(' > ')}`); break; }
     const slideText = s.text.join(' ');
     if (!['title', 'how', 'glance', 'resources'].includes(kinds[i]) && !labs.includes('TIME')) E('S2', i + 1, 'notes have no TIME line');
-    if (/CHECK FOR UNDERSTANDING/.test(slideText) && kinds[i] === 'phase') { if (!labs.includes('LOOK FOR')) E('S3', i + 1, 'check for understanding without LOOK FOR'); if (!labs.includes('IF…')) E('S3', i + 1, 'check for understanding without IF…'); }
+    if (/CHECK FOR UNDERSTANDING/.test(slideText) && kinds[i] === 'phase') { if (!labs.includes('LOOK FOR')) E('S3', i + 1, 'check for understanding without LOOK FOR'); for (const need of (/WHY DID YOU CHOOSE THAT/.test(slideText) ? ['PURPOSE', 'IF…'] : ['BIG IDEA BEING CHECKED', 'WHAT EACH WRONG ANSWER MEANS', 'NEXT'])) if (!labs.includes(need)) E('S3', i + 1, `check for understanding notes without ${need} (fixed order: Part 1 TIME, BIG IDEA BEING CHECKED, DO, LOOK FOR, WHAT EACH WRONG ANSWER MEANS, NEXT; Part 2 PURPOSE, DO, LOOK FOR, IF…)`); }
   });
 
   // --- phase-total headers and minutes (Manual s13 first two ticks)
@@ -118,25 +118,40 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
 
   // --- student tasks have an ANSWER KEY (spec-level)
   specSlides.forEach(sl => { if (sl.student_task && !(sl.notes.answer_key || []).filter(x => x.trim()).length) E('S5', 0, `student task slide '${sl.title}' has no ANSWER KEY`); });
-  specSlides.forEach(sl => { if (sl.check_for_understanding && (!sl.notes.look_for.length || !sl.notes.if_then.length)) E('S3', 0, `'${sl.title}': check needs look_for and if_then`); });
-  // CFU rules (Build Manual: Check for Understanding Placement and Alignment)
-  { const cf = specSlides.filter(s => s.check_for_understanding), max = len >= 60 ? 2 : 1;
-    if (cf.length > max) E('C1', 0, `${cf.length} checks for understanding; a ${len}-minute lesson gets ${len >= 60 ? 'at most 2' : 'exactly 1'} (discussion questions go in the notes, not on CFU slides)`);
-    { let at = 0, prev = null; for (const sl of specSlides) { if (sl.check_for_understanding) { if (prev !== null && at - prev < 15) E('C5', 0, `two checks for understanding ${at - prev} minutes apart (minimum 15)`); prev = at; } at += sl.minutes; } }
+  specSlides.forEach(sl => { if (sl.check_for_understanding && (!sl.notes.look_for.length || (!sl.notes.if_then.length && !(sl.cfu && sl.cfu.part === 1)))) E('S3', 0, `'${sl.title}': check needs look_for and if_then`); });
+  // CFU rules (Build Manual: Check for Understanding Placement and Alignment; CFU content comes from the lesson-plan team's files, 2026-12)
+  { const expected = spec.cfu_expected;               // ids the lesson-plan team drafted for this lesson (absent in older specs)
+    const cf = specSlides.filter(s => s.check_for_understanding && !(s.cfu && s.cfu.part === 2));   // one per CFU (Part 1)
+    const fromFile = Array.isArray(expected);
+    if (fromFile) {
+      const placed = cf.map(s => s.cfu && s.cfu.id).filter(Boolean), dup = placed.filter((x, i) => placed.indexOf(x) !== i);
+      expected.forEach(id => { if (!placed.includes(id)) E('C8', 0, `CFU ${id} from the lesson-plan file was not placed: add one slide with cfu_id "${id}" where its 'when' says`); });
+      dup.forEach(id => E('C8', 0, `CFU ${id} placed more than once`));
+      specSlides.forEach(sl => { if ((sl.cfu_id || '').trim() && !sl.cfu) E('C8', 0, `slide '${sl.title}' has cfu_id '${sl.cfu_id}', which is not in this lesson's CFU list (${expected.join(', ') || 'none'}) or was repeated`); });
+      specSlides.forEach((sl, i) => { if (sl.cfu && sl.cfu.part === 1) { const nx = specSlides[i + 1]; if (!nx || !nx.cfu || nx.cfu.part !== 2 || nx.cfu.id !== sl.cfu.id) E('C8', 0, `CFU ${sl.cfu.id}: Part 1 must be followed directly by Part 2`); } });
+      cf.forEach(s => { const q = s.cfu || {}; if (!q.question || (q.options || []).length !== 4 || !'ABCD'.includes(q.answer || 'x')) E('C2', 0, `CFU '${q.id}': question, four options and answer must come from the lesson-plan file`); });
+    } else {
+      const max = len >= 60 ? 2 : 1;
+      if (cf.length > max) E('C1', 0, `${cf.length} checks for understanding; a ${len}-minute lesson gets ${len >= 60 ? 'at most 2' : 'exactly 1'} (discussion questions go in the notes, not on CFU slides)`);
+      if (!cf.length) E('C1', 0, 'no check for understanding: every lesson needs one decision-point CFU');
+      cf.forEach(s => { const txt = JSON.stringify(s.blocks); if (!/PLACEHOLDER CFU/.test(txt)) E('C2', 0, `CFU '${s.title}': until the unit's pre/post and misconception list exist, the slide must be the PLACEHOLDER CFU (no question written)`); });
+    }
+    { let at = 0, prev = null; for (const sl of specSlides) { if (sl.check_for_understanding && !(sl.cfu && sl.cfu.part === 2)) { if (prev !== null && at - prev < 15) E('C5', 0, `two checks for understanding ${at - prev} minutes apart (minimum 15)`); prev = at; } at += sl.minutes; } }
     { const bi = (spec.glance && spec.glance.big_ideas) || [];
       if (!bi.length || bi.length > 2 || bi.some(x => !String(x).trim())) E('C6', 0, 'glance.big_ideas must list 1 or 2 big ideas (one sentence each)');
-      else if (cf.length > bi.length) E('C6', 0, `${cf.length} checks for understanding for ${bi.length} big idea(s): one CFU per big idea`);
+      else if (!fromFile && cf.length > bi.length) E('C6', 0, `${cf.length} checks for understanding for ${bi.length} big idea(s): one CFU per big idea`);
       const notPoint = /predict|partner|share|driving question|vote|final explanation|write your|short .*explanation|claim[, ]+evidence|\bcer\b/i;
       specSlides.forEach((sl, i) => {
-        if (!sl.check_for_understanding) return;
+        if (!sl.check_for_understanding || (sl.cfu && sl.cfu.part === 2)) return;
         if (sl.phase === 'predict' || sl.phase === 'dqb') E('C7', 0, `check for understanding in the ${sl.phase} phase: predictions, partner talk, Driving Question Board notes and votes are not CFU points`);
         const pv = i > 0 ? specSlides[i - 1] : null;
         if (pv && (notPoint.test(pv.title))) E('C7', 0, `check placed right after '${pv.title}': predictions, partner talk, DQB and collected written work (CER, final explanation) are not CFU points; place it after the activity that builds the big idea`);
       }); }
-    if (!cf.length) E('C1', 0, 'no check for understanding: every lesson needs one decision-point CFU');
-    cf.forEach(s => { const txt = JSON.stringify(s.blocks); if (!/PLACEHOLDER CFU/.test(txt)) E('C2', 0, `CFU '${s.title}': until the unit's pre/post and misconception list exist, the slide must be the PLACEHOLDER CFU (no question written)`);
-      if (!/Misconception #/.test(JSON.stringify(s.notes))) E('C3', 0, `CFU '${s.title}': notes must tag the misconception it targets ('Targets Misconception #...')`);
-      if (!/reteach/i.test(JSON.stringify(s.notes.if_then))) E('C4', 0, `CFU '${s.title}': if_then must give the reteach move`); }); }
+    specSlides.filter(s => s.check_for_understanding).forEach(s => {
+      const part2 = s.cfu && s.cfu.part === 2;
+      if (!part2 && !/Targets misconception/i.test(JSON.stringify(s.notes))) E('C3', 0, `CFU '${s.title}': notes must tag the misconception it targets ('Targets misconception CODE: ...')`);
+      if (part2 && !/reteach/i.test(JSON.stringify(s.notes.if_then))) E('C4', 0, `CFU '${s.title}': if_then must give the reteach move`);
+      if (!fromFile && !part2 && !/reteach/i.test(JSON.stringify(s.notes.if_then))) E('C4', 0, `CFU '${s.title}': if_then must give the reteach move`); }); }
   if (spec.goals.length > 3 || !spec.goals.length) E('S7', 5, `goals: ${spec.goals.length} (1-3 allowed)`);
   if (spec.safety.rules.length > 5) E('S7', 6, 'more than five safety rules');
   if (spec.key_words.length > 6) W('S7', 5, 'more than six key words');

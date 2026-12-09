@@ -215,6 +215,16 @@ Every slide has notes in the same order, with the labels in capitals. Leave out 
 
 ## Check for Understanding (CFU) Placement and Alignment
 
+> **CURRENT RULE (2026-12-09, supersedes everything below it in this section where they differ).** The lesson plan (P1's CFU files, `data/cfu_pilot_2026-12-06/substrands/<module>.json`, joined on `lessonId`) is the master: a CFU that is not in the BUILD rows of `data/p1_to_p2_2026-12-07/CFU_PLACEMENT_PLAN_2026-12-09.csv` does not appear in a deck, and the deck author never writes or changes a CFU question. The code (`src/cfu_data.py`) inserts the slides; the model only places them after the activity named in the CFU's `when`.
+> - **Count:** 40-minute lesson = at most 1; 80-minute = at most 2; none is allowed; never two within 15 minutes. (Not "exactly 1".) RESERVE rows are never built.
+> - **Two slides per CFU**, copied from `SeaVuria_CFU_TwoPart_Mockup_v3.pptx`: Part 1 "STOP - CHECK FOR UNDERSTANDING" (PART 1 OF 2: ANSWER, question, options A-D, 2:00, "Think quietly. When I say 'show me', everyone shows at once.", no reason row); Part 2 "STOP - WHY DID YOU CHOOSE THAT?" (PART 2 OF 2: REASON, question repeated, 3:00, "I chose ___ because ___.", tell your partner 1 min, share with the class 1 min, show me again 30 sec). This replaces Step 5's single slide with "Why? Choose the reason".
+> - **Notes order (replaces Step 6):** Part 1: TIME, BIG IDEA BEING CHECKED, DO, LOOK FOR (correct answer), WHAT EACH WRONG ANSWER MEANS (with codes), NEXT. Part 2: PURPOSE, DO, LOOK FOR (reasoning behind each answer), IF... The answer is not revealed until after slide 2.
+> - **Rule 10 (placeholder CFU) applies only** to a unit that has no CFU file yet. Where P1's file exists, the real CFU is built and no placeholder is used.
+> - **Never a CFU** after predictions, partner talk, Driving Question Board notes or votes, or a scored CER. Report a CFU that cannot be placed, or a position that looks wrong, as a `needs:p1` issue instead of moving it silently.
+> - **Glance slide:** list the big ideas and each stop as "STOP at minute N - CFU on ...". Where a CFU makes a phase shorter than the SoW time, the glance slide shows the shortened phase and P2 reports it as `needs:p1`.
+> - The Animal Nutrition Lesson 7 worked example below is stale ("Meal Journey" was removed from the lesson data); use Biology 2.1 Lesson 3 (pilot, 2026-12) as the worked example.
+
+
 *Added 2026-11-27 at the request of the teaching lead. This section replaces the placement advice in the bullets above where they differ.*
 
 **What a CFU is.** A CFU is a decision point for the teacher, not a review question. Its only purpose is to tell the teacher whether to move on or reteach. Questions that drive discussion are good and stay, but they are NOT CFUs. Put them in the slide notes as teacher prompts, not on their own slides.

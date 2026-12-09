@@ -55,7 +55,7 @@ BLOCK = obj(
 PHASES = ["predict", "observe", "explain", "dqb", "model"]
 SLIDE = obj(
     phase={"type": "string", "enum": PHASES},
-    title=S, subtitle=S, check_for_understanding=B, cfu_about=S, student_task=B, minutes=I, time_note=S,
+    title=S, subtitle=S, check_for_understanding=B, cfu_about=S, cfu_id=S, student_task=B, minutes=I, time_note=S,
     timers={"type": "array", "items": obj(label=S, time=S)},
     blocks={"type": "array", "items": BLOCK},
     resources=SL,
