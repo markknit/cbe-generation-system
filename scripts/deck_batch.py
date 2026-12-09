@@ -477,6 +477,8 @@ def finish(job, review):
            "build_log": job["spec"]["build_log"], "total_usd_est": total, "batch": True, "input_hash": job["hash"],
            "model": None}
     json.dump(log, open(os.path.join(spec_dir, f"L{n}.buildlog.json"), "w"), indent=1, ensure_ascii=False)
+    import carry_teacher_checks, stamp_ids  # P1's open teacher checks go into the build log (a re-authored lesson rewrites it)
+    carry_teacher_checks.add(os.path.join(spec_dir, f"L{n}.buildlog.json"), stamp_ids.ids_for(job["data"], n)[1])
     majors = [f for f in review["findings"] if f["severity"] == "major"]
     drop_stale_decks(job)
     import stamp_ids  # unitId + lessonId at the top level of the spec (issue 23); the deck build already checked them against the ledger
