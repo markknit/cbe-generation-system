@@ -63,3 +63,11 @@ All 14 Maths units are released for decks from the `KEEP` rows. Maths teachers h
 ## 7. Open questions and pending reviews
 
 See `CFU_OPEN_QUESTIONS_2026-12-09.md` (summary) and `CFU_OPEN_QUESTIONS_2026-12-09.csv` (184 teacher checks, one row each, with who answers). Build now; carry the notes in your build log; do not put them on slides. All 380 BUILD CFUs are drafted by P1 and not teacher-reviewed.
+
+## 8. IDs: what carries them, and how to enforce them
+
+- **Lesson plans:** every `*_data.json` has `META.unitId` and every lesson a `lessonId` (all in the ledger; `node scripts/ids.js check` passes).
+- **CFUs:** every `substrands/<module>.json` now has a top-level `unitId`, and every CFU (BUILD and RESERVE) has a `lessonId`. The placement CSV has a `unitId` and a `lessonId` column.
+- **Pre/post sets:** the Teacher Guide and Build Log carry the `unitId` (and the lessonIds in the build log); the booklets carry it in footers. (On 2026-12-09 P1 fixed wrong footers in four sets that had copied the Moments and Equilibrium ID.)
+- **Not yet:** the built Quick Check and Answer Key files do not carry IDs inside them (#23; ship `<prefix>_quiz.json` beside them and join on `lessonId`).
+- **Enforce it:** run `python3 scripts/check_cfu_ids.py [--prepost]` from the repo root. It fails if a CFU file has no active `unitId`, or a CFU's `lessonId` is not an active lesson of that unit, or a pre/post set has no valid unit ID. P2: put `unitId` and `lessonId` at the top level of every `L<n>.spec.json` and `L<n>.aids.json` (Lesson3 reads them there) and fail your own build if a deck's `lessonId` is missing from its unit's lessons. Join on `lessonId`, never on lesson number.
