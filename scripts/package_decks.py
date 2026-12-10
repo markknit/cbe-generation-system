@@ -25,6 +25,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import stamp_ids  # noqa: E402
+import pdfstamp  # noqa: E402
 
 
 def latest_prepost(subject, name):
@@ -60,7 +61,9 @@ def to_pdf(pptx, dest_dir):
     r = subprocess.run(["soffice", f"-env:UserInstallation=file://{prof}", "--headless", "--convert-to", "pdf", "--outdir", dest_dir, pptx],
                        capture_output=True, text=True, timeout=300)
     shutil.rmtree(prof, ignore_errors=True)
-    return os.path.exists(os.path.join(dest_dir, os.path.basename(pptx)[:-5] + ".pdf"))
+    pdf = os.path.join(dest_dir, os.path.basename(pptx)[:-5] + ".pdf")
+    if os.path.exists(pdf): pdfstamp.stamp(pdf)   # fixed date and fixed trailer ID: same deck, same bytes; the IDs are already in Keywords (copied from the pptx)
+    return os.path.exists(pdf)
 
 
 def main():

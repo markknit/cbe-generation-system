@@ -25,4 +25,12 @@ for p_ in pages:
     subprocess.run(["pdfseparate", "-f", str(p_), "-l", str(p_), pdf, f], check=True)
     parts.append(f)
 subprocess.run(["pdfunite"] + parts + [out], check=True)
+# tie the PDF to its lesson and fix its date (issues 23, 30; new builds only): IDs, title from the deck's document properties
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pdfstamp
+core = z.read("docProps/core.xml").decode("utf8")
+kw = re.search(r"<cp:keywords>([^<]*)</cp:keywords>", core)
+ti = re.search(r"<dc:title>([^<]*)</dc:title>", core)
+import html
+pdfstamp.stamp(out, html.unescape(kw.group(1)) if kw else None, (html.unescape(ti.group(1)) + " - reference figures") if ti else None)
 print("ref_figures:", len(pages), "slide(s)")
