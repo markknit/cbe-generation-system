@@ -6,8 +6,8 @@
 Layout (Mark, 2026-12-09):
   <Subject>/<SubStrand>/PrePost_Exam/                      P1's pre/post set for the sub-strand (question booklet(s), answer sheet(s), teacher guide)
   <Subject>/<SubStrand>/Lesson_plans/                      the sub-strand's lesson plans kept together as ONE unit (Mark, 2026-12-09): P1's lesson sequence, summary table, final explanation (+ teacher key), docx and pdf
-  <Subject>/<SubStrand>/Lesson_NN_<title>/Quick_Check/     that lesson's Quick Check and Answer Key (P1's per-lesson files)
-  <Subject>/<SubStrand>/Lesson_NN_<title>/Presentation/    <deck>.pptx, <deck>.pdf, Teacher_aids/ (teacher notes, handouts, reference figures)
+  <Subject>/<SubStrand>/Presentations/Lesson_NN_<title>/   <deck>.pptx, <deck>.pdf, Teacher_aids/ (teacher notes, handouts, reference figures)
+  (Quick Checks are no longer used (Mark, 2026-12-09): only the CFUs in the decks and the pre/post exams. P1's files stay in data/outputs/v2/<Subject>/<SubStrand>/quiz/.)
   _json_for_lesson_editor/<Subject>/<SubStrand>/L01.spec.json, .aids.json, .buildlog.json, .layout.json, .ids.json   (all json, for the lesson-plan editor only)
 The pipeline's own folders (data/outputs/presentations_<tag>, data/presentations_specs_<tag>) are left untouched.
 Pre/post: the highest version folder of data/pre_post_assessments/<Subject>_<Sub_strand_name>_v<N>; the build log is left out (P1's working document); Maths: Essential papers only.
@@ -107,16 +107,13 @@ def main():
                     base = os.path.basename(deck)[:-5]
                     m = re.search(r"_L(\d+)_(.+)$", base)
                     ln, title = int(m.group(1)), m.group(2)
-                    ldir = os.path.join(sdir, f"Lesson_{ln:02d}_{title}")
-                    pdir, plan = os.path.join(ldir, "Presentation"), os.path.join(ldir, "Quick_Check")
-                    os.makedirs(pdir); os.makedirs(plan)
+                    pdir = os.path.join(sdir, "Presentations", f"Lesson_{ln:02d}_{title}")
+                    os.makedirs(pdir)
                     shutil.copy2(deck, pdir)
                     if not a.no_pdf and not to_pdf(deck, pdir): gaps.append(f"{subj}/{sub} L{ln}: PDF export failed")
                     aids = deck[:-5] + "_aids"
                     if os.path.isdir(aids):
                         shutil.copytree(aids, os.path.join(pdir, "Teacher_aids"))
-                    for f in sorted(glob.glob(os.path.join(v2dir or "", "quiz", f"*_L{ln}_*"))) if v2dir else []:
-                        if f.endswith((".docx", ".pptx")): shutil.copy2(f, plan)
                     jdir = os.path.join(jroot, subj, sub)
                     os.makedirs(jdir, exist_ok=True)
                     for src, name in ((os.path.join(spec_root, subj, sub, f"L{ln}.spec.json"), f"L{ln:02d}.spec.json"),
@@ -132,9 +129,9 @@ def main():
                         json.dump(ids, open(os.path.join(jdir, f"L{ln:02d}.ids.json"), "w"), indent=1)
                     n += 1
     open(os.path.join(out, "README.txt"), "w").write(
-        "Teacher package. Subject / sub-strand / (PrePost_Exam, one folder per lesson).\n"
+        "Teacher package. Subject / sub-strand / (PrePost_Exam, Lesson_plans, Presentations).\n"
         "Lesson_plans: the sub-strand's lesson sequence, summary table and final explanation (Word and PDF), kept together as one unit.\n"
-        "Lesson folder: Quick_Check (that lesson's Quick Check and Answer Key) and Presentation (.pptx, .pdf, Teacher_aids).\n"
+        "Presentations: one folder per lesson with the presentation (.pptx and .pdf) and a Teacher_aids folder.\n"
         "PrePost_Exam: P1's pre/post set (draft, not teacher-reviewed); the Maths set carries the Essential papers only (its teacher guide still describes both papers).\n"
         "_json_for_lesson_editor holds every json file (deck specs, aids, build logs, layout reports, ids). It is for the lesson-plan editor only.\n"
         "Built by scripts/package_decks.py from the pipeline folders; do not edit by hand.\n")
