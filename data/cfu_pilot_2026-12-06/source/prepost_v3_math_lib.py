@@ -3,6 +3,7 @@
 Docx primitives, answer sheets and the document look come from prepost_v3_math_1_2.py (the approved pilot builder, imported, never run).
 A unit script (prepost_v3_<module>.py) supplies a config dict `cfg` and calls build(cfg). The generic booklet, Teacher Guide and Build Log
 writers live here so the two units built on 2026-12-08 (math_2_9, math_3_1) share one layout that the checker scripts/prepost_check_maths.py reads."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prepost_v3_math_1_2 as T

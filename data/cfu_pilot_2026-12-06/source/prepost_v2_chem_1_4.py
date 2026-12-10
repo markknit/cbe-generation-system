@@ -4,6 +4,7 @@ Template: Chemistry_The_Atom_v2 (7 questions: five bundles, one two-line item, o
 The Atom's 'calc' code and row are dropped (KICD 1.4 has no calculation); its two-line calculation slot (Q5) becomes an answer-and-reason item on diamond and graphite.
 Run: python3 -I data/cfu_pilot_2026-12-06/source/prepost_v2_chem_1_4.py   (from anywhere; needs python-docx from venv)
 Also writes prepost_v2_chem_1_4_codes.json next to this script. The template set is never touched."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import copy, glob, json, os, re, sys
 import docx
 from docx.table import Table

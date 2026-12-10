@@ -34,6 +34,7 @@ const {
   WidthType, BorderStyle, AlignmentType, ShadingType,
 } = require('docx');
 const { attribution, linkedRuns } = require('./lib/attribution');
+const { writeOffice } = require('./lib/normalise');  // fixed build date, issue #30
 
 const V2_ROOT = path.join(__dirname, '..', 'data', 'outputs', 'v2');
 const PDF_ROOT = path.join(V2_ROOT, 'PDF');
@@ -119,7 +120,7 @@ function buildDeck(meta, quiz, file) {
   s.addText('All done', { x: 0.8, y: 2.4, w: 11.7, h: 0.9, fontFace: FONT, fontSize: 34, bold: true, color: C.white, margin: 0 });
   s.addText('Ask your teacher how to submit your answers today (for example, on a paper answer slip).',
     { x: 0.8, y: 3.4, w: 11.7, h: 0.8, fontFace: FONT, fontSize: 18, color: C.lightTeal, margin: 0 });
-  return pres.writeFile({ fileName: file });
+  return pres.write({ outputType: 'nodebuffer' }).then(b => writeOffice(file, b));
 }
 
 function answerKeyHtml(meta, quiz) {
@@ -195,7 +196,7 @@ function buildAnswerKeyDocx(meta, quiz, file) {
     children: linkedRuns(attribution().footer, { size: 16, font: FONT, color: '666666' }) }));
   const doc = new Document({ sections: [{ properties: { page: { size: { width: 12240, height: 15840 },
     margin: { top: 1080, bottom: 1080, left: 1440, right: 1440 } } }, children }] });
-  return Packer.toBuffer(doc).then(b => fs.writeFileSync(file, b));
+  return Packer.toBuffer(doc).then(b => writeOffice(file, b));
 }
 
 function toPdf(files) {

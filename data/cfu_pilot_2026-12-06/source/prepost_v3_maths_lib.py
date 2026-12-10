@@ -2,6 +2,7 @@
 """Shared engine for the Maths pre/post v3 builders (module math_2_6, math_2_8, math_3_2; same design as prepost_v3_math_1_2.py,
 which is NOT modified). A unit file defines a config dict CFG and calls  lib.main(CFG).  Writes six docx (teacher guide, Core booklet +
 answer sheet, Essential booklet + answer sheet, build log) and a codes JSON, deterministically. Needs python-docx (venv)."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import os, sys, json, math, re
 import docx
 from docx.shared import Pt, Emu, Cm, RGBColor

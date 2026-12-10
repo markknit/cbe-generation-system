@@ -4,6 +4,7 @@ Run: python3 -I data/cfu_pilot_2026-12-06/source/prepost_v2_bio_1_3.py   (needs 
 Template: Animal Gaseous Exchange v2 (7 questions, 31 circled lines, 34 points, one calculation Q5, one argument Q7). ALL question, key, code and log text is new.
 This is a FIRST build under Guide v2.0 for this unit; no earlier set from this repository exists and the teacher-reviewed v0.3 set (Drive) was not available.
 The template set is never touched. Also writes prepost_v2_bio_1_3_codes.json next to this script."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import copy, glob, json, os, re, subprocess, sys
 import docx
 from docx.table import Table

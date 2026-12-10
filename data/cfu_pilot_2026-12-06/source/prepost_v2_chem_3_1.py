@@ -3,6 +3,7 @@
 Run: python3 -I data/cfu_pilot_2026-12-06/source/prepost_v2_chem_3_1.py   (from repo root; needs python-docx from venv)
 Two swaps: 5a ii (pH scale is logarithmic, new code M9) and 4a iv (base against alkali, widens M3). 31 lines, 34 points unchanged.
 v1 is never touched."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import copy, glob, os, sys
 import docx
 R = "data/pre_post_assessments/"
