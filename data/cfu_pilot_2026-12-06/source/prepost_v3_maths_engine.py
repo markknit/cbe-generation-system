@@ -3,6 +3,7 @@
 A unit file (prepost_v3_<module>.py) defines a spec dict (items, codes, sections, texts) and calls engine.run(spec).
 Writes six docx (teacher guide, Core booklet + answer sheet, Essential booklet + answer sheet, build log) and a codes JSON, deterministically.
 Run from a unit file:  python3 -I data/cfu_pilot_2026-12-06/source/prepost_v3_<module>.py   (venv python with python-docx)."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import os, sys, json, math
 from datetime import date
 import docx

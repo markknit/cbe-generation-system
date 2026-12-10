@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Shared helpers for the prepost_v2_<module>.py scripts (same method as prepost_v2_phys_2_1.py: copy a v1 set to v2 and swap text in place).
 Not run on its own. Needs python-docx (venv)."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import copy, glob, json, os, re, subprocess, sys
 import docx
 from docx.table import _Row

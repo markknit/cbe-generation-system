@@ -3,6 +3,7 @@
 Run: python3 -I data/cfu_pilot_2026-12-06/source/prepost_v2_chem_2_1.py   (from repo root; needs python-docx from venv)
 Three swaps (2a iii, 3a i, 3c C), one recode (3b C: M3 -> M9), new code M9 (route follows solubility), M3 and M4 widened.
 29 lines stay 29, 32 points. v1 is never touched."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import copy, glob, os, sys
 import docx
 R = "data/pre_post_assessments/"

@@ -6,6 +6,7 @@ What it removes: table rows for Essential-only items, the 'Paper' column, Essent
 What it rewrites: the 'Core and Essential' subtitle, the 'Two papers' heading, the timing row.
 Run (repo root): PYTHONPATH=<pylib> python3 data/cfu_pilot_2026-12-06/source/make_core_guides.py [folder ...]   (no args = all 14 sets except math_1_2, which has its own generator flag)
 Afterwards it scans each output and prints any remaining 'ssential' text, 'Essential only' rows or 30-minute / Essential point counts."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import sys, os, re, glob, copy, datetime
 import docx
 from docx.oxml.ns import qn

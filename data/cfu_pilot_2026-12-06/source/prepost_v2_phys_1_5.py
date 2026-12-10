@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build Physics_Moments_and_Equilibrium_v2 from v1 by in-place text edits (same method as prepost_v2_phys_2_1.py).
 Run: python3 -I data/cfu_pilot_2026-12-06/source/prepost_v2_phys_1_5.py   (from repo root; needs python-docx from venv)"""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import glob, os, sys, copy
 import docx
 def para_texts(d):

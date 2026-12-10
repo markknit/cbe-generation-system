@@ -6,6 +6,7 @@ Writes six docx (teacher guide, Core booklet + answer sheet, Essential booklet +
 All questions are NEW (written for this sub-strand); nothing is copied from the sample or from the v2 pilot.
 Run: python3 -I data/cfu_pilot_2026-12-06/source/prepost_v3_math_1_2.py   (from repo root; python-docx from venv)
 The old v2 folder is not read or touched."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import os, sys, json, math
 from datetime import date
 import docx
@@ -491,7 +492,7 @@ def teacher_guide(core_only=False):
     rows = [[c, txt, area, ""] for c, txt, area in CODES]
     table(d, ["Code", "What the learner thinks", "Area", "Number of learners"], rows, [800, 5700, 1700, 1438], size=9)
     heading(d, "5  Levels (KICD rubric language)")
-    para(d, "Give each learner a level for the Indices section and the Logarithms section, and one level for the whole paper (all lines plus W2). Do this on both tests to show growth. The other sections have only a few lines and count in the whole-paper level only.")
+    para(d, ("Give each learner a level for the Indices section and the Logarithms section" if core_only else "Give each learner a level for the Indices section and, on Core, the Logarithms section") + ", and one level for the whole paper (all lines plus W2). Do this on both tests to show growth. The other sections have only a few lines and count in the whole-paper level only.")
     table(d, ["KICD level", "Share correct"], [["Exceeds Expectations", "80% or more"], ["Meets Expectations", "60–79%"],
                                                 ["Approaches Expectations", "40–59%"], ["Below Expectations", "Below 40%"]], [4000, 5638])
     para(d, "Number of points for each level on this test:", bold=True, after=2, keep=True)

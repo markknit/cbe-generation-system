@@ -2,6 +2,7 @@
 """Build Physics_Introduction_to_Electronics_v2 (phys_3_3) from v1 by in-place text edits (template: prepost_v2_phys_2_1.py).
 Run: python3 -I data/cfu_pilot_2026-12-06/source/prepost_v2_phys_3_3.py   (from repo root; needs python-docx from venv)
 One swap (30 lines stay 30, 33 points): 1a i. M3 widened to cover the diode; no new code. v1 is never touched."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import copy, glob, os, sys
 import docx
 R = "data/pre_post_assessments/"
