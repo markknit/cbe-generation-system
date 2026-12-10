@@ -10,7 +10,7 @@ Layout (Mark, 2026-12-09):
   <Subject>/<SubStrand>/Lesson_NN_<title>/Presentation/    <deck>.pptx, <deck>.pdf, Teacher_aids/ (teacher notes, handouts, reference figures)
   _json_for_lesson_editor/<Subject>/<SubStrand>/L01.spec.json, .aids.json, .buildlog.json, .layout.json, .ids.json   (all json, for the lesson-plan editor only)
 The pipeline's own folders (data/outputs/presentations_<tag>, data/presentations_specs_<tag>) are left untouched.
-Pre/post: the highest version folder of data/pre_post_assessments/<Subject>_<Sub_strand_name>_v<N>; the build log is left out (P1's working document).
+Pre/post: the highest version folder of data/pre_post_assessments/<Subject>_<Sub_strand_name>_v<N>; the build log is left out (P1's working document); Maths: Essential papers only.
 """
 import argparse
 import glob
@@ -92,7 +92,9 @@ def main():
                 if pp:
                     os.makedirs(os.path.join(sdir, "PrePost_Exam"))
                     for f in sorted(os.listdir(pp)):
-                        if "BuildLog" not in f: shutil.copy2(os.path.join(pp, f), os.path.join(sdir, "PrePost_Exam", f))
+                        if "BuildLog" in f: continue
+                        if subj in ("Maths", "Mathematics") and "_Core_" in f: continue   # Essential papers only (Mark, 2026-12-09: the CFUs assume Essential scope)
+                        shutil.copy2(os.path.join(pp, f), os.path.join(sdir, "PrePost_Exam", f))
                 else: gaps.append(f"{subj}/{sub}: no pre/post folder found")
                 # whole-sub-strand lesson plan documents
                 seq_pdf = None
@@ -133,7 +135,7 @@ def main():
         "Teacher package. Subject / sub-strand / (PrePost_Exam, one folder per lesson).\n"
         "Lesson_plans: the sub-strand's lesson sequence, summary table and final explanation (Word and PDF), kept together as one unit.\n"
         "Lesson folder: Quick_Check (that lesson's Quick Check and Answer Key) and Presentation (.pptx, .pdf, Teacher_aids).\n"
-        "PrePost_Exam: P1's pre/post set (draft, not teacher-reviewed); the Maths set carries both the Core and Essential papers.\n"
+        "PrePost_Exam: P1's pre/post set (draft, not teacher-reviewed); the Maths set carries the Essential papers only (its teacher guide still describes both papers).\n"
         "_json_for_lesson_editor holds every json file (deck specs, aids, build logs, layout reports, ids). It is for the lesson-plan editor only.\n"
         "Built by scripts/package_decks.py from the pipeline folders; do not edit by hand.\n")
     print(f"packaged {n} lesson(s) -> {out}")
