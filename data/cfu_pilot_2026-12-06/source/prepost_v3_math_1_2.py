@@ -422,42 +422,46 @@ def key_cells(it):
         return it["ans"], f"{others}: {it['wrong']}"
     return "Written: rubric in Section 6", "—"
 
-def teacher_guide():
+def teacher_guide(core_only=False):
+    """core_only=True: Core-paper-only guide (Mark, 2026-12-10: the pilot package carries the Core papers only). Same Core content, no Essential rows."""
     d = new_doc()
     para(d, "PILOT v3 DRAFT FOR REVIEW. Not approved. Not yet timed with learners.", bold=True, size=10, color=PINK, after=2)
     d.add_paragraph("Teacher Guide: Indices and Logarithms Pre/Post Assessment", style="Title")
-    para(d, f"Grade 10 Mathematics  ·  Core and Essential  ·  KICD Sub-Strand 1.2 Indices and Logarithms  ·  Unit ID {UNIT_ID}", after=6)
+    para(d, f"Grade 10 Mathematics  ·  {'Core' if core_only else 'Core and Essential'}  ·  KICD Sub-Strand 1.2 Indices and Logarithms  ·  Unit ID {UNIT_ID}", after=6)
     cl, el = lines("core"), lines("ess")
     heading(d, "1  Before you start")
     para(d, "The pretest and posttest are the SAME test. Learners take it before the first lesson of Indices and Logarithms and again after the last lesson (8 lessons). One test covers this one sub-strand.")
-    heading(d, "Two papers: Core and Essential", 2)
-    for t in (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, 40 minutes.",
+    heading(d, "The paper: Core Mathematics" if core_only else "Two papers: Core and Essential", 2)
+    for t in ((f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, 40 minutes.",
+               "Every learner in the pilot class sits this paper, before and after the unit.") if core_only else
+              (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, 40 minutes.",
               f"Essential Mathematics learners sit the Essential paper: {el} lines to circle plus the same written answer, 30 minutes.",
-              "Most questions appear on BOTH papers with the same code (e.g. I4). Those shared questions let SeaVuria compare growth in Core and Essential classes on the same skills. The Essential paper has no logarithm questions."):
+              "Most questions appear on BOTH papers with the same code (e.g. I4). Those shared questions let SeaVuria compare growth in Core and Essential classes on the same skills. The Essential paper has no logarithm questions.")):
         para(d, t, style="List Paragraph")
     heading(d, "Timing (one 45-minute session)", 2)
     table(d, ["Time", "What happens"], [
         ["5 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
-        ["40 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
+        ["40 minutes" if core_only else "40 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
         ["At the end", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
     for t in ("Say before the pretest: “This is not for marks. It shows what you know now. Answer honestly, even if you are guessing. You will take it again at the end to see how much you have grown.”",
               "Not tested on paper: reading logarithms and antilogarithms from mathematical tables, and using calculators (Lessons 4 to 7). These are hands-on skills; check them during the lessons.",
-              "The timings are not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 40 minutes (Core) or 30 minutes (Essential) is too short or too long."):
+              "The timings are not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 40 minutes is too short or too long." if core_only else "The timings are not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 40 minutes (Core) or 30 minutes (Essential) is too short or too long."):
         para(d, t, style="List Paragraph")
     heading(d, "How the questions work", 2)
     for t in ("Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong.",
               "“Which working…?” (I2) shows whether a right answer came from the right method.",
-              "True / False (I10, Essential only) checks four statements about the laws of indices.",
-              "Always / Sometimes / Never (Section 3 on Core, Section 2 on Essential) tests understanding, not procedure.",
+              *([] if core_only else ["True / False (I10, Essential only) checks four statements about the laws of indices."]),
+              "Always / Sometimes / Never (Section 3) tests understanding, not procedure." if core_only else "Always / Sometimes / Never (Section 3 on Core, Section 2 on Essential) tests understanding, not procedure.",
               "Who is right? (W1, W2) is the only written answer.",
               "The real-life question (I6, a water tank in Machakos) applies the laws to a Kenyan situation."):
         para(d, t, style="List Paragraph")
     heading(d, "Question map", 2)
     rows = []
     for it in ITEMS:
-        rows.append([it["code"], paper_label(it), it["outcome"] if it["code"] != "W2" else "1.2 b", it["lessons"]])
-    table(d, ["Code", "Paper", "KICD / unit outcome", "Lessons (math_1_2)"], rows, [900, 1900, 3600, 3238])
-    para(d, "Outcome letters refer to the KICD Grade 10 Mathematics design, Sub-Strand 1.2 (a to g). Lesson numbers are the Core lessons of the 8-lesson unit (Lessons 1 to 8). Lessons 5 and 8 have no question (see the Build Log). Essential lesson numbers are not shown: the Maths leads will add them.", size=9.5)
+        if core_only and not in_paper(it, "core"): continue
+        rows.append(([it["code"]] if core_only else [it["code"], paper_label(it)]) + [it["outcome"] if it["code"] != "W2" else "1.2 b", it["lessons"]])
+    table(d, ["Code", "KICD / unit outcome", "Lessons (math_1_2)"] if core_only else ["Code", "Paper", "KICD / unit outcome", "Lessons (math_1_2)"], rows, [900, 4300, 4438] if core_only else [900, 1900, 3600, 3238])
+    para(d, "Outcome letters refer to the KICD Grade 10 Mathematics design, Sub-Strand 1.2 (a to g). Lesson numbers are the Core lessons of the 8-lesson unit (Lessons 1 to 8). Lessons 5 and 8 have no question (see the Build Log)." + ("" if core_only else " Essential lesson numbers are not shown: the Maths leads will add them."), size=9.5)
     heading(d, "2  Question-by-question notes")
     notes = [
         ("Section 1: Indices", "Whether learners apply the laws of indices (product, quotient, power, zero, and on Core negative and fractional indices) and evaluate simple powers.",
@@ -466,7 +470,7 @@ def teacher_guide():
         ("Section 2: Logarithms (Core only)", "Whether learners know what a logarithm to base 10 is and use the product, quotient and power laws.",
          "Counting digits or dividing by 10 (M8); log of a product as the product of the logs, or log (a + b) (M6).",
          "Lessons 4, 6 and 7."),
-        ("Always / Sometimes / Never", "Understanding behind the procedures. Core: S1 and S4 are “Sometimes”, S2 is “Never”, S3 is “Always”. Essential: S1 is “Sometimes”, S3 is “Always”, S5 is “Never”.",
+        ("Always / Sometimes / Never", "Understanding behind the procedures. S1 and S4 are “Sometimes”, S2 is “Never”, S3 is “Always”." if core_only else "Understanding behind the procedures. Core: S1 and S4 are “Sometimes”, S2 is “Never”, S3 is “Always”. Essential: S1 is “Sometimes”, S3 is “Always”, S5 is “Never”.",
          "Learners who answer “Always” to S1 are generalising from numbers bigger than 1 (M9). S3: some think a² × a³ = a⁶ (M1).",
          "Ask: “Can you find a number that breaks the rule?” (0.5 for S1; a = b = 2 and a = b = 1 for S4)."),
         ("Who Is Right?", "Whether learners can spot an error in reasoning and check a result by evaluating.",
@@ -479,23 +483,25 @@ def teacher_guide():
     para(d, "The code shows the misconception each wrong answer suggests (Section 4).")
     rows = []
     for it in ITEMS:
-        a, b = key_cells(it); rows.append([it["code"], paper_label(it), a, b])
-    table(d, ["Code", "Paper", "Correct answer", "If wrong, it suggests…"], rows, [800, 1500, 3500, 3838], size=9)
+        if core_only and not in_paper(it, "core"): continue
+        a, b = key_cells(it); rows.append(([it["code"]] if core_only else [it["code"], paper_label(it)]) + [a, b])
+    table(d, ["Code", "Correct answer", "If wrong, it suggests…"] if core_only else ["Code", "Paper", "Correct answer", "If wrong, it suggests…"], rows, [800, 4000, 4838] if core_only else [800, 1500, 3500, 3838], size=9)
     heading(d, "4  Using the pretest (do not grade it)")
     para(d, "Most learners will get many questions wrong on the pretest; that is expected. Count the misconception codes to decide where to slow down.")
     rows = [[c, txt, area, ""] for c, txt, area in CODES]
     table(d, ["Code", "What the learner thinks", "Area", "Number of learners"], rows, [800, 5700, 1700, 1438], size=9)
     heading(d, "5  Levels (KICD rubric language)")
-    para(d, "Give each learner a level for the Indices section and, on Core, the Logarithms section, and one level for the whole paper (all lines plus W2). Do this on both tests to show growth. The other sections have only a few lines and count in the whole-paper level only.")
+    para(d, "Give each learner a level for the Indices section and the Logarithms section, and one level for the whole paper (all lines plus W2). Do this on both tests to show growth. The other sections have only a few lines and count in the whole-paper level only.")
     table(d, ["KICD level", "Share correct"], [["Exceeds Expectations", "80% or more"], ["Meets Expectations", "60–79%"],
                                                 ["Approaches Expectations", "40–59%"], ["Below Expectations", "Below 40%"]], [4000, 5638])
     para(d, "Number of points for each level on this test:", bold=True, after=2, keep=True)
     secs = [("Indices, Core", 9), ("Indices, Essential", 13), ("Logarithms, Core", 4),
             (f"Whole paper, Core ({points('core')} points)", points("core")), (f"Whole paper, Essential ({points('ess')} points)", points("ess"))]
+    if core_only: secs = [("Indices", 9), ("Logarithms", 4), (f"Whole paper ({points('core')} points)", points("core"))]
     table(d, ["Section", "Exceeds", "Meets", "Approaches", "Below"], [[n] + list(cut(x)) for n, x in secs], [3600, 1500, 1500, 1500, 1538])
     para(d, "These cut-offs are SeaVuria suggestions, not official KICD figures.")
     heading(d, "6  Grading the posttest")
-    para(d, f"One point per line circled correctly. W2 is out of 3. Core paper: {points('core')} points ({cl} circled). Essential paper: {points('ess')} points ({el} circled).")
+    para(d, (f"One point per line circled correctly. W2 is out of 3. Core paper: {points('core')} points ({cl} circled).") if core_only else f"One point per line circled correctly. W2 is out of 3. Core paper: {points('core')} points ({cl} circled). Essential paper: {points('ess')} points ({el} circled).")
     heading(d, "W2 rubric (3 points)", 3)
     for t in ("1 point: says Otieno multiplied the exponents (2 × 0) instead of adding them (2 + 0).",
               "1 point: gives the reason: when you multiply powers of the same base you add the exponents (or: 5⁰ = 1, so 5² × 1 = 25, not 1).",
@@ -641,6 +647,16 @@ def build_log(ranks):
     return d
 
 # ------------------------------------------------------------------ main
+def main_core_guide():
+    """Writes ONLY the Core-only teacher guide, beside the unchanged six v3 files. Run: python3 -I <this file> --core-guide"""
+    errs, ranks = verify()
+    if errs:
+        print("VERIFY FAILED:"); [print(" -", e) for e in errs]; sys.exit(1)
+    name = f"{PFX}PrePost_TeacherGuide_Core_v3.docx"; d = teacher_guide(core_only=True)
+    d.core_properties.author = "SeaVuria"; d.core_properties.title = name[:-5]
+    d.core_properties.created = d.core_properties.modified = __import__("datetime").datetime(2026, 12, 8)
+    d.save(OUT + name); print("written", OUT + name)
+
 def main():
     errs, ranks = verify()
     if errs:
@@ -670,4 +686,4 @@ def main():
     print("core lines", lines("core"), "points", points("core"), "| ess lines", lines("ess"), "points", points("ess"))
 
 if __name__ == "__main__":
-    main()
+    main_core_guide() if "--core-guide" in sys.argv else main()

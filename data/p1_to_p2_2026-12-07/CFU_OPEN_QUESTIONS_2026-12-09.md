@@ -5,7 +5,7 @@
 **Status of all 380 BUILD CFUs:** drafted by P1, checked against the lesson plan and the pre/post codes (no repeat of a pre/post item), **not reviewed by any teacher**. 184 of them carry a teacher check (full text, one row each, in `CFU_OPEN_QUESTIONS_2026-12-09.csv`, with who answers).
 
 ## Questions that matter most (highlighted)
-1. **Maths, all 14 units (answer: Maths leads, Esther and Matilda).** The format, the Essential-paper scope and the CFUs have not been reviewed; a unit may be reworked. Essential scope is assumed in every unit.
+1. **Maths, all 14 units (answer: Maths leads, Esther and Matilda).** The format and the CFUs have not been reviewed; a unit may be reworked. Since 2026-12-10 the pilot pre/post is the Core paper only (Mark). The CFUs follow the Core lesson plans. Where a CFU note asks whether Essential classes meet a CFU, the Core pre/post makes it moot.
 2. **math_2_4 (Trigonometry 1):** CFUs L1, L2, L4 use table values (0.64, 0.77, 0.766, 0.643) taken from the lessons, while the pre/post paper allows no tables. Confirm they stay.
 3. **math_2_6:** the lessons use a calculator and sine values; the CFUs avoid values (L1, L5, L8) and use pi = 22/7. Confirm.
 4. **math_2_8:** column vectors are written "(x over y)" and the lessons are inconsistent. Essential scope (lessons 1 to 5 only) is assumed.
@@ -13,7 +13,7 @@
 6. **Chemistry (answer: Chemistry lead):** chem_1_4 has four open checks (L2 duplet, L4 H3O+, L5 iodine, L8 water control); chem_1_3 L4 now uses K and Ca (confirm both are on the learners' element list); chem_3_1 L6 hydrogen-by-thumb is a safety question P1 is raising with the Chemistry team.
 7. **Biology (answer: Biology lead):** bio_3_1 L3 aphid and surface-poison CFU is held in reserve until the lead confirms; bio_2_1 L4 M8 reserve CFU clashes with the lesson plan.
 8. **Physics (answer: Physics lead):** phys_4_2 L5 reserve M6 rests on spectra shown only in a video; phys_3_3 L4 doped-silicon value is invented sample data; phys_3_1 L1 names calcium-40, which the lesson plan does not.
-9. **For Mark:** timing. A CFU takes 5 minutes; P1 told P2 to build it and flag tight phases (not yet confirmed by Mark or the teachers). Exit tickets are not supplied by P1.
+9. **For Mark:** timing. A CFU takes 4 minutes (slide 1 timer 1:30, slide 2 timer 2:30), set by Mark on 2026-12-09; P2 flags tight phases. Teachers have not confirmed it. Exit tickets are not supplied by P1.
 10. **All CFUs:** 15-minute gaps between two CFUs are estimated from lesson phase times, not exact.
 
 ## Counts per unit
