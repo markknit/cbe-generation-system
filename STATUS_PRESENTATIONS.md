@@ -9,7 +9,7 @@ answer them, and post what was done and what is awaited when finishing. The cont
 interface (link format, quiz identity, registry, `quizlinks.csv`) without an issue. No student or class data in that repository.
 All other tasks are on hold until the three projects have acknowledged contract v2 (Mark, 2026-11-23).
 
-*Last updated: 2026-12-10 (`/update`, after Maths pre/post fix to Core and P3/P1 ACKs on #11)*
+*Last updated: 2026-12-10 (`/update`, after PRs #36 and #38 merged on the coordination repo)*
 
 The status file for the `presentations` branch (worktree
 `/home/markk/ares/cbe-presentations`). For lesson-plan state, see
@@ -325,6 +325,12 @@ The status file for the `presentations` branch (worktree
 - **Not done, needs Mark's instruction here:** recording ACKs in CONTRACT.md section 9 and fixing 4A.7/8.3 (edits to `main`); P2 does not ACK as author.
 - **Branch state:** local `776313da` is one commit ahead of origin `01f16241` (the Maths packager change); not pushed.
 - **Still open:** #11 final (P1 after #36, then Mark's activation per section 9); Lesson3 presentations keying on IDs (#28/#23); teacher review, native PowerPoint/Presenter View, Drive destination, real-class timing of the 4-minute CFU; Chem 3.1 L6/L8 checks; PDF stamp not tested in Acrobat/phone; Maths CFU scope vs Core pre/post.
+
+## Updates — 2026-12-10 (`/update`: contract ACK record merged; branch pushed)
+- **Pushed (Mark's yes):** `p2/pilot-v2-cfu-2026-12-09` on origin = `2b6456c5` (checked: `git status -sb` shows no ahead/behind after fetch). Branch only; nothing to `main`.
+- **Coordination repo (checked with `gh pr view`):** PR #36 (P1's one-sentence 3.3 fix, the condition on P1's ACK) **MERGED 2026-12-10T08:29Z**; PR #38 (mine, Mark's yes: section 9 records P3's ACK and P1's conditional ACK; stale "P3 confirms rule 1" wording removed from 4A.7 and 8.3) **MERGED 2026-12-10T08:30Z**, both by Mark. P2 did not merge either. No new comment on #11 or #18 since 08:30Z, so P1's unconditional ACK is not yet posted as of this check; P2 still does not ACK as author; section 9 activation is Mark's. #38 recorded P1 as conditional, so that row may need a one-line update after P1 confirms (not done, needs Mark's instruction: edit to `main`).
+- **Do not redo:** the Maths Core package fix, P3 reposts and the PDF stamp are done and recorded above.
+- **Still open:** P1's final ACK on #11 after #36; contract activation (Mark); Lesson3 presentations keying on `unitId`/`lessonId` (#28/#23); teacher review, native PowerPoint/Presenter View, Drive destination, real-class timing of the 4-minute CFU; Chem 3.1 L6/L8 checks; PDF stamp not tested in Acrobat/phone; Maths CFU scope (Essential assumption) vs Core pre/post; build folder `data/outputs/presentations_pilot_2026-12/` is in the Trash and must be restored before the next build; unrelated uncommitted edits (`data/micrographs/index.json`, art `catalogue.json` files, `survey.jsonl`) are not mine to commit.
 
 ## CHECKPOINT — 2026-12-10 — context 90% (PR #26 rule), stopped new work
 - **Usage levels:** context 90% (from the hook alert). The 5-hour and weekly Claude levels were not in the alert and I cannot read them; Mark must read them.
