@@ -95,7 +95,7 @@ def build_log(ranks):
     el, pts = E.lines(PK), E.points(PK)
     para(d, "FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.", bold=True, color=E.PINK, size=10, after=2)
     para(d, f"Build Log: {E.TITLE_SUB} Pre/Post Assessment (v3, Essential Mathematics, one paper)", bold=True, size=15, after=2)
-    para(d, f"Essential Mathematics Grade 10  ·  KICD Sub-Strand {E.SS_NUM} {E.TITLE_SUB} (repo module {E.MODULE}, folder {E.SS_FOLDER})  ·  Unit ID {E.UNIT_ID}  ·  Built by Claude (P1), {BUILD_DATE}", after=6)
+    para(d, f"Essential Mathematics Grade 10  ·  KICD Sub-Strand {E.SS_NUM} {E.TITLE_SUB} (repo module {E.MODULE}, folder {E.SS_FOLDER})  ·  Unit ID {E.UNIT_ID}  ·  Built by Claude (P1), {S.get("BUILD_DATE", BUILD_DATE)}", after=6)
     heading(d, "1  Files used")
     table(d, ["Input", "File and notes"], [
         ["Unit ID", f"{E.UNIT_ID} (META.unitId in generators/data/{E.MODULE}_data.js). Printed in the Teacher Guide header and here (permanent-ID rule)."],
@@ -112,9 +112,9 @@ def build_log(ranks):
     for t in (f"Essential paper: {el} circled lines + W2 (3 points) = {pts} points; circled lines are {100*el/pts:.1f}% of points (at least 85%).",
               "Sections in order: " + S["BL_SECTIONS"],
               "Misconception codes (Teacher Guide Section 4), each written as a learner would think it; each wrong option carries exactly one code; at most 9 M codes. " + S["BL_CODES_NOTE"],
-              "Question types follow the sample: diagnostic multiple choice, “Which working…?” (P2), a True/False set (T1), Always / Sometimes / Never (key set has Sometimes AND Always and Never), Who Is Right? (W1 and W2).",
+              S.get("BL_QTYPES", "Question types follow the sample: diagnostic multiple choice, “Which working…?” (P2), a True/False set (T1), Always / Sometimes / Never (key set has Sometimes AND Always and Never), Who Is Right? (W1 and W2)."),
               S["BL_REAL_LIFE"],
-              "No diagrams. Every situation is described in words. Black and white only; no colour-dependent item.",
+              S.get("BL_DIAGRAMS", "No diagrams. Every situation is described in words. Black and white only; no colour-dependent item."),
               "Rank rule: for the items whose four options are all plain numbers, the correct value is never the largest or smallest option (rank among the four, 1 = smallest): " + ", ".join(f"{c} {r+1}" for c, r in sorted(ranks.items())) + ". No option is “all/none of the above”; no capital NOT in a stem; British spelling."):
         para(d, t, style="List Bullet")
     heading(d, "Answer letters", 3)
@@ -131,10 +131,10 @@ def build_log(ranks):
         f"ASSUMPTION: size. The build guide asks for about 17 to 18 circled lines plus W2 on the Essential paper. This set has {el} circled lines and {pts} points ({100*el/pts:.1f}% circled).",
         "ASSUMPTION: timing has NOT been tested with learners. Claude’s estimate is 20 to 25 minutes inside the 30 minutes. Teachers should take the paper and record the time before the set goes to schools.",
         f"Pretest and posttest are identical, taken before Lesson 1 and after Lesson {len(E.LESSONS)}.",
-        "NO-CALCULATOR CHOICE (P0 decision): no calculators and no tables. Every number was chosen so that it can be worked by hand in a few lines (largest powers: 3⁵ = 243, 3⁶ = 729, 2⁶ = 64, 4³ = 64); no power has to be evaluated beyond that, and several items ask for a single power (7⁷, 5⁶, 6⁶) instead of its value, so no value needs to be printed in a question.",
+        S.get("BL_NOCALC", "NO-CALCULATOR CHOICE (P0 decision): no calculators and no tables. Every number was chosen so that it can be worked by hand in a few lines (largest powers: 3⁵ = 243, 3⁶ = 729, 2⁶ = 64, 4³ = 64); no power has to be evaluated beyond that, and several items ask for a single power (7⁷, 5⁶, 6⁶) instead of its value, so no value needs to be printed in a question."),
         "Exactly ONE written item (W2, 3 points): 1 for naming the other learner’s mistake, 1 for the reason, 1 for a check. A learner who chose the wrong learner in W1 can still earn the check point.",
-        "Notation: Unicode superscripts for indices (no caret), the true minus sign, numbers with a space as the thousands separator (63 480). Magenta headings print as dark grey in black and white; no question depends on colour.",
-        "Levels: for the whole paper and for Section 2 (Laws of Indices, 9 lines); the other sections have too few lines for a level. Cut-offs 80, 60 and 40 per cent are SeaVuria suggestions, not official KICD figures. Points: one per circled line plus 3 for W2.",
+        S.get("BL_NOTATION", "Notation: Unicode superscripts for indices (no caret), the true minus sign, numbers with a space as the thousands separator (63 480). Magenta headings print as dark grey in black and white; no question depends on colour."),
+        S.get("BL_LEVELS", "Levels: for the whole paper and for Section 2 (Laws of Indices, 9 lines); the other sections have too few lines for a level. Cut-offs 80, 60 and 40 per cent are SeaVuria suggestions, not official KICD figures. Points: one per circled line plus 3 for W2."),
         "Answer sheet: name, admission number, class, PRE/POST tick, one circle line per answer, the W2 box on a second page."]
     for t in S["BL_ASSUMPTIONS"] + common: para(d, t, style="List Bullet")
     heading(d, "6  Invented numbers and data")
@@ -178,7 +178,7 @@ def run_single(spec):
         f"{pfx}PrePost_BuildLog_v3.docx": build_log(ranks)}
     for name, d in files.items():
         d.core_properties.author = "SeaVuria"; d.core_properties.title = name[:-5]
-        d.core_properties.created = d.core_properties.modified = datetime.datetime(2026, 12, 10)
+        d.core_properties.created = d.core_properties.modified = spec.get("BUILD_DT", datetime.datetime(2026, 12, 10))
         d.save(E.OUT + name)
     LET = E.LET
     meta = dict(unitId=E.UNIT_ID, module=E.MODULE, version="v3", papers="essential",
