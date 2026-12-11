@@ -133,6 +133,6 @@ findings = [
  "Codes used as wrong options: M1 L6; M2 L2, L3, L4; M3 L1, L3, L4, L9, L12; M4 L1; M5 L5, L12; M6 L5; M7 L4, L9, L12; M8 L7, L8, L9; M9 L3. Every code M1 to M9 is used.",
  "No CFU needs a calculator or a sine value: Lesson 5 and Lesson 8 CFUs ask about the pieces and the angle, not a value. The CFUs that use π (L3) state π = 22/7, the value of Lesson 3.",
  "Safety: no CFU asks learners to cut with scissors or use a compass; those activities stay in the lessons.",
- "Teachers to decide: whether L3 should keep a CFU on a question the lesson already asks in Predict; whether L9 (composite shapes) belongs here since no pre/post line tests it; whether L7 and L8 CFUs (angles in a lens) are in the Essential class's reach (the Essential plan has no lens).",
+ "Teachers to decide: whether L9 (composite shapes) belongs here since no pre/post line tests it.",
 ]
 make('math_2_6', 'Mathematics', 'Area of a Part of a Circle', PP, none, cfus, findings)

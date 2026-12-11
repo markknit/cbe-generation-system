@@ -77,6 +77,5 @@ cfus, reserve = split_reserve(cfus, {(1, 'A triangle has sides 3 cm'): '40-minut
 none = {8: "Final explanation and presentations: learners present their models, so the work is the check; the pre/post set already tests the scale factors (A1, A2, V1, V2, R1)."}
 findings = ["7 CFUs for 8 lessons in the cfus list (what decks build); Lesson 8 has none. Lessons 1, 2, 4 and 7 are 40 minutes and had two; the other CFU of each is in reserveCfus with the reason (40-minute rule, 2026-12-09).",
  "Codes used as wrong options (built CFUs only): M1 to M8 and calc. M9 is only in the reserve CFUs.",
- "Scale factors are positive in every CFU except the Lesson 4 negative-factor CFU, in line with the Essential plan (positive factors only); teachers to check that the negative-factor CFU is not given to Essential classes.",
  "Teachers to check: the tank in Lesson 6 of the lesson plan is not used; the CFU uses a model car so as not to repeat the pre/post W1 tank item."]
 make('math_2_1', 'Mathematics', 'Similarity and Enlargement', 'Mathematics_Similarity_and_Enlargement_v3', none, cfus, findings, reserve=reserve)

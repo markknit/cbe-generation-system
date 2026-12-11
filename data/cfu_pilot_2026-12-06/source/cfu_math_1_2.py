@@ -149,6 +149,6 @@ findings = [
  coverage(cfus) + " (Built CFUs only; reserve CFUs are not counted.)" + " M9 (powers always make bigger) is not used: no lesson activity targets it.",
  "No CFU uses a table reading, a calculator or a four-figure value; the L5 and L8 CFUs are conceptual (meaning of the antilogarithm and the set-up of a combined line).",
  "L8 uses decimals (2.374, 0.8163, 54.72) because the lesson's Problem A uses them; the CFU only sets up the line, it does not ask for a value.",
- "Teachers to decide: whether L1 needs a CFU (the lesson is a launch); whether the L8 line with four decimals is too long for a slide; whether the Essential classes meet the L3 CFU (fractional indices are Core only in the pre/post set).",
+ "Teachers to decide: whether L1 needs a CFU (the lesson is a launch); whether the L8 line with four decimals is too long for a slide.",
 ]
 make('math_1_2', 'Mathematics', 'Indices and Logarithms', PP, none, cfus, findings, reserve=reserve)
