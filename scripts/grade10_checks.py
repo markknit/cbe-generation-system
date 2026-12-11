@@ -7,6 +7,7 @@ Per finished lesson (stage done), on the saved deck and spec:
   V    validate_deck.js (C1-C8 CFU rules, L7 quiz links, N1 notes language and the rest) - ERROR lines
   TF1  check_text_fit: every text shape fits its own box
   RO1  check_render: no text drawn on top of other text
+  RO2  check_render.check_strokes: no figure label crossed by a drawn line, rectangle edge or ellipse outline
   FIG  figure coverage: every survey-listed figure drawn or declined with a reason
   ZIP  the .pptx opens as a zip and every member's CRC is good (zipfile.testzip)
   HELD no held CFU (P1 RESERVE / do not release) appears in the spec's CFU slides
@@ -38,7 +39,7 @@ def run(cmd):
 
 def lesson_checks(job):
     deck, spec_p, data, n = job["deck_path"], job["spec_path"], job["data"], job["lesson"]
-    out = {"V": [], "TF1": [], "RO1": [], "FIG": [], "ZIP": [], "HELD": []}
+    out = {"V": [], "TF1": [], "RO1": [], "RO2": [], "FIG": [], "ZIP": [], "HELD": []}
     rc, txt = run(["node", "scripts/validate_deck.js", deck, spec_p, data, str(n), "--json"])
     try:
         out["V"] = [f"{i['id']} slide {i['slide']}: {i['msg']}" for i in json.loads(txt) if i["severity"] == "ERROR"]
@@ -47,6 +48,7 @@ def lesson_checks(job):
     import check_text_fit, check_render
     out["TF1"] = [f"slide {sn}: {t[:80]}" for sn, over, h, t in check_text_fit.check(deck, 0.04)]
     out["RO1"] = [f"slide {sn}: '{a}'/'{b}'" for sn, a, b in check_render.check(deck)]
+    out["RO2"] = [f"slide {sn}: '{t}'" for sn, t in check_render.check_strokes(deck)]
     spec = json.load(open(spec_p, encoding="utf8"))
     out["FIG"] = gd.coverage_problems(spec, gd.required_figures(data, n))
     try:

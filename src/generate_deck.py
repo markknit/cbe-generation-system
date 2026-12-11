@@ -381,6 +381,11 @@ def build_and_validate(data_path, lesson_no, spec_path, deck_path):
             by.setdefault(sn, []).append(f"'{a_}'/'{b_}'")
         for sn, v in by.items():
             problems.append(f"RO1 slide {sn}: text drawn on top of other text ({len(v)} places, e.g. {', '.join(v[:2])}): shorten the labels, use fewer items per row, or split the slide")
+        by = {}
+        for sn, t in check_render.check_strokes(deck_path):
+            by.setdefault(sn, []).append(f"'{t[:30]}'")
+        for sn, v in by.items():
+            problems.append(f"RO2 slide {sn}: figure label crossed by a line or shape ({', '.join(v[:3])}): move the points or arrows apart, shorten or drop the label, or give the figure more room")
     except Exception as e:
         problems.append(f"RENDER CHECK CRASH: {e}")
     try:

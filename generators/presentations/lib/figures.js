@@ -914,12 +914,90 @@ function buildFigure(json) {
 let BW = false;
 const setBW = v => { BW = !!v; };
 const bwHex = c => { if (!c || !/^[0-9A-Fa-f]{6}$/.test(c)) return c; const [r, g, b] = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)), y = 0.299 * r + 0.587 * g + 0.114 * b; return y < 170 ? '1A1A1A' : y < 235 ? 'C8C8C8' : 'FFFFFF'; };
+// ---------------------------------------------------------------- label placement (2026-12-11)
+// Physics figures drawn with geometry (planks, pivots, force arrows) put labels across lines, circles and each other
+// (phys_1_5 L4). Before drawing, each free label (not a node-box text, not an axis tick) is checked against every stroke
+// (lines, rectangle edges, ellipse outlines, point dots) and every other label; a label that collides is moved to the
+// nearest clear spot inside the figure box (vertical moves preferred). A label that collides with nothing never moves,
+// so figures that were already clean draw exactly as before. A collision that cannot be cleared is a build error.
+const lum = c => (!c || !/^[0-9A-Fa-f]{6}$/.test(c)) ? 0 : [0, 2, 4].reduce((a, i, k) => a + parseInt(c.slice(i, i + 2), 16) * [0.299, 0.587, 0.114][k], 0);
+const LP = { trim: 0.08, pad: -0.03, maxDy: 0.9, maxDx: 1.3, stepY: 0.05, stepX: 0.08 };
+function segHitsBox(x1, y1, x2, y2, b) { // Liang-Barsky: does the segment touch the open box b?
+  let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1;
+  for (const [p, q] of [[-dx, x1 - b.x0], [dx, b.x1 - x1], [-dy, y1 - b.y0], [dy, b.y1 - y1]]) {
+    if (Math.abs(p) < 1e-12) { if (q <= 0) return false; } else { const r = q / p; if (p < 0) { if (r > t0) t0 = r; } else if (r < t1) t1 = r; }
+    if (t0 >= t1) return false;
+  }
+  return true;
+}
+const boxesHit = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+function figureStrokes(fig, X, Y, s) { // every drawn outline as segments, in inches
+  const seg = [];
+  for (const sh of fig.shapes) {
+    if (sh.t === 'line') {
+      if (sh.w <= 0.75 && lum(sh.color) > 200) continue;   // light grid lines: text over a faint grid stays readable
+      let x1 = X(sh.x1), y1 = Y(sh.y1), x2 = X(sh.x2), y2 = Y(sh.y2); const d = Math.hypot(x2 - x1, y2 - y1);
+      if (d > 0) { const t = Math.min(LP.trim, d / 4), ux = (x2 - x1) / d * t, uy = (y2 - y1) / d * t; x1 += ux; y1 += uy; x2 -= ux; y2 -= uy; } // a leader line ends at its label
+      seg.push([x1, y1, x2, y2]);
+    }
+    else if (sh.t === 'rect') { const x0 = X(sh.x), y0 = Y(sh.y), x1 = x0 + sh.w * s, y1 = y0 + sh.h * s; seg.push([x0, y0, x1, y0], [x1, y0, x1, y1], [x1, y1, x0, y1], [x0, y1, x0, y0]); }
+    else if (sh.t === 'ell') {
+      const cx = X(sh.cx), cy = Y(sh.cy), rx = sh.rx * s, ry = sh.ry * s, n = 32;
+      for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n; seg.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a), cx + rx * Math.cos(b), cy + ry * Math.sin(b)]); }
+    }
+  }
+  return seg;
+}
+function inkBox(sh, X, Y, dx = 0, dy = 0) { // the inked area of a free label, in inches
+  const lines = sh.text.split('\n');
+  const w = Math.max(...lines.map(t => widthIn(t, sh.pt, sh.bold, sh.italic))), h = lines.length * sh.pt * 0.95 / 72;
+  const cx = (sh.align === 'l' ? X(sh.x) + w / 2 : sh.align === 'r' ? X(sh.x) - w / 2 : X(sh.x)) + dx, cy = Y(sh.y) + dy;
+  // slot: the spacing two labels need from each other (the same measure as the overlap check in drawFigure)
+  const sh2 = Math.max(sh.pt * 1.25 / 72 + 0.04, lines.length * sh.pt * 1.2 / 72 + 0.04) - 0.04, sw2 = w + 0.1 - 0.04;
+  return { x0: cx - w / 2 + LP.pad, x1: cx + w / 2 - LP.pad, y0: cy - h / 2 + LP.pad, y1: cy + h / 2 - LP.pad,
+    slot: { x0: cx - sw2 / 2, x1: cx + sw2 / 2, y0: cy - sh2 / 2, y1: cy + sh2 / 2 } };
+}
+// atom symbols sit among their electron dots, element symbols in their cells: their text is the drawing, never moved
+const FIXED_LABEL_FAMILIES = new Set(['atoms', 'molecule', 'periodic']);
+function placeLabels(fig, X, Y, s, boxIn) {
+  const segs = figureStrokes(fig, X, Y, s), shift = new Map(), unresolved = [];
+  const free = fig.shapes.filter(sh => sh.t === 'text' && !sh.box && !sh.tick);
+  const fixed = fig.shapes.filter(sh => sh.t === 'text' && (sh.box || sh.tick)).map(sh => sh.box
+    ? { x0: X(sh.x) - sh.box[0] * s / 2, x1: X(sh.x) + sh.box[0] * s / 2, y0: Y(sh.y) - sh.box[1] * s / 2, y1: Y(sh.y) + sh.box[1] * s / 2, inner: true }
+    : inkBox(sh, X, Y));
+  const placed = new Map(free.map(sh => [sh, inkBox(sh, X, Y)]));
+  const lim = { x0: boxIn.x, x1: boxIn.x + boxIn.w, y0: boxIn.y, y1: boxIn.y + boxIn.h };
+  const clash = (sh, b) => segs.some(g => segHitsBox(g[0], g[1], g[2], g[3], b))
+    || fixed.some(f => !f.inner && boxesHit(f, b)) || free.some(o => o !== sh && boxesHit(placed.get(o).slot, b.slot));
+  const cands = [];
+  for (let iy = -Math.round(LP.maxDy / LP.stepY); iy <= Math.round(LP.maxDy / LP.stepY); iy++)
+    for (let ix = -Math.round(LP.maxDx / LP.stepX); ix <= Math.round(LP.maxDx / LP.stepX); ix++) {
+      const dx = ix * LP.stepX, dy = iy * LP.stepY; if (dx || dy) cands.push([dx, dy, Math.hypot(dx * 1.4, dy)]);
+    }
+  cands.sort((a, b) => a[2] - b[2]);
+  for (const sh of free) {
+    if (!clash(sh, placed.get(sh))) continue;
+    let best = null;
+    for (const [dx, dy] of cands) {
+      const b = inkBox(sh, X, Y, dx, dy);
+      if (b.x0 < lim.x0 || b.x1 > lim.x1 || b.y0 < lim.y0 || b.y1 > lim.y1) continue;
+      if (!clash(sh, b)) { best = [dx, dy, b]; break; }
+    }
+    if (best) { shift.set(sh, [best[0], best[1]]); placed.set(sh, best[2]); }
+    else unresolved.push(sh.text);
+  }
+  return { shift, unresolved };
+}
+
 function drawFigure(pptx, slide, boxIn, fig, opts = {}) {
   const rep = { errors: [], warnings: [] };
   const s = Math.min(boxIn.w / fig.w, boxIn.h / fig.h);
   const ox = boxIn.x + (boxIn.w - fig.w * s) / 2, oy = boxIn.y + (boxIn.h - fig.h * s) / 2;
   const X = v => ox + v * s, Y = v => oy + v * s;
   const font = opts.font || 'Calibri', texts = [];
+  const lp = FIXED_LABEL_FAMILIES.has(fig.family) ? { shift: new Map(), unresolved: [] } : placeLabels(fig, X, Y, s, boxIn);
+  lp.unresolved.forEach(t => rep.errors.push(`figure: label '${t.slice(0, 24)}' crosses a line, shape or another label and has no clear place nearby (move the points apart, shorten the label or drop it)`));
+  if (lp.shift.size) rep.warnings.push(`figure: ${lp.shift.size} label(s) moved clear of lines and other labels: ${[...lp.shift.keys()].map(sh => `'${sh.text.slice(0, 20)}'`).join(', ')}`);
   for (const sh0 of fig.shapes) {
     const sh = BW ? { ...sh0, color: bwHex(sh0.color), line: bwHex(sh0.line), fill: bwHex(sh0.fill) } : sh0;
     if (sh.t === 'line') {
@@ -943,8 +1021,9 @@ function drawFigure(pptx, slide, boxIn, fig, opts = {}) {
         wIn = bw;
       } else wIn = Math.max(wIn, widthIn(sh.text.replace(/\n.*/s, ''), pt, sh.bold) + 0.12);
       const hIn = sh.box ? sh.box[1] * s : Math.max(pt * 1.25 / 72 + 0.04, lines * pt * 1.2 / 72 + 0.04);   // a 12 pt legend row needs 0.24 in, not the 0.34 in minimum of 16 pt labels
-      const x = sh.align === 'l' ? X(sh.x) : sh.align === 'r' ? X(sh.x) - wIn : X(sh.x) - wIn / 2;
-      const y = Y(sh.y) - hIn / 2;
+      const [mdx, mdy] = lp.shift.get(sh0) || [0, 0];
+      const x = (sh.align === 'l' ? X(sh.x) : sh.align === 'r' ? X(sh.x) - wIn : X(sh.x) - wIn / 2) + mdx;
+      const y = Y(sh.y) - hIn / 2 + mdy;
       if (!sh.tick) texts.push({ x, y, w: wIn, h: hIn, t: sh.text, boxed: !!sh.box });
       slide.addText(sh.text, { x, y, w: wIn, h: hIn, fontFace: font, fontSize: pt, bold: sh.bold, italic: sh.italic, color: sh.color, align: sh.align === 'l' ? 'left' : sh.align === 'r' ? 'right' : 'center', valign: 'middle', margin: 0, fit: 'none' });
     }
