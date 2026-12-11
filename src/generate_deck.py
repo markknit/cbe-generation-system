@@ -74,6 +74,8 @@ def required_figures(data_path, lesson_no):
     if not _SURVEY_CACHE and os.path.exists(SURVEY):
         for line in open(SURVEY, encoding="utf8"):
             r = json.loads(line)
+            if "diagrams" not in r:   # a failed survey request: keep any earlier record
+                continue
             _SURVEY_CACHE[(os.path.abspath(os.path.join(ROOT, r["file"])), r["lesson"])] = r
     r = _SURVEY_CACHE.get((os.path.abspath(data_path), int(lesson_no))) if data_path else None
     if not r:

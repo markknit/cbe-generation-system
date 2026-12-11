@@ -79,7 +79,12 @@ def submit(a):
     gd.load_env()
     reqs, man = [], {}
     seen_subj = {}
+    want = None
+    if a.manifest:   # only the lessons of a run manifest (docs/presentations/grade10_run/manifest.json): re-survey them on the current plans
+        want = {(os.path.abspath(os.path.join(ROOT, u["data"])), l["lesson"]) for u in json.load(open(a.manifest))["units"] for l in u["lessons"]}
     for f, d, l in lessons(a.grade, a.subject):
+        if want is not None and (os.path.abspath(f), l["number"]) not in want:
+            continue
         if a.lesson and l["number"] != a.lesson:
             continue
         if a.only and a.only not in f:
@@ -178,6 +183,7 @@ if __name__ == "__main__":
     ap.add_argument("--lesson", type=int, default=0, help="only this lesson number (for test samples)")
     ap.add_argument("--only", default="", help="only lesson files whose path contains this text (e.g. SS1.2_Indices)")
     ap.add_argument("--append", action="store_true", help="add these lessons to survey.jsonl instead of replacing it")
+    ap.add_argument("--manifest", default="", help="only the lessons listed in this run manifest json (use with --append: later records replace earlier ones)")
     ap.add_argument("--per-subject", action="store_true", help="--limit applies per subject")
     a = ap.parse_args()
     {"submit": submit, "collect": collect, "summary": summary}[a.cmd](a)
