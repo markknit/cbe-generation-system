@@ -187,7 +187,7 @@ spec = dict(
         "1. Calculator wording. The unit uses a calculator in π/degree mode (Lesson 10, Final Explanation) and keeps exact π forms; the Final Explanation uses sin 60° for a triangle. The P0 decision for this test is no calculator; the test uses π = 22/7 or exact π forms and only 90° triangles.",
         "2. The lessons rely on companion cards CP1 to CP10 (Student Materials, Teacher Materials Key) that are not in generators/data; items were checked against the lesson text and the Final Explanation only.",
         "3. Lesson text has many missing spaces (e.g. “majorsector270andmajorsegmenthaveequalareas”). Cosmetic; not changed.",
-        "4. The unit is an OpenAI-only evaluation copy (subtitleDoc) and its outputs carry a Codex_ prefix.",
+        "4. The unit is an evaluation copy of the lesson materials (subtitleDoc) and its outputs carry a Codex_ prefix.",
         "5. The KICD design has three scored outcomes (sector, segment, application) and an attitude; the unit adds actual model making and measuring (Lessons 3 and 6), which a paper test cannot certify (the unit says so itself)."],
     BL_ASSUMPTIONS=[
         "ASSUMPTION (scope): only what the lessons teach AND KICD asks: sectors (minor and major), minor and major segments, real-life sectors and caps. No arc-length item is asked, but the arc length is used as a distractor (M3) because Lesson 2 checks the arc-length/area distinction. No annulus, no common region of two circles (not in the Essential unit).",

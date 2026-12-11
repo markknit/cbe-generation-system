@@ -352,7 +352,7 @@ def build_log(n, pts, cnt):
     para(d, f"Unit ID (META.unitId in {MODULE}_data.js): {UNIT_ID}", after=6)
     heading(d, "1  Files used")
     table(d, ["Input", "File and notes"], [
-        ["Unit", f"generators/data/{MODULE}_data.js ({len(LESSONS)} lessons of 40 minutes; outputs carry a Codex_ prefix and the subtitle 'OpenAI-only evaluation … teacher review copy' by design). Read only. The exported {MODULE} data.json in data/outputs/v2/General_Science/SS1.2_The_Cell/ matches the data file except resourceLinks (checked 11 December 2026), so the Codex_ files are current."],
+        ["Unit", f"generators/data/{MODULE}_data.js ({len(LESSONS)} lessons of 40 minutes; outputs carry a Codex_ prefix and the subtitle 'Sub-Strand … teacher review copy' (an evaluation copy of the lesson materials) by design). Read only. The exported {MODULE} data.json in data/outputs/v2/General_Science/SS1.2_The_Cell/ matches the data file except resourceLinks (checked 11 December 2026), so the Codex_ files are current."],
         ["KICD", "UNIT.learningOutcomes a) to f) and UNIT.content in the data file (types of microscopes; differences between light and electron microscopes; cell structure and functions; levels of cell organisation). The General Science design PDF is in CBE_Curriculums/Grade 10/STEM/; it was not re-read for this build."],
         ["Decisions (P0)", "30-minute paper, about 17 to 18 circled lines plus one written item; the same test pre and post; gensci_1_1 (introduction) has no set."],
         ["Model", "data/pre_post_assessments/Biology_Cell_Structure_and_Specialisation_v2/ (Core Biology 1.3): layout and question types followed; no question was copied. Contexts, numbers and claims here are new."],

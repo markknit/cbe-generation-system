@@ -167,7 +167,7 @@ spec = dict(
         "2. The lessons rely on companion cards RN1 to RN8 (Student Materials, Teacher Materials Key) that are not in generators/data; items were checked against the lesson text and the Final Explanation only.",
         "3. Lesson 6 mentions “the two separate blood-pressure columns” in its teacher moves, but no blood-pressure model appears in the learner experience (volume, credit, temperature, bottles). Not tested; recorded.",
         "4. Lesson text has some missing spaces (e.g. “classify−3,√9 andπ”). Cosmetic; not changed.",
-        "5. The unit is an OpenAI-only evaluation copy (subtitleDoc) and its outputs carry a Codex_ prefix."],
+        "5. The unit is an evaluation copy of the lesson materials (subtitleDoc) and its outputs carry a Codex_ prefix."],
     BL_ASSUMPTIONS=[
         "ASSUMPTION (scope): only what the lessons teach AND KICD asks: rational and irrational numbers, exact and rounded values, fraction operations with signs, order of operations, reciprocals in exact form, and contexts from Lessons 6 and 7. No recurring-decimal conversion and no surds beyond √2, √5, √9.",
         "ASSUMPTION: O4 (−4² + 10) tests the Lesson 4 base idea (−3² and (−3)² differ). It overlaps with the Indices unit (essmath_1_2, N1), which teaches the same notation.",

@@ -169,7 +169,7 @@ spec = dict(
         "1. The lessons rely on companion cards QE1 to QE9 (Student Materials, Teacher Materials Key) that are not in generators/data; items were checked against the lesson text and the Final Explanation only.",
         "2. Lesson 9 allows a calculator to check completed arithmetic. The P0 decision for this test is no calculator; the test needs none.",
         "3. Lesson text has many missing spaces (e.g. “Predict whether6 and2 will factor”). Cosmetic; not changed.",
-        "4. The unit is an OpenAI-only evaluation copy (subtitleDoc) and its outputs carry a Codex_ prefix."],
+        "4. The unit is an evaluation copy of the lesson materials (subtitleDoc) and its outputs carry a Codex_ prefix."],
     BL_ASSUMPTIONS=[
         "ASSUMPTION (scope): only what the lessons teach AND KICD asks: expressions from area and row models, equations in zero form, common factor, difference of two squares, monic trinomials with signs, a leading coefficient 3 by grouping, the zero-product rule, repeated roots and rejecting a root that a situation rules out. No completing the square, no formula, no graphs.",
         "ASSUMPTION: A1 needs learners to form 2x² = 50 themselves (twice as long as wide). It is the hardest item; the teacher may judge it too long for Essential learners.",

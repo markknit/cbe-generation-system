@@ -216,7 +216,7 @@ def build_log(n, pts, cnt):
     para(d, f"Unit ID (META.unitId in {M}_data.js): {S['UNIT_ID']}", after=6)
     heading(d, "1  Files used")
     table(d, ["Input", "File and notes"], [
-        ["Unit", f"generators/data/{M}_data.js ({nl} lessons of 40 minutes; outputs carry a Codex_ prefix and the subtitle 'OpenAI-only evaluation … teacher review copy' by design). Read only."],
+        ["Unit", f"generators/data/{M}_data.js ({nl} lessons of 40 minutes; outputs carry a Codex_ prefix and the subtitle 'Sub-Strand … teacher review copy' (an evaluation copy of the lesson materials) by design). Read only."],
         ["KICD", S["BL_KICD"]],
         ["Decisions (P0)", "30-minute paper, about 17 to 18 circled lines plus one written item; the same test pre and post."],
         ["Model", "data/pre_post_assessments/General_Science_The_Cell_v2/ (the General Science pilot, gensci_1_2): layout and question types followed; no question was copied. " + S.get("BL_MODEL_EXTRA", "")],

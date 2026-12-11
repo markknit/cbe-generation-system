@@ -161,7 +161,7 @@ spec = dict(
         "4. Lesson 1 and the Final Explanation use a leading minus (−2⁴, −3²); KICD does not mention negative bases. N1 and S2 rely on what Lesson 1 teaches.",
         "5. Lesson 7 says “Check that the official page’s extra properties are not silently made required”; the official page is not named in the unit. Not tested.",
         "6. Lesson text has many missing spaces after commas and semicolons (e.g. “expansion,4 prime-factor form”). Cosmetic; not changed.",
-        "7. The unit is an OpenAI-only evaluation copy (subtitleDoc) and its outputs carry a Codex_ prefix; the lesson materials IX1 to IX8 are referred to but are not in generators/data, so item numbers were not checked against them."],
+        "7. The unit is an evaluation copy of the lesson materials (subtitleDoc) and its outputs carry a Codex_ prefix; the lesson materials IX1 to IX8 are referred to but are not in generators/data, so item numbers were not checked against them."],
     BL_ASSUMPTIONS=[
         "ASSUMPTION (scope): only what the lessons teach AND KICD asks: whole-number indices, the four laws for one base, prime factors, a minus sign in front of a power, a zero base to a positive power (Lesson 5), counting models (Lessons 6 and 7) and a count rounded to the nearest thousand written with 10³ (Lesson 6, KICD suggested experience). No negative index, fractional index, standard form or logarithm.",
         "ASSUMPTION: the laws are expected to be recalled, not printed. KICD outcome b asks learners to deduce the laws, and Lessons 2 to 5 build a four-law reference sheet; the sheet is removed before the independent task (Lesson 7), so the test does the same.",
