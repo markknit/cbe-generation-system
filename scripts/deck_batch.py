@@ -354,8 +354,24 @@ def collect(run, st):
     return done_any
 
 
+ZERO_WIDTH = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"))
+
+
+def clean_art_ids(spec):
+    """Strip zero-width characters a model may put in picture ids: gen_art rejects the id and fails the whole picture run
+    (g10_chem_r2, Chemical Bonding L6 'ny\u200b\u200bama_choma...' failed 8 lessons)."""
+    h = spec.get("hero") or {}
+    if isinstance(h.get("art_id"), str):
+        h["art_id"] = h["art_id"].translate(ZERO_WIDTH)
+    for sl in spec.get("slides", []):
+        for b in sl.get("blocks", []):
+            if b.get("type") == "illustration" and b.get("items") and isinstance(b["items"][0], str):
+                b["items"][0] = b["items"][0].translate(ZERO_WIDTH)
+
+
 def write_spec(job):
     spec = job["spec"]
+    clean_art_ids(spec)
     deck_dir, spec_dir, fname = dirs_for(job, spec.get("lesson_title_short"))
     os.makedirs(spec_dir, exist_ok=True); os.makedirs(deck_dir, exist_ok=True)
     sp = os.path.join(spec_dir, f"L{job['lesson']}.spec.json")
