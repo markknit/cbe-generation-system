@@ -66,8 +66,8 @@ ITEMS = [
     asn("S1", "both", "The mean of a list of numbers is one of the numbers in the list.", "Sometimes", "M9", "Understanding check (3.1 c)", "L5–L6"),
     asn("S2", "both", "If one number in a list is made much larger, the mean of the list gets larger.", "Always", "M9", "Understanding check (3.1 c)", "L5–L6"),
     asn("S3", "core", "In a histogram whose classes all have the same width, the tallest bar is the class with the most observations.", "Always", "M2", "Understanding check (3.1 e)", "L10"),
-    asn("S4", "both", "In a frequency table, the mode is the largest frequency.", "Never", "M4", "Understanding check (3.1 c)", "L5"),
-    asn("S5", "ess", "The median of a list of numbers is always one of the numbers in the list.", "Sometimes", "M3", "Understanding check (3.1 c)", "L6"),
+    asn("S4", "both", "A frequency table shows the shoe size of each learner in a class. The mode is the number of learners who have the most common shoe size.", "Never", "M4", "Understanding check (3.1 c)", "L5"),
+    asn("S5", "ess", "The median of a list of numbers is one of the numbers in the list. (For an even number of values, the median is the mean of the two middle values.)", "Sometimes", "M3", "Understanding check (3.1 c)", "L6"),
     # ---- Who is right
     mcq("W1", "both", "Who is right?",
         [("Kiprop", "M1"), ("Njeri", None), ("Both of them", "M1"), ("Neither of them", "calc")], "3.1 c", "L5"),
@@ -165,7 +165,7 @@ JUDGE = [
     "Range is taught in Lesson 6 but is not named in the KICD outcomes. Keep I8 and the range line of I14?",
     "I12 asks only for the class that holds the median, not the interpolated value (the Lesson 9 formula), to stay hand-friendly. Is that acceptable?",
     "I13 describes a histogram with unequal widths in words (8 patients in a width-10 class, 12 in a width-20 class). Is this clear without a drawn figure?",
-    "S5 (the median is always one of the numbers): is “Sometimes” right for the leads’ definition of the median for an even number of values?",
+    "S5 (the median is one of the numbers; reworded 2026-12-10 to state the rule for an even number of values): is “Sometimes” right for the leads’ definition of the median for an even number of values?",
     "W2: is the 3-point rubric (name, reason, check) easy to mark?",
     "Time check: take each paper yourself; on first use record how long learners really took."]
 

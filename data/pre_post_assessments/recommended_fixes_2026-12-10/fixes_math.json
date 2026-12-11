@@ -1,0 +1,86 @@
+[
+  {
+    "id": "M1",
+    "subject": "Mathematics",
+    "module": "math_3_2",
+    "where": "Core paper Section 5, items S1 and S4 (Probability I). Item text and key live in data/cfu_pilot_2026-12-06/source/prepost_v3_math_3_2.py (the dict(code=\"S1\"...) and dict(code=\"S4\"...) lines, about lines 78 and 84).",
+    "found": "S1 reads: \"Two mutually exclusive events, each with a probability greater than 0, are independent.\" Key: Never. The worry (an event with probability 0 would be independent of anything) is already closed, because the stem says \"each with a probability greater than 0\". Reasoning: if A and B cannot both happen, P(A and B) = 0. Independence needs P(A and B) = P(A) x P(B). With both probabilities above 0 the product is above 0, so 0 does not equal the product. The events are never independent. This also matches Lesson 7's definition (one event does not change the chance of the other): if A happens, B is impossible, so the chance of B drops to 0. S4 reads: \"When a fair coin is tossed 10 times, it lands heads exactly 5 times.\" Key: Sometimes. Reasoning: the chance of exactly 5 heads is 252/1024, about 0.25. That is above 0 (it can happen) and below 1 (it often does not). So Sometimes is exactly right.",
+    "fix": "No change needed. Keep S1 (Never) and S4 (Sometimes) as they are. Optional only: add one line to the Teacher Guide note for S1: \"If one event could have probability 0, it would count as independent of every event. The stem rules this out.\" Build Log question \"Keep or replace?\" can be answered: keep. Files: prepost_v3_math_3_2.py (no edit needed).",
+    "question": "Are you happy to keep S1 and S4 as they are, now that S1 says \"each with a probability greater than 0\"?",
+    "label": "CHECKED",
+    "severity": "MINOR",
+    "verdict": "NOT FOUND (the ambiguity is already removed in the current wording; S4 key is sound)"
+  },
+  {
+    "id": "M2",
+    "subject": "Mathematics",
+    "module": "math_2_7",
+    "where": "Core paper Section 4, item S1 (Surface Area and Volume of Solids). Item text and key: data/cfu_pilot_2026-12-06/source/prepost_v3_math_2_7.py, dict(code=\"S1\"...) about line 72; the Build Log question is at about line 194 and the assumption note at about line 169. The shared instruction line \"For each statement, decide whether it is ALWAYS true, SOMETIMES true, or NEVER true.\" is in the engine files (see fix).",
+    "found": "S1 reads: \"Two solids with the same surface area have the same volume.\" Key: Sometimes. Reasoning: two copies of the same solid have the same surface area and the same volume, so the statement can be true. The cube of edge 6 cm and the box 4 cm by 4 cm by 11.5 cm (Section 5, W1) both have surface area 216 cm2 but volumes 216 cm3 and 184 cm3, so it can be false. True for some pairs and false for others means Sometimes. The risk: a teacher may read \"Never\" as \"not always\". Also, \"Never\" cannot be rescued by saying \"different shapes\": the boxes 2 x 9 x 9 and 3 x 3 x 18 are different shapes and both have surface area 234 and volume 162. The ambiguity is in what Always, Sometimes and Never mean, not in the mathematics.",
+    "fix": "Keep the key Sometimes. Two small changes. (1) Stem: \"Two solids have the same surface area. They have the same volume.\" (2) Add one definition line under the section instruction, for every Always / Sometimes / Never section: \"ALWAYS means true for every case. SOMETIMES means true for some cases and false for others. NEVER means false for every case.\" Teacher Guide note: \"True: two copies of the same solid. False: the cube and the closed box in Section 5 (both 216 cm2 of sheet).\" Files: prepost_v3_math_2_7.py (stem), and the instruction line in prepost_v3_maths_engine.py (about line 292), prepost_v3_maths_lib.py (about 220), prepost_v3_math_engine.py (about 214), prepost_v3_math_lib.py (about 105) and prepost_v3_math_1_2.py (about 317). The definition line changes every Maths booklet, so it needs the leads' agreement.",
+    "question": "Do you agree that Sometimes is the key, and that the one-line meaning of Always / Sometimes / Never should be printed on every Maths paper so that Never cannot be read as \"not always\"?",
+    "label": "CONFIRM",
+    "severity": "MINOR",
+    "verdict": "CONFIRMED (key is mathematically right; wording and instruction can be misread)"
+  },
+  {
+    "id": "M3",
+    "subject": "Mathematics",
+    "module": "math_3_1",
+    "where": "Essential paper only, Section 2, item S5 (Statistics I). The Core paper has no median item (Core S1 to S4 are mean, mean, histogram, mode). Item text and key: data/cfu_pilot_2026-12-06/source/prepost_v3_math_3_1.py, dict/asn(\"S5\", \"ess\", ...) about line 70; Build Log question about line 168. The Essential paper is on hold.",
+    "found": "S5 reads: \"The median of a list of numbers is always one of the numbers in the list.\" Key: Sometimes. Lesson 6 defines the median as the middle value of the ordered data, \"the mean of the 10th and 11th values for 20 values\". With that definition: for an odd number of values the median is one of the values (3, 5, 9 gives 5). For an even number it is the mean of the two middle values, which is not in the list when they differ (2, 4, 6, 8 gives 5). So Sometimes is right for the lesson definition. It would be Always only if the definition were \"take the lower middle value\", which the lesson does not teach. Note: both median examples in Lesson 6 (250 m and 4) have two equal middle values, so learners may only have met medians that are in the list. Also the stem itself contains \"always\", which sits oddly in an Always / Sometimes / Never item.",
+    "fix": "Keep the key Sometimes. Reword the stem to match the lesson and drop the word \"always\": \"The median of a list of numbers is one of the numbers in the list. (For an even number of values, the median is the mean of the two middle values.)\" Check: 3, 5, 9 gives 5 (in the list); 2, 4, 6, 8 gives 5 (not in the list). File: prepost_v3_math_3_1.py (S5 stem). If a Core median item is ever added, use the same wording. Do not change the lesson.",
+    "question": "Do the Maths leads define the median of an even number of values as the mean of the two middle values (as Lesson 6 does), so that Sometimes is the key?",
+    "label": "CONFIRM",
+    "severity": "MINOR",
+    "verdict": "PARTLY (item exists on the Essential paper only; Core paper is not affected; key is right under the lesson definition)"
+  },
+  {
+    "id": "M4a",
+    "subject": "Mathematics",
+    "module": "math_2_6",
+    "where": "Core paper Section 4, item S4 (Area of a Part of a Circle). Item text and key: data/cfu_pilot_2026-12-06/source/prepost_v3_math_2_6.py, dict(code=\"S4\"...) about line 89; Teacher Guide note about line 162; Build Log question about line 220.",
+    "found": "S4 reads: \"Two sectors with the same central angle have the same area.\" Key: Sometimes. Reasoning: area of a sector = (angle / 360) x pi x r squared. Same angle and same radius gives the same area. Same angle and different radii gives different areas (90 degrees: r = 7 gives 38.5, r = 14 gives 154, using pi = 22/7). So Sometimes is right if the two sectors may come from circles of different sizes. The stem does not say so. A learner or teacher who pictures two slices of the same circle will read it as Always. The key depends on this unstated assumption. The other flagged item in this module, S1 (\"Doubling the radius of a circle doubles its area\", Never), is exact: area becomes 4 times as large for every radius above 0.",
+    "fix": "Keep the key Sometimes and state the scope in the stem: \"Two sectors, which may come from circles of different sizes, have the same central angle. They have the same area.\" File: prepost_v3_math_2_6.py (S4 stem). Teacher Guide note can stay: \"equal angles give equal areas only when the radii are equal\".",
+    "question": "Is it fair to tell learners in the stem that the two sectors may come from circles of different sizes, or does that give the answer away too much?",
+    "label": "CONFIRM",
+    "severity": "MINOR",
+    "verdict": "PARTLY (key is right for \"any two sectors\"; stem does not say that)"
+  },
+  {
+    "id": "M4-OK",
+    "subject": "Mathematics",
+    "module": "math_1_1, math_1_2, math_1_3, math_2_1, math_2_2, math_2_6, math_2_8",
+    "where": "Core paper Always / Sometimes / Never items: math_1_1 S4; math_1_2 S4; math_1_3 S4; math_2_1 S2; math_2_2 S2; math_2_6 S1; math_2_8 S4. (math_2_6 S4 is in row M4a.) Source files: data/cfu_pilot_2026-12-06/source/prepost_v3_math_<module>.py.",
+    "found": "All checked by recomputing; keys are right as worded, with no hidden assumption that changes the key. math_1_1 S4 \"A number is bigger than its reciprocal\" (Sometimes): 2 is bigger than 1/2; 1/2 is not bigger than 2. Negatives and 0 do not change this: -1/2 is bigger than its reciprocal -2, and -2 is not bigger than -1/2; 0 has no reciprocal (Lesson 5 says so). Both a true case and a false case exist, so Sometimes holds. math_1_2 S4 \"For positive numbers a and b, log10 (a + b) = log10 a + log10 b\" (Sometimes): the right side is log10 (ab), so equality needs a + b = ab. a = b = 2 gives log10 4 on both sides (true). a = b = 1 gives log10 2 against 0 (false). The Teacher Guide already names both examples. math_1_3 S4 \"A quadratic equation has two different solutions\" (Sometimes): x squared - 1 = 0 has two (1 and -1), x squared = 0 has one, x squared + 1 = 0 has none among real numbers. Sometimes holds even if complex numbers were allowed. math_2_1 S2 \"The image of an enlargement lies on the opposite side of the centre from the object\" (Sometimes): true for a negative scale factor, false for a positive one. Lesson 3 teaches both (k = 2 and k = -2), so the key does not rest on an untaught idea. math_2_2 S2 \"A triangle has exactly two lines of symmetry\" (Never): an isosceles triangle that is not equilateral has 1, an equilateral triangle has 3, a scalene triangle has 0. Two reflections in a triangle's symmetry would force a third, so exactly 2 is impossible. math_2_6 S1 \"Doubling the radius of a circle doubles its area\" (Never): area is pi r squared, so doubling r multiplies area by 4 for every radius above 0. math_2_8 S4 \"The length of the vector a + b is equal to the length of a plus the length of b\" (Sometimes): true when a and b point the same way (3 over 0 and 3 over 0 give 6 = 3 + 3), false otherwise ((3 over 0) and (0 over 4) give 5, not 7).",
+    "fix": "No change to the keys. Keep all seven. Answer to the Build Log \"Keep or replace?\" questions: keep.",
+    "question": "Do you agree to keep these seven items as they are?",
+    "label": "CHECKED",
+    "severity": "MINOR",
+    "verdict": "CONFIRMED (items found sound; no problem found)"
+  },
+  {
+    "id": "M5",
+    "subject": "Mathematics",
+    "module": "math_1_1, math_1_2, math_2_4, math_2_6",
+    "where": "Teacher Guide (Core) for Real Numbers, Indices and Logarithms, Trigonometry 1 and Area of a Part of a Circle. Each guide has a \"Not tested on paper\" line, which comes from the NOT_TESTED text in data/cfu_pilot_2026-12-06/source/prepost_v3_math_1_1.py (about line 113), prepost_v3_math_1_2.py (about 448), prepost_v3_math_2_4.py (about 127) and prepost_v3_math_2_6.py (about 142). The Build Logs already record the conflict with the KICD outcomes.",
+    "found": "KICD outcomes name tables and calculators: reciprocals from tables and calculators (math_1_1 outcome d, Lessons 6 and 7), logarithms from tables (math_1_2 outcome e, Lessons 4 to 7), trigonometric ratios from tables and calculators (math_2_4 outcome a), and calculator work and sine values in math_2_6 (Lessons 5 to 8). Mark's rule for the paper (7 December 2026) is no calculators or tables, so these outcomes are not tested. The guides say this in four different wordings. A teacher reading only one guide could take a low or flat score to mean the whole unit was tested.",
+    "fix": "Use one standard sentence in each of the four Teacher Guides, in the \"Not tested on paper\" line: \"Not tested on this paper: reading values from mathematical tables and using a calculator. The paper allows no tables or calculators (decision of 7 December 2026), so check these skills in the lessons.\" Do not change any lesson. Files: the four prepost_v3_math_*.py files named above (the NOT_TESTED text), then rebuild the Core Teacher Guides.",
+    "question": "Should a calculator and tables version of the Maths paper be built later, for schools that teach these skills, or is the \"check in the lessons\" line enough?",
+    "label": "CONFIRM",
+    "severity": "MINOR",
+    "verdict": "CONFIRMED (the outcomes are not tested; wording differs between guides)"
+  },
+  {
+    "id": "M6",
+    "subject": "Mathematics",
+    "module": "math_3_1",
+    "where": "Extra item found while checking (not on the list sent): Core and Essential paper, Always / Sometimes / Never item S4 (Statistics I). Item text and key: data/cfu_pilot_2026-12-06/source/prepost_v3_math_3_1.py, asn(\"S4\", \"both\", ...) about line 69.",
+    "found": "S4 reads: \"In a frequency table, the mode is the largest frequency.\" Key: Never. The idea is right: the mode is a value, and the frequency is a count (Lesson 5: \"the value with the highest frequency, not the frequency itself\"). The weak point is the numbers. In a table where the value 4 has frequency 4 and that is the highest frequency, the mode and the largest frequency are the same number. A careful learner could argue Sometimes. The key is only right if the two are treated as different kinds of quantity.",
+    "fix": "Keep the key Never and put the two kinds of quantity in the stem: \"A frequency table shows the shoe size of each learner in a class. The mode is the number of learners who have the most common shoe size.\" The mode is a shoe size, never a number of learners. File: prepost_v3_math_3_1.py (S4 stem). Teacher Guide note can stay.",
+    "question": "Is this shoe-size wording clear to learners, or would you rather replace S4 with a different Never item?",
+    "label": "CONFIRM",
+    "severity": "MINOR",
+    "verdict": "CONFIRMED (extra item; not on the original list)"
+  }
+]

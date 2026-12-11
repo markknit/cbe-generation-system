@@ -4,6 +4,7 @@ Method: copy the structure of Chemistry_The_Atom_v2 (same 7-question layout: fiv
 31 lines, 34 points) and replace ALL text. The Atom v2 folder is only read. Also writes prepost_v2_chem_1_3_codes.json.
 Run: source venv/bin/activate; python3 -I data/cfu_pilot_2026-12-06/source/prepost_v2_chem_1_3.py   (from the repo root)
 """
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import copy, glob, json, os, re, subprocess, sys
 import docx
 

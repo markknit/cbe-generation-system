@@ -156,6 +156,5 @@ findings = [
  "The pre/post set (Mathematics_Linear_Motion_v3) has M1 to M9 and calc; the CFUs reuse exactly those codes. No CFU repeats a pre/post item (similarity check in the build report).",
  "Safety: no CFU asks learners to run, time or measure anything; all use invented numbers on paper.",
  "Teacher checks: L3 may repeat pre/post S2 (steady velocity, zero acceleration); L11 uses the same context as the lesson's own piki-piki extension (different numbers); L12 may belong before the portfolio.",
- "No Essential Maths Linear Motion plan exists in the repository; these CFUs follow the Core lessons (math_2_9). Teachers decide which CFUs Essential classes use.",
 ]
 make('math_2_9', 'Mathematics', 'Linear Motion', 'Mathematics_Linear_Motion_v3', none, cfus, findings)

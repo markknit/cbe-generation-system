@@ -204,6 +204,9 @@ def main():
             continue
         ess = "essential" in bl or "essbklt" in bl
         core = "core" in bl or "qstnbklt" in bl
+        if re.search(r"(teacherguide|tchguide)_core", bl):
+            # Core-only guide derived by make_core_guides.py (2026-12-10); not the two-paper guide this checker reads
+            info("Core-only teacher guide present (derived file, not checked here)", b); continue
         if "answersheet" in bl or "ans_" in bl or re.search(r"core?ans", bl):
             k = "ess_ans" if ess else "core_ans" if core else None
         elif "tchguide" in bl or "teacherguide" in bl:

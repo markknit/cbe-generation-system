@@ -61,7 +61,7 @@ cfus = [
    "the triangle is 5, 12, 13, so tan θ = 5/12.",
    "Draw a right-angled triangle with 5 and 13 marked. Ask: \"What is the third side? Which two sides give tan?\" Then ask one similar question with sin θ = 3/5.",
    "Pre/post item C3 gives both sin θ and cos θ (3/5 and 4/5) and asks tan θ. This gives only sin θ (5/13) and requires finding the third side first.",
-   "Core only. The 5-12-13 triangle is used again in pre/post item E2 (Essential only) for a different ratio."),
+   ""),
  C(4, 'EXPLAIN', "After learners read sin 50° ≈ 0.766 and cos 50° ≈ 0.643 from their table, before they test the broken tan button.", "testing the broken tan button",
    "tan θ = sin θ ÷ cos θ, so tan 50° ≈ 0.766 ÷ 0.643 ≈ 1.19.",
    "M6", "multiplies, adds or inverts the two table values",

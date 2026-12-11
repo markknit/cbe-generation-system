@@ -1,6 +1,7 @@
 """Build the Word document and sample two-part slides for one or more sub-strand CFU JSON files.
 usage: python3 -I build_cfu_outputs.py bio_3_1 [bio_2_1 ...]   (reads substrands/<module>.json, writes outputs/)
 Slides use the approved template SeaVuria_CFU_TwoPart_Mockup_v3.pptx; only text changes. DRAFT, not for teachers' decks."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import sys, os, json, copy, re
 sys.path.insert(0, '/tmp/claude-1001/s/533675135542/scratchpad/pylib')
 from docx import Document

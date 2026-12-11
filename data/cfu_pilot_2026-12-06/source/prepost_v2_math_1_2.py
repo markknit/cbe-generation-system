@@ -2,6 +2,7 @@
 """Build Mathematics_Indices_and_Logarithms_v2 (module math_1_2, unit ARES-U-RMM3PZ0P) from the finished Physics Energy/Work/Power/Machines v2 set
 (same structure: 5 bundles, 1 calculation, 1 argument item; 31 lines, 34 points). ALL text is replaced; layout, tables and styles are kept.
 Run: python3 -I data/cfu_pilot_2026-12-06/source/prepost_v2_math_1_2.py   (from repo root; python-docx from venv)"""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import sys, os, re, copy, glob, json
 sys.path.insert(0, "/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source")
 from prepost_v2_common import R, set_text, module_lessons, ROOT

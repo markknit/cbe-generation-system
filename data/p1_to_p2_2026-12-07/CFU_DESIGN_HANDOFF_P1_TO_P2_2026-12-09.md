@@ -53,6 +53,8 @@ One row per CFU (433 rows, 40 units).
 
 ## 5. Maths is released
 
+**Update 2026-12-10 (Mark):** the Maths pilot pre/post is the Core paper only. The Maths CFUs follow the Core lesson plans, so none changes. A Core-only teacher guide for Indices and Logarithms is `data/pre_post_assessments/Mathematics_Indices_and_Logarithms_v3/Mathematics_Indices_and_Logarithms_PrePost_TeacherGuide_Core_v3.docx`; the two-paper guide stays beside it.
+
 All 14 Maths units are released for decks from the `KEEP` rows. Maths teachers have not reviewed the content yet (time zones); Mark accepts that a unit may be reworked and P1 will send a change notice. Known Maths cautions: `math_2_4` CFUs L2 and L4 use table values from the lesson; `math_2_6` lessons use a calculator; `math_2_8` column-vector notation differs between lessons (CFUs use "(x over y)"). Maths diagrams: black and white only.
 
 ## 6. What to send back

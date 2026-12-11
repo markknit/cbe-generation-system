@@ -69,7 +69,7 @@ ITEMS = [
                 ("1 litre is equal to 1 000 cm³.", "T", "M8"),
                 ("A pyramid has the same volume as a prism with the same base and the same vertical height.", "F", "M3")],
          outcome="a), c) surface area and volume", lessons="L1, L2, L5"),
-    dict(code="S1", kind="asn", paper="both", stem="Two solids with the same surface area have the same volume.", ans="Sometimes", wrong="M1",
+    dict(code="S1", kind="asn", paper="both", stem="Two solids have the same surface area. They have the same volume.", ans="Sometimes", wrong="M1",
          outcome="Understanding check (a, c)", lessons="L1, L5"),
     dict(code="S2", kind="asn", paper="both", stem="A cone holds one third of the amount that a cylinder with the same base and the same height holds.", ans="Always", wrong="M3",
          outcome="Understanding check (c)", lessons="L6"),
@@ -166,7 +166,7 @@ spec = dict(
     BL_ASSUMPTIONS=[
         "ASSUMPTION FOR THE MATHS LEADS TO CHECK: the Essential unit (essmath_2_7) is Volume and Capacity of cones, pyramids and frustums, with usable fill; it has no surface area, sphere or composite solids. The Essential paper keeps the shared volume and capacity items (V1 to V5), F1, the always/sometimes/never set and the surface-area-versus-volume item W1, and adds E1 to E4. It drops the five surface-area items, SV1 and CV1. W1 and S1 use surface area as given data and as an idea (the sheet used), which the Essential unit does touch (“Does exterior volume equal usable capacity?”), but the leads must confirm that Essential learners meet the idea of surface area at all, and the always/sometimes/never wording of S1.",
         "ASSUMPTION: π = 22/7 is given in the stem wherever a numerical value is needed (the unit does the same). The unit’s own answers (for example 902 cm² for the Lesson 4 container, 616 cm³ for the Lesson 6 cone) are not reused; the numbers here are new (r = 7 cm, h = 8 cm, 9 cm, 10 cm).",
-        "ASSUMPTION: S1 “Two solids with the same surface area have the same volume” is keyed Sometimes (two copies of the same solid do). Teachers might prefer “Never” in the sense of “not always”; the leads must decide.",
+        "ASSUMPTION: S1 “Two solids have the same surface area. They have the same volume.” is keyed Sometimes (two copies of the same solid do). Reworded 2026-12-10, and every Maths paper now prints the meaning of Always, Sometimes and Never, so “Never” should not be read as “not always”; the leads must confirm.",
         "ASSUMPTION: capacity: 1 m³ = 1 000 litres and 1 000 cm³ = 1 litre are recalled, not given."],
     BL_INVENTED=[
         ["SA1", "6 × 4 × 3 box", "2(24 + 18 + 12) = 108 cm². 72 (volume, M1), 54 (half, M7), 216 (twice, M7)."],

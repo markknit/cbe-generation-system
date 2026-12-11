@@ -174,6 +174,5 @@ findings = [
  "The pre/post set (Mathematics_Statistics_I_v3) has M1 to M9 and calc; the CFUs reuse exactly those codes. No CFU repeats a pre/post item (similarity check in the build report).",
  "Teacher checks: L7 (ages) is close to pre/post I9 (waiting times) in type; L9 (cumulative totals) is close to I12; L6 (median of an unordered list) is close to I6; the reserve L5 CFU (goals) uses the same context as W1. Each is marked in `teacherCheck` and can be dropped.",
  "Lessons 12 to 16 are drawing, project and assessment lessons; only the polygon (L12) and the closing claim (L14) have a CFU.",
- "Essential: the Essential Statistics I plan (essmath_3_1) teaches ungrouped data only. CFUs 3 to 6 (L3 to L6) and L1 and L14 fit Essential classes; the grouped CFUs (L7, L8, L9, L11, L12) are Core only. Teachers confirm.",
 ]
 make('math_3_1', 'Mathematics', 'Statistics I', 'Mathematics_Statistics_I_v3', none, cfus, findings, reserve=reserve)
