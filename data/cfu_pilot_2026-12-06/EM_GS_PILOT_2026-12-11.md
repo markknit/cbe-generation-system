@@ -47,7 +47,7 @@ Not applied: EM S1 codes both "Always" and "Never" as M4 (reviewer: "Never" is c
   3. GS and EM lessons depend on companion cards (CL1 to CL14, IX1 to IX8) that are not in `generators/data`, so items can be checked only against the lesson text.
   4. Every EM and GS lesson is 40 minutes, so each unit has at most one CFU per lesson. Final, audit and digital-only lessons get none.
   5. GS lessons stress the limits of evidence ("not resolved is not absent"). The test follows the KICD outcomes and keeps one evidence line per question.
-  6. File names in `data/outputs/v2` keep the `Codex_` prefix and the subtitle "OpenAI-only evaluation". Whether teacher-facing files keep that prefix is still open (STATUS).
+  6. File names in `data/outputs/v2` keep the `Codex_` prefix. (The subtitle "OpenAI-only evaluation" was removed on 2026-12-11, Mark via P0 brief 20261211T230913Z-P1.) Whether teacher-facing files keep that prefix is still open (STATUS).
   7. EM S1-type coding: see "Not applied" above.
 - **Count check:** the brief says 11 EM units remain. There are 13 EM units on disk, so 12 remain after essmath_1_2. GS: 16 on disk, minus gensci_1_1 (skipped) and gensci_1_2, leaves 14.
 - **Build order (suggested; KICD order within strand, smaller units first where it helps):**
