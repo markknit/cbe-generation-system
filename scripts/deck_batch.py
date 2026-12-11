@@ -238,7 +238,7 @@ def build_requests(st, stage_names):
         if oa:
             params = oe.responses_body(cfg["model"], sysm, user, schema, nm, effort=cfg["effort"], max_output_tokens=gd.CFG["max_tokens"])
         elif stage == "R":
-            params = gd.call_params(cfg["reviewer_model"], gd.REVIEW_RULES, rv_user, REVIEW, max_tokens=16000, effort=cfg["reviewer_effort"], cache_ttl=cfg["cache_ttl"])
+            params = gd.call_params(cfg["reviewer_model"], gd.REVIEW_RULES, rv_user, REVIEW, max_tokens=job.get("review_max_tokens", REVIEW_MAX_TOKENS), effort=cfg["reviewer_effort"], cache_ttl=cfg["cache_ttl"])
         else:
             params = gd.call_params(cfg["model"], sysm, user, schema, effort=cfg["effort"], cache_ttl=cfg["cache_ttl"])
         c = cid(key, tag)
@@ -264,9 +264,19 @@ def submit(run, st, stage_names, label):
     return len(reqs)
 
 
+REVIEW_MAX_TOKENS = 16000        # reviewer output limit (adaptive thinking counts against it)
+REVIEW_RETRY_MAX_TOKENS = 48000  # one automatic retry at this limit when a review stops at max_tokens
+
+
+class Truncated(RuntimeError):
+    def __init__(self, msg, usage):
+        super().__init__(msg)
+        self.usage = usage
+
+
 def parse_msg(msg):
     if msg.stop_reason != "end_turn":
-        raise RuntimeError(f"stop_reason={msg.stop_reason}")
+        raise Truncated(f"stop_reason={msg.stop_reason}", gd.usage_dict(msg.usage) if getattr(msg, "usage", None) else None)
     text = next(b.text for b in msg.content if b.type == "text")
     return json.loads(text), gd.usage_dict(msg.usage)
 
@@ -315,6 +325,15 @@ def collect(run, st):
                     obj, u = parse_msg(payload_)
                     u["usd"] = round(usd(u) * (1 if stage == "R" else st["config"].get("price_mult", 1.0)), 4)
             except Exception as e:  # noqa: BLE001
+                model = st["config"]["reviewer_model" if stage == "R" else "model"]
+                if isinstance(e, Truncated) and e.usage:  # the truncated call was paid for: log it
+                    e.usage["usd"] = round(usd(e.usage) * (1 if stage == "R" else st["config"].get("price_mult", 1.0)), 4)
+                    job["usage"].append({"step": f"truncated-{stage}{job['round']}", "engine": engine, **e.usage})
+                    log_usage(f"batch {stage} {job['key']} r{job['round']} truncated", model, e.usage, str(e).split("=")[-1], engine)
+                if stage == "R" and isinstance(e, Truncated) and "max_tokens" in str(e) and not job.get("review_max_tokens"):
+                    job["review_max_tokens"] = REVIEW_RETRY_MAX_TOKENS; job["stage"] = "R"  # one automatic retry
+                    print(f"  {job['key']}: review stopped at max_tokens; retrying once at {REVIEW_RETRY_MAX_TOKENS}", flush=True)
+                    continue
                 job["stage"] = "failed"; job["error"] = f"{stage}: {e}"
                 continue
             model = st["config"]["reviewer_model" if stage == "R" else "model"]
