@@ -369,7 +369,7 @@ function buildGraph(sp) {
   if (kind !== 'bar') { if (!isNum(ax.min) || !isNum(ax.max) || ax.min >= ax.max) errors.push('graph: x needs numeric min < max'); if (!(ax.step > 0) || (ax.max - ax.min) / ax.step > 20) errors.push('graph: x step must be positive and give at most 20 ticks'); }
   const series = sp.series || [], bars = sp.bars || [];
   if (kind === 'bar') { if (bars.length < 2 || bars.length > 8) errors.push('graph: a bar chart needs 2 to 8 bars'); bars.forEach(b => { if (!isNum(b.value)) errors.push(`graph: bar '${b.label}' needs a numeric value`); else if (b.value < ay.min || b.value > ay.max) errors.push(`graph: bar '${b.label}' value ${b.value} is outside the y axis (${ay.min} to ${ay.max})`); if (!b.label || b.label.length > 18) errors.push(`graph: bar label '${b.label}' must be 1 to 18 characters`); }); }
-  else { if (!series.length || series.length > 4) errors.push('graph: give 1 to 4 series');
+  else { if ((!series.length && !sp.hide_points) || series.length > 4) errors.push('graph: give 1 to 4 series (0 only with hide_points, for blank axes)');
     series.forEach((s, i) => { const nm = s.name || `series ${i + 1}`, pts = s.points || [];
       if (pts.length < 1 || pts.length > 30 || !pts.every(isPt)) errors.push(`graph: ${nm} needs 1 to 30 [x,y] points`);
       else { pts.forEach(p => { if (p[0] < ax.min || p[0] > ax.max || p[1] < ay.min || p[1] > ay.max) errors.push(`graph: ${nm} point (${p[0]}, ${p[1]}) is outside the axes`); });
@@ -396,11 +396,13 @@ function buildGraph(sp) {
           if (sxx > 0) { const m = sxy / sxx, b = my - m * mx, xa = Math.min(...pts.map(p => p[0])), xb = Math.max(...pts.map(p => p[0])); const ya = m * xa + b, yb = m * xb + b;
             if (ya < ay.min || ya > ay.max || yb < ay.min || yb > ay.max) errors.push(`graph: the best-fit line of ${s.name || 'series ' + (i + 1)} leaves the y axis; widen the y range`); else out.push(L(fx(xa), fy(ya), fx(xb), fy(yb), { color: c, w: 2, dash: 'dash' })); } }
         pts.forEach(p => out.push(E(fx(p[0]), fy(p[1]), 1.1, 1.1, { fill: c, line: c, w: 1 }))); }
-      if (series.length > 1) { const ly = 8 + i * 5; out.push(L(X1 - 22, ly, X1 - 17, ly, { color: c, w: 3 })); out.push(T(X1 - 15.5, ly, s.name, { pt: 12, align: 'l', wu: 18 })); } });
+      // legend below the x-axis label, two per row: inside the plot it ran past the right edge and under the slide timer (Animal Transport L1)
+      if (series.length > 1) { const lx = X0 + (i % 2) * 42, ly = 71.5 + Math.floor(i / 2) * 5; out.push(L(lx, ly, lx + 5, ly, { color: c, w: 3 })); out.push(T(lx + 6.5, ly, s.name, { pt: 12, align: 'l', wu: 34 })); } });
   }
   out.push(L(X0, Y0, X0, Y1, { w: 2.5 })); out.push(L(X0, Y1, X1, Y1, { w: 2.5 }));
   out.push(T(X0, 1.5, ay.label, { pt: 14, bold: true, align: 'l', wu: 40 })); out.push(T((X0 + X1) / 2, 66, ax.label, { pt: 14, bold: true, wu: 50 }));
-  return { w: 100, h: 69, shapes: out, errors, notes: 'graph' };
+  const legendRows = kind !== 'bar' && series.length > 1 ? Math.ceil(series.length / 2) : 0;
+  return { w: 100, h: 69 + (legendRows ? 1 + legendRows * 5 : 0), shapes: out, errors, notes: 'graph' };
 }
 
 
