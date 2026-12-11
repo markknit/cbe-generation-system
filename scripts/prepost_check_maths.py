@@ -3,7 +3,10 @@
 prepost_check_maths.py - mechanical conformance check of ONE Maths pre/post assessment set
 (Core + Essential papers) against the Maths Build Guide (v0.4 design, approved Numbers and Algebra sample).
 
-  python3 scripts/prepost_check_maths.py DIR [--version v3] [--unit-id ARES-U-XXXXXXXX] [--sample]
+  python3 scripts/prepost_check_maths.py DIR [--version v3] [--unit-id ARES-U-XXXXXXXX] [--sample] [--papers both|essential]
+--papers essential (added 2026-12-11, P0 brief 20261211T030532Z): ONE-paper set (Essential Mathematics, one paper per unit):
+four docx (TeacherGuide, Essential_QuestionBooklet, Essential_AnswerSheet, BuildLog); the Paper column is optional in the
+Teacher Guide tables and the Core and shared-stem rules are skipped. Default 'both' is the two-paper check, unchanged.
 DIR holds six docx: <Subject>_<Unit>_PrePost_TeacherGuide_v3.docx, ..._Core_QuestionBooklet_v3.docx, ..._Core_AnswerSheet_v3.docx,
 ..._Essential_QuestionBooklet_v3.docx, ..._Essential_AnswerSheet_v3.docx, ..._BuildLog_v3.docx.
 --sample relaxes rules that only apply to a single-sub-strand set (strict file names, build log, <=9 misconception codes) and
@@ -136,17 +139,20 @@ def parse_guide(tables):
         if not h or h[0] != "code":
             continue
         j = " ".join(h)
+        pi = h.index("paper") if "paper" in h else None
         if "correct answer" in j:
+            ai = next(i for i, x in enumerate(h) if "correct answer" in x)
             for r in rows[1:]:
-                if len(r) >= 3:
-                    key[r[0]] = {"paper": r[1], "ans": r[2], "why": r[3] if len(r) > 3 else ""}
+                if len(r) > ai:
+                    key[r[0]] = {"paper": r[pi] if pi is not None else "", "ans": r[ai], "why": r[ai + 1] if len(r) > ai + 1 else ""}
         elif "what the learner thinks" in j:
             for r in rows[1:]:
                 codes[r[0]] = r[1] if len(r) > 1 else ""
-        elif "paper" in j and "lessons" in j:
+        elif "lessons" in j and ("paper" in j or "outcome" in j):
+            li = next(i for i, x in enumerate(h) if x.startswith("lessons"))
             for r in rows[1:]:
-                if len(r) >= 4:
-                    kmap[r[0]] = {"paper": r[1], "outcome": r[2], "lessons": r[3]}
+                if len(r) > li:
+                    kmap[r[0]] = {"paper": r[pi] if pi is not None else "", "outcome": r[li - 1], "lessons": r[li]}
     return key, kmap, codes
 
 
@@ -184,7 +190,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dir"); ap.add_argument("--version", default="v3"); ap.add_argument("--unit-id", default="")
     ap.add_argument("--sample", action="store_true", help="relax single-sub-strand-only rules (validate against the 3-sub-strand sample)")
+    ap.add_argument("--papers", choices=("both", "essential"), default="both", help="'essential' = one-paper Essential Mathematics set")
     a = ap.parse_args()
+    single = a.papers == "essential"
+    PAPERS = ("Essential",) if single else ("Core", "Essential")
     res = []
 
     def ok(c, name, detail="", soft=False):
@@ -221,7 +230,7 @@ def main():
             files.setdefault(k, p)
     label = {"guide": "TeacherGuide", "core_bk": "Core QuestionBooklet", "core_ans": "Core AnswerSheet",
              "ess_bk": "Essential QuestionBooklet", "ess_ans": "Essential AnswerSheet", "log": "BuildLog"}
-    need = [k for k in label if not (a.sample and k == "log")]
+    need = [k for k in label if not (a.sample and k == "log") and not (single and k.startswith("core"))]
     docs = {}
     for k in need:
         p = files.get(k)
@@ -244,6 +253,8 @@ def main():
     key, kmap, codedefs = parse_guide(gt)
     bks = {}
     for w, k in (("Core", "core_bk"), ("Essential", "ess_bk")):
+        if w not in PAPERS:
+            continue
         bks[w] = parse_booklet(docs[k][0]) + (docs[k][2],)
     items = {w: bks[w][0] for w in bks}
     btext = {w: bks[w][3] for w in bks}
@@ -261,11 +272,12 @@ def main():
         ok(len(items[w]) > 0, f"{w}: booklet questions parsed", str(len(items[w])))
         miss = [c for c in items[w] if c not in key]
         ok(not miss, f"{w}: every booklet code is in the Teacher Guide key", ",".join(miss))
-    allb = set(items["Core"]) | set(items["Essential"])
+    allb = set().union(*(set(items[w]) for w in items))
     unused = [c for c in key if c not in allb]
     ok(not unused, "every key code appears in at least one booklet", ",".join(unused))
-    bad_paper = [c for c, v in kmap.items() if v["paper"].lower() not in ("core only", "essential only", "both")]
-    bad_paper += [c for c, v in key.items() if v["paper"].lower() not in ("core only", "essential only", "both")]
+    okp = ("core only", "essential only", "both") + (("",) if single else ())
+    bad_paper = [c for c, v in kmap.items() if v["paper"].lower() not in okp]
+    bad_paper += [c for c, v in key.items() if v["paper"].lower() not in okp]
     ok(not bad_paper, "Paper values are Core only / Essential only / Both", ",".join(bad_paper))
     ok(set(kmap) == set(key), "question map and answer key list the same codes",
        f"map-only {sorted(set(kmap) - set(key))} key-only {sorted(set(key) - set(kmap))}")
@@ -274,6 +286,9 @@ def main():
     dis = []
     for c, v in key.items():
         for w in bks:
+            if single and not v["paper"]:
+                if c not in items[w]: dis.append(f"{c}/{w}")
+                continue
             if paper_has(v["paper"], w) != (c in items[w]):
                 dis.append(f"{c}/{w}")
     ok(not dis, "Paper column agrees with the booklets", ",".join(dis))
@@ -281,14 +296,17 @@ def main():
     # ---- rule 3: shared stems
     def norm(it):
         return (it["stem"], tuple(sorted(it["opts"].items())), tuple((k, LEAK.sub("", v)) for k, v in sorted(it["tf"].items())))
-    shared = [c for c, v in key.items() if v["paper"].lower() == "both" and c in items["Core"] and c in items["Essential"]]
-    diff = [c for c in shared if norm(items["Core"][c]) != norm(items["Essential"][c])]
-    ok(not diff, f"shared (Both) questions identical in both booklets ({len(shared)} shared)", ",".join(diff))
-    co = sorted(c for c, v in key.items() if v["paper"].lower() == "core only")
-    eo = sorted(c for c, v in key.items() if v["paper"].lower() == "essential only")
-    info(f"counts: Core-only {len(co)}, Essential-only {len(eo)}, Both {len(shared)}", f"Core-only {','.join(co)}; Essential-only {','.join(eo)}")
-    ok(set(items["Essential"]) <= set(items["Core"]) | set(eo), "Essential codes are a subset of Core codes plus Essential-only codes",
-       ",".join(sorted(set(items["Essential"]) - set(items["Core"]) - set(eo))))
+    if single:
+        info("one-paper set (--papers essential): shared-stem and Core/Essential subset rules skipped", f"{len(items['Essential'])} questions")
+    else:
+        shared = [c for c, v in key.items() if v["paper"].lower() == "both" and c in items["Core"] and c in items["Essential"]]
+        diff = [c for c in shared if norm(items["Core"][c]) != norm(items["Essential"][c])]
+        ok(not diff, f"shared (Both) questions identical in both booklets ({len(shared)} shared)", ",".join(diff))
+        co = sorted(c for c, v in key.items() if v["paper"].lower() == "core only")
+        eo = sorted(c for c, v in key.items() if v["paper"].lower() == "essential only")
+        info(f"counts: Core-only {len(co)}, Essential-only {len(eo)}, Both {len(shared)}", f"Core-only {','.join(co)}; Essential-only {','.join(eo)}")
+        ok(set(items["Essential"]) <= set(items["Core"]) | set(eo), "Essential codes are a subset of Core codes plus Essential-only codes",
+           ",".join(sorted(set(items["Essential"]) - set(items["Core"]) - set(eo))))
 
     # ---- rule 4/5: per-item key checks
     used_codes = Counter()
@@ -409,6 +427,8 @@ def main():
 
     # ---- rule 8: answer sheets
     for w, k in (("Core", "core_ans"), ("Essential", "ess_ans")):
+        if w not in PAPERS:
+            continue
         ap_, at, atext = docs[k]
         rows = {}
         for t in at:
@@ -438,6 +458,8 @@ def main():
 
     # ---- rule 9: notation / language
     for w, k in (("Core", "core_bk"), ("Essential", "ess_bk")):
+        if w not in PAPERS:
+            continue
         t = btext[w]
         ok(not re.search(r"\bmeters?\b|kilometers?|centimeters?|millimeters?", t, re.I), f"{w}: British 'metre' (no 'meter')")
         opts = [o for i in items[w].values() for o in i["opts"].values()]
@@ -483,7 +505,8 @@ def main():
     ok(not empty, "question map: lessons column non-empty for every code", ",".join(empty))
 
     # ---- rule 12: teacher guide
-    ok(re.search(r"Core[^.]*?\b40\s*min", gtext) is not None, "Teacher Guide: Core timing 40 minutes")
+    if not single:
+        ok(re.search(r"Core[^.]*?\b40\s*min", gtext) is not None, "Teacher Guide: Core timing 40 minutes")
     ok(re.search(r"Essential[^.]*?\b30\s*min", gtext) is not None, "Teacher Guide: Essential timing 30 minutes")
     lev = [t for t in gt if t and t[0] and "level" in " ".join(t[0]).lower()]
     ltxt = " ".join(" ".join(r) for t in lev for r in t)

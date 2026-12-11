@@ -1387,8 +1387,8 @@ SUBSTRAND_NAMES = {
             '1.3': 'The Periodic Table',
             '1.4': 'Chemical Bonding',
             '1.5': 'Periodicity',
-            '2.1': 'Introduction to Salts',
-            '3.1': 'Acids and Bases',
+            '2.1': 'Acids and Bases',
+            '2.2': 'Introduction to Salts',
         },
         'physics': {
             '1.1': 'Pressure',

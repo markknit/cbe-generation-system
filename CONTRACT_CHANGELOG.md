@@ -11,6 +11,21 @@ only the current version.
 
 ---
 
+## Data note (no revision) — 2026-12-11 — Chemistry Grade 10 `substrand_id` values match KICD (issue #28)
+
+No schema change; `schemaVersion` stays 1.2.0; every `unitId` and `lessonId` is unchanged; no lesson added,
+removed or renumbered. Lesson3 confirmed on #28 (2026-12-11) that it places everything by `unitId`/`lessonId`.
+
+| unitId | Sub-strand | `substrand_id` | Folder |
+|---|---|---|---|
+| ARES-U-WMXG5N1H | Acids and Bases | 3.1 → 2.1 | `SS3.1_Acids_and_Bases` → `SS2.1_Acids_and_Bases` |
+| ARES-U-4JK52F6R | Introduction to Salts | 2.1 → 2.2 | `SS2.1_Introduction_to_Salts` → `SS2.2_Introduction_to_Salts` |
+
+Quick Check file stems follow (`_G10_SS2.1_`, `_G10_SS2.2_`); file prefixes do not change. Commit `110b04fd`.
+**Partner:** key on `unitId`/`lessonId`, never on the number or path; a release with these files uploads as an update.
+
+---
+
 ## R2 — 2026-12-04 — permanent unit and lesson IDs; `schemaVersion` 1.2.0 (proposed by Lesson3, issue 23; agreed by Mark)
 
 **Why:** identity was derived from `subject, grade, substrand id, lesson number`. Every renumbering (Maths 3.1,

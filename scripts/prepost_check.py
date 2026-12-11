@@ -2,7 +2,9 @@
 """
 prepost_check.py - mechanical conformance check of one pre/post assessment set against Build Guide v2.0.
 
-  python3 scripts/prepost_check.py DIR [--unit-id ARES-U-XXXXXXXX]
+  python3 scripts/prepost_check.py DIR [--unit-id ARES-U-XXXXXXXX] [--lines 28-32]
+--lines MIN-MAX (added 2026-12-11, P0 brief 20261211T030532Z): circled-line range; default 28-32 (45-minute science paper).
+General Science uses a 30-minute paper of about 17-18 lines (--lines 17-18). All other rules unchanged.
 DIR holds the four files: *_QuestionBooklet_v1.docx, *_AnswerSheet_v1.docx, *_TeacherGuide_v1.docx, *_BuildLog_v1.docx
 (layout of the approved Physics Pressure set). Exit 1 on any FAIL. WARN lines need a human look.
 
@@ -50,6 +52,7 @@ def pages(path):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("dir"); ap.add_argument("--unit-id", default=""); ap.add_argument("--version", default="v1", help="file suffix, e.g. v2")
+    ap.add_argument("--lines", default="28-32", help="circled-line range MIN-MAX (default 28-32; General Science 30-minute paper: 17-18)")
     a = ap.parse_args()
     f = lambda pat: (glob.glob(os.path.join(a.dir, pat)) or [None])[0]
     paths = {k: f(f"*{k}_{a.version}.docx") for k in ("QuestionBooklet", "AnswerSheet", "TeacherGuide", "BuildLog")}
@@ -84,7 +87,8 @@ def main():
     tfn = sum(len(re.findall(r"\b(?:i{1,3}|iv|v)\s+(?:T|F|Agree|Disagree)\b", v[0])) for v in tf.values())
     n_lines = len(lettered) + tfn
     pts = n_lines + 3 * len(written)
-    ok(28 <= n_lines <= 32, "28-32 circled lines", str(n_lines))
+    lo, hi = (int(x) for x in a.lines.split("-"))
+    ok(lo <= n_lines <= hi, f"{lo}-{hi} circled lines", str(n_lines))
     ok(len(written) == 1, "exactly one written item", str(len(written)))
     ok(pts <= 35, "35 points or fewer", str(pts))
     ok(pts and n_lines / pts >= 0.85, ">=85% auto-scorable", f"{100 * n_lines / max(pts, 1):.0f}%")

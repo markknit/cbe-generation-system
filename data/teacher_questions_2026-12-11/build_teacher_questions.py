@@ -13,6 +13,8 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.section import WD_ORIENT
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 from docx.shared import Pt, Inches
 
 OUT = Path(__file__).resolve().parent
@@ -26,11 +28,51 @@ INTRO = (
     "each unit. Each question needs a subject teacher's knowledge of your "
     "school: what learners have already been taught, what equipment and "
     "chemicals you really have, and how long things take in your classes. "
-    "Each one has our recommended answer. If you agree, write \"agree\". If "
-    "we hear nothing, we will use the default shown. Everything else in the "
-    "earlier question lists has been settled by us from the lesson plans and "
-    "the KICD curriculum, so you do not need to answer it."
+    "Each question shows our recommendation, which is what we will do. In the "
+    "right-hand column, tick Accept if you agree, or tick Change and write what "
+    "should change. If we do not hear from you, we will use our recommendation. "
+    "Everything else in the earlier question lists has been settled by us from "
+    "the lesson plans and the KICD curriculum, so you do not need to answer it."
 )
+
+REC_HEAD = "Our recommendation (used if you don't reply)"
+RESP_HEAD = "Your response"
+RESP_MD = "\u2610 Accept \u2610 Change: ____"
+
+# One answer per question: what we recommend AND what we do if there is no
+# reply (P0 brief 20261211T045502Z-P1, Mark 2026-12-11). Replaces the old
+# 'recommended' + 'default' pair still kept in GLOBAL_CRIT / inputs/*.json as
+# the reviewers' record.
+RECOMMENDATION = {
+    "ALL-C1": "Give the test in one lesson; it is written to take well under 40 "
+    "minutes. On first use, the teacher writes down how many minutes the class "
+    "needed, and we shorten a test if most learners cannot finish.",
+    "ALL-C2": "Keep one check in each 40-minute lesson. When time is short, or "
+    "when about 8 in 10 learners got the first question right, the teacher gives "
+    "only the first question (about 1.5 minutes) and skips the second.",
+    "BIO-C1": "The leaf-tip check (Plant Transport, Lesson 7) is optional: the "
+    "teacher skips it if the class did not run the station. The pre/post question "
+    "on the blue dye stays as written, because it explains the method in the "
+    "question itself and so stays fair where the iodine alternative was used.",
+    "CHEM-C1": "Keep the check questions and the pre/post lines as they are; all "
+    "three use common school-lab materials. The teacher guide tells teachers who "
+    "cannot run one of them to show a video or the supplied results first; the "
+    "check wording already states the result.",
+    "PHYS-C1": "Keep all three checks as written, and add one line to the teacher "
+    "guide for each: if the PhET simulation was not used, ask the Electronics "
+    "check from the Lesson 3 thermistor table instead; if Stellarium was not used, "
+    "show the printed star and planet descriptions; if your emissions chart does "
+    "not show farming larger than industry, skip the Lesson 2 check.",
+    "MATH-C1": "Natural numbers are 1, 2, 3, ... without 0, as Lesson 2 teaches, "
+    "so the check question and its answer stay. A guide note tells teachers to "
+    "accept 'yes' with a correct reason if their textbook counts 0.",
+    "MATH-C2": "Keep I3, V2, V10 and V11: primes and these square and cube roots "
+    "come from primary and junior school. Change A3 to a triangle with sides 5, 5 "
+    "and 6 (area 12), because finding \u221a7056 by hand is too heavy without a "
+    "calculator.",
+    "MATH-C3": "Words only (the pilot is text-only). The teacher may sketch the "
+    "figure on the board when the test begins.",
+}
 
 GLOBAL_CRIT = [
     {
@@ -97,6 +139,20 @@ def all_crit(data):
     return groups
 
 
+def attach_recommendation(groups):
+    """Every critical question gets exactly one recommendation; fail otherwise."""
+    seen = set()
+    for _, qs in groups:
+        for q in qs:
+            if q["cid"] not in RECOMMENDATION:
+                raise SystemExit(f"no recommendation for {q['cid']}")
+            q["recommendation"] = RECOMMENDATION[q["cid"]]
+            seen.add(q["cid"])
+    extra = set(RECOMMENDATION) - seen
+    if extra:
+        raise SystemExit(f"recommendation for unknown ids {sorted(extra)}")
+
+
 def number(groups):
     """Number questions 1..n across the whole list; map cid -> number."""
     n, cmap = 0, {}
@@ -116,11 +172,11 @@ def write_md(groups):
         if not qs:
             continue
         lines += [f"## {name}", "",
-                  "| # | Reference | Question | Recommended answer | Default if no reply |",
+                  f"| # | Reference | Question | {REC_HEAD} | {RESP_HEAD} |",
                   "|---|---|---|---|---|"]
         for q in qs:
             cells = [str(q["num"]), q["reference"], q["question"],
-                     q["recommended"], q["default"]]
+                     q["recommendation"], RESP_MD]
             cells = [c.replace("|", "/").replace("\n", " ") for c in cells]
             lines.append("| " + " | ".join(cells) + " |")
         lines.append("")
@@ -131,13 +187,13 @@ def write_csv(groups):
     with open(OUT / "CRITICAL_QUESTIONS.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["#", "id", "subject", "reference", "question",
-                    "recommended answer", "default if no reply",
-                    "why critical", "teacher answer"])
+                    REC_HEAD, "why critical", "response",
+                    "change_requested"])
         for name, qs in groups:
             for q in qs:
                 w.writerow([q["num"], q["cid"], name, q["reference"], q["question"],
-                            q["recommended"], q["default"],
-                            q.get("why_critical", ""), ""])
+                            q["recommendation"], q.get("why_critical", ""),
+                            "", ""])
 
 
 def write_docx(groups):
@@ -154,7 +210,7 @@ def write_docx(groups):
     doc.add_paragraph("Prepared 2026-12-11. Grade 10 pilot (Biology, Chemistry, "
                       "Physics, Mathematics Core).")
     doc.add_paragraph(INTRO)
-    widths = [Inches(0.35), Inches(1.6), Inches(3.0), Inches(2.4), Inches(2.15)]
+    widths = [Inches(0.35), Inches(1.35), Inches(2.6), Inches(2.4), Inches(2.8)]
     for name, qs in groups:
         if not qs:
             continue
@@ -162,22 +218,37 @@ def write_docx(groups):
         t = doc.add_table(rows=1, cols=5)
         t.style = "Table Grid"
         t.autofit = False
-        for i, h in enumerate(["#", "Reference", "Question",
-                               "Recommended answer", "Default if no reply"]):
+        for i, h in enumerate(["#", "Reference", "Question", REC_HEAD, RESP_HEAD]):
             c = t.rows[0].cells[i]
             c.text = ""
             c.paragraphs[0].add_run(h).bold = True
         for q in qs:
             row = t.add_row().cells
             for i, v in enumerate([str(q["num"]), q["reference"], q["question"],
-                                   q["recommended"], q["default"]]):
+                                   q["recommendation"]]):
                 row[i].text = v
+            resp = row[4]
+            resp.text = ""
+            resp.paragraphs[0].add_run("\u2610 Accept").font.size = Pt(11)
+            p = resp.add_paragraph()
+            p.paragraph_format.space_before = Pt(6)
+            p.add_run("\u2610 Change").font.size = Pt(11)
+            p.add_run(" (write what should change):")
+            for _ in range(6):
+                resp.add_paragraph("")
+        # Word reads cell widths, LibreOffice reads the grid: set both.
+        for i, g in enumerate(t._tbl.tblGrid.findall(qn("w:gridCol"))):
+            g.set(qn("w:w"), str(int(widths[i].inches * 1440)))
         for r in t.rows:
+            r._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
             for i, c in enumerate(r.cells):
                 c.width = widths[i]
+        t.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
     doc.add_paragraph("")
-    doc.add_paragraph("Teacher answers: write next to each number, or fill in the "
-                      "'teacher answer' column of CRITICAL_QUESTIONS.csv.")
+    doc.add_paragraph("How to reply: for each question, tick Accept or Change in "
+                      "the right-hand column. If you tick Change, write what "
+                      "should change. If you do not reply, we will use our "
+                      "recommendation.")
     doc.save(OUT / "CRITICAL_QUESTIONS.docx")
 
 
@@ -216,6 +287,7 @@ def write_log(data, cmap):
 def main():
     data = load()
     groups = all_crit(data)
+    attach_recommendation(groups)
     cmap = number(groups)
     write_md(groups)
     write_csv(groups)
