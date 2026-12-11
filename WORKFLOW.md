@@ -11,11 +11,11 @@ the task, and log it in STATUS.md's Known Issues. Don't defer it.
 
 ```bash
 pwd                                             # which worktree am I in?
-git branch --show-current                       # must match the table's branch for this folder
+git branch --show-current                       # main folder: must be `main`; P2 worktree: per-run P2 branch (see `git worktree list`)
 git log --oneline -3
 git status
 git fetch --quiet && git status -sb             # ahead/behind origin
-git rev-list --count HEAD..main                 # presentations only: main commits not yet merged
+git rev-list --count HEAD..main                 # P2 worktree only: main commits not yet merged
 grep -h "outputDir" generators/data/*.js | sort -u
 ls data/ares_index/ares_content.db              # resource DB present (a symlink in the worktree)
 which soffice                                   # LibreOffice for PDF builds
@@ -261,7 +261,7 @@ Cheap, and it catches a whole-corpus regression that is otherwise invisible:
 grep -rlc 'ares\.local' data/outputs/v2 --include=*_data.json | wc -l
 grep -rl  'ares\.edu'   data/outputs/v2 --include=*_data.json | wc -l   # must be 0
 
-# Contract check across all 85 data modules / 728 lessons
+# Contract check across all data modules (94 modules / 1,004 lessons as of 2026-12-11)
 node scripts/validate_corpus.js
 
 # Partner-schema check (strict; needs jsonschema, installed in the venv)
@@ -553,7 +553,7 @@ just the contingency margin.
 | Node version | v22.x |
 | API model | `claude-sonnet-5-5` — every call (lessons: `src/generate_substrand.py` `MODEL`; quizzes: `config/quiz_generation.yaml`) |
 | Git branch — lesson plans | `main`, in `/home/markk/ares/cbe-generation-system` |
-| Git branch — presentations | `presentations`, git worktree in `/home/markk/ares/cbe-presentations`; merges `main` in every session; status file `STATUS_PRESENTATIONS.md` (see CLAUDE.md "Branch Policy") |
+| Git branch — presentations | P2's git worktree `/home/markk/ares/cbe-presentations`; branch set per P2 run (2026-12-11: `p2/grade10-run`), check with `git worktree list`; P2's status file on its current branch is the source for its state (see CLAUDE.md "Branch Policy"). Historically the long-running `presentations` branch (still exists locally) with `STATUS_PRESENTATIONS.md` |
 | Presentation outputs | `data/outputs/presentations/<Grade>/<Subject>/<SubStrand>/` (on the branch; gitignored, shared via Drive; only `_samples/` committed, see CLAUDE.md) |
 | GitHub remote | `https://github.com/markknit/cbe-generation-system.git` |
 | ARES content DB | `data/ares_index/ares_content.db` (630MB, jhm-spark only, gitignored) |

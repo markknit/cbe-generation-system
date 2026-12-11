@@ -1,6 +1,6 @@
 # Generation Status — Kenya CBE Grade 10 Lesson Plans
 
-*Last updated: 2026-12-11 (P0 brief 20261211T204955Z-P1: five CFU science wordings fixed from P2 review (bio_1_3, chem_1_2, math_3_1, phys_1_2, phys_3_4), same log; earlier: P0 brief 20261211T203428Z-P1: CFU safety fix, Space Physics L2 balloon reteach now hand pump, never mouth, log `data/cfu_fixes_2026-12-11.md`; earlier: P0 brief 20261211T195116Z-P1: Chemistry renumbered to KICD, Acids and Bases 3.1→2.1, Salts 2.1→2.2, local commit; earlier: P0 brief 20261211T012315Z-P1: MATH-C3 E1 removed, chem_2_1 L2 lead teacher-only, cfu_math_validate fixed; earlier: Maths pre/post step 2 edits applied, local commit; earlier: 2026-12-10 continuity update after the 90% pause: nothing changed since c3bec6e8; earlier: Maths Core-only guides pushed, fixed-date branch `p1/fixed-date-30` built, contract 3.3 PR #36, #11 ACK; earlier: 2026-12-08 (Physics 3.2 split merged to main and pushed; earlier: 2026-12-07 (Presentations cost corrected, P2 start list; earlier: 2026-12-06 (Chemistry safe fixes applied, 5 pre/post sets reviewed, covering note drafted; pushed; see the last entries at the bottom)*
+*Last updated: 2026-12-11 (P0 brief 20261211T220525Z-P1: per-subject tables re-derived from disk; earlier: P0 brief 20261211T215937Z-P1, issue #37: presentations worktree wording (P2, per-run branch) and corpus counts re-derived to 94 / 1,004 in Summary; earlier: P0 brief 20261211T204955Z-P1: five CFU science wordings fixed from P2 review (bio_1_3, chem_1_2, math_3_1, phys_1_2, phys_3_4), same log; earlier: P0 brief 20261211T203428Z-P1: CFU safety fix, Space Physics L2 balloon reteach now hand pump, never mouth, log `data/cfu_fixes_2026-12-11.md`; earlier: P0 brief 20261211T195116Z-P1: Chemistry renumbered to KICD, Acids and Bases 3.1→2.1, Salts 2.1→2.2, local commit; earlier: P0 brief 20261211T012315Z-P1: MATH-C3 E1 removed, chem_2_1 L2 lead teacher-only, cfu_math_validate fixed; earlier: Maths pre/post step 2 edits applied, local commit; earlier: 2026-12-10 continuity update after the 90% pause: nothing changed since c3bec6e8; earlier: Maths Core-only guides pushed, fixed-date branch `p1/fixed-date-30` built, contract 3.3 PR #36, #11 ACK; earlier: 2026-12-08 (Physics 3.2 split merged to main and pushed; earlier: 2026-12-07 (Presentations cost corrected, P2 start list; earlier: 2026-12-06 (Chemistry safe fixes applied, 5 pre/post sets reviewed, covering note drafted; pushed; see the last entries at the bottom)*
 
 ---
 
@@ -57,7 +57,7 @@ right now" checkable in one place, not reconstructed from memory.
 | **Permanent unit/lesson IDs (coordination issue 23, contract R2, schemaVersion 1.2.0)** | **IMPLEMENTED 2026-12-04, commit `6a7674eb`, pushed (origin/main at `895ed59a`). Ledger since extended (committed and pushed in `cdf9ffe7`): 13 lessons retired, 42 minted; now 94 units / 1017 lessons, 1004 active. Result posted on #23 (comment 7426988435).** 94 unitIds + 975 lessonIds minted into `generators/data/*_data.js`; ledger `data/id_ledger.json`; tool `scripts/ids.js`; all 94 `_data.json` and 51 `_quiz.json` stamped. Evidence: `node scripts/validate_corpus.js` PASS (94 files / 975 lessons), `node scripts/ids.js check` 0 errors, `validate_quiz.py` 0 failures, broken-module tests fail as intended, one module re-rendered with identical IDs. | Open: (1) commit the ledger/data changes above; (2) partner (Lesson3) must adopt 1.2.0; his checkout allows only 1.0.0 so `run_lesson3_checks.sh` fails (not confirmed against pre-change files); (3) P2 deck specs/decks carry `lessonId`; (4) docx/PDF don't print the ID; GS/EM/Core have no `_quiz.json` yet; (5) 10 Grade 11 Bio `_data.json` lack `belowExpectations` (R1, pre-existing); (6) P0 tracking of release levels + Drive sync prompts (Mark's caveat); `sync_to_drive.bat` currency NOT checked. Rules for later work: WORKFLOW.md 'Permanent unit / lesson IDs'. The review-plan renumbering must use `ids.js assign/retire`. |
 | **Paper pre/post assessment pilot (P1 role; coordination issues 17, 15, 20)** | **UPDATE 2026-12-06: the 5 newest sets (phys_1_2, phys_1_3, phys_1_4, phys_3_1, bio_3_3) independently reviewed read-only: 0 wrong keys, 0 wrong science, 0 real defects; optional nits NOT applied (fix-real-defects-only). No teacher review yet.** **UPDATE 2026-12-05 12:10: 3 pilots + 18-unit batch started; 14 sets pass `prepost_check.py` (6 reviewed by their agents, 5 not), 2 FAIL, 5 not built; batch stopped by the 5-hour usage limit (resets 3:30 pm PT); none teacher-reviewed; see entry "2026-12-05 12:10".** **FIRST FORM BUILT 2026-11-30/12-01: Physics 1.2 Pressure, from Pilot Pack (`docs/PILOT PACK - Physics Pressure.zip`), 4 docx in `data/pre_post_assessments/Physics_Pressure_v1/` (untracked; Drive upload failed on auth, needs manual upload to `SoW AI Generated > PRE-POST ASSESSMENTS > Physics`). 7 questions, 31 circled lines + 1 written, 34 points, 91% auto-scorable, same form pre and post. **UPDATE 2026-12-04: Mark answered the 9 Build Guide v2.0 questions (posted to #15 as a comment for P0): KICD numbering; work in repo, Drive only for finished sets; batch; Maths added to the list (GS/EM/Core not); re-check Pressure against v2.0; answer-sheet/scan design NOT final and terminal (computer) delivery also required. Builds still ON HOLD pending Mark's release (waiting on teacher-review plan).** Earlier: #15 unanswered then; no commit/post without Mark. Earlier: project lead directed 2026-11-26: paper pre/post before/after a sub-strand, both presentation and control classes, verified results into Kolibri; inline slide/card capture kept for later. | P1 owns the assessment definition and educational comparability (issue 15, `needs:p1`, unanswered). Open P1 decisions, all needing Mark: (1) first pilot sub-strand and item count (P3 suggests a short four-choice form); (2) same locked form vs explicitly paired equivalent forms, and the comparability limits; (3) versioned immutable items and a sub-strand assessment blueprint, separate from lesson-quiz ids (do not convert lesson quiz ids); (4) scoring: unanswered vs unreadable scan, complete/partial tests, eligible population. P1/P2 never receive learner or cohort mapping. Must be settled and recorded before the first test package. Shared plan: issue 17; P3 candidate wording on branch `p3/paper-pre-post-proposal` (790382b). **UPDATE 2026-12-05 (late night): 5 previously unbuilt sets now built and checker-verified (phys_1_3 Mechanical Properties, phys_1_4 Temperature, phys_1_6 Energy/Work/Power, phys_2_2 Radioactivity, bio_3_3 Animal Gaseous Exchange); NOT independently reviewed yet. 22 sets total.** |
 | **Restart checkpoints (issue 20)** | **First `/update` run 2026-11-29. Recurring schedule: session-only, see 2026-11-29 checkpoint entry.** | Cadence about every 4 working hours, 09:23, 13:23, 17:23 local while this session is open. Does NOT survive session exit or reboot, and auto-expires after 30 days. To restore: re-create the schedule from the entry below, or run `/update` by hand. A checkpoint writes STATUS.md only; never starts generation, release or deployment. |
-| **Presentations branch** (`presentations`, worktree `../cbe-presentations`) | **Pilot BUILT 2026-10-22: Biology 1.1 Cell Structure, all 12 lesson decks** (generator, validators, art pipeline, Spark visual QA; 0 validator/layout errors). Mark approved graphics and layout of all 12. Pushed to `origin/presentations` 2026-10-26 (`3aa2646f`, in merge `fd4606e1`). **Scaling to new sub-strands: recommended to HOLD until the Grade 10 revision is signed off** (revisions change ~21% of Cell Structure text fields, so decks built now are provisional) — Mark's decision. Phase 0 done except Mark's HANDOFF review. | Status file `STATUS_PRESENTATIONS.md` (on the branch; read it for detail). Rules: CLAUDE.md "Branch Policy". Authoring: Sonnet 5.5 via API (local Qwen models tested 2026-10-22: not good enough for student-facing text; used for pictures and visual QA only). Cost (corrected 2026-12-07; the old $1.5/lesson, ~$1,075 for 716 lessons was the October Sonnet-authoring pilot figure and is superseded): Sol 6.2 authoring (Mark approved 2026-11-21) + Sonnet 5.5 review measured about $0.37 (`figtest2`) to $0.39 (`phys2`) per lesson, about $270 plus repairs for 728 lessons; ESTIMATES (Sol list price and batch discount unverified); detail in `STATUS_PRESENTATIONS.md`. Pilot spend ~$25.9 incl. failed/repaired runs. Start list for P2 (24 units, 246 lessons, with caveats): `data/p1_to_p2_2026-12-07/START_LIST_FOR_P2.md` (the scaling hold above still stands until Mark lifts it). Open: teacher check of the 12 decks (science, practicals, timings; `BUILD_LOG_REPORT.md` lists flags for lesson owners, e.g. L9 holds ~100 min in an 80-min lesson); PowerPoint/Presenter View check; human look at the 19 pictures; Drive destination for decks (add to WORKFLOW.md here); output size: a full grade is ~2 GB, above the ~1 GB the output policy assumed; Maths/other subjects guidance. Uncommitted in the worktree (2026-10-26): `data/outputs/presentations2/` (not covered by the outputs `.gitignore` rule), `data/Presentations-templates/` (untracked by decision), `logs/deck_*`, `logs/exp_partb*`, `logs/rerate/`. Update this row only from `main`. |
+| **Presentations (P2's worktree `../cbe-presentations`; branch set per P2 run, 2026-12-11: `p2/grade10-run`, see `git worktree list`; originally the `presentations` branch)** | **Pilot BUILT 2026-10-22: Biology 1.1 Cell Structure, all 12 lesson decks** (generator, validators, art pipeline, Spark visual QA; 0 validator/layout errors). Mark approved graphics and layout of all 12. Pushed to `origin/presentations` 2026-10-26 (`3aa2646f`, in merge `fd4606e1`). **Scaling to new sub-strands: recommended to HOLD until the Grade 10 revision is signed off** (revisions change ~21% of Cell Structure text fields, so decks built now are provisional) — Mark's decision. Phase 0 done except Mark's HANDOFF review. | Status file `STATUS_PRESENTATIONS.md` (on the branch; read it for detail). Rules: CLAUDE.md "Branch Policy". Authoring: Sonnet 5.5 via API (local Qwen models tested 2026-10-22: not good enough for student-facing text; used for pictures and visual QA only). Cost (corrected 2026-12-07; the old $1.5/lesson, ~$1,075 for 716 lessons was the October Sonnet-authoring pilot figure and is superseded): Sol 6.2 authoring (Mark approved 2026-11-21) + Sonnet 5.5 review measured about $0.37 (`figtest2`) to $0.39 (`phys2`) per lesson, about $270 plus repairs for 728 lessons; ESTIMATES (Sol list price and batch discount unverified); detail in `STATUS_PRESENTATIONS.md`. Pilot spend ~$25.9 incl. failed/repaired runs. Start list for P2 (24 units, 246 lessons, with caveats): `data/p1_to_p2_2026-12-07/START_LIST_FOR_P2.md` (the scaling hold above still stands until Mark lifts it). Open: teacher check of the 12 decks (science, practicals, timings; `BUILD_LOG_REPORT.md` lists flags for lesson owners, e.g. L9 holds ~100 min in an 80-min lesson); PowerPoint/Presenter View check; human look at the 19 pictures; Drive destination for decks (add to WORKFLOW.md here); output size: a full grade is ~2 GB, above the ~1 GB the output policy assumed; Maths/other subjects guidance. Uncommitted in the worktree (2026-10-26): `data/outputs/presentations2/` (not covered by the outputs `.gitignore` rule), `data/Presentations-templates/` (untracked by decision), `logs/deck_*`, `logs/exp_partb*`, `logs/rerate/`. Update this row only from `main`. |
 | **Grade 10 revision project (14-guideline revision, tracked changes + journals)** | **Revision DONE 2026-10-17 (85/85); ON HOLD for teacher review** | Folder `data/revised_2026-10_full/` (6,988 records, 2,218 journal items, 1,724 science corrections with references). Deliverables (all committed): `outputs/v2` clean accepted docx+json, `tracked/v2` tracked-change docx, `journal/` = 7 `Journal_<Subject>.docx` + 7 `Flagged_Items_<Subject>.docx` + master index. Partner checks pass (85 files / 728 lessons). **Not yet done:** teacher review; processing returned ACCEPT/EDIT decisions (read Flagged_Items docs for [FLAG]/[DECISION] items, journals for the rest; Flagged_Items wins if both answered and they differ); only AFTER sign-off update `generators/data` + pipeline JSON. Optional: independent science check of the 1,724 corrections; variant of accepted docs without the 322 teacher-decision proposals. Open for Mark/partner: 4th rubric level (Below Expectations): contract R1 DONE 2026-11-09 on our side (`CONTRACT_CHANGELOG.md`), partner to conform; phase label 'Driving Question Board (DQB) Creation' fixed by contract/template; no KICD source for General Science/Essential Mathematics; Kiswahili terms unverified; Biology journal checkbox report (defensive fix pushed `2a0fe532`, awaiting Mark's confirmation in Word). |
 | **Round 2: apply teacher journal decisions (Bio, Chem, Phys, Maths)** | **UPDATED 2026-11-29: DONE, committed and pushed (`357123e7`, `9a71852a`, `d201e611`, `6b89eaae`; tag `round2-final-2026-11-26`).** Final teacher answers all applied (only Physics 4.1 Part 5 reword changed content). 329 + 54 Grade 10 quizzes pushed (Maths 133). Earlier 2026-11-23 text in the Notes cell is history. | **Start from `data/revised_2026-10_full/round2/HANDOFF_ROUND2.md`** (ledger of all 42 modules, open decisions, next steps). Done: Bio 9, Chem 7, Phys 12, Maths 14 of 14 edited (the journal was labelled Core Maths; modules were `math_*` until the relabel below) (session 2, 2026-11-09, finished `math_3_2/2_3/2_4/2_5`; `validate_corpus.js` on the revised modules PASS 85 / 728). Later the same day (Mark's decisions): **contract revision R1** (fourth rubric level `belowExpectations`, partner to conform: see `CONTRACT_CHANGELOG.md`), applied to 407 rows in the 85 revised modules and 50 in Grade 11 Biology; **display labels only** for KICD names/numbers (`scripts/round2/sync_display_labels.py`, 10 modules); **lesson splits** `math_2_6` to 12, `3_1` to 16, `3_2` to 12, `2_9` to 13 lessons (`scripts/round2/revise_lessons.py`; new lessons are model-drafted, need teacher read-through). `validate_corpus.js` on the revised modules PASS: 85 files / 749 lessons. (Update, 4th entry: `main` Grade 10 was backfilled to four levels and passes `validate_corpus.js` again; rendered outputs are still R0.) `schemaVersion` bumped to 1.1.0 everywhere (table in `CONTRACT_CHANGELOG.md`). **Not done:** Grade 11 Bio docx/PDF/JSON regeneration (Mark: HOLD until Round 2 completes), promotion and the subsequent production regeneration; revised workspace builds and journals have been rebuilt. **RELABEL 2026-11-09 (Mark, option X):** the journal labelled "Core Mathematics" was the main Mathematics journal. The 14 edited `math_*` modules are now `math_*` (subject Mathematics, folder `v2/Maths/`); the previous `math_*` modules are in `data/revised_2026-10_full/backup_alternates/math_original/`. No Core Mathematics work exists in the workspace; the real Core Mathematics starts later with no teacher journal. Bio: the teacher-template module formerly `bio_1_1` is now the live KICD 1.3 `bio_1_3` (KICD four-level rubric row applied, re-review flag `bio_1_3-r2-flag-002`); the generated "Cell Biology" is in `backup_alternates/bio_1_3_generated/`. Details: `round2/HANDOFF_ROUND2.md` (top) and `round2/id_map.json`; tool `scripts/round2/relabel_ids.py`. General Science / Essential Math journals not received. Needs Mark also: bio_1_3 retire/merge (with partner), teacher read-through of model-drafted Below descriptors and split lessons. **UPDATE 2026-11-10 (entries 21-30):** three-criteria check of all Round 2 edits, 9 fixes, second pass closed 77 yellow groups, drafted answers on every orange flag, FE re-check on 14 modules (all converged), 12 pipeline/META items split out to `round2/pipeline_flags.json`. **Latest recorded open items: 67 grouped items** (Bio 16, Chem 8, Physics 23, Maths 20; November 12 entry 32, after benchmark fixes; previously 64). Teacher files: `data/review_package_2026-11-10/Journals/` = `Round2_OpenItems_<Subject>.docx` (orange+yellow only) and `Round2_Journal_<Subject>.docx` (plus white); built by `build_revision_journal.js --r2journal [--open-only]`. Workspace updates and review package committed in `77837f7c`; the teacher journals on Drive were recorded as an older build and current Drive state has not been re-checked. Partner notice drafted in `PARTNER_NOTICE_R1_2026-11-10.md` and committed; delivery is unverified. Promotion and META/folder renumbering (12 pipeline items) remain open. |
 | **OpenAI-only authoring evaluation (Essential Maths / General Science / Core Maths)** | **Independent reviews and corrections COMPLETE, 2026-11-12; ready for teacher evaluation.** Three subject reviews + focused rechecks; 18 original pilot finding instances and two minor follow-ups addressed. | Current report: `data/codex_pilot_2026-11/INDEPENDENT_REPORT.md`; corrected archive: `Review_Package_Reviewed.zip`. 3 modules /31 lessons, 27 DOCX+27 PDF, 47 registered calculations; local contract/R1 schema/link/consistency and final artifact checks pass. Initial reviews preserved; Maths correction pass 1 and Science pass 2 verified by their reviewers. Partner rendering passes, but R0 ingestion still rejects R1 (0/3 conform, 15 drift findings). Baseline reviews report 32 findings separately, including safety/content defects; baseline corpus unchanged. No proven superiority or monetary saving; classroom/practical checks and actual usage/correction-cost measurement remain open. Original ZIP/REPORT/extracted copy remain the pre-review snapshot. Pilot archive remains frozen and is now on `origin/main`, verified in this update; wider authoring is complete in the expansion row. No production promotion or Drive publication. See `RESUME.md` for continuity. |
@@ -68,7 +68,7 @@ right now" checkable in one place, not reconstructed from memory.
 | **Lesson-sequence drift (lessons contradict each other)** | **Fixed structurally 2026-10-04; residual on teacher list** | Fact sheet + lesson map in the generator (`src/lesson_consistency.py`) and an in-pipeline drift check; 28 sub-strands regenerated, 84+11 repaired in Claude Code; 0 major in all regenerated. Residual: 60 items in 42 sub-strands (`TEACHER_REVIEW_LIST_2026-10-04.md`), reviewer noise about 1/3 false positives. Teacher phenomenon now authoritative (`--keep-unit`); 4 template problems for owners (bio_2_1, math_3_3 misfiled; chem_2_1, math_2_2 no phenomenon); 20 'same idea' sub-strands not spot-checked (physics ones left by Mark). |
 | Attribution wording per partner review | **Recommendations written, nothing applied** | `ATTRIBUTION_RECOMMENDATIONS_2026-10-03.md`. Needs Mark: entity names/jurisdictions/numbers, © holder wording, placement choice, legal review. |
 | `ares.local` mDNS alias + nginx `server_name` fix | Done (jhm-spark + tsavo3 test server) | Verified: `ping ares.local` resolves; nginx reload succeeded |
-| `resourceLinks` field in JSON export | Done — but the counts below were superseded twice | The field itself is fine. The old note here ("126 JSON files, 13,440 `ares.local` URLs, 0 remaining `ares.edu`") was true at `5071ea4` and went stale twice over: the corpus is now **85 files / 25,480 `ares.local` URLs**, and in between, every one of those URLs had silently reverted to `ares.edu` — see the row below. |
+| `resourceLinks` field in JSON export | Done — but the counts below were superseded twice | The field itself is fine. The old note here ("126 JSON files, 13,440 `ares.local` URLs, 0 remaining `ares.edu`") was true at `5071ea4` and went stale twice over: the corpus was then (as of 2026-08-02) **85 files / 25,480 `ares.local` URLs**, and in between, every one of those URLs had silently reverted to `ares.edu` — see the row below. |
 | Full corpus regeneration (`ARES_HOST=ares.local`) | **Was reverted 2026-07-30, restored 2026-08-02 (`9b33dce`)** | `5071ea4` did the migration correctly. `f6d6fab`'s `generate.js --all` then silently reverted it corpus-wide, because `src/ares_recommender.py` still **defaulted** `ARES_HOST` to `ares.edu` and `generate.js` shells out to that module. Root cause now fixed: the default is `ares.local`, with WORKFLOW.md Step 6 warning + a new Step 6c verification grep. Current state verified: **0 `ares.edu`**, 25,480 `ares.local` URLs across 85 JSON exports, 14,560 `ares.local` hyperlinks across the 85 Lesson Sequence docx, PDFs spot-checked clean. |
 | Provisioning script for ~100 school servers (`install.sh`) | **Written + committed 2026-08-02 (`b913eb5`) — still not tested live** | Was recorded here as "Built" since 2026-07-05 but **did not exist** on jhm-spark, in git, or in any zip on this box — same failure as `sync_to_drive.bat`. Reconstructed from the spec preserved in this file. Now `deploy/install.sh` + `deploy/ares-mdns-alias.{sh,service}`, built into a zip by `scripts/build_school_payload.sh`. The builder **refuses to build if any PDF references `ares.edu`** (the gate whose absence let the dead-link regression ship) and **derives** the deployed `generate_teacher_index.js` from the repo copy, removing the documented manual-sync drift. `index.htmlf` was not recoverable and is deliberately not invented — bundled only if `deploy/index.htmlf` is supplied. **Live test on one server is still the open item.** |
 | Avahi/internet-dependency for `install.sh` | **Resolved — no reinstall needed** | `dpkg.log` history on `tsavo3` confirms `avahi-daemon`/`avahi-utils` present since Dec 2024, routinely updated since — baked into the Clonezilla golden image, not a live-internet install. Script has zero internet dependency as written. |
@@ -76,7 +76,7 @@ right now" checkable in one place, not reconstructed from memory.
 | Tracking/attribution for the Grade 10 module link + PDF resource links | Not started | Deliberately scoped as a separate task, not bundled into today's work |
 | Continuity protocol (`STATUS.md` + `/update` skill + `/restart` skill) | **Done — confirmed** | `CLAUDE.md`/`STATUS.md` continuity fixes confirmed pushed (`git log`/`git status` on jhm-spark, 2026-07-06: `HEAD`/`main`/`origin/main` all at `b477ef1`, clean tree). `/restart` skill added (`33ceab5`) and documented in `CLAUDE.md` (`222d681`, spacing fix `aa54484`) and this file (`68e7b47`). Tested live — see 2026-07-06 session-log entry below. |
 | `.gitignore` scoped to allow `.claude/skills/` | Done, committed `2c7c938` | Was blanket-excluding all of `.claude/`; narrowed to `.claude/settings.local.json` only |
-| Lesson-count tables below (Summary + per-subject) | **Done — refreshed from disk 2026-08-02** | Longest-standing open item in this file, flagged stale since 2026-07-05. Now derived from `generators/data/*_data.js` cross-checked against files on disk: **7 subjects, 85 sub-strands, 728 lessons, 340 output files + 255 PDFs**, all complete with no partial sets. The old tables were not just undercounting — Chemistry and Physics were marked NOT STARTED while fully generated, three subjects were absent entirely, and Biology's sub-strand numbering had been renumbered, so old and new IDs do not map onto each other. The Summary section now carries the two commands that regenerate the numbers, so the next drift is checkable rather than discovered. |
+| Lesson-count tables below (Summary + per-subject) | **Done — re-derived from disk 2026-12-11** (Summary in `28d2a59b`; per-subject tables P0 brief 20261211T220525Z-P1): 94 modules / 1,004 lessons, Grade 10 84 / 926 + Grade 11 Biology 10 / 78; disk, ledger and exports agree on every module. | *Earlier, 2026-08-02:* Longest-standing open item in this file, flagged stale since 2026-07-05. Now derived from `generators/data/*_data.js` cross-checked against files on disk: **7 subjects, 85 sub-strands, 728 lessons, 340 output files + 255 PDFs**, all complete with no partial sets. The old tables were not just undercounting — Chemistry and Physics were marked NOT STARTED while fully generated, three subjects were absent entirely, and Biology's sub-strand numbering had been renumbered, so old and new IDs do not map onto each other. The Summary section now carries the two commands that regenerate the numbers, so the next drift is checkable rather than discovered. |
 | Session-tooling commits `8d3fe16` / `1f4f6f8` / `9937ed3` | Done, recorded 2026-07-31 | Token-optimizer marketplace, tooling-defect fixes, code-review-graph install. Were pushed to `origin/main` without a STATUS.md entry — caught by `/restart` on 2026-07-31, see session log + Known Issues below. |
 | code-review-graph CLAUDE.md wording — "ALWAYS use graph tools before Grep/Glob/Read" | **Done — scoped 2026-07-31** | Rewritten against measured coverage, not assumption: graph indexes exactly the 183 tracked `.js`/`.py`/`.sh` files and **0 of 52 tracked `.md` files**; all 85 `*_data.js` are bare `File` nodes (object-literal exports, no functions to graph). Section now states explicitly that reading `STATUS.md` is a plain `Read` no graph tool substitutes for, and that data-file inspection is `Read`/`grep` work. Two installer claims corrected: `semantic_search_nodes_tool` is FTS-only here (0 nodes embedded), and `tests_for` coverage checks are meaningless (1 Test node repo-wide). |
 | `.claude/settings.json` Read deny rules | Done, `1f4f6f8` — with a known limit | 6 narrow rules (ares_index DB, `venv/`, `.env`, docx/pdf under `data/outputs`, archived `data/outputs/docx`). **Gate the Read tool only, not bash** — a recursive `grep` over `data/outputs/` still lands in context. Deliberately excludes `*_data.json` and `data/raw/curriculum_pdfs`. |
@@ -98,41 +98,52 @@ right now" checkable in one place, not reconstructed from memory.
 | **Sonnet 5.5 minimum for all API calls** (Mark, 2026-09-30) | **Done — first live run 2026-10-01 (Grade 11 Bio 2.1 pilot), worked** | No code path defaults to `claude-sonnet-4-6` (or any 4.x model) any more. `src/generate_substrand.py` moved from forced `tool_choice` (which Sonnet 5.5 rejects with a 400) to structured outputs (`output_config.format`) for the live path and both batch request types; adaptive thinking, effort `high` (env `CLAUDE_EFFORT`), `max_tokens` 16000 because thinking counts against it; JSON read from the text block, since a thinking block can come first; refusals retried; count-schema `minimum`/`maximum` dropped (clamped in code). Batch collect still reads old `tool_use` results. `scripts/repair_stubs.py` and the May-era legacy scripts are also on 5.5, with a `content[0].text` fix and non-default `temperature` removed. Checked against the API with free `count_tokens` calls (all 5 schemas OK), **not** by a real generation. Live-tested by the 2026-10-01 pilot: 9/9 batch requests OK. Measured **~$0.05 per lesson**, about 25% cheaper than 4.6 without thinking on the same sub-strand. `LESSON_TOOL_SCHEMA` `phase` is now an enum (both models drifted on free-text labels). |
 | Presentations (`build_pptx.js`) | **Superseded 2026-10-21: now the `presentations` branch (see its row above and `HANDOFF_presentations_2026-10-21.md` on that branch).** Original note: deferred pending teacher review. | Per the v2 handoff, do not build on `main`. Reference examples (not to build from): `handoff_bundle_2026-09-29/presentation_examples_deferred/` (4 answer keys, an illustrative Biology L2 deck, `build_*_L*.js` prototypes). Quiz questions already carry `phase` + `placement` so they can be inserted inline later without regeneration. |
 | Quiz review + remaining 701 Grade 10 quizzes | **Waiting on Mark + partner review of the 27 existing quizzes** | 8 sub-strands have quizzes (see the 2026-09-30 answer on which lessons). After review: `generate_quiz.py --batch --all --grade 10` (~$21), then `build_quiz.js`, `generate_pdfs.js`, `generate_teacher_index.js` (WORKFLOW.md Step 6q). **Also decide:** whether `index.html` should link the quiz decks/answer keys. It doesn't today, though they're in the PDF tree and on Drive. |
-| Partner: Lesson3 handling of `null` resource slots | **Open — covered in `PARTNER_CONTRACT_NOTES.md`** | Schema unchanged and all 85 exports validate, but 830/7,280 slots are now `null` (were 0) and 187 `direct_url`s are `/modules/` web links, not Kolibri. Send the partner the notes file. |
+| Partner: Lesson3 handling of `null` resource slots | **Open — covered in `PARTNER_CONTRACT_NOTES.md`** | Schema unchanged and all 85 exports validated (as of 2026-09-30; 94 modules now, see Summary), but 830/7,280 slots are now `null` (were 0) and 187 `direct_url`s are `/modules/` web links, not Kolibri. Send the partner the notes file. |
 | Grade 11 Biology template gaps (for the teachers) | **Open — needs teacher input before bulk Grade 11 Biology** | All 10 templates are filed and parse. **1.4 Cell Division: 10 lessons but 6 spine rows; 2.2: 10 lessons but 7 spine rows** (the lessons without a row get no teacher plan). 1.2 has 'N/A' lessons (its 9-row spine sets the count). 2.3 asks for 5 lessons (below the usual 6; the teacher's figure is used). 2.2's lesson-number cells are blank or garbled (rows are numbered in order). Harmless: 7 of the forms still print the blank form's 'Grade 10' header. |
-| New Grade 10 STEM subjects (General Science, Core Mathematics, Essential Mathematics) | **Done — Phase 3 complete, committed `f6d6fab`** | All 43 sub-strands / 344 lessons generated, docx+PDF regenerated, teacher index rebuilt, pushed to `origin/main`. Handoff: `HANDOFF_new_stem_subjects_2026-07-28.md` (Rev 2). See 2026-07-30 session-log entry below for the bugs found/fixed along the way (subject-label bug, 34 stub lessons, 1 missing FE). Replacement Core Mathematics source PDF referenced in the handoff was never supplied but generation proceeded — flag if a full curriculum-text re-check against it is still wanted. Summary/per-subject tables below still need the separate full refresh already flagged as stale. |
+| New Grade 10 STEM subjects (General Science, Core Mathematics, Essential Mathematics) | **Done — Phase 3 complete, committed `f6d6fab`** | All 43 sub-strands / 344 lessons generated, docx+PDF regenerated, teacher index rebuilt, pushed to `origin/main`. Handoff: `HANDOFF_new_stem_subjects_2026-07-28.md` (Rev 2). See 2026-07-30 session-log entry below for the bugs found/fixed along the way (subject-label bug, 34 stub lessons, 1 missing FE). Replacement Core Mathematics source PDF referenced in the handoff was never supplied but generation proceeded — flag if a full curriculum-text re-check against it is still wanted. Summary/per-subject tables below were re-derived from disk 2026-12-11; the 43 units there now carry the replacement curricula promoted 2026-11-29. |
 
 ---
 
 ## Summary
 
-The table below describes the production baseline, not the separately reviewed replacement curricula. The completed General Science / Essential Mathematics / Core Mathematics collection contains **43 units /514 lessons** in the isolated expansion and pilot workspaces; see the Active Threads row and [final delivery index](data/curriculum_expansion_2026-11/FINAL_CURRICULUM_STATUS.md). These replacements have not been promoted into `generators/data` or the production output tree.
+The General Science / Essential Mathematics / Core Mathematics replacement curricula (43 units / 514 lessons) were **promoted into `generators/data` and `data/outputs/v2` on 2026-11-29** (see the Active Threads row; [final delivery index](data/curriculum_expansion_2026-11/FINAL_CURRICULUM_STATUS.md)). The table below includes them. *(Until 2026-11-29 this paragraph said they were not promoted; that was true at the time.)*
 
-**Refreshed 2026-11-08 from disk**, not from memory (Grade 10 numbers unchanged since 2026-08-02; Grade 11 Biology added). Every number below is
-derived from `generators/data/*_data.js` (the source of truth) cross-checked
-against the files actually present under `data/outputs/v2/`. Regenerate with:
+**Re-derived 2026-12-11 from disk** (issue #37), not from memory. Every number below is
+derived from `generators/data/*_data.js` (the source of truth: `UNIT.subject`,
+grade, `outputDir`, `LESSONS.length`) and cross-checked against
+`data/id_ledger.json` (94 active units; 1,004 active + 14 retired lessons) and
+the `_data.json` exports under `data/outputs/v2/` (94). Regenerate with:
 
 ```bash
-node scripts/validate_corpus.js    # contract check, 95 files / 806 lessons (85 / 728 Grade 10 + 10 / 78 Grade 11 Biology)
-grep -h '"outputDir"' generators/data/*.js | sort -u | wc -l    # sub-strand count
+node scripts/validate_corpus.js    # contract check: 94 files / 1004 lessons as of 2026-12-11
+node scripts/ids.js check          # ledger + ID format/uniqueness: 94 modules, 0 errors as of 2026-12-11
+grep -h '"outputDir"' generators/data/*.js | sort -u | wc -l    # module count (94)
 ```
 
 | Subject | Sub-strands | Lessons | Output dir | Files |
 |---|---|---|---|---|
-| Biology | 9 | 90 | `v2/Biology/` | complete |
-| Chemistry | 7 | 67 | `v2/Chemistry/` | complete |
-| Physics | 12 | 101 | `v2/Physics/` | complete |
-| Mathematics | 14 | 126 | `v2/Maths/` | complete |
-| General Science | 16 | 128 | `v2/General_Science/` | complete |
-| Core Mathematics | 14 | 112 | `v2/Core_Mathematics/` | complete |
-| Essential Mathematics | 13 | 104 | `v2/Essential_Mathematics/` | complete |
-| **Total, Grade 10** | **85** | **728** | 7 subjects | **340 files + 255 PDFs** (counted 2026-08-02; not re-counted since the 2026-10-03 FE teacher keys and quizzes) |
-| Grade 11 Biology | 10 | 78 | `v2/Grade11/Biology/` | 3 docx + `_data.json` + `_quiz.json` per sub-strand, quiz decks/keys, 186 PDFs (see Active Threads) |
-| **Total, all grades** | **95** | **806** | 8 grade/subject sets | matches `validate_corpus.js` |
+| Biology | 8 | 85 | `v2/Biology/` | 8 `_data.json` exports |
+| Chemistry | 7 | 98 | `v2/Chemistry/` | 7 |
+| Physics | 12 | 96 | `v2/Physics/` | 12 |
+| Mathematics | 14 | 133 | `v2/Maths/` | 14 |
+| General Science | 16 | 197 | `v2/General_Science/` | 16 (promoted 2026-11-29) |
+| Core Mathematics | 14 | 182 | `v2/Core_Mathematics/` | 14 (promoted 2026-11-29) |
+| Essential Mathematics | 13 | 135 | `v2/Essential_Mathematics/` | 13 (promoted 2026-11-29) |
+| **Total, Grade 10** | **84** | **926** | 7 subjects | |
+| Grade 11 Biology | 10 | 78 | `v2/Grade11/Biology/Lesson_Plans/` | 10 |
+| **Total, all grades** | **94** | **1,004** | 8 grade/subject sets | matches `validate_corpus.js` and `ids.js check` |
 
-**All 85 Grade 10 sub-strands are complete** (Grade 11 Biology's 10 are also generated; the other Grade 11 subjects are not started). Each produces 4 files (Lesson Sequence,
-Final Explanation, Summary Table, `_data.json`) plus 3 PDFs — verified present,
-no gaps, no partial sets. Totals: **340 output files + 255 PDFs + 1 index.html**.
+Whole output tree on 2026-12-11 (not re-checked per sub-strand): 1,082 `.docx`
+and 51 `_quiz.json` under `data/outputs/v2/` (excluding `PDF/`), 1,572 PDFs under
+`data/outputs/v2/PDF/`.
+
+*History:* the 2026-08-02 / 2026-11-08 versions of this table said 85 Grade 10
+sub-strands / 728 lessons and 95 / 806 in total (340 output files + 255 PDFs for
+Grade 10). Those were correct as of those dates; Round 2 lesson splits, the
+Chemistry 1.5 rebuild, the 2026-11-29 promotion and the Biology relabel
+(`bio_1_1` → `bio_1_3`) changed them. The per-subject sections below were
+**re-derived from disk on 2026-12-11** (P0 brief 20261211T220525Z-P1); the
+commands above re-check them.
 
 > **What the previous version of this table said, and why it was wrong.** It
 > claimed 12/33 sub-strands across 4 subjects and ~96 lessons, flagged stale
@@ -146,153 +157,206 @@ no gaps, no partial sets. Totals: **340 output files + 255 PDFs + 1 index.html**
 
 ---
 
-## Biology Grade 10 — complete (9 sub-strands, 90 lessons)
+## Per-subject tables — re-derived from disk 2026-12-11
+
+Rebuilt 2026-12-11 (P0 brief 20261211T220525Z-P1, follow-up to issue #37) from `generators/data/*_data.js` (`META.substrand_id`, `META.substrand_name`, `META.outputDir`, `LESSONS.length`), cross-checked per module against `data/id_ledger.json` (unit module, sub-strand ID, name, status; active lesson count) and the `_data.json` export's lesson count. **All 94 modules agree on every field; no disagreement between disk and ledger.** `node scripts/validate_corpus.js`: 94 files / 1004 lessons, PASS. `node scripts/ids.js check`: 94 modules, 0 errors. Ledger: 94 active units, 1,004 active + 14 retired lessons (retired IDs are not in the data files and are not counted below).
+
+Output files per subject were counted by name pattern (the three docx `_CBE_LessonSequence` / `_FinalExplanation` / `_SummaryTable`, the matching three PDFs under `v2/PDF/`, and `_quiz.json`); every module has exactly 3 docx, 3 PDFs and 1 `_data.json`. Quiz decks/answer keys and other extra files were **not re-counted** per subject.
+
+The 2026-08-02 tables that stood here (85 Grade 10 sub-strands / 728 lessons) are in git history (e.g. `28d2a59b:STATUS.md`); several IDs and names changed since, so they do not map one-to-one onto these.
+
+---
+
+## Biology Grade 10 — 8 sub-strands, 85 lessons (from disk 2026-12-11)
+
+Output dir `v2/Biology/`: 24 docx, 24 PDFs, 8 `_data.json`, 8 `_quiz.json`.
 
 | Sub-strand | Name | Lessons | Data module |
 |---|---|---|---|
-| 1.1 | Cell Structure | 12 | `bio_1_1` |
-| 1.2 | Chemicals of Life | 6 | `bio_1_2` |
-| 1.3 | Cell Biology | 8 | `bio_1_3` |
+| 1.2 | Chemicals of Life | 9 | `bio_1_2` |
+| 1.3 | Cell Structure and Specialisation | 12 | `bio_1_3` |
 | 2.1 | Plant Nutrition | 10 | `bio_2_1` |
-| 2.2 | Plant Transport | 8 | `bio_2_2` |
+| 2.2 | Plant Transport | 10 | `bio_2_2` |
 | 2.3 | Plant Gaseous Exchange and Respiration | 12 | `bio_2_3` |
-| 3.1 | Animal Nutrition | 10 | `bio_3_1` |
+| 3.1 | Animal Nutrition | 8 | `bio_3_1` |
 | 3.2 | Animal Transport | 12 | `bio_3_2` |
 | 3.3 | Animal Gaseous Exchange and Respiration | 12 | `bio_3_3` |
+| | **Total** | **85** | |
 
-Lesson counts vary 6–12 by design (dynamic, non-hardcoded — commit `02da69b`). **SS2.1 Plant Nutrition is 10, not 12** — confirmed intentional, see the Known Issues entry on it. SS1.3 Cell Biology has no teacher template; it was generated from curriculum text only.
+Lesson counts vary 8–12. Retired lesson IDs (in `data/id_ledger.json`, not in the data files): `bio_2_1` L8 (1), `bio_3_1` L7–L9 (3). There is no `bio_1_1` module since `357123e7` (Round 2 promotion); the old 2026-08-02 table's `bio_1_1` Cell Structure (12) is today's `bio_1_3` Cell Structure and Specialisation (12), and the old `bio_1_3` Cell Biology (8) is no longer in `generators/data`.
 
 ---
 
-## Chemistry Grade 10 — complete (7 sub-strands, 67 lessons)
+## Chemistry Grade 10 — 7 sub-strands, 98 lessons (from disk 2026-12-11)
+
+Output dir `v2/Chemistry/`: 21 docx, 21 PDFs, 7 `_data.json`, 7 `_quiz.json`.
 
 | Sub-strand | Name | Lessons | Data module |
 |---|---|---|---|
-| 1.1 | Introduction to Chemistry | 10 | `chem_1_1` |
+| 1.1 | Introduction to Chemistry | 8 | `chem_1_1` |
 | 1.2 | The Atom | 9 | `chem_1_2` |
-| 1.3 | The Periodic Table | 10 | `chem_1_3` |
+| 1.3 | The Periodic Table | 16 | `chem_1_3` |
 | 1.4 | Chemical Bonding | 13 | `chem_1_4` |
-| 1.5 | Periodicity | 7 | `chem_1_5` |
-| 2.1 | Introduction to Salts | 8 | `chem_2_1` |
-| 3.1 | Acids and Bases | 10 | `chem_3_1` |
+| 1.5 | Periodicity | 34 | `chem_1_5` |
+| 2.1 | Acids and Bases | 10 | `chem_3_1` |
+| 2.2 | Introduction to Salts | 8 | `chem_2_1` |
+| | **Total** | **98** | |
 
-Counts vary 7–13. Sub-strand IDs are not contiguous (1.1–1.5, 2.1, 3.1) — that reflects the curriculum, not missing work.
+Lesson counts vary 8–34 (`chem_1_5` Periodicity was rebuilt to 34 lessons). Retired: `chem_1_1` L2, L3 (2). **Module keys do not follow the KICD numbers since issue #28:** `chem_2_1` = 2.2 Introduction to Salts, `chem_3_1` = 2.1 Acids and Bases (keys unchanged on purpose; folders and `substrand_id` follow KICD).
 
 ---
 
-## Physics Grade 10 — complete (12 sub-strands, 101 lessons)
+## Physics Grade 10 — 12 sub-strands, 96 lessons (from disk 2026-12-11)
+
+Output dir `v2/Physics/`: 36 docx, 36 PDFs, 12 `_data.json`, 12 `_quiz.json`.
 
 | Sub-strand | Name | Lessons | Data module |
 |---|---|---|---|
-| 1.1 | Pressure | 9 | `phys_1_1` |
+| 1.1 | Pressure | 7 | `phys_1_1` |
 | 1.2 | Mechanical Properties of Materials | 6 | `phys_1_2` |
 | 1.3 | Temperature and Thermal Expansion | 6 | `phys_1_3` |
-| 1.4 | Energy, Work, Power and Machines | 8 | `phys_1_4` |
+| 1.4 | Energy, Work, Power and Machines | 10 | `phys_1_4` |
 | 1.5 | Moments of Equilibrium | 6 | `phys_1_5` |
 | 2.1 | Properties of Waves | 12 | `phys_2_1` |
 | 3.1 | Radioactivity and Stability of Isotopes | 7 | `phys_3_1` |
 | 3.2 | Current Electricity | 12 | `phys_3_2` |
 | 3.3 | Introduction to Electronics | 7 | `phys_3_3` |
 | 3.4 | Electrostatics | 9 | `phys_3_4` |
-| 4.1 | Greenhouse Effect and Climate Change | 7 | `phys_4_1` |
-| 4.2 | Introduction to Space Physics | 12 | `phys_4_2` |
+| 4.1 | Greenhouse Effect and Climate Change | 6 | `phys_4_1` |
+| 4.2 | Introduction to Space Physics | 8 | `phys_4_2` |
+| | **Total** | **96** | |
 
-Counts vary 6–12. `phys_3_1` L6 had no `aresKeywords` until 2026-08-02.
+Lesson counts vary 6–12. Retired: `phys_1_1` L2, L3 (2); `phys_3_2` L10 (1); `phys_4_1` L4 (1); `phys_4_2` L4, L6, L9, L11 (4). Total Physics retired: 8.
 
 ---
 
-## Mathematics Grade 10 — complete (14 sub-strands, 126 lessons)
+## Mathematics Grade 10 — 14 sub-strands, 133 lessons (from disk 2026-12-11)
+
+Output dir `v2/Maths/`: 42 docx, 42 PDFs, 14 `_data.json`, 14 `_quiz.json`.
 
 | Sub-strand | Name | Lessons | Data module |
 |---|---|---|---|
-| 1.1 | Real Numbers | 7 | `math_1_1` |
-| 1.2 | Indices | 8 | `math_1_2` |
-| 1.3 | Quadratic Equations | 7 | `math_1_3` |
-| 1.4 | Congruence | 8 | `math_1_4` |
-| 2.1 | Similarity and Enlargement | 12 | `math_2_1` |
-| 2.2 | Area of Polygons | 8 | `math_2_2` |
-| 2.3 | Area of Part of a Circle | 10 | `math_2_3` |
-| 2.4 | Surface Area and Volume of Solids | 10 | `math_2_4` |
-| 3.1 | Trigonometry I | 10 | `math_3_1` |
-| 3.2 | Rotation | 10 | `math_3_2` |
-| 3.3 | Vectors I | 8 | `math_3_3` |
-| 3.4 | Linear Motion | 10 | `math_3_4` |
-| 4.1 | Statistics I | 9 | `math_4_1` |
-| 4.2 | Probability I | 9 | `math_4_2` |
+| 1.1 | Real Numbers | 8 | `math_1_1` |
+| 1.2 | Indices and Logarithms | 8 | `math_1_2` |
+| 1.3 | Quadratic Expressions and Equations | 8 | `math_1_3` |
+| 2.1 | Similarity and Enlargement | 8 | `math_2_1` |
+| 2.2 | Reflection and Congruence | 8 | `math_2_2` |
+| 2.3 | Rotation | 8 | `math_2_3` |
+| 2.4 | Trigonometry 1 | 8 | `math_2_4` |
+| 2.5 | Area of Polygons | 8 | `math_2_5` |
+| 2.6 | Area of a Part of a Circle | 12 | `math_2_6` |
+| 2.7 | Surface Area and Volume of Solids | 8 | `math_2_7` |
+| 2.8 | Vectors | 8 | `math_2_8` |
+| 2.9 | Linear Motion | 13 | `math_2_9` |
+| 3.1 | Statistics I | 16 | `math_3_1` |
+| 3.2 | Probability I | 12 | `math_3_2` |
+| | **Total** | **133** | |
 
-Counts vary 7–12. **Note the directory is `v2/Maths/`, while `META.subject` is `Mathematics`** — both are correct and long-standing; don't 'fix' either. The old table here described `math_2_2`/`2_3`/`2_4` as legacy pre-pipeline output; all 14 are now standard pipeline output.
+Lesson counts vary 8–16. **The directory is `v2/Maths/`, while `META.subject` is `Mathematics`** — both are correct and long-standing; don't 'fix' either. The sub-strand list now follows the replacement curriculum (2.x runs to 2.9, 3.x is Statistics/Probability), so it does not map onto the 2026-08-02 table's IDs. No retired lessons.
 
 ---
 
-## General Science Grade 10 — complete (16 sub-strands, 128 lessons)
+## General Science Grade 10 — 16 sub-strands, 197 lessons (from disk 2026-12-11)
+
+Output dir `v2/General_Science/`: 48 docx, 48 PDFs, 16 `_data.json`, 0 `_quiz.json`.
 
 | Sub-strand | Name | Lessons | Data module |
 |---|---|---|---|
-| 1.1 | Introduction to General Science | 8 | `gensci_1_1` |
-| 1.2 | The Cell | 8 | `gensci_1_2` |
-| 1.3 | Nutrition in Animals | 8 | `gensci_1_3` |
-| 1.4 | Transport in Plants | 8 | `gensci_1_4` |
-| 1.5 | Respiration | 8 | `gensci_1_5` |
-| 1.6 | Plant Growth and Development | 8 | `gensci_1_6` |
-| 1.7 | Microorganisms | 8 | `gensci_1_7` |
-| 2.1 | The Periodic Table | 8 | `gensci_2_1` |
-| 2.2 | Chemical Families | 8 | `gensci_2_2` |
-| 2.3 | Chemical Bonding | 8 | `gensci_2_3` |
-| 2.4 | Acids, Bases and Salts | 8 | `gensci_2_4` |
-| 2.5 | Rates of Reactions | 8 | `gensci_2_5` |
-| 3.1 | Turning Effect of Force | 8 | `gensci_3_1` |
-| 3.2 | Linear Motion | 8 | `gensci_3_2` |
-| 3.3 | Waves | 8 | `gensci_3_3` |
-| 3.4 | Magnetism and Electromagnetic Induction | 8 | `gensci_3_4` |
+| 1.1 | Introduction to General Science | 7 | `gensci_1_1` |
+| 1.2 | The Cell | 12 | `gensci_1_2` |
+| 1.3 | Nutrition in Animals | 13 | `gensci_1_3` |
+| 1.4 | Transport in Plants | 12 | `gensci_1_4` |
+| 1.5 | Respiration | 12 | `gensci_1_5` |
+| 1.6 | Plant Growth and Development | 12 | `gensci_1_6` |
+| 1.7 | Microorganisms | 12 | `gensci_1_7` |
+| 2.1 | The Periodic Table | 15 | `gensci_2_1` |
+| 2.2 | Chemical Families | 12 | `gensci_2_2` |
+| 2.3 | Chemical Bonding | 14 | `gensci_2_3` |
+| 2.4 | Acids Bases and Salts | 10 | `gensci_2_4` |
+| 2.5 | Rates of Reactions | 13 | `gensci_2_5` |
+| 3.1 | Turning Effect of Force | 12 | `gensci_3_1` |
+| 3.2 | Linear Motion | 13 | `gensci_3_2` |
+| 3.3 | Waves | 13 | `gensci_3_3` |
+| 3.4 | Magnetism and Electromagnetic Induction | 15 | `gensci_3_4` |
+| | **Total** | **197** | |
 
-Uniform 8 lessons per sub-strand. This subject carried both defects the partner's importer found on 2026-08-02 (35 `safety<N>otes` keys, 2 missing `summaryTablePrompt.explained`) — all repaired.
+Lesson counts vary 7–15 (no longer a uniform 8: replacement curriculum promoted 2026-11-29). No retired lessons. No `_quiz.json` files yet.
 
 ---
 
-## Core Mathematics Grade 10 — complete (14 sub-strands, 112 lessons)
+## Core Mathematics Grade 10 — 14 sub-strands, 182 lessons (from disk 2026-12-11)
+
+Output dir `v2/Core_Mathematics/`: 42 docx, 42 PDFs, 14 `_data.json`, 0 `_quiz.json`.
 
 | Sub-strand | Name | Lessons | Data module |
 |---|---|---|---|
-| 1.1 | Real Numbers | 8 | `coremath_1_1` |
-| 1.2 | Indices and Logarithms | 8 | `coremath_1_2` |
-| 1.3 | Quadratic Expressions and Equations | 8 | `coremath_1_3` |
-| 2.1 | Similarity and Enlargement | 8 | `coremath_2_1` |
-| 2.2 | Reflection and Congruence | 8 | `coremath_2_2` |
-| 2.3 | Rotation | 8 | `coremath_2_3` |
-| 2.4 | Trigonometry 1 | 8 | `coremath_2_4` |
-| 2.5 | Area of Polygons | 8 | `coremath_2_5` |
-| 2.6 | Area of a Part of a Circle | 8 | `coremath_2_6` |
-| 2.7 | Surface Area and Volume of Solids | 8 | `coremath_2_7` |
-| 2.8 | Vectors | 8 | `coremath_2_8` |
-| 2.9 | Linear Motion | 8 | `coremath_2_9` |
-| 3.1 | Statistics I | 8 | `coremath_3_1` |
-| 3.2 | Probability I | 8 | `coremath_3_2` |
+| 1.1 | Real Numbers | 10 | `coremath_1_1` |
+| 1.2 | Indices and Logarithms | 14 | `coremath_1_2` |
+| 1.3 | Quadratic Expressions and Equations | 14 | `coremath_1_3` |
+| 2.1 | Similarity and Enlargement | 13 | `coremath_2_1` |
+| 2.2 | Reflection and Congruence | 13 | `coremath_2_2` |
+| 2.3 | Rotation | 12 | `coremath_2_3` |
+| 2.4 | Trigonometry 1 | 15 | `coremath_2_4` |
+| 2.5 | Area of Polygons | 12 | `coremath_2_5` |
+| 2.6 | Area of a Part of a Circle | 12 | `coremath_2_6` |
+| 2.7 | Surface Area and Volume of Solids | 14 | `coremath_2_7` |
+| 2.8 | Vectors I | 13 | `coremath_2_8` |
+| 2.9 | Linear Motion | 12 | `coremath_2_9` |
+| 3.1 | Statistics I | 16 | `coremath_3_1` |
+| 3.2 | Probability I | 12 | `coremath_3_2` |
+| | **Total** | **182** | |
 
-Uniform 8 lessons per sub-strand. Generated against the *original* curriculum text — the replacement Core Mathematics PDF referenced in `HANDOFF_new_stem_subjects_2026-07-28.md` was never supplied, and no re-check against it has been done.
+Lesson counts vary 10–16 (replacement curriculum promoted 2026-11-29). No retired lessons. No `_quiz.json` files yet.
 
 ---
 
-## Essential Mathematics Grade 10 — complete (13 sub-strands, 104 lessons)
+## Essential Mathematics Grade 10 — 13 sub-strands, 135 lessons (from disk 2026-12-11)
+
+Output dir `v2/Essential_Mathematics/`: 39 docx, 39 PDFs, 13 `_data.json`, 0 `_quiz.json`.
 
 | Sub-strand | Name | Lessons | Data module |
 |---|---|---|---|
 | 1.1 | Real Numbers | 8 | `essmath_1_1` |
 | 1.2 | Indices | 8 | `essmath_1_2` |
-| 1.3 | Quadratic Equations | 8 | `essmath_1_3` |
-| 2.1 | Similarity and Enlargement | 8 | `essmath_2_1` |
-| 2.2 | Reflection | 8 | `essmath_2_2` |
-| 2.3 | Trigonometry | 8 | `essmath_2_3` |
-| 2.4 | Area of Polygons | 8 | `essmath_2_4` |
-| 2.5 | Area of Part of a Circle | 8 | `essmath_2_5` |
-| 2.6 | Surface Area of Solids | 8 | `essmath_2_6` |
-| 2.7 | Volume and Capacity | 8 | `essmath_2_7` |
-| 2.8 | Commercial Arithmetic 1 | 8 | `essmath_2_8` |
-| 3.1 | Statistics 1 | 8 | `essmath_3_1` |
-| 3.2 | Probability I | 8 | `essmath_3_2` |
+| 1.3 | Quadratic Equations I | 9 | `essmath_1_3` |
+| 2.1 | Similarity and Enlargement | 12 | `essmath_2_1` |
+| 2.2 | Reflection | 11 | `essmath_2_2` |
+| 2.3 | Trigonometry | 12 | `essmath_2_3` |
+| 2.4 | Area of Polygons | 11 | `essmath_2_4` |
+| 2.5 | Area of a Part of a Circle | 10 | `essmath_2_5` |
+| 2.6 | Surface Area of Solids | 12 | `essmath_2_6` |
+| 2.7 | Volume and Capacity | 12 | `essmath_2_7` |
+| 2.8 | Commercial Arithmetic 1 | 9 | `essmath_2_8` |
+| 3.1 | Statistics I | 11 | `essmath_3_1` |
+| 3.2 | Probability I | 10 | `essmath_3_2` |
+| | **Total** | **135** | |
 
-Uniform 8 lessons per sub-strand. Unaffected by the 2026-07-30 stub-lesson defects.
+Lesson counts vary 8–12 (replacement curriculum promoted 2026-11-29). No retired lessons. No `_quiz.json` files yet. The untracked Essential Maths pilot files at the repo root and under `data/` are not part of these counts.
 
 ---
+
+## Grade 11 Biology — 10 sub-strands, 78 lessons (from disk 2026-12-11)
+
+Output dir `v2/Grade11/Biology/Lesson_Plans/`: 30 docx, 30 PDFs, 10 `_data.json`, 10 `_quiz.json`.
+
+| Sub-strand | Name | Lessons | Data module |
+|---|---|---|---|
+| 1.1 | Taxonomy I | 8 | `g11_bio_1_1` |
+| 1.2 | Ecology | 9 | `g11_bio_1_2` |
+| 1.3 | Taxonomy II | 8 | `g11_bio_1_3` |
+| 1.4 | Cell Division | 10 | `g11_bio_1_4` |
+| 2.1 | Reproduction in Plants | 8 | `g11_bio_2_1` |
+| 2.2 | Growth and Development in Plants | 10 | `g11_bio_2_2` |
+| 2.3 | Excretion in Plants | 5 | `g11_bio_2_3` |
+| 3.1 | Reproduction in Animals | 7 | `g11_bio_3_1` |
+| 3.2 | Growth and Development in Animals | 6 | `g11_bio_3_2` |
+| 3.3 | Excretion and Homeostasis in Animals | 7 | `g11_bio_3_3` |
+| | **Total** | **78** | |
+
+Lesson counts vary 5–10 (pilot; see the Grade 11 template-gaps row in Active Threads). No retired lessons.
+
+---
+
 ## Known Issues / Lessons Learned
 
 - **2026-11-15 — Push status can drift between related rows.** The collection row recorded the successful push while the frozen pilot row still said unpushed. Verify remote membership for each related workspace when recording delivery, and distinguish a frozen artifact from an unpushed artifact. Keep dated, hash-bound reports intact; update current continuity rows instead.
@@ -3246,3 +3310,15 @@ report.js: P1 context 23%, 5h 100%, weekly (Claude) 17%; Codex weekly window 3% 
 ## Updates — 2026-12-11 (P0 brief 20261211T204955Z-P1: five CFU science wordings from P2 review)
 - Checked each P2 reviewer finding (P2 `docs/grade10_fixes_2026-12-11.md`, Sci 7/12/17/20/24) against the SoW or by working; all five real. Changed six strings in `data/cfu_pilot_2026-12-06/substrands/`: bio_1_3.json:471, chem_1_2.json:330, math_3_1.json:189 and :215, phys_1_2.json:432, phys_3_4.json:166. phys_3_4 wording differs from P2's ("the drawing", not "the card": the reteach has no card).
 - Before/after/source rows in `data/cfu_fixes_2026-12-11.md`. JSON valid; `scripts/check_cfu_ids.py` PASS (40 files, 433 CFUs). Not pushed; no GitHub comment. P2 rebuilds the five decks after P0 pushes.
+
+## Updates — 2026-12-11 (P0 brief 20261211T215937Z-P1: issue #37, stale worktree-branch wording and counts, Mark's Option 1)
+- `git worktree list`: `/home/markk/ares/cbe-presentations` is on `p2/grade10-run` (`e97ea246`); the `presentations` branch still exists locally. CLAUDE.md Branch Policy, WORKFLOW.md Step 0 comments + Environment Reference row, and the STATUS presentations row now say it is P2's worktree with a per-run branch; the old `presentations` rules are kept, marked as history.
+- Counts re-derived: `node scripts/validate_corpus.js` PASS, 94 files / 1004 lessons; `node scripts/ids.js check` 94 modules, 0 errors; `data/id_ledger.json` 94 active units, 1,004 active + 14 retired lessons. Grade 10 84 / 926 (Bio 8/85, Chem 7/98, Phys 12/96, Maths 14/133, GS 16/197, Core 14/182, Essential 13/135) + Grade 11 Bio 10/78. Summary table replaced; the stale "not promoted" paragraph corrected (promoted 2026-11-29); per-subject sections marked "as of 2026-08-02" (not re-derived). Dated history entries left unchanged. `scripts/validate_corpus.js` states no totals, so unchanged.
+- Not pushed; no GitHub comment.
+
+## Updates — 2026-12-11 (P0 brief 20261211T220525Z-P1: per-subject tables re-derived from disk, follow-up to #37)
+- Replaced the seven "as of 2026-08-02" per-subject sections with eight tables built from `generators/data/*_data.js` (ID, name, `LESSONS.length`, module key), incl. General Science, Core Maths, Essential Maths and Grade 11 Biology. Scratch script `/tmp/p1_status/derive.js` (not committed) checked each module against `data/id_ledger.json` (module, sub-strand ID, name, status, active lessons) and its `_data.json` export: 0 disagreements.
+- Totals: Bio 8/85, Chem 7/98, Phys 12/96, Maths 14/133, GS 16/197, Core 14/182, Essential 13/135 = Grade 10 84/926; Grade 11 Bio 10/78; all 94/1,004. `validate_corpus.js` PASS 94/1004; `ids.js check` 0 errors; ledger 1,004 active + 14 retired lessons (Bio 4, Chem 2, Phys 8).
+- Output files counted by name per subject: 3 docx + 3 PDFs + 1 `_data.json` per module everywhere; `_quiz.json` 51 (none for GS/Core/Essential). Quiz decks not re-counted.
+- Found, not changed: the "Permanent unit/lesson IDs" Active Threads row says 13 retired / 1,017 lessons; the ledger now has 14 / 1,018.
+- Not pushed; no GitHub comment.
