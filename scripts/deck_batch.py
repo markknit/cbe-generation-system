@@ -501,6 +501,43 @@ def status(st):
         print(f"  {k:48s} {j['stage']:7s} round {j['round']} {extra}")
 
 
+def report_rows(st):
+    """One row per lesson: CFUs built, CFUs held (with P1's reason), no-CFU flag, residual reviewer majors (from the build log, once done).
+    CFU counts come from the CURRENT CFU files and placement plan, not from what an already-built deck holds."""
+    rows = []
+    for k, j in sorted(st["jobs"].items()):
+        lid = gd.lesson_id(j["data"], j["lesson"])
+        cf = gd.cfu_data.cfus_for(lid)
+        held = [{"id": c["id"], "code": c.get("code", ""), "reason": c.get("hold_reason") or ("do not release" if c.get("deck_status") == "BUILD" else c.get("deck_status", ""))}
+                for c in cf if gd.cfu_data.holds(c)]
+        majors = None
+        sp = prior_spec_dir(j)
+        bl = os.path.join(sp, f"L{j['lesson']}.buildlog.json") if sp else None
+        if j["stage"] == "done" and bl and os.path.exists(bl):
+            rv = json.load(open(bl)).get("review_final") or {}
+            majors = [f"{f.get('slide', '?')} [{f.get('category', '?')}]: {f.get('problem', '')[:160]}" for f in rv.get("findings", []) if f.get("severity") == "major"]
+        rows.append({"key": k, "lessonId": lid, "stage": j["stage"], "cfus_built": len(cf) - len(held), "held": held,
+                     "no_cfu": len(cf) - len(held) == 0, "majors": majors})
+    return rows
+
+
+def report(st, out=None):
+    rows = report_rows(st)
+    held = [(r["key"], h) for r in rows for h in r["held"]]
+    none_ = [r["key"] for r in rows if r["no_cfu"]]
+    maj = [(r["key"], m) for r in rows for m in (r["majors"] or [])]
+    print(f"lessons {len(rows)} | CFUs built {sum(r['cfus_built'] for r in rows)} | held {len(held)} | lessons with no CFU {len(none_)} | residual majors {len(maj)} "
+          f"(build logs read for {sum(r['majors'] is not None for r in rows)} done lesson(s))")
+    for k, h in held:
+        print(f"  HELD     {k:48s} {h['id']} {h['code']}: {h['reason']}")
+    for k in none_:
+        print(f"  NO CFU   {k}")
+    for k, m in maj:
+        print(f"  MAJOR    {k:48s} {m}")
+    if out:
+        json.dump(rows, open(out, "w"), indent=1, ensure_ascii=False)
+
+
 def advance(run, st, inline_art):
     collect(run, st)
     local_steps(run, st, inline_art)
@@ -541,7 +578,7 @@ def alldone(st):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["plan", "step", "run", "status", "fix"])
+    ap.add_argument("cmd", choices=["plan", "step", "run", "status", "fix", "report"])
     ap.add_argument("--audit", default="", help="fix: audit_cfu_placement.py --json file")
     ap.add_argument("--run", required=True)
     ap.add_argument("--data", action="append", default=[])
@@ -557,6 +594,7 @@ def main():
     ap.add_argument("--skip-art", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--poll", type=int, default=60)
+    ap.add_argument("--json", default="", help="report: also write the rows to this JSON file")
     a = ap.parse_args()
     if a.cmd == "plan":
         if not a.data:
@@ -566,6 +604,8 @@ def main():
         (fix_from_state if a.audit.endswith("state.json") else fix_from_audit)(a)
     elif a.cmd == "status":
         status(load(a.run))
+    elif a.cmd == "report":
+        report(load(a.run), a.json or None)
     elif a.cmd == "step":
         status(step(a.run))
     else:
