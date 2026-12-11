@@ -1,6 +1,8 @@
 # CLAUDE.md — Kenya CBE Lesson Plan Generation System
 
-> **Last updated: 2026-11-12** (weekly usage clean-stop policy added;
+> **Last updated: 2026-12-11** (issue #37: presentations worktree is P2's,
+> branch set per run; corpus counts re-derived to 94 / 1,004;
+> 2026-11-12: weekly usage clean-stop policy added;
 > 2026-10-26: presentations no longer "deferred";
 > 2026-11-08: graph/file counts re-derived. The "MCP Tools: code-review-graph"
 > section at the bottom was appended by an installer, then scoped by hand on
@@ -76,13 +78,26 @@ here or elsewhere conflicts with that table, the table wins — run
 
 ---
 
-## Branch Policy — `presentations`
+## Branch Policy — presentations worktree (P2)
 
-Presentation generation is built on a long-running branch, `presentations`,
-checked out in its own git worktree at
-`/home/markk/ares/cbe-presentations`. Lesson-plan work continues on `main`
-in `/home/markk/ares/cbe-generation-system`. Never switch branches inside
-either folder: each folder stays on its own branch.
+**Current (2026-12-11, issue #37 in `markknit/cbe-coordination-system`):**
+`/home/markk/ares/cbe-presentations` is **P2's git worktree**. P2 works
+under P0 (coordination repo `ops/`), and the branch checked out there is
+**set per P2 run** (e.g. `p2/pilot-v2-cfu-2026-12-09`, then
+`p2/grade10-run`) — do not assume a fixed name. See it with
+`git worktree list` from either folder. P2's own status file on its
+current branch is the source for P2's state, not this file. Lesson-plan
+work continues on `main` in `/home/markk/ares/cbe-generation-system`.
+Never switch branches inside either folder; only P2 changes the
+worktree's branch.
+
+**History (2026-10-20 to 2026-12):** the worktree was originally on a
+long-running branch named `presentations` (it still exists locally). The
+rules below were written for that branch; read "`presentations`" as
+"whichever P2 branch is checked out in the worktree". The rules about
+`main` (control documents edited only on `main`, decks never built on
+`main`, outputs gitignored, no Drive sync without Mark's approval) still
+apply.
 
 - **Design spec:** `docs/presentations/BUILD_MANUAL.md` (source: `docs/presentations/SeaVuria_Science_Lesson_PPT_Build_Manual.docx`) is the teachers' build manual and the main reference for the design process, rules and specifications; it must be referenced and followed for all presentation generation. `docs/presentations/OVERRIDES.md` lists where this policy overrides it; where they conflict, this policy and the overrides win. These files live on the `presentations` branch.
 
@@ -142,8 +157,9 @@ restated copy in this file is exactly the kind of duplication that's
 already caused stale-fact incidents twice in this project. See
 `STATUS.md`'s **Active Threads** table (top of that file) for current
 state, and its Summary/per-subject tables for lesson-generation coverage
-(refreshed from disk 2026-08-02: 7 subjects, 85 sub-strands, 728 lessons,
-all complete — that section lists the two commands that re-derive the
+(re-derived from disk 2026-12-11: 94 modules / 1,004 lessons; Grade 10
+7 subjects, 84 sub-strands, 926 lessons + Grade 11 Biology 10 / 78; the
+older 85 / 728 figure was as of 2026-08-02. That section lists the commands that re-derive the
 numbers, so verify rather than trust if anything has been generated since).
 
 ---
@@ -278,7 +294,7 @@ data/outputs/v2/<Subject>/<SubStrand>/
   quiz/<Subject>_G<g>_SS<id>_<Name>_L<n>_QuickCheck.pptx / _AnswerKey.html / _AnswerKey.docx
 ```
 Every document carries the attribution block (from `config/attribution.yaml`).
-Presentations are built only on the `presentations` branch (see "Branch Policy" above), never
+Presentations are built only in P2's worktree, on its current P2 branch (see "Branch Policy" above), never
 on `main`. The examples in `handoff_bundle_2026-09-29/presentation_examples_deferred/` are reference only.
 
 PDF distribution copies (generated from the docx above, for teachers —
@@ -482,7 +498,7 @@ Exactly the 585 tracked `.js` / `.py` / `.sh` files (re-counted 2026-11-08; `git
   and everything in `docs/` are invisible to the graph. **The mandatory
   first action in this project — reading `STATUS.md`'s Active Threads —
   is a plain `Read`, and no graph tool substitutes for it.**
-- **`generators/data/*_data.js` content.** All 95 are indexed, but each is
+- **`generators/data/*_data.js` content.** All of them (94 on disk as of 2026-12-11) are indexed, but each is
   a bare `File` node: they export object literals, so there are no
   functions, calls, or imports to graph. The graph can tell you a data
   file exists; it cannot tell you anything about lesson content, phase
