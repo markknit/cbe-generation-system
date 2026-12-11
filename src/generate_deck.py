@@ -206,7 +206,7 @@ def micrograph_library():
     return {k: v["alt"] for k, v in json.load(open(p)).items()}
 
 
-MATHS_RULES = ("This is a MATHEMATICS lesson: these rules add to the manual. (1) Every figure and diagram is printed in black and white: use the figure families (grid, geometry, numberline, graph); tell lines and shapes apart by dash style and labels, never by colour words. "
+MATHS_RULES = ("This is a MATHEMATICS lesson: these rules add to the manual. (1) Every figure and diagram is printed in black and white: use the figure families (grid, geometry, numberline, graph; sets for Venn and nested-set diagrams, tree for probability trees, graph kind histogram for grouped data, grid vectors for vectors); tell lines and shapes apart by dash style and labels, never by colour words. "
                "Illustrations are scene-setting pictures only; never put a mathematical diagram, graph or worked result in one. (2) Write powers with superscript characters (2³, x⁻², 10⁻³), logarithm bases as subscripts (log₂ 8) and a fraction as a/b; use only notation the lessons so far have introduced. "
                "(3) Where the lesson plan has learners use a calculator or a table of values, say so in DO and in the materials. Give worked values exactly as the lesson plan has them; never invent a number. (4) Kenyan contexts, plain English, British spelling.")
 
