@@ -9,6 +9,9 @@ Layout (Mark, 2026-12-09):
   <Subject>/<SubStrand>/Presentations/Lesson_NN_<title>/   <deck>.pptx, <deck>.pdf, Teacher_aids/ (teacher notes, handouts, reference figures)
   (Quick Checks are no longer used (Mark, 2026-12-09): only the CFUs in the decks and the pre/post exams. P1's files stay in data/outputs/v2/<Subject>/<SubStrand>/quiz/.)
   _json_for_lesson_editor/<Subject>/<SubStrand>/L01.spec.json, .aids.json, .buildlog.json, .layout.json, .ids.json   (all json, for the lesson-plan editor only)
+  _json_for_lesson_editor/<Subject>/<SubStrand>/art/<art_id>.png   every picture the sub-strand's specs name (hero.art_id and illustration blocks),
+      copied from the final folder the build resolves against (DECK_ART_DIR or data/presentations_art_v5, /final/); micrograph ids
+      (micro_*) are the build's data/micrographs/final/<id>.jpg. A named id with no final file stops the packaging (issue 23, Mark 2026-12-11).
 The pipeline's own folders (data/outputs/presentations_<tag>, data/presentations_specs_<tag>) are left untouched.
 Pre/post: the highest version folder of data/pre_post_assessments/<Subject>_<Sub_strand_name>_v<N>; the build log is left out (P1's working document); Maths: Core papers only.
 """
@@ -26,6 +29,44 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import stamp_ids  # noqa: E402
 import pdfstamp  # noqa: E402
+
+
+ART_DIR = os.environ.get("DECK_ART_DIR") or os.path.join(ROOT, "data", "presentations_art_v5")   # same rule as generators/presentations/lib/art.js
+MICRO_DIR = os.path.join(ROOT, "data", "micrographs")
+
+
+def spec_art_ids(spec):
+    """The art ids a deck spec names: hero.art_id and the first item of every illustration block."""
+    ids = []
+    hero = (spec.get("hero") or {}).get("art_id")
+    if hero: ids.append(hero)
+    for sl in spec.get("slides") or []:
+        for b in sl.get("blocks") or []:
+            if b.get("type") == "illustration" and b.get("items"): ids.append(b["items"][0])
+    return ids
+
+
+def art_file(art_id, art_dir=None, micro_dir=None):
+    """(source path or None, file name in the package) for one art id, resolved as the build resolves it."""
+    clean = re.sub(r"[^a-z0-9_]", "", str(art_id), flags=re.I)
+    if clean.startswith("micro_"):
+        p = os.path.join(micro_dir or MICRO_DIR, "final", clean + ".jpg")
+        return (p if os.path.exists(p) else None), clean + ".jpg"
+    p = os.path.join(art_dir or ART_DIR, "final", clean + ".png")
+    return (p if os.path.exists(p) else None), clean + ".png"
+
+
+def copy_art(spec_paths, dest, art_dir=None, micro_dir=None):
+    """Copy every art id the given specs name into dest; return the sorted ids. Raise if any id has no final file."""
+    ids = sorted({i for sp in spec_paths for i in spec_art_ids(json.load(open(sp, encoding="utf8")))})
+    found = {i: art_file(i, art_dir, micro_dir) for i in ids}
+    missing = [i for i, (src, _) in found.items() if not src]
+    if missing:
+        raise SystemExit(f"ART MISSING: {len(missing)} art id(s) named in the specs have no final file: {', '.join(missing)} (specs: {os.path.dirname(spec_paths[0])})")
+    if ids: os.makedirs(dest, exist_ok=True)
+    for i, (src, name) in found.items():
+        shutil.copy2(src, os.path.join(dest, name))
+    return ids
 
 
 def latest_prepost(subject, name):
@@ -78,7 +119,7 @@ def main():
     if os.path.exists(out):
         shutil.rmtree(out)   # the package is rebuilt from the pipeline folders every time
     jroot = os.path.join(out, "_json_for_lesson_editor")
-    n, gaps = 0, []
+    n, gaps, art_counts = 0, [], []
     for grade_dir in sorted(glob.glob(os.path.join(deck_root, "Grade*"))):
         for subj_dir in sorted(glob.glob(os.path.join(grade_dir, "*"))):
             subj = os.path.basename(subj_dir)
@@ -107,6 +148,7 @@ def main():
                     for f in sorted(glob.glob(os.path.join(v2dir, "*.docx"))): shutil.copy2(f, wdir)
                     for f in sorted(glob.glob(os.path.join(pdfdir, "*.pdf"))):
                         shutil.copy2(f, wdir)
+                sub_specs = []
                 for deck in sorted(glob.glob(os.path.join(sub_dir, "*.pptx"))):
                     base = os.path.basename(deck)[:-5]
                     m = re.search(r"_L(\d+)_(.+)$", base)
@@ -120,6 +162,8 @@ def main():
                         shutil.copytree(aids, os.path.join(pdir, "Teacher_aids"))
                     jdir = os.path.join(jroot, subj, sub)
                     os.makedirs(jdir, exist_ok=True)
+                    sp = os.path.join(spec_root, subj, sub, f"L{ln}.spec.json")
+                    if os.path.exists(sp): sub_specs.append(sp)
                     for src, name in ((os.path.join(spec_root, subj, sub, f"L{ln}.spec.json"), f"L{ln:02d}.spec.json"),
                                       (os.path.join(spec_root, subj, sub, f"L{ln}.aids.json"), f"L{ln:02d}.aids.json"),
                                       (os.path.join(spec_root, subj, sub, f"L{ln}.buildlog.json"), f"L{ln:02d}.buildlog.json"),
@@ -132,14 +176,19 @@ def main():
                                "substrand_name": data["META"].get("substrand_name"), "folder": sub, "lesson": ln, "deck": os.path.basename(deck)}
                         json.dump(ids, open(os.path.join(jdir, f"L{ln:02d}.ids.json"), "w"), indent=1)
                     n += 1
+                if sub_specs:   # pictures for the lesson editor: exactly the art ids this sub-strand's specs name
+                    ids = copy_art(sub_specs, os.path.join(jroot, subj, sub, "art"))
+                    art_counts.append((f"{subj}/{sub}", len(ids)))
     open(os.path.join(out, "README.txt"), "w").write(
         "Teacher package. Subject / sub-strand / (PrePost_Exam, Lesson_plans, Presentations).\n"
         "Lesson_plans: the sub-strand's lesson sequence, summary table and final explanation (Word and PDF), kept together as one unit.\n"
         "Presentations: one folder per lesson with the presentation (.pptx and .pdf) and a Teacher_aids folder.\n"
         "PrePost_Exam: P1's pre/post set (draft, not teacher-reviewed); the Maths set carries the Core papers only (with P1's Core-only teacher guide).\n"
-        "_json_for_lesson_editor holds every json file (deck specs, aids, build logs, layout reports, ids). It is for the lesson-plan editor only.\n"
+        "_json_for_lesson_editor holds every json file (deck specs, aids, build logs, layout reports, ids) and, per sub-strand, art/ with every picture the specs name. It is for the lesson-plan editor only.\n"
         "Built by scripts/package_decks.py from the pipeline folders; do not edit by hand.\n")
     print(f"packaged {n} lesson(s) -> {out}")
+    for k, c in art_counts: print(f"  art {k}: {c} picture(s)")
+    print(f"  art total: {sum(c for _, c in art_counts)} picture(s)")
     for g in gaps: print("  GAP: " + g)
     sys.exit(1 if gaps else 0)
 
