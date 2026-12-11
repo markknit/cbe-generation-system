@@ -120,8 +120,9 @@ def collapse(slides):
             out.append(dict(keep, minutes=5, time_note="5 min: question, then reasons", timers=[{"label": "Answer, then reason", "time": "5:00"}]))
         elif c.get("part") == 2 and c.get("returned"):
             r = c["returned"]
-            rng = range(i + 1, len(slides)) if r["side"] == "after" else range(i - 2, -1, -1)
-            for j in rng:
+            after, before = list(range(i + 1, len(slides))), list(range(i - 2, -1, -1))
+            # recorded side first, then the other side: a CFU moved by hand can leave its minute-holder on the other side
+            for j in (after + before if r["side"] == "after" else before + after):
                 t = slides[j]
                 if not t.get("cfu") and t["title"] == r["title"] and t["phase"] == sl["phase"]:
                     t["minutes"] -= 1; break
@@ -169,6 +170,41 @@ def fix_stop_text(spec):
             n = int(m.group(2))
             return m.group(1) + str(n + 1) if (n not in stops and n + 1 in stops) else m.group(0)
         r["what"] = re.sub(r"(STOP at minute )(\d+)", fix, r["what"])
+
+
+def refresh_in_place(spec, cfus):
+    """Re-write the text of CFU slides that are already expanded, where they stand (P2 brief 20261211T205624Z).
+    Used by rebuild_cfu_decks.py when only P1's CFU wording changed: a CFU that was moved by hand in the spec stays where
+    it was, and slide minutes, phase and the record of the minute given back (cfu.returned) are kept as they are.
+    Returns False, changing nothing, unless every BUILD CFU is present exactly once as an adjacent Part 1 + Part 2 pair
+    and no other CFU slide is in the spec; then the caller falls back to collapse() + expand()."""
+    by_id = {c["id"]: c for c in cfus if not holds(c)}
+    slides = spec.get("slides", [])
+    pairs, seen = [], set()
+    i = 0
+    while i < len(slides):
+        c = slides[i].get("cfu")
+        if not c:
+            i += 1; continue
+        nxt = slides[i + 1].get("cfu") if i + 1 < len(slides) else None
+        if c.get("part") != 1 or not nxt or nxt.get("part") != 2 or nxt.get("id") != c.get("id") or c.get("id") not in by_id or c["id"] in seen:
+            return False
+        pairs.append(i); seen.add(c["id"]); i += 2
+    if seen != set(by_id):
+        return False
+    for i in pairs:
+        old1, old2 = slides[i], slides[i + 1]
+        new1, new2 = part_slides(old1, by_id[old1["cfu"]["id"]])
+        for new, old in ((new1, old1), (new2, old2)):
+            new["minutes"] = old["minutes"]
+            if "returned" in old["cfu"]:
+                new["cfu"]["returned"] = old["cfu"]["returned"]
+            for k, v in old.items():   # keys added after expand() (none today) are kept
+                new.setdefault(k, v)
+        slides[i], slides[i + 1] = new1, new2
+    spec["cfu_expected"] = sorted(by_id)
+    spec["cfu_held"] = sorted(c["id"] for c in cfus if holds(c))
+    return True
 
 
 def expand(spec, cfus):
