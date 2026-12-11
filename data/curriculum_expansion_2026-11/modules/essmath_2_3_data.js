@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Essential_Mathematics/SS2.3_Trigonometry",
     "filePrefix": "Codex_Essential_Mathematics_Trigonometry",
     "titleDoc": "ESSENTIAL MATHEMATICS GRADE 10: TRIGONOMETRY",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.3 • 12 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.3 • 12 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Measurement and Geometry",

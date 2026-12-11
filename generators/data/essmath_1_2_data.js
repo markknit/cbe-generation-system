@@ -10,7 +10,7 @@ module.exports = {
     "outputDir": "v2/Essential_Mathematics/SS1.2_Indices",
     "filePrefix": "Codex_Essential_Mathematics_Indices",
     "titleDoc": "ESSENTIAL MATHEMATICS GRADE 10: INDICES",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 1.2 • 8 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 1.2 • 8 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "1.0 Numbers and Algebra",

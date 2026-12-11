@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Essential_Mathematics/SS2.1_Similarity_and_Enlargement",
     "filePrefix": "Codex_Essential_Mathematics_Similarity_and_Enlargement",
     "titleDoc": "ESSENTIAL MATHEMATICS GRADE 10: SIMILARITY AND ENLARGEMENT",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.1 • 12 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.1 • 12 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Measurement and Geometry",

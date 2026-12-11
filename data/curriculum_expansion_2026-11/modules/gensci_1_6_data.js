@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS1.6_Plant_Growth_and_Development",
     "filePrefix": "Codex_General_Science_Plant_Growth_and_Development",
     "titleDoc": "GENERAL SCIENCE GRADE 10: PLANT GROWTH AND DEVELOPMENT",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 1.6 • 12 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 1.6 • 12 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "1.0 Life Science",

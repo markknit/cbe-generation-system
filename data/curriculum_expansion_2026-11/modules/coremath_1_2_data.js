@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Core_Mathematics/SS1.2_Indices_and_Logarithms",
     "filePrefix": "Codex_Core_Mathematics_Indices_and_Logarithms",
     "titleDoc": "CORE MATHEMATICS GRADE 10: INDICES AND LOGARITHMS",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 1.2 • 14 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 1.2 • 14 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "1.0 Numbers and Algebra",

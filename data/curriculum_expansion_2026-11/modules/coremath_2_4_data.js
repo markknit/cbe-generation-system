@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Core_Mathematics/SS2.4_Trigonometry_1",
     "filePrefix": "Codex_Core_Mathematics_Trigonometry_1",
     "titleDoc": "CORE MATHEMATICS GRADE 10: TRIGONOMETRY 1",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.4 • 15 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.4 • 15 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Measurements and Geometry",

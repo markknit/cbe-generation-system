@@ -10,7 +10,7 @@ module.exports = {
     "outputDir": "v2/Essential_Mathematics/SS2.5_Area_of_a_Part_of_a_Circle",
     "filePrefix": "Codex_Essential_Mathematics_Area_of_a_Part_of_a_Circle",
     "titleDoc": "ESSENTIAL MATHEMATICS GRADE 10: AREA OF A PART OF A CIRCLE",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.5 • 10 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.5 • 10 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Measurement and Geometry",

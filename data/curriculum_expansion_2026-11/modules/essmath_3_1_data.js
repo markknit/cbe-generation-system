@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Essential_Mathematics/SS3.1_Statistics_I",
     "filePrefix": "Codex_Essential_Mathematics_Statistics_I",
     "titleDoc": "ESSENTIAL MATHEMATICS GRADE 10: STATISTICS I",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 3.1 • 11 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 3.1 • 11 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "3.0 Statistics and Probability",

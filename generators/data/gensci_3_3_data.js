@@ -10,7 +10,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS3.3_Waves",
     "filePrefix": "Codex_General_Science_Waves",
     "titleDoc": "GENERAL SCIENCE GRADE 10: WAVES",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 3.3 • 13 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 3.3 • 13 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "3.0 Natural Physical Science",

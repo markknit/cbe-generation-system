@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS2.1_The_Periodic_Table",
     "filePrefix": "Codex_General_Science_The_Periodic_Table",
     "titleDoc": "GENERAL SCIENCE GRADE 10: THE PERIODIC TABLE",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.1 • 15 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.1 • 15 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Matter and Chemical Reactions",

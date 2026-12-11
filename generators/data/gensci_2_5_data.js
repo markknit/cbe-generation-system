@@ -10,7 +10,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS2.5_Rates_of_Reactions",
     "filePrefix": "Codex_General_Science_Rates_of_Reactions",
     "titleDoc": "GENERAL SCIENCE GRADE 10: RATES OF REACTIONS",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.5 • 13 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.5 • 13 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Matter and Chemical Reactions",

@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS3.2_Linear_Motion",
     "filePrefix": "Codex_General_Science_Linear_Motion",
     "titleDoc": "GENERAL SCIENCE GRADE 10: LINEAR MOTION",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 3.2 • 13 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 3.2 • 13 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "3.0 Natural Physical Science",

@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Essential_Mathematics/SS1.3_Quadratic_Equations_I",
     "filePrefix": "Codex_Essential_Mathematics_Quadratic_Equations_I",
     "titleDoc": "ESSENTIAL MATHEMATICS GRADE 10: QUADRATIC EQUATIONS I",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 1.3 • 9 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 1.3 • 9 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "1.0 Numbers and Algebra",

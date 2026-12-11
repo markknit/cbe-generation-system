@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Core_Mathematics/SS2.2_Reflection_and_Congruence",
     "filePrefix": "Codex_Core_Mathematics_Reflection_and_Congruence",
     "titleDoc": "CORE MATHEMATICS GRADE 10: REFLECTION AND CONGRUENCE",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.2 • 13 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.2 • 13 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Measurements and Geometry",

@@ -72,7 +72,7 @@ def write_doc(path,title,items,teacher=False):
  d=Document(); sec=d.sections[0];sec.top_margin=sec.bottom_margin=Inches(.65)
  attribution_footer(d)
  style=d.styles['Normal'];style.font.name='Arial';style.font.size=Pt(11)
- d.add_heading(title,0);d.add_paragraph('Grade 10 • OpenAI-only curriculum draft • teacher review copy')
+ d.add_heading(title,0);d.add_paragraph('Grade 10 • curriculum draft • teacher review copy')
  for item in items:
   d.add_heading(item['id']+' — '+item['title'],1)
   d.add_paragraph(item['student'])
@@ -85,7 +85,7 @@ def write_guide(path,module):
  attribution_footer(d)
  normal=d.styles['Normal'];normal.font.name='Arial';normal.font.size=Pt(9);normal.paragraph_format.space_after=Pt(3)
  d.add_heading(module['META']['titleDoc'],0)
- d.add_paragraph('Compact teacher guide • OpenAI-only curriculum draft • teacher review copy')
+ d.add_paragraph('Compact teacher guide • curriculum draft • teacher review copy')
  u=module['UNIT']
  for label,key in [('Duration','totalDuration'),('Driving question','drivingQuestion'),('Source learning outcomes','learningOutcomes')]:d.add_heading(label,2);d.add_paragraph(u[key])
  d.add_heading('Preparation and evidence',2);d.add_paragraph('Use the companion Student Materials and Materials Teacher Key. Card identifiers are local references,not web links. Practical demonstrations require the teacher’s local risk assessment. Standard CBE documents and structured JSON are supplied with the accepted unit after content review. Consult the unit review record for independent review and classroom confirmation status.')
@@ -163,7 +163,7 @@ def build(name):
  if bp['lesson_count']!=len(lessons):errors.append('Blueprint count')
  for x in bp['lesson_map']:
   if x['outcomes']!=m['lessons'][x['lesson']-1]['outcomes']:errors.append('Blueprint outcome mismatch')
- meta=dict(subject=m['subject'],grade=10,substrand_id=m['substrand_id'],substrand_name=m['topic'],outputDir=f'v2/{m["folder"]}/SS{m["substrand_id"]}_{m["topic"].replace(" ","_").replace(",","")}',filePrefix=m['prefix'],titleDoc=f'{m["subject"].upper()} GRADE 10: {m["topic"].upper()}',subtitleDoc=f'OpenAI-only evaluation • Sub-Strand {m["substrand_id"]} • {len(lessons)} lessons • teacher review copy')
+ meta=dict(subject=m['subject'],grade=10,substrand_id=m['substrand_id'],substrand_name=m['topic'],outputDir=f'v2/{m["folder"]}/SS{m["substrand_id"]}_{m["topic"].replace(" ","_").replace(",","")}',filePrefix=m['prefix'],titleDoc=f'{m["subject"].upper()} GRADE 10: {m["topic"].upper()}',subtitleDoc=f'Sub-Strand {m["substrand_id"]} • {len(lessons)} lessons • teacher review copy')
  # These named authoring notes remain in the fingerprinted canonical records.
  # They are not fields in the strict R1 export contract. Other unknown keys
  # deliberately remain visible to the normal contract gate rather than being

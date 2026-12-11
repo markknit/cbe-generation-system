@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Essential_Mathematics/SS3.2_Probability_I",
     "filePrefix": "Codex_Essential_Mathematics_Probability_I",
     "titleDoc": "ESSENTIAL MATHEMATICS GRADE 10: PROBABILITY I",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 3.2 • 10 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 3.2 • 10 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "3.0 Statistics and Probability",

@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS3.4_Magnetism_and_Electromagnetic_Induction",
     "filePrefix": "Codex_General_Science_Magnetism_and_Electromagnetic_Induction",
     "titleDoc": "GENERAL SCIENCE GRADE 10: MAGNETISM AND ELECTROMAGNETIC INDUCTION",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 3.4 • 15 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 3.4 • 15 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "3.0 Natural Physical Science",

@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Core_Mathematics/SS1.1_Real_Numbers",
     "filePrefix": "Codex_Core_Mathematics_Real_Numbers",
     "titleDoc": "CORE MATHEMATICS GRADE 10: REAL NUMBERS",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 1.1 • 10 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 1.1 • 10 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "1.0 Numbers and Algebra",
