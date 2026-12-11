@@ -54,3 +54,73 @@ Not applied: EM S1 codes both "Always" and "Never" as M4 (reviewer: "Never" is c
   - EM (12): essmath_1_1 Real Numbers (8), 1_3 Quadratic Equations I (9), 2_8 Commercial Arithmetic 1 (9), 2_5 Area of a Part of a Circle (10), 3_2 Probability I (10), 2_2 Reflection (11), 2_4 Area of Polygons (11), 3_1 Statistics I (11), 2_1 Similarity and Enlargement (12), 2_3 Trigonometry (12), 2_6 Surface Area of Solids (12), 2_7 Volume and Capacity (12).
   - GS (14): gensci_1_3 Nutrition in Animals (13), 1_4 Transport in Plants (12), 1_5 Respiration (12), 1_6 Plant Growth and Development (12), 1_7 Microorganisms (12), 2_1 The Periodic Table (15), 2_2 Chemical Families (12), 2_3 Chemical Bonding (14), 2_4 Acids Bases and Salts (10), 2_5 Rates of Reactions (13), 3_1 Turning Effect of Force (12), 3_2 Linear Motion (13), 3_3 Waves (13), 3_4 Magnetism and Electromagnetic Induction (15).
   - Units with diagrams or calculations (EM 2_x geometry, GS 3_x physics) need the no-calculator and no-diagram rules worked out first: an EM geometry unit should be the next pilot.
+
+---
+
+# Batch 1 (brief 20261211T222126Z-P1, 2026-12-11)
+
+Pilot release first: essmath_1_2 (7 CFUs) and gensci_1_2 (9 CFUs) were added to `MANIFEST.json` and the placement plan (commit 905708b0; 16 rows, 0 violations). The batch-1 units below are **not** in MANIFEST or the plan yet. Note: `regen_placement_plan.py` reads every `substrands/*.json`, so the next regen will pick them up unless they are excluded.
+
+## Units built
+
+| Unit | Unit ID | Lessons | Pre/post folder | Pre/post check | CFUs | CFU check |
+|---|---|---|---|---|---|---|
+| essmath_2_5 Area of a Part of a Circle | ARES-U-NBGMVY5B | 10 | Essential_Mathematics_Area_of_a_Part_of_a_Circle_v3 | 0 FAIL, 0 WARN, 119 PASS | 9 (L1–L9; L10 none) | validate OK, max ratio 0.62 |
+| essmath_1_1 Real Numbers | ARES-U-K9X64NKT | 8 | Essential_Mathematics_Real_Numbers_v3 | 0 / 0 / 119 | 7 (L1–L7; L8 none) | OK, 0.67 |
+| essmath_1_3 Quadratic Equations I | ARES-U-BRYNC4W6 | 9 | Essential_Mathematics_Quadratic_Equations_I_v3 | 0 / 0 / 119 | 8 (L1–L8; L9 none) | OK, 0.75 |
+| gensci_1_3 Nutrition in Animals | ARES-U-QC2PHNRP | 13 | General_Science_Nutrition_in_Animals_v2 | 0 / 0 / 34 (`--lines 17-18`) | 10 (L1–L10; L11–L13 none) | FAIL 0, worst 0.74 |
+| gensci_1_4 Transport in Plants | ARES-U-XNSQEQEH | 12 | General_Science_Transport_in_Plants_v2 | 0 / 0 / 34 | 10 (L1–L10; L11–L12 none) | FAIL 0, worst 0.65 |
+
+Every pre/post set has 18 lines and 21 points. EM papers are one paper with no calculator and printed tables. `check_cfu_ids.py --prepost`: PASS (47 files, 493 CFUs). Self-rule also checked: no CFU key is the strictly longest option; questions are at most 115 characters and options at most 85.
+
+## EM geometry rules (worked out on essmath_2_5; apply to every EM 2_x unit)
+
+1. No calculator. Where a value is needed, use π = 22/7, printed in the stem, with radii that are multiples of 7 (7, 14, 21, 1.4). Otherwise the answer stays in terms of π.
+2. Angles are simple fractions of 360°: 45°, 72°, 90°, 120°, 135°.
+3. A segment's triangle is used only when the central angle is 90° (area ½ × r × r). No sine values.
+4. No diagrams. Every shape is described in words (centre O, radius, angle, chord AB). Learners may sketch on the back of the answer sheet.
+5. "Which working" items set up a formula without evaluating it, so they test method rather than arithmetic.
+6. A given chord is "about 14.1 cm", so that using it as the radius can be coded (M9).
+7. Checking: the builder's EXTRA_VERIFY re-works every key and numeric distractor in exact Fraction arithmetic. `prepost_check_maths.py` checks structure, codes, letters, the no-calculator wording and colour language.
+
+## Engine changes (pilot files unchanged)
+
+- `prepost_v3_ess_single.py`: the spec may now override the build-log tables (`BL_QTYPES`, `BL_DIAGRAMS`, `BL_NOCALC`, `BL_NOTATION`, `BL_LEVELS`) and the build dates (`BUILD_DATE`, `BUILD_DT`). The defaults are unchanged; rebuilding essmath_1_2 gives byte-identical files.
+- New `prepost_v2_gensci_engine.py`: the GS builder generalised from `prepost_v2_gensci_1_2.py` (left as is). Each unit is now a content spec (`prepost_v2_gensci_<m>.py`).
+- New `cfu_gensci_check.py`: the GS CFU check (the pilot logic) as a shared module.
+
+## EM Always/Sometimes/Never: engine-change list (decision deferred to the end of EM)
+
+Each ASN item stores one code for both wrong answers.
+- Pilot essmath_1_2 S1: Always and Never are both M4 (the reviewer said Never is closer to M3).
+- essmath_2_5: S1 M4, S2 M2, S3 M6.
+- essmath_1_1: S1 M1, S2 M7, S3 M4.
+- essmath_1_3: S1 M7, S2 M5, S3 M8.
+
+Batch-1 items each store one code, chosen for the main wrong answer; whether the other wrong answer deserves its own code has not been checked item by item. Check this list when EM is finished. Only the pilot S1 has been flagged by a reviewer so far.
+
+## Independent review (one subagent, foreground) and fixes
+
+The reviewer found 0 wrong maths keys and 1 science error. Every other finding was a code mismatch or misfit. All 13 findings were applied, and every check was re-run green.
+
+1. **ERROR, gensci_1_3 Q3:** cooked mashed sweet potato was shown with a negative Benedict's test. Cooking forms reducing sugars (maltose), so a real test would be positive. Changed to raw maize flour (unga) in water, which is mostly starch with very little reducing sugar. The stem, table, 3b/3c options and the build-log assumption were updated.
+2. essmath_2_5 G2: the distractor 1 480.5 had no M5 path, so it became 1 165.5 (1 386 − 220.5, the triangle taken from the whole circle, M5).
+3. essmath_2_5 CFU L3: "81 cm, the radius is always squared" (M8) became "36 cm, double the distance across" (M1).
+4. essmath_2_5 CFU L9: 38.5 cm² recoded M2 → M8 (ignores the radius).
+5. essmath_1_1 M5 widened to "uses a fixed order for × and ÷" (always × first, or always × last), matching the CFU L4 option.
+6. essmath_1_1 CFU L7: "1/4 ÷ 2" recoded M6 → M8 (a modelling error).
+7. essmath_1_3 A1: −5 m recoded M4 → M9 (a negative width).
+8. essmath_1_3 A1: 12.5 m (no M1 path) became 8⅓ m (2(x + 2x) = 50, M1). The build log was updated.
+9. essmath_1_3 M4 widened to include a sign error when moving a term across (CFU L2).
+10. gensci_1_3 2c option C ("absorbed in the stomach"): M1 → M6, and M6 was widened to "role or features misread".
+11. gensci_1_3 CFU L1: the route distractor now passes through the liver (true M1).
+12. gensci_1_3 CFU L7: the pre/post note now says sucrose is the case Lesson 7's teacher moves name.
+13. gensci_1_4 Q4 table: "water and minerals reaching the leaves" was removed from the "What they saw" column, because it is an inference, not an observation.
+
+## Time and cost
+
+The run took about 35 minutes of session time: 14:22 PST (the release commit) to about 14:57, including the review. That is about 6 to 7 minutes per unit. This is much faster than the pilot estimate (20 to 30 minutes), because the engines are now reusable. The review subagent used about 162k tokens for five units. No API or Codex spend (Codex 0%).
+
+## Not done
+
+`build_cfu_outputs.py` (CFU docx/pptx) cannot run: `python-pptx` is not installed in any Python on jhm-spark. It is not part of this brief.
