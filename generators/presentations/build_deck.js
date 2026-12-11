@@ -57,18 +57,30 @@ function composeNotes(n, o = {}) {
   return L.join('\n').replace(/^\n+/, '');
 }
 
+// P1's ID ledger. ARES_ID_LEDGER overrides the path (Lesson3 builds against its own copy, issue 23); ARES_ID_LEDGER=none skips
+// ONLY the ledger lookup (active status, lesson-belongs-to-unit). The ID format checks and the spec-vs-lesson check always run.
+const DEFAULT_LEDGER = path.join(__dirname, '..', '..', 'data', 'id_ledger.json');
+function ledgerPath() {
+  const v = process.env.ARES_ID_LEDGER;
+  if (v === 'none') return null;
+  return v ? path.resolve(v) : DEFAULT_LEDGER;
+}
+
 function checkIds(data, lesson, spec) {
   const unitId = data.META.unitId, lessonId = lesson.lessonId;
   const bad = [];
   if (!/^ARES-U-[0-9A-HJKMNP-TV-Z]{8}$/.test(unitId || '')) bad.push(`META.unitId missing or malformed (${unitId})`);
   if (!/^ARES-L-[0-9A-HJKMNP-TV-Z]{8}$/.test(lessonId || '')) bad.push(`lessonId missing or malformed (${lessonId})`);
-  const lp = path.join(__dirname, '..', '..', 'data', 'id_ledger.json');
-  if (fs.existsSync(lp)) {
-    const led = JSON.parse(fs.readFileSync(lp, 'utf8')), L = (led.lessons || {})[lessonId], U = (led.units || {})[unitId];
-    if (!U || U.status !== 'active') bad.push(`unit ${unitId} is not active in data/id_ledger.json`);
-    if (!L || L.status !== 'active') bad.push(`lesson ${lessonId} is not active in data/id_ledger.json`);
-    else if (L.unitId !== unitId) bad.push(`lesson ${lessonId} belongs to unit ${L.unitId} in the ledger, not ${unitId}`);
-  } else bad.push('data/id_ledger.json not found');
+  const lp = ledgerPath();
+  if (lp) {
+    const name = lp === DEFAULT_LEDGER ? 'data/id_ledger.json' : lp;
+    if (fs.existsSync(lp)) {
+      const led = JSON.parse(fs.readFileSync(lp, 'utf8')), L = (led.lessons || {})[lessonId], U = (led.units || {})[unitId];
+      if (!U || U.status !== 'active') bad.push(`unit ${unitId} is not active in ${name}`);
+      if (!L || L.status !== 'active') bad.push(`lesson ${lessonId} is not active in ${name}`);
+      else if (L.unitId !== unitId) bad.push(`lesson ${lessonId} belongs to unit ${L.unitId} in the ledger, not ${unitId}`);
+    } else bad.push(`${name} not found`);
+  }
   if (spec.lessonId && spec.lessonId !== lessonId) bad.push(`spec was authored for ${spec.lessonId}, the lesson data says ${lessonId}`);
   if (spec.unitId && spec.unitId !== unitId) bad.push(`spec unitId ${spec.unitId} differs from the lesson data ${unitId}`);
   if (bad.length) throw new Error('ID check failed: ' + bad.join('; '));
@@ -82,7 +94,7 @@ function build(dataPath, lessonNo, specPath, outPath) {
   const lesson = data.LESSONS.find(l => l.number === lessonNo);
   if (!lesson) throw new Error(`lesson ${lessonNo} not in ${dataPath}`);
   // IDs (coordination issue 23): the deck is tied to the lesson by lessonId, never by lesson number. Fail the build if the IDs are
-  // missing, not active in P1's ledger, or the spec was authored for a different lesson.
+  // missing, not active in P1's ledger (unless ARES_ID_LEDGER=none), or the spec was authored for a different lesson.
   const ids = checkIds(data, lesson, spec);
   const meta = data.META, nLessons = data.LESSONS.length, lessonLen = lessonLength(lesson);
   const attr = deckAttribution();
@@ -620,4 +632,4 @@ if (require.main === module) {
     process.exit(r.errors.length ? 1 : 0);
   }).catch(e => { console.error(e.stack || e.message); process.exit(2); });
 }
-module.exports = { build, lessonLength, composeNotes };
+module.exports = { build, lessonLength, composeNotes, checkIds, ledgerPath };
