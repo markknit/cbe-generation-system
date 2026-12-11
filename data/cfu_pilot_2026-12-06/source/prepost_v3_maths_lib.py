@@ -218,6 +218,7 @@ def booklet(pk):
         section_head(d, f"Section {si}: {sname}")
         if sname.startswith("Always"):
             para(d, "For each statement, decide whether it is ALWAYS true, SOMETIMES true, or NEVER true.", after=3, keep=True)
+            para(d, "ALWAYS means true for every case. SOMETIMES means true for some cases and false for others. NEVER means false for every case.", after=3, keep=True)  # meaning line (Mark via P0, 2026-12-10)
         for c in codes:
             it = BY[c]
             if it["kind"] == "mcq" and c == "W1":

@@ -86,7 +86,7 @@ ITEMS = [
          outcome="Understanding check (2.6 d)", lessons="L5"),
     dict(code="S3", kind="asn", paper="both", stem="A sector with a central angle of 90° has an area equal to one quarter of the area of its circle.", ans="Always", wrong="M2",
          outcome="Understanding check (2.6 b)", lessons="L2"),
-    dict(code="S4", kind="asn", paper="both", stem="Two sectors with the same central angle have the same area.", ans="Sometimes", wrong="M9",
+    dict(code="S4", kind="asn", paper="both", stem="Two sectors, which may come from circles of different sizes, have the same central angle. They have the same area.", ans="Sometimes", wrong="M9",
          outcome="Understanding check (2.6 b)", lessons="L2–L3"),
     # ---- Who is right
     mcq("W1", "both", "Who is right?",
@@ -139,7 +139,7 @@ CFG = dict(
             left_h="Wanjiru’s working", left="(60/360) × (22/7) × 21²\n= (1/6) × (22/7) × 441\n= 231 cm²",
             right_h="Otieno’s working", right="(360/60) × (22/7) × 21²\n= 6 × (22/7) × 441\n= 8 316 cm²"),
     ESS_NOTE="The Essential paper has no questions on rings (annulus), annular sectors or the common region of two circles.",
-    NOT_TESTED=["Not tested on paper: calculator work, sin values for angles other than 90°, and Pythagoras or cosine to find the angles in a lens (Lessons 5 to 8 use them). Segment questions use a 90° angle, so the triangle is ½ r², and the common region is given as two segment areas. These are hands-on and calculator skills; check them during the lessons.",
+    NOT_TESTED=["Not tested on this paper: reading values from mathematical tables and using a calculator. The paper allows no tables or calculators (decision of 7 December 2026), so check these skills in the lessons. In this unit: calculator work, sin values for angles other than 90°, and Pythagoras or cosine to find the angles in a lens (Lessons 5 to 8 use them). Segment questions use a 90° angle, so the triangle is ½ r², and the common region is given as two segment areas.",
                 "Every question that needs π states π = 22/7 (the value used in Lesson 3 of the unit)."],
     HOW=["Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong.",
          "“Which working…?” (D3, G2 and, on Core, N2) shows whether a right answer came from the right method.",

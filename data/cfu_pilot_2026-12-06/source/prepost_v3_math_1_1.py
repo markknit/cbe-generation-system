@@ -110,7 +110,7 @@ def check():
 
 # ------------------------------------------------------------------ guide / log text
 PAPER_NOTE = "The prime-number question (I3) and the questions on negative numbers (I5) and on reciprocals of decimals and of π (R5, R6, R7, S2, S4) are Core only."
-NOT_TESTED = "Not tested on paper: reading reciprocals from mathematical tables (Lesson 6) and using calculators and digital devices (Lesson 7). These are hands-on skills; check them during the lessons."
+NOT_TESTED = "Not tested on this paper: reading values from mathematical tables and using a calculator. The paper allows no tables or calculators (decision of 7 December 2026), so check these skills in the lessons. In this unit: reciprocals from tables (Lesson 6) and calculators and digital devices (Lesson 7)."
 HOW_BULLETS = [
     "Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong.",
     "“Which working…?” (R3) shows whether a right answer came from the right method.",

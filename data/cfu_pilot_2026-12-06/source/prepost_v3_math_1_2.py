@@ -315,6 +315,7 @@ def booklet(pk):
         section_head(d, f"Section {si}: {sname}")
         if sname.startswith("Always"):
             para(d, "For each statement, decide whether it is ALWAYS true, SOMETIMES true, or NEVER true.", after=3, keep=True)
+            para(d, "ALWAYS means true for every case. SOMETIMES means true for some cases and false for others. NEVER means false for every case.", after=3, keep=True)  # meaning line (Mark via P0, 2026-12-10)
         for c in codes:
             it = BY[c]
             if it["kind"] == "mcq" and c == "W1":
@@ -445,7 +446,7 @@ def teacher_guide(core_only=False):
         ["40 minutes" if core_only else "40 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
         ["At the end", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
     for t in ("Say before the pretest: “This is not for marks. It shows what you know now. Answer honestly, even if you are guessing. You will take it again at the end to see how much you have grown.”",
-              "Not tested on paper: reading logarithms and antilogarithms from mathematical tables, and using calculators (Lessons 4 to 7). These are hands-on skills; check them during the lessons.",
+              "Not tested on this paper: reading values from mathematical tables and using a calculator. The paper allows no tables or calculators (decision of 7 December 2026), so check these skills in the lessons. In this unit: logarithms and antilogarithms from tables, and calculators (Lessons 4 to 7).",
               "The timings are not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 40 minutes is too short or too long." if core_only else "The timings are not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 40 minutes (Core) or 30 minutes (Essential) is too short or too long."):
         para(d, t, style="List Paragraph")
     heading(d, "How the questions work", 2)
