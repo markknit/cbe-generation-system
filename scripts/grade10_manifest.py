@@ -23,7 +23,8 @@ SURVEY = os.path.join(ROOT, "data", "presentations_specs", "_survey", "survey.js
 # P0 brief 20261211T030532Z: Bio 7, Phys 11, Chem 1.2/1.3/1.4/2.1, Maths math_* 13. Not chem_1_5, not GS/EM/coremath.
 # The four pilot units (bio_2_1, phys_1_1, chem_3_1, math_1_2) are already built and are not in the ready set.
 PILOT = {"bio_2_1", "phys_1_1", "chem_3_1", "math_1_2"}
-CHEM = {"chem_1_2", "chem_1_3", "chem_1_4", "chem_2_1"}
+# P0 brief 20261211T222047Z: chem_1_5 (Periodicity, 34 lessons) added; run g10_chem15.
+CHEM = {"chem_1_2", "chem_1_3", "chem_1_4", "chem_2_1", "chem_1_5"}
 
 
 def ready_modules():
