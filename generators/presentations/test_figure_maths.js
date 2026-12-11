@@ -111,3 +111,28 @@ test('black and white: faint grid lines stay lighter than luminance 200 (RO2 tre
     thin.forEach(c => assert.ok(lum(c.o.line.color) > 200, c.o.line.color));
   } finally { setBW(false); }
 });
+
+test('grid: tick labels that collide with each other or are crossed by a drawn line are left out (g10_math_r2-r5)', () => {
+  // Reflection L3: x from -6 to 6, y from -6 to 6, mirror y = x. The x-axis '-1' and y-axis '-1' overlapped; y = x crossed them.
+  const fig = buildFigure({ family: 'grid', spec: { x: [-6, 6], y: [-6, 6], lines: [{ m: 1, c: 0, label: 'y = x' }],
+    shapes: [{ pts: [[1, 1], [4, 1], [4, 3], [1, 3]], labels: ['A', 'B', 'C', 'D'] }] } });
+  assert.deepStrictEqual(fig.errors || [], []);
+  const { rep, calls } = draw(fig);
+  const ticks = calls.filter(c => c.kind === 'text' && /^-?\d+$/.test(c.text) && c.o.fontSize === 14);
+  // no two drawn tick labels share space
+  for (let i = 0; i < ticks.length; i++) for (let j = i + 1; j < ticks.length; j++) {
+    const a = ticks[i].o, b = ticks[j].o, ar = a.align === 'right', br = b.align === 'right';
+    const ac = ar ? a.x + a.w - 0.06 : a.x + a.w / 2, bc = br ? b.x + b.w - 0.06 : b.x + b.w / 2;
+    assert.ok(!(Math.abs(ac - bc) < 0.12 && Math.abs((a.y + a.h / 2) - (b.y + b.h / 2)) < 0.15), `'${ticks[i].text}' and '${ticks[j].text}' overlap`);
+  }
+  assert.ok(rep.warnings.some(w => /tick label\(s\) left out/.test(w)), 'a warning names the left-out tick labels');
+  // the far ticks stay
+  ['6', '-6', '5', '-5'].forEach(t => assert.ok(ticks.filter(c => c.text === t).length === 2, `both '${t}' ticks drawn`));
+});
+
+test('grid: a small grid with nothing crossing its ticks keeps every tick label', () => {
+  const fig = buildFigure({ family: 'grid', spec: { x: [0, 6], y: [0, 6], points: [{ at: [5, 5], label: 'P' }] } });
+  const { rep, calls } = draw(fig);
+  assert.ok(!rep.warnings.some(w => /tick label/.test(w)));
+  assert.strictEqual(calls.filter(c => c.kind === 'text' && /^[1-9]$/.test(c.text) && c.o.fontSize === 14).length, 12);
+});

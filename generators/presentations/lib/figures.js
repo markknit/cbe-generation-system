@@ -135,10 +135,10 @@ function buildGrid(sp) {
     for (let y = Math.ceil(y0 / step) * step; y <= y1 + 1e-9; y += step) out.push(L(X(x0), Y(y), X(x1), Y(y), { color: LIGHT, w: 0.5 }));
   }
   const ax = x0 <= 0 && x1 >= 0 ? 0 : x0, ay = y0 <= 0 && y1 >= 0 ? 0 : y0;
-  out.push(L(X(x0), Y(ay), X(x1) + 4, Y(ay), { w: 1.75, arrow: 'end' }), L(X(ax), Y(y0), X(ax), Y(y1) - 4, { w: 1.75, arrow: 'end' }));
+  out.push({ ...L(X(x0), Y(ay), X(x1) + 4, Y(ay), { w: 1.75, arrow: 'end' }), frame: true }, { ...L(X(ax), Y(y0), X(ax), Y(y1) - 4, { w: 1.75, arrow: 'end' }), frame: true });
   const every = sp.labels_every || step;
-  for (let x = Math.ceil(x0 / every) * every; x <= x1 + 1e-9; x += every) if (Math.abs(x - ax) > 1e-9) { out.push(L(X(x), Y(ay) - 0.9, X(x), Y(ay) + 0.9, { w: 1 })); out.push(T(X(x), Y(ay) + 4.2, +x.toFixed(6), { pt: 14, wu: 8, tick: true })); }
-  for (let y = Math.ceil(y0 / every) * every; y <= y1 + 1e-9; y += every) if (Math.abs(y - ay) > 1e-9) { out.push(L(X(ax) - 0.9, Y(y), X(ax) + 0.9, Y(y), { w: 1 })); out.push(T(X(ax) - 4.2, Y(y), +y.toFixed(6), { pt: 14, align: 'r', wu: 8, tick: true })); }
+  for (let x = Math.ceil(x0 / every) * every; x <= x1 + 1e-9; x += every) if (Math.abs(x - ax) > 1e-9) { out.push({ ...L(X(x), Y(ay) - 0.9, X(x), Y(ay) + 0.9, { w: 1 }), frame: true }); out.push(T(X(x), Y(ay) + 4.2, +x.toFixed(6), { pt: 14, wu: 8, tick: true })); }
+  for (let y = Math.ceil(y0 / every) * every; y <= y1 + 1e-9; y += every) if (Math.abs(y - ay) > 1e-9) { out.push({ ...L(X(ax) - 0.9, Y(y), X(ax) + 0.9, Y(y), { w: 1 }), frame: true }); out.push(T(X(ax) - 4.2, Y(y), +y.toFixed(6), { pt: 14, align: 'r', wu: 8, tick: true })); }
   out.push(T(X(x1) + 5, Y(ay) - 3.5, sp.x_label || 'x', { pt: 16, italic: true, wu: 8 }), T(X(ax) + 5, Y(y1) - 3, sp.y_label || 'y', { pt: 16, italic: true, wu: 8 }));
   if (ax === 0 && ay === 0) out.push(T(X(0) - 3, Y(0) + 4.2, '0', { pt: 14, wu: 6 }));
   const inside = (x, y) => x >= x0 - 1e-9 && x <= x1 + 1e-9 && y >= y0 - 1e-9 && y <= y1 + 1e-9;
@@ -1120,7 +1120,23 @@ function drawFigure(pptx, slide, boxIn, fig, opts = {}) {
   const lp = FIXED_LABEL_FAMILIES.has(fig.family) ? { shift: new Map(), unresolved: [] } : placeLabels(fig, X, Y, s, boxIn);
   lp.unresolved.forEach(t => rep.errors.push(`figure: label '${t.slice(0, 24)}' crosses a line, shape or another label and has no clear place nearby (move the points apart, shorten the label or drop it)`));
   if (lp.shift.size) rep.warnings.push(`figure: ${lp.shift.size} label(s) moved clear of lines and other labels: ${[...lp.shift.keys()].map(sh => `'${sh.text.slice(0, 20)}'`).join(', ')}`);
+  // 2026-12-11 (g10_math_r2-r5): on a four-quadrant grid the x-axis '-1' and the y-axis '-1' sat on top of each other, and a
+  // drawn line (y = x, a vector) ran through tick numbers. Tick labels cannot move off their tick, so on a grid a tick label
+  // that touches an earlier tick label or is crossed by a drawn line is left out; the scale reads from its neighbours.
+  const skipTick = new Set();
+  if (fig.family === 'grid') {
+    const segs = figureStrokes({ shapes: fig.shapes.filter(sh => !sh.frame) }, X, Y, s), kept = []; // drawn content only, not the grid's own axes and tick marks
+    for (const sh of fig.shapes) {
+      if (sh.t !== 'text' || !sh.tick) continue;
+      const w = widthIn(sh.text, sh.pt, sh.bold, sh.italic), h = sh.pt * 0.75 / 72;   // the inked digits, no padding (as RO1/RO2 measure)
+      const cx = sh.align === 'r' ? X(sh.x) - w / 2 : sh.align === 'l' ? X(sh.x) + w / 2 : X(sh.x), cy = Y(sh.y);
+      const b = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 };
+      if (kept.some(k => boxesHit(k, b)) || segs.some(g => segHitsBox(g[0], g[1], g[2], g[3], b))) skipTick.add(sh); else kept.push(b);
+    }
+    if (skipTick.size) rep.warnings.push(`figure: ${skipTick.size} grid tick label(s) left out (crossed by a line or touching another tick label): ${[...skipTick].map(sh => `'${sh.text}'`).join(', ')}`);
+  }
   for (const sh0 of fig.shapes) {
+    if (skipTick.has(sh0)) continue;
     const sh = BW ? { ...sh0, color: bwHex(sh0.color), line: bwHex(sh0.line), fill: bwHex(sh0.fill) } : sh0;
     if (sh.t === 'line') {
       const x1 = X(sh.x1), y1 = Y(sh.y1); let x2 = X(sh.x2), y2 = Y(sh.y2);
