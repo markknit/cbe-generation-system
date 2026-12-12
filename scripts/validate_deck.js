@@ -182,9 +182,9 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
   const attrUrls = attributionUrls(attr);   // footer links to SeaVuria, ARES Education and the licence (Mark, 2026-12-12)
   slides.forEach((s, i) => {
     for (const u of s.links) {
-      if (attrUrls.has(u)) {   // allowed only in the full footer of the title and last slide, with the URL printed in that line
+      if (attrUrls.has(u)) {   // allowed only in the full footer of the title and last slide (linked names, no printed URL)
         const full = i === 0 || i === slides.length - 1, want = footerText(attr, meta, lessonNo, true);
-        if (!full || !s.paras.some(t => t.trim() === want && t.includes(u))) E('L1', i + 1, `attribution link outside the title/last-slide footer: ${u}`);
+        if (!full || !s.paras.some(t => t.trim() === want)) E('L1', i + 1, `attribution link outside the title/last-slide footer: ${u}`);
         continue;
       }
       const isQuiz = /^http:\/\/ares\.local\/quiz\//.test(u);   // quiz-question links (Mark 2026-11-21): must match the registry's current version for this lesson
