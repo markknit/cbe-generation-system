@@ -11,6 +11,18 @@ only the current version.
 
 ---
 
+## Data note (no revision) — 2026-12-12 — resource `source` label "Seavuria" → "SeaVuria" (Mark: correct spelling)
+
+No schema change; `schemaVersion` stays 1.2.0; no ID, lesson or link changed. In 18 `*_data.json` under
+`data/outputs/v2` (Bio, Chem, Phys, GS 2.4, Grade 11 Bio), 202 `resourceLinks.*.source` values changed from
+`"Seavuria"` to `"SeaVuria"`. `direct_url` / `search_url` keep the real ARES folder name
+(`http://ares.local/modules/Seavuria/...`), so every link is unchanged. Code: `src/ares_recommender.py`
+(`display_source`) and `generators/aresResources.js` (the "Source:" credit) now print "SeaVuria".
+Attribution text is not part of the JSON (it comes from `config/attribution.yaml` at render time).
+**Partner:** nothing to do, unless something matches on the exact source string `Seavuria`.
+
+---
+
 ## Data note (no revision) — 2026-12-11 — Chemistry Grade 10 `substrand_id` values match KICD (issue #28)
 
 No schema change; `schemaVersion` stays 1.2.0; every `unitId` and `lessonId` is unchanged; no lesson added,
