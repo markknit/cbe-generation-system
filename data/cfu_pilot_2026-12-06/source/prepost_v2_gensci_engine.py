@@ -209,8 +209,8 @@ def teacher_guide(n, pts):
 
 def build_log(n, pts, cnt):
     nl = len(S["LESSONS"]); M = S["MODULE"]
-    d = new_doc("FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.")
-    para(d, "FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.", bold=True, color=E.PINK, size=10, after=2)
+    d = new_doc("For SeaVuria only. Not for teachers or schools.")
+    para(d, "For SeaVuria only. Not for teachers or schools.", bold=True, color=E.PINK, size=10, after=2)
     para(d, f"Build Log: {S['TITLE']} Pre/Post Assessment (v2, General Science, 30-minute paper)", bold=True, size=15, after=2)
     para(d, f"General Science Grade 10  ·  KICD Sub-Strand {S['SS']} {S['TITLE']} (repo module {M}, folder {S['FOLDER']})  ·  Built by Claude (P1), {S['BUILD_DATE']}.", after=2)
     para(d, f"Unit ID (META.unitId in {M}_data.js): {S['UNIT_ID']}", after=6)

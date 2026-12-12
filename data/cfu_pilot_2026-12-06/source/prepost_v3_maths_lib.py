@@ -407,8 +407,8 @@ def teacher_guide():
 
 def build_log(ranks):
     G = CFG
-    d = new_doc("FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.")
-    para(d, "FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.", bold=True, color=PINK, size=10, after=2)
+    d = new_doc("For SeaVuria only. Not for teachers or schools.")
+    para(d, "For SeaVuria only. Not for teachers or schools.", bold=True, color=PINK, size=10, after=2)
     para(d, f"Build Log: {TITLE_SUB} Pre/Post Assessment (v3, Mathematics pilot, new Core / Essential format)", bold=True, size=15, after=2)
     para(d, f"Mathematics Grade 10  ·  KICD Sub-Strand {G['KICD_NO']} {TITLE_SUB} (repo module {MODULE})  ·  Unit ID {UNIT_ID}  ·  Built by Claude (P1), {BUILD_DATE}", after=6)
     cl, el = lines("core"), lines("ess")

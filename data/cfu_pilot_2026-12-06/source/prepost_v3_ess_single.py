@@ -91,9 +91,9 @@ def teacher_guide():
 # ------------------------------------------------------------------ build log (one paper)
 def build_log(ranks):
     S = E.SPEC
-    d = new_doc("FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.")
+    d = new_doc("For SeaVuria only. Not for teachers or schools.")
     el, pts = E.lines(PK), E.points(PK)
-    para(d, "FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.", bold=True, color=E.PINK, size=10, after=2)
+    para(d, "For SeaVuria only. Not for teachers or schools.", bold=True, color=E.PINK, size=10, after=2)
     para(d, f"Build Log: {E.TITLE_SUB} Pre/Post Assessment (v3, Essential Mathematics, one paper)", bold=True, size=15, after=2)
     para(d, f"Essential Mathematics Grade 10  ·  KICD Sub-Strand {E.SS_NUM} {E.TITLE_SUB} (repo module {E.MODULE}, folder {E.SS_FOLDER})  ·  Unit ID {E.UNIT_ID}  ·  Built by Claude (P1), {S.get("BUILD_DATE", BUILD_DATE)}", after=6)
     heading(d, "1  Files used")

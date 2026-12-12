@@ -345,8 +345,8 @@ def teacher_guide(n, pts):
 
 # ------------------------------------------------------------------ build log
 def build_log(n, pts, cnt):
-    d = new_doc("FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.")
-    para(d, "FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.", bold=True, color=E.PINK, size=10, after=2)
+    d = new_doc("For SeaVuria only. Not for teachers or schools.")
+    para(d, "For SeaVuria only. Not for teachers or schools.", bold=True, color=E.PINK, size=10, after=2)
     para(d, f"Build Log: {TITLE} Pre/Post Assessment (v2, General Science, 30-minute paper)", bold=True, size=15, after=2)
     para(d, f"General Science Grade 10  ·  KICD Sub-Strand {SS} {TITLE} (repo module {MODULE}, folder SS1.2_The_Cell)  ·  Built by Claude (P1), {BUILD_DATE}. First General Science set.", after=2)
     para(d, f"Unit ID (META.unitId in {MODULE}_data.js): {UNIT_ID}", after=6)

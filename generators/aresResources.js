@@ -108,6 +108,11 @@ function takeDiagnostics() {
 // docx paragraph builder
 // ---------------------------------------------------------------------------
 
+// Display spelling for source names (the ARES module folder is "Seavuria";
+// the organisation is always spelled "SeaVuria", Mark 2026-12-12).
+const SOURCE_DISPLAY = { Seavuria: 'SeaVuria', SEAVURIA: 'SeaVuria', seavuria: 'SeaVuria' };
+const sourceName = s => SOURCE_DISPLAY[s] || s;
+
 /**
  * Build Resource cell paragraphs from a { video, reading, fallback_search_url }
  * object returned by the recommender.
@@ -127,7 +132,7 @@ function buildResourceParagraphs(resources, phase = '') {
     const vUrl = v.direct_url || v.exact_search_url || fallback;
     paras.push(_linkPara(v.title, vUrl));
     if (v._fit && v._fit !== 'fits') paras.push(_italicPara(RELATED_NOTE));
-    if (v.source) paras.push(_metaPara(`Source: ${v.source}`));
+    if (v.source) paras.push(_metaPara(`Source: ${sourceName(v.source)}`));
     paras.push(_searchLinkPara('🔍 Search ARES for similar videos', v.search_url));
   } else {
     paras.push(..._noMatchParas('video', fallback));
@@ -144,7 +149,7 @@ function buildResourceParagraphs(resources, phase = '') {
     const rUrl = r.direct_url || r.exact_search_url || fallback;
     paras.push(_linkPara(r.title, rUrl));
     if (r._fit && r._fit !== 'fits') paras.push(_italicPara(RELATED_NOTE));
-    if (r.source) paras.push(_metaPara(`Source: ${r.source}`));
+    if (r.source) paras.push(_metaPara(`Source: ${sourceName(r.source)}`));
     paras.push(_searchLinkPara('🔍 Search ARES for similar readings', r.search_url));
   } else {
     paras.push(..._noMatchParas('reading', fallback));
