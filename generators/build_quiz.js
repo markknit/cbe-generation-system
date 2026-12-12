@@ -33,7 +33,7 @@ const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   WidthType, BorderStyle, AlignmentType, ShadingType,
 } = require('docx');
-const { attribution, linkedRuns, splitLinks } = require('./lib/attribution');
+const { attribution, linkedRuns, footerSegments } = require('./lib/attribution');
 const { writeOffice } = require('./lib/normalise');  // fixed build date, issue #30
 
 const V2_ROOT = path.join(__dirname, '..', 'data', 'outputs', 'v2');
@@ -60,7 +60,7 @@ const choiceSize = longest => (longest > 110 ? 13 : longest > 80 ? 15 : 17);
 
 function footerTextRuns(size, color) {
   // Licence and organisation names/URLs are hyperlinks (config/attribution.yaml).
-  return splitLinks(attribution().footer).map(seg => (seg.url
+  return footerSegments().map(seg => (seg.url
     ? { text: seg.text, options: { fontFace: FONT, fontSize: size, color: 'AFC8E8',
         underline: true, hyperlink: { url: seg.url } } }
     : { text: seg.text, options: { fontFace: FONT, fontSize: size, color } }));
@@ -129,7 +129,7 @@ function answerKeyHtml(meta, quiz) {
   <div class="rationale">${esc(q.rationale)}</div>
 </div>`).join('');
   const quick = quiz.map((q, i) => `<td><b>${i + 1}</b><br>${L[q.correctIndex]}</td>`).join('');
-  const footer = splitLinks(A.footer)
+  const footer = footerSegments()
     .map(seg => (seg.url ? `<a href="${seg.url}">${esc(seg.text)}</a>` : esc(seg.text))).join('');
   return `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -186,7 +186,7 @@ function buildAnswerKeyDocx(meta, quiz, file) {
   });
   children.push(new Paragraph({ spacing: { before: 300 },
     border: { top: { style: BorderStyle.SINGLE, size: 4, color: 'BBBBBB', space: 4 } },
-    children: linkedRuns(attribution().footer, { size: 16, font: FONT, color: '666666' }) }));
+    children: linkedRuns(null, { size: 16, font: FONT, color: '666666' }, footerSegments()) }));
   const doc = new Document({ sections: [{ properties: { page: { size: { width: 12240, height: 15840 },
     margin: { top: 1080, bottom: 1080, left: 1440, right: 1440 } } }, children }] });
   return Packer.toBuffer(doc).then(b => writeOffice(file, b));

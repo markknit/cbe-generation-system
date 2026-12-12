@@ -10,9 +10,11 @@
  *     the title — not Word's repeating page header.
  *   - lessonFooterParas(): short line after EVERY lesson in the Lesson Sequence.
  *   - attribution().footer: plain text for Quick Check decks and Answer Keys.
- * The license name, each organisation name (SeaVuria, ARES Education) and
- * every URL are hyperlinks, and the URLs are printed visibly (printed copies
- * lose hyperlinks; schools are offline). Mark, 2026-12-12.
+ * Full block: the license name, each organisation name and every URL are
+ * hyperlinks, and the URLs are printed visibly (printed copies lose
+ * hyperlinks; schools are offline). Short footer line: no printed URLs; only
+ * the first mention of each name is a hyperlink (lesson_footer_links:
+ * first_mention). Mark, 2026-12-12.
  */
 'use strict';
 
@@ -35,6 +37,7 @@ function attribution() {
     license: a.license,
     organisations: a.organisations || [],
     footer: fill(a.lesson_footer),
+    footerLinks: a.lesson_footer_links || 'all',
     header: a.substrand_header.map(h => ({ label: h.label, text: fill(h.text) })),
   };
   if ([_cache.footer, ..._cache.header.map(h => h.text)].some(t => t.includes('{YEAR}'))) {
@@ -59,14 +62,20 @@ function linkTargets() {
   return t.sort((a, b) => b.text.length - a.text.length);
 }
 
-/** Split text into [{ text, url|null }] segments (url set = make a hyperlink). */
-function splitLinks(text) {
+/**
+ * Split text into [{ text, url|null }] segments (url set = make a hyperlink).
+ * opts.firstOnly: link only the first mention of each target text.
+ */
+function splitLinks(text, opts = {}) {
   const targets = linkTargets();
   const byText = new Map(targets.map(t => [t.text, t.url]));
   const rx = new RegExp(targets.map(t => t.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
   const out = [];
   let last = 0;
+  const seen = new Set();
   for (const m of text.matchAll(rx)) {
+    if (opts.firstOnly && seen.has(m[0])) continue;   // later mention: stays plain text
+    seen.add(m[0]);
     if (m.index > last) out.push({ text: text.slice(last, m.index), url: null });
     out.push({ text: m[0], url: byText.get(m[0]) });
     last = m.index + m[0].length;
@@ -75,12 +84,18 @@ function splitLinks(text) {
   return out;
 }
 
+/** The short footer line as segments, linked per lesson_footer_links. */
+function footerSegments() {
+  const a = attribution();
+  return splitLinks(a.footer, { firstOnly: a.footerLinks === 'first_mention' });
+}
+
 /**
  * Split text into TextRuns, turning license and organisation names and URLs
  * into hyperlinks. The URLs stay visible as text either way.
  */
-function linkedRuns(text, style) {
-  return splitLinks(text).map(seg => (seg.url
+function linkedRuns(text, style, segments) {
+  return (segments || splitLinks(text)).map(seg => (seg.url
     ? new ExternalHyperlink({
       link: seg.url,
       children: [new TextRun({ text: seg.text, ...style, color: LINK, underline: { type: 'single', color: LINK } })],
@@ -115,8 +130,8 @@ function lessonFooterParas() {
   return [new Paragraph({
     spacing: { before: 160, after: 0 },
     border: { top: { style: BorderStyle.SINGLE, size: 4, color: 'BBBBBB', space: 4 } },
-    children: linkedRuns(attribution().footer, { size: 14, font: FONT, color: '666666' }),
+    children: linkedRuns(null, { size: 14, font: FONT, color: '666666' }, footerSegments()),
   })];
 }
 
-module.exports = { attribution, substrandHeaderParas, lessonFooterParas, linkedRuns, splitLinks, linkTargets };
+module.exports = { attribution, substrandHeaderParas, lessonFooterParas, linkedRuns, splitLinks, linkTargets, footerSegments };

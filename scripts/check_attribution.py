@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Check rendered outputs against config/attribution.yaml (2026-12-12 rules).
+"""Check rendered outputs against config/attribution.yaml (2026-12-12 rules,
+second update: P0 brief 20261212T180039Z, links inside the names).
 
 For every .docx / .pptx / .html / .pdf under the given paths:
   * visible text has 0 hits for "Claude", "Anthropic", "ChatGPT", "OpenAI"
     inside attribution text, and 0 hits for the misspelling "Seavuria"
     (case-sensitive) anywhere in visible text;
-  * a file that carries the attribution (lesson footer or the attribution
-    block) prints both organisation URLs and the licence URL;
+  * a file with the full attribution block prints both organisation URLs and
+    the licence URL (PDF: exactly once each per block, i.e. not in footers);
+  * every short footer line equals lesson_footer (any year), prints no URL,
+    and (docx/pptx/html) its hyperlinks are exactly the first mention of
+    SeaVuria, ARES Education and CC BY-NC 4.0, each to its own URL;
+  * a footer-only PDF prints neither organisation URL;
   * docx/pptx: every hyperlink r:id in a part resolves in that part's rels,
     and the attribution URLs are hyperlink targets (relationships check).
 Hyperlink targets and resource URLs are not visible text, so ARES paths such
@@ -24,12 +29,16 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from attribution_ooxml import load  # noqa: E402
+from attribution_ooxml import footer_segments, load  # noqa: E402
 
 A = load()
-URLS = [o['url'] for o in A['organisations']] + [A['license']['url']]
+ORG_URLS = [o['url'] for o in A['organisations']]
+URLS = ORG_URLS + [A['license']['url']]
 MARKERS = ('Aligned with KICD objectives', 'Licensing & Copyright', 'Production & Layout')
+BLOCK = ('Licensing & Copyright', 'Production & Layout')
 TOOLS = re.compile(r'Claude|Anthropic|ChatGPT|OpenAI')
+FOOTER_RX = re.compile('^' + re.escape(A['footer']).replace(re.escape(A['year']), r'\d{4}', 1) + '$')
+FOOTER_LINKS = [(t, u) for t, u in footer_segments() if u]   # expected (text, url), in order
 
 
 def ooxml_text(z, parts):
@@ -39,6 +48,55 @@ def ooxml_text(z, parts):
         for p in re.findall(r'<w:p[ >].*?</w:p>|<a:p>.*?</a:p>', x, re.S):
             paras.append(html.unescape(''.join(re.findall(r'<(?:w|a):t(?: [^>]*)?>([^<]*)<', p))))
     return paras
+
+
+def part_rels(z, n):
+    d, f = n.rsplit('/', 1)
+    rn = f'{d}/_rels/{f}.rels'
+    rels = z.read(rn).decode('utf-8', 'ignore') if rn in z.namelist() else ''
+    return {re.search(r'Id="([^"]+)"', r).group(1): html.unescape(re.search(r'Target="([^"]+)"', r).group(1))
+            for r in re.findall(r'<Relationship [^>]*/>', rels)}
+
+
+def footer_links_ooxml(z, parts):
+    """[(paragraph text, [(link text, url)])] for every short footer paragraph."""
+    out = []
+    for n in parts:
+        x = z.read(n).decode('utf-8', 'ignore')
+        rels = part_rels(z, n)
+        for p in re.findall(r'<w:p[ >].*?</w:p>|<a:p>.*?</a:p>', x, re.S):
+            t = html.unescape(''.join(re.findall(r'<(?:w|a):t(?: [^>]*)?>([^<]*)<', p)))
+            if 'Aligned with KICD objectives' not in t:
+                continue
+            links = []
+            for m in re.finditer(r'<w:hyperlink [^>]*r:id="([^"]+)"[^>]*>(.*?)</w:hyperlink>', p, re.S):
+                links.append((html.unescape(''.join(re.findall(r'<w:t(?: [^>]*)?>([^<]*)<', m.group(2)))), rels.get(m.group(1))))
+            for m in re.finditer(r'<a:r>(.*?)</a:r>', p, re.S):
+                h = re.search(r'<a:hlinkClick [^>]*r:id="([^"]+)"', m.group(1))
+                if h:
+                    links.append((html.unescape(''.join(re.findall(r'<a:t>([^<]*)<', m.group(1)))), rels.get(h.group(1))))
+            out.append((t, links))
+    return out
+
+
+def footer_links_html(s):
+    out = []
+    for p in re.findall(r'<p class="attr">(.*?)</p>', s, re.S):
+        links = [(html.unescape(t), u) for u, t in re.findall(r'<a href="([^"]+)">([^<]*)</a>', p)]
+        out.append((html.unescape(re.sub(r'<[^>]+>', '', p)), links))
+    return out
+
+
+def check_footers(footers):
+    fails = []
+    for t, links in footers:
+        if not FOOTER_RX.match(t):
+            fails.append(f'footer text differs from lesson_footer: {t[:90]!r}')
+        if 'http' in t:
+            fails.append('URL printed in footer line')
+        if links != FOOTER_LINKS:
+            fails.append(f'footer links {links} != first mentions {FOOTER_LINKS}')
+    return sorted(set(fails))
 
 
 def check_links(z, parts):
@@ -72,11 +130,12 @@ def check(path):
         parts = [n for n in z.namelist() if re.match(rx, n)]
         paras = ooxml_text(z, parts)
         errs, linked = check_links(z, parts)
-        fails += errs
+        fails += errs + check_footers(footer_links_ooxml(z, parts))
     elif ext == '.html':
         s = p.read_text(encoding='utf-8', errors='ignore')
         paras = [html.unescape(re.sub(r'<[^>]+>', '', s))]
         linked = set(re.findall(r'href="([^"]+)"', s))
+        fails += check_footers(footer_links_html(s))
     elif ext == '.pdf':
         out = subprocess.run(['pdftotext', '-raw', str(p), '-'], capture_output=True).stdout.decode('utf-8', 'ignore')
         paras = [re.sub(r'\s+', ' ', out)]
@@ -92,9 +151,16 @@ def check(path):
         fails.append('AI tool name in attribution text: ' + ', '.join(hits))
     if carries:
         flat = re.sub(r'\s+', '', text) if ext == '.pdf' else text
-        for u in URLS:
-            if u not in flat:
-                fails.append(f'URL not printed: {u}')
+        has_block = any(m in text for m in BLOCK)
+        if has_block:
+            for u in URLS:
+                if u not in flat:
+                    fails.append(f'URL not printed in full block: {u}')
+        if ext == '.pdf':
+            blocks = flat.count('Licensing&Copyright:')
+            for u in ORG_URLS:
+                if flat.count(u) != blocks:
+                    fails.append(f'{u} printed {flat.count(u)}x, expected {blocks} (full block only)')
         if '(with AI assistance)' not in (re.sub(r'\s+', ' ', text)):
             fails.append('"(with AI assistance)" missing')
         if linked is not None:

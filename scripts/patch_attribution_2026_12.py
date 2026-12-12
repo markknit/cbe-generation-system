@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-"""Apply the 2026-12-12 attribution update (Mark, P0 brief 20261212T173318Z-P1)
-to EXISTING outputs, without re-rendering and without any model call.
+"""Apply the 2026-12-12 attribution updates (Mark, P0 briefs 20261212T173318Z-P1
+and 20261212T180039Z-P1) to EXISTING outputs, without re-rendering and without
+any model call.
+
+Second update (20261212T180039Z): the short footer line prints no URLs; the
+first mention of SeaVuria / ARES Education / CC BY-NC 4.0 is the hyperlink.
+OLD_FOOTER also matches the first update's footer (URLs printed), so running
+this again rewrites those lines; the full block is not touched by that rule.
 
 Why a patch and not a re-render: a pipeline re-render re-runs the ARES link
 matcher (links drift), drops the "Related topic" captions in the GS/EM/Core
@@ -35,13 +41,22 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from attribution_ooxml import HYPERLINK_RT, docx_runs_xml, load, split_links  # noqa: E402
+from attribution_ooxml import HYPERLINK_RT, docx_runs_xml, footer_segments, load  # noqa: E402
 
 OLD_FOOTER = re.compile(
     r'^© (\d{4}) SeaVuria and ARES(?: Education)?\. Aligned with KICD objectives\. '
     r'Developed by SeaVuria; technical implementation by ARES '
     r'\(with AI assistance from (?:Claude|ChatGPT/Codex, OpenAI)\)\. '
+    r'Licensed under CC BY-NC 4\.0 \(https://creativecommons\.org/licenses/by-nc/4\.0/\)\.$'
+    # first 2026-12-12 update (URLs printed in the short line)
+    r'|^© (\d{4}) SeaVuria \(https://www\.seavuria\.org/\) and ARES Education '
+    r'\(https://areseducation\.org/\)\. Aligned with KICD objectives\. Developed by SeaVuria; '
+    r'technical implementation by ARES Education \(with AI assistance\)\. '
     r'Licensed under CC BY-NC 4\.0 \(https://creativecommons\.org/licenses/by-nc/4\.0/\)\.$')
+
+
+def footer_year(m):
+    return m.group(1) or m.group(2)
 OLD_CONTENT = ('Content & Pedagogy: Developed and adapted by the educator team at SeaVuria '
                '(registered 501(c)(3) in the United States and registered NGO in Kenya, '
                'No. 872-850A-BF11), who designed the pedagogical framework, lesson templates '
@@ -134,12 +149,14 @@ def patch_docx_part(xml, rels, kind):
         if fm:
             stats[f'{kind}:footer'] += 1
             removed.update(re.findall(r'r:id="([^"]+)"', p))
-            body = docx_runs_xml(load(fm.group(1))['footer'], plain_rpr(runs[0]), rels.get)
+            body = docx_runs_xml(None, plain_rpr(runs[0]), rels.get, segments=footer_segments(footer_year(fm)))
             return f'{popen}{ppr}{body}</w:p>'
         for label, ok, yr in (('Content & Pedagogy', t == OLD_CONTENT, None),
                               ('Production & Layout', bool(OLD_PRODUCTION.match(t)), None),
                               ('Licensing & Copyright', bool(OLD_LICENSING.match(t)),
                                (OLD_LICENSING.match(t) or [None, None])[1])):
+            if ok and t == f'{label}: ' + header_text(label, yr):
+                ok = False   # already the current text: leave the full block untouched
             if ok:
                 first = runs[0]
                 if text_of(first, W_T) != f'{label}: ':
@@ -186,7 +203,7 @@ def patch_pptx_slide(xml, rels):
             raise ValueError('no link run template in pptx footer')
         end = re.search(r'<a:endParaRPr[^>]*/>', p)
         parts = []
-        for seg, url in split_links(load(fm.group(1))['footer']):
+        for seg, url in footer_segments(footer_year(fm)):
             r = re.sub(r'r:id="[^"]+"', f'r:id="{rels.get(url)}"', lrpr) if url else rpr
             parts.append(f'<a:r>{r}<a:t>{escape(seg)}</a:t></a:r>')
         return '<a:p>' + ppr + ''.join(parts) + (end.group(0) if end else '') + '</a:p>'
@@ -247,7 +264,7 @@ def patch_html(path, write):
             return m.group(0)
         stats['html:footer'] += 1
         body = ''.join(f'<a href="{url}">{escape(seg)}</a>' if url else escape(seg)
-                       for seg, url in split_links(load(fm.group(1))['footer']))
+                       for seg, url in footer_segments(footer_year(fm)))
         return m.group(1) + body + m.group(3)
 
     new = re.sub(r'(<p class="attr">)(.*?)(</p>)', para, s, flags=re.S)

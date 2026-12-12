@@ -11,6 +11,16 @@ only the current version.
 
 ---
 
+## No change (record only) — 2026-12-12 — short attribution line: links inside the names (Mark)
+
+No schema change; `schemaVersion` stays 1.2.0; no `*_data.json` touched. The short attribution line
+(`lesson_footer` in `config/attribution.yaml`) no longer prints URLs: "SeaVuria", "ARES Education" and
+"CC BY-NC 4.0" (first mention of each) are the hyperlinks. The full attribution block at the top of each
+document still prints all three URLs. Applied in place to the docx/pptx/html/PDF outputs only
+(`scripts/patch_attribution_2026_12.py`, P0 brief 20261212T180039Z-P1). **Partner:** nothing to do.
+
+---
+
 ## Data note (no revision) — 2026-12-12 — resource `source` label "Seavuria" → "SeaVuria" (Mark: correct spelling)
 
 No schema change; `schemaVersion` stays 1.2.0; no ID, lesson or link changed. In 18 `*_data.json` under

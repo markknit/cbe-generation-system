@@ -17,9 +17,9 @@ def attribution_footer(document):
  single source of truth, Mark 2026-12-12), names and URLs hyperlinked."""
  import sys
  sys.path.insert(0,str(ROOT/'scripts'))
- from attribution_ooxml import load, set_python_docx_paragraph
+ from attribution_ooxml import load, footer_segments, set_python_docx_paragraph
  paragraph=document.sections[0].footer.paragraphs[0]
- set_python_docx_paragraph(paragraph,load()['footer'],font='Arial',size_pt=7)
+ set_python_docx_paragraph(paragraph,load()['footer'],font='Arial',size_pt=7,segments=footer_segments())
  document.sections[0].footer_distance=Inches(.15)
 def calc(expr):
  def walk(n):
