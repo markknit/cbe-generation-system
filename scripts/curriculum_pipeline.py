@@ -53,14 +53,14 @@ def signature(paths, extra=''):
 
 def content_signature(base, name):
     from curriculum import compiler
-    return signature([Path(compiler.__file__), Path(__file__), base / 'attribution.yaml'], content_fingerprint(base, name))
+    return signature([Path(compiler.__file__), Path(__file__), ROOT / 'config/attribution.yaml'], content_fingerprint(base, name))
 
 
 def standard_signature(base, name):
     code = list((ROOT / 'generators/lib').glob('*.js')) + [ROOT / 'generators/aresResources.js', ROOT / 'generators/generate.js', ROOT / 'src/ares_recommender.py', ROOT / 'config/link_matching.yaml', ROOT / 'scripts/curriculum/resource_recommender.py', ROOT / 'scripts/curriculum/resource_policy.py', Path(__file__)]
     db = ROOT / 'data/ares_index/ares_content.db'
     db_version = str((db.stat().st_size, db.stat().st_mtime_ns))
-    return signature([base / 'attribution.yaml', base / 'resource_policy.json'] + code, content_fingerprint(base, name) + db_version)
+    return signature([ROOT / 'config/attribution.yaml', base / 'resource_policy.json'] + code, content_fingerprint(base, name) + db_version)
 
 
 def cached(state, key, fingerprint, base):
@@ -134,7 +134,7 @@ def render(base, names, fixture):
         manuscript = load(base / 'manuscripts' / (name + '.json'))
         environment = {**os.environ, 'CBE_WORKSPACE': str(base), 'CBE_MODULE_NAME': name, 'CBE_DATA_DIR': str(base / 'modules'),
                        'CBE_OUTPUT_ROOT': str(base / 'outputs'), 'CBE_FE_ISSUES_DIR': str(base / 'reviews/fe_issues'),
-                       'ATTRIBUTION_YAML': str(base / 'attribution.yaml'),
+                       'ATTRIBUTION_YAML': str(ROOT / 'config/attribution.yaml'),
                        'ARES_RECOMMENDER_SCRIPT': str(ROOT / 'scripts/curriculum/resource_recommender.py'),
                        'CBE_INDEPENDENT_LESSON_TITLES': json.dumps([manuscript['lessons'][-1]['title']])}
         log = base / 'evidence' / (name + '_render.log')
@@ -216,7 +216,7 @@ def audit(base, names, fixture=False):
             with zipfile.ZipFile(docx) as archive:
                 body = archive.read('word/document.xml').decode()
                 xml = ' '.join(archive.read(p).decode() for p in archive.namelist() if p.startswith('word/') and p.endswith('.xml'))
-                if 'ChatGPT/Codex' not in xml or 'OpenAI' not in xml or any(s in xml for s in ('Claude, Anthropic', 'AI assistance from Claude')):
+                if '(with AI assistance)' not in xml or any(s in xml for s in ('Claude, Anthropic', 'AI assistance from', 'ChatGPT/Codex', 'OpenAI', 'Seavuria')):
                     raise ValueError('Incorrect attribution in ' + docx.name)
                 if suffix in ('FinalExplanation', 'StudentMaterials', 'AssessmentMaterials') and any(s in body for s in ('Teacher key and preparation', 'Teacher Key: Exemplar Answers', 'Exemplar answer:')):
                     raise ValueError('Teacher exemplar marker in student file ' + docx.name)

@@ -10,8 +10,9 @@
  *     the title — not Word's repeating page header.
  *   - lessonFooterParas(): short line after EVERY lesson in the Lesson Sequence.
  *   - attribution().footer: plain text for Quick Check decks and Answer Keys.
- * The license name is a hyperlink AND the URL is printed visibly (printed
- * copies lose hyperlinks; schools are offline).
+ * The license name, each organisation name (SeaVuria, ARES Education) and
+ * every URL are hyperlinks, and the URLs are printed visibly (printed copies
+ * lose hyperlinks; schools are offline). Mark, 2026-12-12.
  */
 'use strict';
 
@@ -32,6 +33,7 @@ function attribution() {
   _cache = {
     year,
     license: a.license,
+    organisations: a.organisations || [],
     footer: fill(a.lesson_footer),
     header: a.substrand_header.map(h => ({ label: h.label, text: fill(h.text) })),
   };
@@ -45,27 +47,45 @@ const FONT = 'Arial';
 const LINK = '1F6B75';
 
 /**
- * Split text into TextRuns, turning the license name / full name / URL into
- * hyperlinks. The URL stays visible as text either way.
+ * Link targets: [{ text, url }], longest text first so a URL or full name
+ * wins over a shorter name inside it. License name / full name / URL link to
+ * the licence; each organisation name and URL links to its website.
  */
-function linkedRuns(text, style) {
-  const { license } = attribution();
-  const targets = [license.full_name, license.url, license.name]
-    .filter(Boolean)
-    .sort((a, b) => b.length - a.length);
-  const rx = new RegExp(targets.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
-  const runs = [];
+function linkTargets() {
+  const { license, organisations } = attribution();
+  const t = [license.full_name, license.url, license.name].filter(Boolean)
+    .map(text => ({ text, url: license.url }));
+  for (const o of organisations) t.push({ text: o.name, url: o.url }, { text: o.url, url: o.url });
+  return t.sort((a, b) => b.text.length - a.text.length);
+}
+
+/** Split text into [{ text, url|null }] segments (url set = make a hyperlink). */
+function splitLinks(text) {
+  const targets = linkTargets();
+  const byText = new Map(targets.map(t => [t.text, t.url]));
+  const rx = new RegExp(targets.map(t => t.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  const out = [];
   let last = 0;
   for (const m of text.matchAll(rx)) {
-    if (m.index > last) runs.push(new TextRun({ text: text.slice(last, m.index), ...style }));
-    runs.push(new ExternalHyperlink({
-      link: license.url,
-      children: [new TextRun({ text: m[0], ...style, color: LINK, underline: { type: 'single', color: LINK } })],
-    }));
+    if (m.index > last) out.push({ text: text.slice(last, m.index), url: null });
+    out.push({ text: m[0], url: byText.get(m[0]) });
     last = m.index + m[0].length;
   }
-  if (last < text.length) runs.push(new TextRun({ text: text.slice(last), ...style }));
-  return runs;
+  if (last < text.length) out.push({ text: text.slice(last), url: null });
+  return out;
+}
+
+/**
+ * Split text into TextRuns, turning license and organisation names and URLs
+ * into hyperlinks. The URLs stay visible as text either way.
+ */
+function linkedRuns(text, style) {
+  return splitLinks(text).map(seg => (seg.url
+    ? new ExternalHyperlink({
+      link: seg.url,
+      children: [new TextRun({ text: seg.text, ...style, color: LINK, underline: { type: 'single', color: LINK } })],
+    })
+    : new TextRun({ text: seg.text, ...style })));
 }
 
 /** Full attribution block for the top of a sub-strand document. */
@@ -99,4 +119,4 @@ function lessonFooterParas() {
   })];
 }
 
-module.exports = { attribution, substrandHeaderParas, lessonFooterParas, linkedRuns };
+module.exports = { attribution, substrandHeaderParas, lessonFooterParas, linkedRuns, splitLinks, linkTargets };

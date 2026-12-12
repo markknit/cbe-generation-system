@@ -33,7 +33,7 @@ const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   WidthType, BorderStyle, AlignmentType, ShadingType,
 } = require('docx');
-const { attribution, linkedRuns } = require('./lib/attribution');
+const { attribution, linkedRuns, splitLinks } = require('./lib/attribution');
 const { writeOffice } = require('./lib/normalise');  // fixed build date, issue #30
 
 const V2_ROOT = path.join(__dirname, '..', 'data', 'outputs', 'v2');
@@ -59,17 +59,11 @@ const promptSize = t => (t.length > 260 ? 16 : t.length > 190 ? 18 : t.length > 
 const choiceSize = longest => (longest > 110 ? 13 : longest > 80 ? 15 : 17);
 
 function footerTextRuns(size, color) {
-  const A = attribution();
-  const parts = A.footer.split(A.license.name);
-  const runs = [];
-  parts.forEach((p, i) => {
-    if (p) runs.push({ text: p, options: { fontFace: FONT, fontSize: size, color } });
-    if (i < parts.length - 1) {
-      runs.push({ text: A.license.name, options: { fontFace: FONT, fontSize: size, color: 'AFC8E8',
-                  underline: true, hyperlink: { url: A.license.url } } });
-    }
-  });
-  return runs;
+  // Licence and organisation names/URLs are hyperlinks (config/attribution.yaml).
+  return splitLinks(attribution().footer).map(seg => (seg.url
+    ? { text: seg.text, options: { fontFace: FONT, fontSize: size, color: 'AFC8E8',
+        underline: true, hyperlink: { url: seg.url } } }
+    : { text: seg.text, options: { fontFace: FONT, fontSize: size, color } }));
 }
 
 function buildDeck(meta, quiz, file) {
@@ -135,9 +129,8 @@ function answerKeyHtml(meta, quiz) {
   <div class="rationale">${esc(q.rationale)}</div>
 </div>`).join('');
   const quick = quiz.map((q, i) => `<td><b>${i + 1}</b><br>${L[q.correctIndex]}</td>`).join('');
-  const footer = esc(A.footer)
-    .replace(esc(A.license.url), `<a href="${A.license.url}">${esc(A.license.url)}</a>`)
-    .replace(esc(A.license.name), `<a href="${A.license.url}">${esc(A.license.name)}</a>`);
+  const footer = splitLinks(A.footer)
+    .map(seg => (seg.url ? `<a href="${seg.url}">${esc(seg.text)}</a>` : esc(seg.text))).join('');
   return `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Answer Key: ${esc(meta.subject)} G${meta.grade} ${esc(meta.substrandName)} L${meta.lessonNumber}</title>

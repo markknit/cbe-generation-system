@@ -13,15 +13,13 @@ PHASES=['Predict Phase','Observe Phase','Explain Phase','Driving Question Board 
 OPS={ast.Add:operator.add,ast.Sub:operator.sub,ast.Mult:operator.mul,ast.Div:operator.truediv,ast.Pow:operator.pow}
 FUNCS={'sqrt':math.sqrt,'sin_deg':lambda x:math.sin(math.radians(x)),'cos_deg':lambda x:math.cos(math.radians(x)),'tan_deg':lambda x:math.tan(math.radians(x)),'atan_deg':lambda x:math.degrees(math.atan(x))}
 def attribution_footer(document):
- """Read the workspace attribution override for companion documents as well."""
- config=yaml.safe_load((BASE/'attribution.yaml').read_text())
- from datetime import date
- year=str(date.today().year) if config['year']=='auto' else str(config['year'])
- text=config['lesson_footer'].replace('{YEAR}',year)
+ """Companion-document footer: lesson_footer from config/attribution.yaml (the
+ single source of truth, Mark 2026-12-12), names and URLs hyperlinked."""
+ import sys
+ sys.path.insert(0,str(ROOT/'scripts'))
+ from attribution_ooxml import load, set_python_docx_paragraph
  paragraph=document.sections[0].footer.paragraphs[0]
- paragraph.text=text
- for run in paragraph.runs:
-  run.font.name='Arial';run.font.size=Pt(7)
+ set_python_docx_paragraph(paragraph,load()['footer'],font='Arial',size_pt=7)
  document.sections[0].footer_distance=Inches(.15)
 def calc(expr):
  def walk(n):

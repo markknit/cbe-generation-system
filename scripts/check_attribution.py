@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Check rendered outputs against config/attribution.yaml (2026-12-12 rules).
+
+For every .docx / .pptx / .html / .pdf under the given paths:
+  * visible text has 0 hits for "Claude", "Anthropic", "ChatGPT", "OpenAI"
+    inside attribution text, and 0 hits for the misspelling "Seavuria"
+    (case-sensitive) anywhere in visible text;
+  * a file that carries the attribution (lesson footer or the attribution
+    block) prints both organisation URLs and the licence URL;
+  * docx/pptx: every hyperlink r:id in a part resolves in that part's rels,
+    and the attribution URLs are hyperlink targets (relationships check).
+Hyperlink targets and resource URLs are not visible text, so ARES paths such
+as http://ares.local/modules/Seavuria/... (the real folder name) are allowed.
+
+Usage: python3 scripts/check_attribution.py PATH [PATH ...]   (exit 1 on any FAIL)
+"""
+import collections
+import html
+import re
+import subprocess
+import sys
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from attribution_ooxml import load  # noqa: E402
+
+A = load()
+URLS = [o['url'] for o in A['organisations']] + [A['license']['url']]
+MARKERS = ('Aligned with KICD objectives', 'Licensing & Copyright', 'Production & Layout')
+TOOLS = re.compile(r'Claude|Anthropic|ChatGPT|OpenAI')
+
+
+def ooxml_text(z, parts):
+    paras = []
+    for n in parts:
+        x = z.read(n).decode('utf-8', 'ignore')
+        for p in re.findall(r'<w:p[ >].*?</w:p>|<a:p>.*?</a:p>', x, re.S):
+            paras.append(html.unescape(''.join(re.findall(r'<(?:w|a):t(?: [^>]*)?>([^<]*)<', p))))
+    return paras
+
+
+def check_links(z, parts):
+    errs, targets = [], set()
+    names = set(z.namelist())
+    for n in parts:
+        x = z.read(n).decode('utf-8', 'ignore')
+        rids = set(re.findall(r'r:id="([^"]+)"', x))
+        d, f = n.rsplit('/', 1)
+        rn = f'{d}/_rels/{f}.rels'
+        rels = z.read(rn).decode('utf-8', 'ignore') if rn in names else ''
+        have = {}
+        for r in re.findall(r'<Relationship [^>]*/>', rels):
+            have[re.search(r'Id="([^"]+)"', r).group(1)] = re.search(r'Target="([^"]+)"', r).group(1)
+        for rid in rids:
+            if rid not in have:
+                errs.append(f'{n}: dangling r:id {rid}')
+            else:
+                targets.add(html.unescape(have[rid]))
+    return errs, targets
+
+
+def check(path):
+    p = Path(path)
+    ext = p.suffix.lower()
+    fails = []
+    linked = None
+    if ext in ('.docx', '.pptx'):
+        z = zipfile.ZipFile(p)
+        rx = r'ppt/slides/slide\d+\.xml$' if ext == '.pptx' else r'word/(document|footer\d*|header\d*)\.xml$'
+        parts = [n for n in z.namelist() if re.match(rx, n)]
+        paras = ooxml_text(z, parts)
+        errs, linked = check_links(z, parts)
+        fails += errs
+    elif ext == '.html':
+        s = p.read_text(encoding='utf-8', errors='ignore')
+        paras = [html.unescape(re.sub(r'<[^>]+>', '', s))]
+        linked = set(re.findall(r'href="([^"]+)"', s))
+    elif ext == '.pdf':
+        out = subprocess.run(['pdftotext', '-raw', str(p), '-'], capture_output=True).stdout.decode('utf-8', 'ignore')
+        paras = [re.sub(r'\s+', ' ', out)]
+    else:
+        return None
+    text = '\n'.join(paras)
+    carries = any(m in text for m in MARKERS)
+    if 'Seavuria' in text:
+        fails.append('"Seavuria" in visible text')
+    attr_paras = [t for t in paras if any(m in t for m in MARKERS + ('©',))] if ext != '.pdf' else paras
+    if any(TOOLS.search(t) for t in attr_paras if ('Aligned with KICD' in t or 'Production & Layout' in t or ext == '.pdf')):
+        hits = sorted(set(m.group(0) for t in attr_paras for m in TOOLS.finditer(t)))
+        fails.append('AI tool name in attribution text: ' + ', '.join(hits))
+    if carries:
+        flat = re.sub(r'\s+', '', text) if ext == '.pdf' else text
+        for u in URLS:
+            if u not in flat:
+                fails.append(f'URL not printed: {u}')
+        if '(with AI assistance)' not in (re.sub(r'\s+', ' ', text)):
+            fails.append('"(with AI assistance)" missing')
+        if linked is not None:
+            for u in URLS:
+                if u not in linked:
+                    fails.append(f'not a hyperlink target: {u}')
+    return p, carries, fails
+
+
+def main():
+    files = []
+    for root in sys.argv[1:]:
+        r = Path(root)
+        files += [r] if r.is_file() else [f for f in r.rglob('*') if f.suffix.lower() in ('.docx', '.pptx', '.html', '.pdf')]
+    counts = collections.Counter()
+    failed = []
+    with ThreadPoolExecutor(12) as ex:
+        for res in ex.map(check, files):
+            if res is None:
+                continue
+            p, carries, fails = res
+            typ = p.suffix.lower()[1:]
+            counts[(typ, 'with attribution' if carries else 'no attribution block')] += 1
+            if fails:
+                failed.append((p, fails))
+    for k, v in sorted(counts.items()):
+        print(f'  {v:5d}  {k[0]:5s} {k[1]}')
+    print(f'FAIL files: {len(failed)}')
+    for p, f in failed[:40]:
+        print(f'  {p}: {"; ".join(f)}')
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == '__main__':
+    main()
