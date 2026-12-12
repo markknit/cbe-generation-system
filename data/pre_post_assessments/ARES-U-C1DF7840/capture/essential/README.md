@@ -17,12 +17,15 @@ P0 brief 20261212T042619Z-P1, 2026-12-11. The 70 existing and 26 planned pre/pos
 | `<stage>/1/fixtures/booklet-codes.json` | issuance record of the synthetic booklet codes (random 96-bit, unique across both stages) |
 | `_previews/` | 100 dpi PNG renders for visual review (not part of a bundle) |
 
-All names, IDs, booklet codes and marks are synthetic. Assessment IDs are four digits whose digit sum is a multiple of 10 (0424, 1360, 5221, 0730).
+All names, IDs, booklet codes and marks are synthetic. Assessment IDs are a three-digit sequence plus a Damm check digit
+(P3 spec at ares_audit `654466da`; reference copied to `scripts/prepost_capture/assessment_id.py`): 0427, 1368, 5223, 0739.
+Re-issued 2026-12-11 from the earlier digit-sum IDs (0424, 1360, 5221, 0730); sequences, booklet codes and marks unchanged.
 
 Build and check (system python: it has reportlab's QR encoder; the venv does not):
 
 ```bash
 /usr/bin/python3 -I scripts/prepost_capture/build_bundle.py            # refuses to overwrite; --replace-unissued while not issued
+/usr/bin/python3 -I scripts/prepost_capture/build_bundle.py --fixtures-only   # rewrite marked set + expected results only, same booklet codes
 /usr/bin/python3 -I scripts/prepost_capture/check_bundle.py data/pre_post_assessments/ARES-U-C1DF7840/capture/essential
 ```
 

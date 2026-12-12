@@ -15,7 +15,8 @@ Checks every <stage>/<form_version>/ bundle under the paper folder, then the PRE
   its stored centre with a 4 mm diameter, written-region and identity-crop outlines, empty second-QR zone, form QR
   decoded on every page with quiet zone and module size); PDF page text (stage, tuple, page number, instruction,
   item and option labels beside their bubbles and outside the circles); fixtures (both QR types decoded on every page,
-  pages paired by booklet code, bubbles read back and compared with expected-results.json); pair ids across stages.
+  pages paired by booklet code, bubbles read back and compared with expected-results.json, synthetic IDs carry a
+  valid Damm check digit (assessment_id.py)); pair ids across stages.
 Exit 0 = no FAIL.
 """
 import glob, hashlib, json, math, os, re, subprocess, sys, tempfile
@@ -24,6 +25,7 @@ from html import unescape
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import qr, sources
+from assessment_id import is_valid_assessment_id
 from PIL import Image
 import jsonschema
 
@@ -400,7 +402,8 @@ def check_fixtures(bdir, key, lay, R, tmp):
             "fixtures include leading-zero, blank, multiple and wrong-stage examples", notes[:200])
     for f in exp["fixtures"]:
         sid = f["identity"]["written_id"]
-        R.check(len(sid) == 4 and sid.isdigit() and sum(map(int, sid)) % 10 == 0, sc, f"{f['fixture_id']} synthetic ID {sid} digit sum is a multiple of 10")
+        R.check(is_valid_assessment_id(sid) and f["identity"]["id_bubbles"] == list(sid), sc,
+                f"{f['fixture_id']} synthetic ID {sid} has a valid Damm check digit and matches its ID bubbles")
         R.check(f["identity"]["name"].startswith("Synthetic"), sc, f"{f['fixture_id']} name is synthetic")
     by = {it["item_id"]: it for it in key["items"]}
     pages_by_idx = {p["page_index"]: p for p in lay["pages"]}
