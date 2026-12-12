@@ -503,6 +503,11 @@ function build(dataPath, lessonNo, specPath, outPath) {
       gy += h + 0.2;
     });
     if (gy - 0.2 > fb) report.errors.push('goals do not fit');
+    if (spec.goals_caption) {   // optional one-line student caption under the goals (hand-added in a spec, e.g. a home-safety line; Mark 2026-12-11)
+      const cw = gw, ch = heightIn(spec.goals_caption, 16, cw) + 0.1;
+      if (gy + ch > fb) report.errors.push('goals caption does not fit');
+      s.addText(spec.goals_caption, { x: T.MX, y: gy, w: cw, h: ch, valign: 'top', fontFace: CFG.font, fontSize: 16, bold: true, color: 'B71C1C', margin: 0, fit: 'none' });
+    }
     const kx = T.MX + gw + 0.4, kw = T.W - T.MX - kx;
     let kpt = 18; const kh = (p) => heightIn('Key words', p + 2, kw - 0.4, true) + 0.15 + spec.key_words.reduce((a, k) => a + heightIn(k.word, p, kw - 0.4, true) + heightIn(k.definition, p - 2, kw - 0.4) + 0.12, 0);
     while (kpt > 14 && kh(kpt) + 0.4 > fb - y) kpt--;
