@@ -12,6 +12,11 @@ For every .docx / .pptx / .html / .pdf under the given paths:
     and (docx/pptx/html) its hyperlinks are exactly the first mention of
     SeaVuria, ARES Education and CC BY-NC 4.0, each to its own URL;
   * a footer-only PDF prints neither organisation URL;
+  * (third update, P0 brief 20261212T181530Z) every full block has
+    "Teacher Involvement" directly after "Content & Pedagogy" and the current
+    Production & Layout text (docx: paragraph order and exact text; PDF: the
+    three items appear consecutively, once per block); every short line has
+    the teacher sentence;
   * docx/pptx: every hyperlink r:id in a part resolves in that part's rels,
     and the attribution URLs are hyperlink targets (relationships check).
 Hyperlink targets and resource URLs are not visible text, so ARES paths such
@@ -38,6 +43,11 @@ MARKERS = ('Aligned with KICD objectives', 'Licensing & Copyright', 'Production 
 BLOCK = ('Licensing & Copyright', 'Production & Layout')
 TOOLS = re.compile(r'Claude|Anthropic|ChatGPT|OpenAI')
 FOOTER_RX = re.compile('^' + re.escape(A['footer']).replace(re.escape(A['year']), r'\d{4}', 1) + '$')
+HDR = {h['label']: f"{h['label']}: {h['text']}" for h in A['header']}
+TEACHER = 'Teacher Involvement'
+TEACHER_SENTENCE = [h['text'] for h in A['header'] if h['label'] == TEACHER][0]
+assert TEACHER_SENTENCE in A['footer'], 'lesson_footer lacks the teacher sentence'
+PDF_RUN = re.sub(r'\s+', '', HDR['Content & Pedagogy'] + HDR[TEACHER] + HDR['Production & Layout'])
 FOOTER_LINKS = [(t, u) for t, u in footer_segments() if u]   # expected (text, url), in order
 
 
@@ -92,6 +102,8 @@ def check_footers(footers):
     for t, links in footers:
         if not FOOTER_RX.match(t):
             fails.append(f'footer text differs from lesson_footer: {t[:90]!r}')
+        if TEACHER_SENTENCE not in t:
+            fails.append('teacher sentence missing from footer line')
         if 'http' in t:
             fails.append('URL printed in footer line')
         if links != FOOTER_LINKS:
@@ -119,6 +131,22 @@ def check_links(z, parts):
     return errs, targets
 
 
+def check_block_paras(paras):
+    """docx/pptx paragraphs: Teacher Involvement right after Content & Pedagogy; P&L current."""
+    fails = []
+    for i, t in enumerate(paras):
+        if t.startswith('Content & Pedagogy: '):
+            if i + 1 >= len(paras) or paras[i + 1] != HDR[TEACHER]:
+                fails.append('Teacher Involvement not directly after Content & Pedagogy')
+        if t.startswith(f'{TEACHER}: ') and t != HDR[TEACHER]:
+            fails.append('Teacher Involvement text differs from yaml')
+        if t.startswith('Production & Layout: ') and t != HDR['Production & Layout']:
+            fails.append('Production & Layout text differs from yaml')
+    if sum(t.startswith('Content & Pedagogy: ') for t in paras) != sum(t == HDR[TEACHER] for t in paras):
+        fails.append('Teacher Involvement count != Content & Pedagogy count')
+    return sorted(set(fails))
+
+
 def check(path):
     p = Path(path)
     ext = p.suffix.lower()
@@ -130,7 +158,7 @@ def check(path):
         parts = [n for n in z.namelist() if re.match(rx, n)]
         paras = ooxml_text(z, parts)
         errs, linked = check_links(z, parts)
-        fails += errs + check_footers(footer_links_ooxml(z, parts))
+        fails += errs + check_footers(footer_links_ooxml(z, parts)) + check_block_paras(paras)
     elif ext == '.html':
         s = p.read_text(encoding='utf-8', errors='ignore')
         paras = [html.unescape(re.sub(r'<[^>]+>', '', s))]
@@ -158,6 +186,10 @@ def check(path):
                     fails.append(f'URL not printed in full block: {u}')
         if ext == '.pdf':
             blocks = flat.count('Licensing&Copyright:')
+            if flat.count(PDF_RUN) != blocks:
+                fails.append(f'Content/Teacher/Production run found {flat.count(PDF_RUN)}x, expected {blocks}')
+            if TEACHER_SENTENCE.replace(' ', '') not in flat:
+                fails.append('teacher sentence missing')
             for u in ORG_URLS:
                 if flat.count(u) != blocks:
                     fails.append(f'{u} printed {flat.count(u)}x, expected {blocks} (full block only)')

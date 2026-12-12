@@ -3,6 +3,11 @@
 and 20261212T180039Z-P1) to EXISTING outputs, without re-rendering and without
 any model call.
 
+Third update (20261212T181530Z): new "Teacher Involvement" item inserted
+directly after "Content & Pedagogy" (paragraph formatting and label run copied
+from it); new Production & Layout text; teacher sentence in the short line.
+OLD_FOOTER / OLD_PRODUCTION also match the previous texts.
+
 Second update (20261212T180039Z): the short footer line prints no URLs; the
 first mention of SeaVuria / ARES Education / CC BY-NC 4.0 is the hyperlink.
 OLD_FOOTER also matches the first update's footer (URLs printed), so running
@@ -52,11 +57,15 @@ OLD_FOOTER = re.compile(
     r'|^© (\d{4}) SeaVuria \(https://www\.seavuria\.org/\) and ARES Education '
     r'\(https://areseducation\.org/\)\. Aligned with KICD objectives\. Developed by SeaVuria; '
     r'technical implementation by ARES Education \(with AI assistance\)\. '
-    r'Licensed under CC BY-NC 4\.0 \(https://creativecommons\.org/licenses/by-nc/4\.0/\)\.$')
+    r'Licensed under CC BY-NC 4\.0 \(https://creativecommons\.org/licenses/by-nc/4\.0/\)\.$'
+    # second 2026-12-12 update (no URLs, no teacher sentence)
+    r'|^© (\d{4}) SeaVuria and ARES Education\. Aligned with KICD objectives\. Developed by SeaVuria; '
+    r'technical implementation by ARES Education \(with AI assistance\)\. '
+    r'Licensed under CC BY-NC 4\.0\.$')
 
 
 def footer_year(m):
-    return m.group(1) or m.group(2)
+    return m.group(1) or m.group(2) or m.group(3)
 OLD_CONTENT = ('Content & Pedagogy: Developed and adapted by the educator team at SeaVuria '
                '(registered 501(c)(3) in the United States and registered NGO in Kenya, '
                'No. 872-850A-BF11), who designed the pedagogical framework, lesson templates '
@@ -66,7 +75,14 @@ OLD_PRODUCTION = re.compile(
     r'Technical layout, structural formatting, and digital optimization/implementation executed '
     r'in partnership with ARES Education \(registered 501\(c\)\(3\) in the United States and Canada '
     r'\(as Afretech Aid\) and registered NGO in Kenya\), with lesson drafting and compilation '
-    r'assisted by AI \((?:Claude, Anthropic|ChatGPT/Codex, OpenAI)\)\.$')
+    r'assisted by AI \((?:Claude, Anthropic|ChatGPT/Codex, OpenAI)\)\.$'
+    # first 2026-12-12 update ("Lessons drafted and compiled ..." sentence)
+    r'|^Production & Layout: Educational design and curriculum sequencing by SeaVuria\. '
+    r'Technical layout, structural formatting, and digital optimization/implementation executed '
+    r'in partnership with ARES Education \(https://areseducation\.org/; registered 501\(c\)\(3\) in the '
+    r'United States and Canada \(as Afretech Aid\) and registered NGO in Kenya\)\. Lessons drafted and '
+    r'compiled by ARES Education \(with AI assistance\)\.$')
+TEACHER = 'Teacher Involvement'   # third update: inserted directly after Content & Pedagogy
 OLD_LICENSING = re.compile(
     r'^Licensing & Copyright: © (\d{4}) SeaVuria and ARES(?: Education)?\. This work is licensed under a '
     r'Creative Commons Attribution-NonCommercial 4\.0 International License \(CC BY-NC 4\.0\)\. ')
@@ -138,6 +154,7 @@ def plain_rpr(run_xml):
 
 def patch_docx_part(xml, rels, kind):
     removed = set()
+    insert_teacher = f'{TEACHER}: ' not in xml   # idempotent: insert once per part
 
     def para(m):
         p = m.group(0)
@@ -151,6 +168,17 @@ def patch_docx_part(xml, rels, kind):
             removed.update(re.findall(r'r:id="([^"]+)"', p))
             body = docx_runs_xml(None, plain_rpr(runs[0]), rels.get, segments=footer_segments(footer_year(fm)))
             return f'{popen}{ppr}{body}</w:p>'
+        if (insert_teacher and t == 'Content & Pedagogy: ' + header_text('Content & Pedagogy', None)):
+            first = runs[0]
+            if text_of(first, W_T) != 'Content & Pedagogy: ':
+                raise ValueError(f'unexpected label run in {kind}: {text_of(first, W_T)!r}')
+            stats[f'{kind}:header:{TEACHER} inserted'] += 1
+            label_run = first.replace('>Content &amp; Pedagogy: <', f'>{TEACHER}: <')
+            if label_run == first:
+                raise ValueError('label run text not found')
+            body_rpr = plain_rpr(runs[1]) if len(runs) > 1 else ''
+            body = docx_runs_xml(header_text(TEACHER, None), body_rpr, rels.get)
+            return p + f'{popen}{ppr}{label_run}{body}</w:p>'
         for label, ok, yr in (('Content & Pedagogy', t == OLD_CONTENT, None),
                               ('Production & Layout', bool(OLD_PRODUCTION.match(t)), None),
                               ('Licensing & Copyright', bool(OLD_LICENSING.match(t)),

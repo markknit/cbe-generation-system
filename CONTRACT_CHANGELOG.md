@@ -11,6 +11,18 @@ only the current version.
 
 ---
 
+## No change (record only) — 2026-12-12 — teacher line + shorter Production & Layout (Mark)
+
+No schema change; `schemaVersion` stays 1.2.0; no `*_data.json` touched. `config/attribution.yaml`: new
+full-block item "Teacher Involvement: Designed with, reviewed, and validated by Kenyan teachers." directly
+after "Content & Pedagogy"; "Production & Layout" now Mark's wording (the sentence "Lessons drafted and
+compiled by ARES Education (with AI assistance)." removed; URL still printed); the short line
+(`lesson_footer`) gains the teacher sentence. `slide_footer` and the pre/post / Teacher Guide footer
+unchanged. Applied in place to the docx/pptx/html/PDF outputs only (`scripts/patch_attribution_2026_12.py`,
+P0 brief 20261212T181530Z-P1). **Partner:** nothing to do.
+
+---
+
 ## No change (record only) — 2026-12-12 — short attribution line: links inside the names (Mark)
 
 No schema change; `schemaVersion` stays 1.2.0; no `*_data.json` touched. The short attribution line
