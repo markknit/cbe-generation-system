@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """package_decks.py - build the teacher-facing package (presentations branch). No model call.
 
-  python3 scripts/package_decks.py --tag pilot_2026-12 [--out DIR] [--no-pdf] [--also-tag TAG ...]
-  (--also-tag adds another tag's pipeline folders, each with its own spec root: the Grade 10 package is --tag grade10 --also-tag pilot_2026-12, P0 2026-12-12)
+  python3 scripts/package_decks.py --tag grade10 [--out DIR] [--no-pdf] [--also-tag TAG ...]
+  (--also-tag adds another tag's pipeline folders, each with its own spec root. Grade 10 does not need it: the four pilot
+   units were moved into the grade10 folders on 2026-12-12 (P0 brief 20261212T171805Z), so the Grade 10 package is --tag grade10 alone.)
 
 Layout (Mark, 2026-12-09):
   <Subject>/<SubStrand>/PrePost_Exam/                      P1's pre/post set for the sub-strand (question booklet(s), answer sheet(s), teacher guide)
@@ -132,7 +133,7 @@ def main():
     ap.add_argument("--out", default="")
     ap.add_argument("--no-pdf", action="store_true", help="skip the PDF export of each deck")
     ap.add_argument("--also-tag", action="append", default=[],
-                    help="also package the sub-strands of this tag's pipeline folders (e.g. pilot_2026-12 into the grade10 package); a sub-strand found under two tags stops the packaging")
+                    help="also package the sub-strands of another tag's pipeline folders; a sub-strand found under two tags stops the packaging")
     a = ap.parse_args()
     roots = [(os.path.join(ROOT, "data", "outputs", f"presentations_{t}"), os.path.join(ROOT, "data", f"presentations_specs_{t}")) for t in [a.tag] + a.also_tag]
     clash = duplicate_substrands(roots)

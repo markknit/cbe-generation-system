@@ -21,15 +21,15 @@ import package_decks  # noqa: E402
 CFU_DIR = cfu_data.DIR
 SURVEY = os.path.join(ROOT, "data", "presentations_specs", "_survey", "survey.jsonl")
 # P0 brief 20261211T030532Z: Bio 7, Phys 11, Chem 1.2/1.3/1.4/2.1, Maths math_* 13. Not chem_1_5, not GS/EM/coremath.
-# The four pilot units (bio_2_1, phys_1_1, chem_3_1, math_1_2) are already built and are not in the ready set.
-PILOT = {"bio_2_1", "phys_1_1", "chem_3_1", "math_1_2"}
 # P0 brief 20261211T222047Z: chem_1_5 (Periodicity, 34 lessons) added; run g10_chem15.
-CHEM = {"chem_1_2", "chem_1_3", "chem_1_4", "chem_2_1", "chem_1_5"}
+# P0 brief 20261212T171805Z: the four pilot units (bio_2_1, phys_1_1, chem_3_1, math_1_2) were moved into the Grade 10
+# folders, so Grade 10 is one set of 40 units / 404 lessons; chem_3_1 (Acids and Bases) joins the Chemistry list.
+CHEM = {"chem_1_2", "chem_1_3", "chem_1_4", "chem_2_1", "chem_1_5", "chem_3_1"}
 
 
 def ready_modules():
     mods = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(CFU_DIR, "*.json")))
-    return [m for m in mods if m not in PILOT and (m.startswith(("bio_", "phys_", "math_")) or m in CHEM)]
+    return [m for m in mods if m.startswith(("bio_", "phys_", "math_")) or m in CHEM]
 
 
 def data_by_unit():
