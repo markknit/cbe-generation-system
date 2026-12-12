@@ -68,6 +68,27 @@ class PrePostLookup(unittest.TestCase):
         self.assertIsNotNone(d)
         self.assertTrue(os.path.basename(d).startswith("Physics_Moments_and_Equilibrium_v"))
 
+class TwoTags(unittest.TestCase):   # --also-tag: the Grade 10 package takes the pilot units from the pilot folders (P0 2026-12-12)
+    def setUp(self):
+        self.t = tempfile.mkdtemp()
+        self.a, self.b = os.path.join(self.t, "presentations_x"), os.path.join(self.t, "presentations_y")
+        for r, sub in ((self.a, "Biology/SS1.2_Chemicals_of_Life"), (self.b, "Biology/SS2.1_Plant_Nutrition"), (self.b, "Physics/SS1.1_Pressure")):
+            os.makedirs(os.path.join(r, "Grade10", sub))
+        open(os.path.join(self.b, "Grade10", "Physics", "SS1.1_Pressure", "SHA256SUMS"), "w").write("")
+
+    def roots(self, *rs):
+        return [(r, r + "_specs") for r in rs]
+
+    def test_distinct_units(self):
+        self.assertEqual(pk.duplicate_substrands(self.roots(self.a, self.b)), [])
+
+    def test_same_unit_under_two_tags(self):
+        os.makedirs(os.path.join(self.a, "Grade10", "Physics", "SS1.1_Pressure"))
+        self.assertEqual(pk.duplicate_substrands(self.roots(self.a, self.b)), ["Physics/SS1.1_Pressure"])
+
+    def test_one_tag(self):
+        self.assertEqual(pk.duplicate_substrands(self.roots(self.a)), [])
+
 
 if __name__ == "__main__":
     unittest.main()

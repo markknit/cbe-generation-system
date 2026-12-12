@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """package_decks.py - build the teacher-facing package (presentations branch). No model call.
 
-  python3 scripts/package_decks.py --tag pilot_2026-12 [--out DIR] [--no-pdf]
+  python3 scripts/package_decks.py --tag pilot_2026-12 [--out DIR] [--no-pdf] [--also-tag TAG ...]
+  (--also-tag adds another tag's pipeline folders, each with its own spec root: the Grade 10 package is --tag grade10 --also-tag pilot_2026-12, P0 2026-12-12)
 
 Layout (Mark, 2026-12-09):
   <Subject>/<SubStrand>/PrePost_Exam/                      P1's pre/post set for the sub-strand (question booklet(s), answer sheet(s), teacher guide)
@@ -113,78 +114,94 @@ def to_pdf(pptx, dest_dir):
     return os.path.exists(pdf)
 
 
+def duplicate_substrands(roots):
+    """<Subject>/<SubStrand> names found under more than one deck root (the package has one folder per sub-strand)."""
+    seen, dup = {}, []
+    for deck_root, _ in roots:
+        for d in sorted(glob.glob(os.path.join(deck_root, "Grade*", "*", "*"))):
+            if not os.path.isdir(d): continue
+            k = "/".join(d.split(os.sep)[-2:])
+            if k in seen and seen[k] != deck_root: dup.append(k)
+            seen.setdefault(k, deck_root)
+    return sorted(set(dup))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True)
     ap.add_argument("--out", default="")
     ap.add_argument("--no-pdf", action="store_true", help="skip the PDF export of each deck")
+    ap.add_argument("--also-tag", action="append", default=[],
+                    help="also package the sub-strands of this tag's pipeline folders (e.g. pilot_2026-12 into the grade10 package); a sub-strand found under two tags stops the packaging")
     a = ap.parse_args()
-    deck_root = os.path.join(ROOT, "data", "outputs", f"presentations_{a.tag}")
-    spec_root = os.path.join(ROOT, "data", f"presentations_specs_{a.tag}")
+    roots = [(os.path.join(ROOT, "data", "outputs", f"presentations_{t}"), os.path.join(ROOT, "data", f"presentations_specs_{t}")) for t in [a.tag] + a.also_tag]
+    clash = duplicate_substrands(roots)
+    if clash: sys.exit("package_decks: sub-strand under more than one tag: " + ", ".join(clash))
     out = os.path.abspath(a.out or os.path.join(ROOT, "data", "outputs", f"presentations_{a.tag}_package"))
     if os.path.exists(out):
         shutil.rmtree(out)   # the package is rebuilt from the pipeline folders every time
     jroot = os.path.join(out, "_json_for_lesson_editor")
     n, gaps, art_counts = 0, [], []
-    for grade_dir in sorted(glob.glob(os.path.join(deck_root, "Grade*"))):
-        for subj_dir in sorted(glob.glob(os.path.join(grade_dir, "*"))):
-            subj = os.path.basename(subj_dir)
-            for sub_dir in sorted(glob.glob(os.path.join(subj_dir, "*"))):
-                sub = os.path.basename(sub_dir)
-                data_path = stamp_ids.data_for("Mathematics" if subj in ("Maths", "Mathematics") else subj, sub)
-                data = json.load(open(data_path, encoding="utf8")) if data_path else None
-                sdir = os.path.join(out, subj, sub)
-                os.makedirs(sdir, exist_ok=True)
-                v2dir = os.path.dirname(data_path) if data_path else None
-                pdfdir = v2dir.replace(os.sep + "v2" + os.sep, os.sep + "v2" + os.sep + "PDF" + os.sep) if v2dir else None
-                # pre/post exam for the sub-strand
-                pp = latest_prepost(data["META"]["subject"], data["META"]["substrand_name"]) if data else None
-                if pp:
-                    os.makedirs(os.path.join(sdir, "PrePost_Exam"))
-                    for f in sorted(os.listdir(pp)):
-                        if "BuildLog" in f: continue
-                        if "_TeacherGuide_v" in f and any("_TeacherGuide_Core_" in g for g in os.listdir(pp)): continue   # Maths: P1's Core-only guide replaces the both-papers guide (Mark, 2026-12-10)
-                        if subj in ("Maths", "Mathematics") and "_Essential_" in f: continue   # Core papers only (Mark, 2026-12-09 evening: the Essential papers were an error; Core is the Mathematics set)
-                        shutil.copy2(os.path.join(pp, f), os.path.join(sdir, "PrePost_Exam", f))
-                else: gaps.append(f"{subj}/{sub}: no pre/post folder found")
-                # whole-sub-strand lesson plan documents
-                seq_pdf = None
-                if v2dir:
-                    wdir = os.path.join(sdir, "Lesson_plans"); os.makedirs(wdir)
-                    for f in sorted(glob.glob(os.path.join(v2dir, "*.docx"))): shutil.copy2(f, wdir)
-                    for f in sorted(glob.glob(os.path.join(pdfdir, "*.pdf"))):
-                        shutil.copy2(f, wdir)
-                sub_specs = []
-                for deck in sorted(glob.glob(os.path.join(sub_dir, "*.pptx"))):
-                    base = os.path.basename(deck)[:-5]
-                    m = re.search(r"_L(\d+)_(.+)$", base)
-                    ln, title = int(m.group(1)), m.group(2)
-                    pdir = os.path.join(sdir, "Presentations", f"Lesson_{ln:02d}_{title}")
-                    os.makedirs(pdir)
-                    shutil.copy2(deck, pdir)
-                    if not a.no_pdf and not to_pdf(deck, pdir): gaps.append(f"{subj}/{sub} L{ln}: PDF export failed")
-                    aids = deck[:-5] + "_aids"
-                    if os.path.isdir(aids):
-                        shutil.copytree(aids, os.path.join(pdir, "Teacher_aids"))
-                    jdir = os.path.join(jroot, subj, sub)
-                    os.makedirs(jdir, exist_ok=True)
-                    sp = os.path.join(spec_root, subj, sub, f"L{ln}.spec.json")
-                    if os.path.exists(sp): sub_specs.append(sp)
-                    for src, name in ((os.path.join(spec_root, subj, sub, f"L{ln}.spec.json"), f"L{ln:02d}.spec.json"),
-                                      (os.path.join(spec_root, subj, sub, f"L{ln}.aids.json"), f"L{ln:02d}.aids.json"),
-                                      (os.path.join(spec_root, subj, sub, f"L{ln}.buildlog.json"), f"L{ln:02d}.buildlog.json"),
-                                      (deck[:-5] + ".layout.json", f"L{ln:02d}.layout.json")):
-                        if os.path.exists(src):
-                            shutil.copy2(src, os.path.join(jdir, name))
-                    if data:
-                        les = next((l for l in data["LESSONS"] if l["number"] == ln), {})
-                        ids = {"unitId": data["META"].get("unitId"), "lessonId": les.get("lessonId"), "substrand_id": data["META"].get("substrand_id"),
-                               "substrand_name": data["META"].get("substrand_name"), "folder": sub, "lesson": ln, "deck": os.path.basename(deck)}
-                        json.dump(ids, open(os.path.join(jdir, f"L{ln:02d}.ids.json"), "w"), indent=1)
-                    n += 1
-                if sub_specs:   # pictures for the lesson editor: exactly the art ids this sub-strand's specs name
-                    ids = copy_art(sub_specs, os.path.join(jroot, subj, sub, "art"))
-                    art_counts.append((f"{subj}/{sub}", len(ids)))
+    for deck_root, spec_root in roots:
+        for grade_dir in sorted(glob.glob(os.path.join(deck_root, "Grade*"))):
+            for subj_dir in sorted(glob.glob(os.path.join(grade_dir, "*"))):
+                subj = os.path.basename(subj_dir)
+                for sub_dir in sorted(glob.glob(os.path.join(subj_dir, "*"))):
+                    sub = os.path.basename(sub_dir)
+                    data_path = stamp_ids.data_for("Mathematics" if subj in ("Maths", "Mathematics") else subj, sub)
+                    data = json.load(open(data_path, encoding="utf8")) if data_path else None
+                    sdir = os.path.join(out, subj, sub)
+                    os.makedirs(sdir, exist_ok=True)
+                    v2dir = os.path.dirname(data_path) if data_path else None
+                    pdfdir = v2dir.replace(os.sep + "v2" + os.sep, os.sep + "v2" + os.sep + "PDF" + os.sep) if v2dir else None
+                    # pre/post exam for the sub-strand
+                    pp = latest_prepost(data["META"]["subject"], data["META"]["substrand_name"]) if data else None
+                    if pp:
+                        os.makedirs(os.path.join(sdir, "PrePost_Exam"))
+                        for f in sorted(os.listdir(pp)):
+                            if "BuildLog" in f: continue
+                            if "_TeacherGuide_v" in f and any("_TeacherGuide_Core_" in g for g in os.listdir(pp)): continue   # Maths: P1's Core-only guide replaces the both-papers guide (Mark, 2026-12-10)
+                            if subj in ("Maths", "Mathematics") and "_Essential_" in f: continue   # Core papers only (Mark, 2026-12-09 evening: the Essential papers were an error; Core is the Mathematics set)
+                            shutil.copy2(os.path.join(pp, f), os.path.join(sdir, "PrePost_Exam", f))
+                    else: gaps.append(f"{subj}/{sub}: no pre/post folder found")
+                    # whole-sub-strand lesson plan documents
+                    seq_pdf = None
+                    if v2dir:
+                        wdir = os.path.join(sdir, "Lesson_plans"); os.makedirs(wdir)
+                        for f in sorted(glob.glob(os.path.join(v2dir, "*.docx"))): shutil.copy2(f, wdir)
+                        for f in sorted(glob.glob(os.path.join(pdfdir, "*.pdf"))):
+                            shutil.copy2(f, wdir)
+                    sub_specs = []
+                    for deck in sorted(glob.glob(os.path.join(sub_dir, "*.pptx"))):
+                        base = os.path.basename(deck)[:-5]
+                        m = re.search(r"_L(\d+)_(.+)$", base)
+                        ln, title = int(m.group(1)), m.group(2)
+                        pdir = os.path.join(sdir, "Presentations", f"Lesson_{ln:02d}_{title}")
+                        os.makedirs(pdir)
+                        shutil.copy2(deck, pdir)
+                        if not a.no_pdf and not to_pdf(deck, pdir): gaps.append(f"{subj}/{sub} L{ln}: PDF export failed")
+                        aids = deck[:-5] + "_aids"
+                        if os.path.isdir(aids):
+                            shutil.copytree(aids, os.path.join(pdir, "Teacher_aids"))
+                        jdir = os.path.join(jroot, subj, sub)
+                        os.makedirs(jdir, exist_ok=True)
+                        sp = os.path.join(spec_root, subj, sub, f"L{ln}.spec.json")
+                        if os.path.exists(sp): sub_specs.append(sp)
+                        for src, name in ((os.path.join(spec_root, subj, sub, f"L{ln}.spec.json"), f"L{ln:02d}.spec.json"),
+                                          (os.path.join(spec_root, subj, sub, f"L{ln}.aids.json"), f"L{ln:02d}.aids.json"),
+                                          (os.path.join(spec_root, subj, sub, f"L{ln}.buildlog.json"), f"L{ln:02d}.buildlog.json"),
+                                          (deck[:-5] + ".layout.json", f"L{ln:02d}.layout.json")):
+                            if os.path.exists(src):
+                                shutil.copy2(src, os.path.join(jdir, name))
+                        if data:
+                            les = next((l for l in data["LESSONS"] if l["number"] == ln), {})
+                            ids = {"unitId": data["META"].get("unitId"), "lessonId": les.get("lessonId"), "substrand_id": data["META"].get("substrand_id"),
+                                   "substrand_name": data["META"].get("substrand_name"), "folder": sub, "lesson": ln, "deck": os.path.basename(deck)}
+                            json.dump(ids, open(os.path.join(jdir, f"L{ln:02d}.ids.json"), "w"), indent=1)
+                        n += 1
+                    if sub_specs:   # pictures for the lesson editor: exactly the art ids this sub-strand's specs name
+                        ids = copy_art(sub_specs, os.path.join(jroot, subj, sub, "art"))
+                        art_counts.append((f"{subj}/{sub}", len(ids)))
     open(os.path.join(out, "README.txt"), "w").write(
         "Teacher package. Subject / sub-strand / (PrePost_Exam, Lesson_plans, Presentations).\n"
         "Lesson_plans: the sub-strand's lesson sequence, summary table and final explanation (Word and PDF), kept together as one unit.\n"
