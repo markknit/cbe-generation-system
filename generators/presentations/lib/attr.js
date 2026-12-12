@@ -28,4 +28,37 @@ function footerText(attr, meta, lessonNo, full) {
   return `${full ? attr.lessonFooter : attr.slideFooter} · ${generatedFooter(meta, lessonNo)}`;
 }
 
-module.exports = { deckAttribution, generatedFooter, footerText };
+// Names in the attribution text that carry a website. A name is linked wherever it appears in the footer, and the
+// URL stays printed beside its first mention (printed copies lose links; schools are offline). Mark, 2026-12-12.
+// The URLs are taken from the text itself ("Name (https://...)"), so attribution.yaml stays the only source.
+function linkMap(text, licenseName) {
+  const map = {};
+  for (const name of ['SeaVuria', 'ARES Education', licenseName].filter(Boolean)) {
+    const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = new RegExp(esc + ' \\((https?://[^)\\s]+)\\)').exec(text);
+    if (m) map[name] = m[1];
+  }
+  return map;
+}
+// The footer as text runs: names and printed URLs become hyperlinks; everything else is plain. Joined, the runs equal footerText().
+function footerRuns(attr, meta, lessonNo, full, runOpts = {}) {
+  const txt = footerText(attr, meta, lessonNo, full);
+  const map = full ? linkMap(attr.lessonFooter, attr.licenseName) : {};
+  const urls = [...new Set(Object.values(map))];
+  const keys = [...Object.keys(map), ...urls].sort((a, b) => b.length - a.length);
+  if (!keys.length) return [{ text: txt, options: { ...runOpts } }];
+  const re = new RegExp(keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  const runs = []; let last = 0, m;
+  while ((m = re.exec(txt))) {
+    if (m.index > last) runs.push({ text: txt.slice(last, m.index), options: { ...runOpts } });
+    const url = map[m[0]] || m[0];
+    runs.push({ text: m[0], options: { ...runOpts, hyperlink: { url, tooltip: url } } });
+    last = m.index + m[0].length;
+  }
+  if (last < txt.length) runs.push({ text: txt.slice(last), options: { ...runOpts } });
+  return runs;
+}
+// The URLs a full footer may link to (validator: allowed on the title and last slide only).
+function attributionUrls(attr) { return new Set(Object.values(linkMap(attr.lessonFooter, attr.licenseName))); }
+
+module.exports = { deckAttribution, generatedFooter, footerText, footerRuns, attributionUrls };

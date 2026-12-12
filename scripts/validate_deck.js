@@ -12,7 +12,7 @@
 const fs = require('fs');
 const JSZip = require('jszip');
 const { CFG, PHASE_ORDER } = require('../generators/presentations/lib/theme');
-const { deckAttribution, footerText } = require('../generators/presentations/lib/attr');
+const { deckAttribution, footerText, attributionUrls } = require('../generators/presentations/lib/attr');
 const { resourceIndex } = require('../generators/presentations/lib/resources');
 const { lessonLength } = require('../generators/presentations/build_deck');
 const { drivingQuestion } = require('../generators/presentations/lib/unit');
@@ -55,7 +55,7 @@ async function readDeck(file) {
     const alts = [...xml.matchAll(/<p:cNvPr [^>]*descr="([^"]*)"/g)].map(m => dec(m[1]));
     const sizes = [...xml.matchAll(/<a:rPr[^>]*\bsz="(\d+)"[^>]*>/g)].map(m => +m[1] / 100);
     const fonts = new Set([...xml.matchAll(/typeface="([^"]+)"/g)].map(m => m[1]));
-    slides.push({ path: sp, xml, hidden: /<p:sld [^>]*show="0"/.test(xml), text: texts(xml), notes, links, alts, sizes, fonts });
+    slides.push({ path: sp, xml, hidden: /<p:sld [^>]*show="0"/.test(xml), text: texts(xml), paras: paraTexts(xml), notes, links, alts, sizes, fonts });
   }
   return slides;
 }
@@ -159,7 +159,7 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
   // --- footer + logos on every slide; text from attribution.yaml
   slides.forEach((s, i) => {
     const full = i === 0 || i === slides.length - 1, want = footerText(attr, meta, lessonNo, full);
-    if (!s.text.some(t => t.trim() === want)) E('S8', i + 1, `footer text missing or not equal to attribution output${full ? ' (full lesson_footer expected on title and last slide)' : ''}`);
+    if (!s.paras.some(t => t.trim() === want)) E('S8', i + 1, `footer text missing or not equal to attribution output${full ? ' (full lesson_footer expected on title and last slide)' : ''}`);
     if (!s.alts.includes('SeaVuria logo') || !s.alts.includes('ARES Education logo')) E('S8', i + 1, 'both logos (by alt text) must be on every slide');
   });
   // --- fonts (Calibri only) and text size floor
@@ -179,8 +179,14 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
   });
   const quizOk = quizLinks.allowedUrls(data.META, lessonNo);
   // --- links (Overrides 2/3): only ares.local links of this lesson's resourceLinks; icon alt text; URL also in notes
+  const attrUrls = attributionUrls(attr);   // footer links to SeaVuria, ARES Education and the licence (Mark, 2026-12-12)
   slides.forEach((s, i) => {
     for (const u of s.links) {
+      if (attrUrls.has(u)) {   // allowed only in the full footer of the title and last slide, with the URL printed in that line
+        const full = i === 0 || i === slides.length - 1, want = footerText(attr, meta, lessonNo, true);
+        if (!full || !s.paras.some(t => t.trim() === want && t.includes(u))) E('L1', i + 1, `attribution link outside the title/last-slide footer: ${u}`);
+        continue;
+      }
       const isQuiz = /^http:\/\/ares\.local\/quiz\//.test(u);   // quiz-question links (Mark 2026-11-21): must match the registry's current version for this lesson
       if (isQuiz) { if (!quizOk.has(u)) E('L7', i + 1, `quiz link not in data/quiz_registry.json for this lesson at its current version (regenerate the deck after a quiz version change): ${u}`); }
       else if (!urls.has(u)) E('L1', i + 1, `hyperlink not in this lesson's resourceLinks: ${u}`);
