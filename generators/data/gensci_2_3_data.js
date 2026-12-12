@@ -10,7 +10,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS2.3_Chemical_Bonding",
     "filePrefix": "Codex_General_Science_Chemical_Bonding",
     "titleDoc": "GENERAL SCIENCE GRADE 10: CHEMICAL BONDING",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.3 • 14 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.3 • 14 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Matter and Chemical Reactions",

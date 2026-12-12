@@ -1,0 +1,315 @@
+{
+ "unitId": "ARES-U-C1DF7840",
+ "module": "essmath_1_2",
+ "version": "v3",
+ "papers": "essential",
+ "essential": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Mixes up the base and the index: reads a power as base × index (4³ = 12, 5² = 10), or swaps the base and the index.",
+  "M2": "Ignores where the minus sign is: thinks −3⁴ = 81 (the minus is part of the base) or that squaring a negative number gives a negative answer.",
+  "M3": "Uses the wrong operation on the indices: multiplies them in a product (2³ × 2⁴ = 2¹²), or divides them (or adds them) in a quotient (6⁹ ÷ 6³ = 6³).",
+  "M4": "Works on the bases as well: multiplies, adds or divides the bases (7² × 7⁵ = 49⁷, 6⁹ ÷ 6³ = 1⁶), or uses a law when the bases are different (2³ × 3² = 6⁵).",
+  "M5": "Treats adding powers like multiplying them: 2³ + 2² = 2⁵, or 5³ + 5³ = 5⁶.",
+  "M6": "Stops before every factor is prime: calls 8 × 25 or 10² × 2 the prime-factor form of 200.",
+  "M7": "Adds the indices in a power of a power: (5²)³ = 5⁵, because it looks like 5² × 5³.",
+  "M8": "Thinks a zero index gives 0 or leaves the base (4⁰ = 0 or 4⁰ = 4), or mixes up a zero index with a zero base (0⁴ = 1).",
+  "M9": "Uses the wrong operation for a counting situation: adds the group sizes instead of multiplying them, or adds an extra factor when a count is doubled (two equal stacks of 5³ = 5⁴).",
+  "calc": "An arithmetic slip, or an operation unrelated to the idea being tested."
+ },
+ "items": {
+  "N1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M2",
+    "B": "M1",
+    "D": "calc"
+   },
+   "stem": "What is the value of −3⁴?",
+   "opts": [
+    "81",
+    "−12",
+    "−81",
+    "−243"
+   ],
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "a) express numbers in index form"
+  },
+  "N2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M6",
+    "B": "M6",
+    "C": "calc"
+   },
+   "stem": "Which of these shows 200 as a product of powers of prime numbers?",
+   "opts": [
+    "8 × 25",
+    "10² × 2",
+    "2² × 5³",
+    "2³ × 5²"
+   ],
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "a) express numbers in index form (prime factors)"
+  },
+  "P1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M3",
+    "C": "M4",
+    "D": "M4"
+   },
+   "stem": "Write 7² × 7⁵ as a single power.",
+   "opts": [
+    "7¹⁰",
+    "7⁷",
+    "49⁷",
+    "14⁷"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "b), c) product law"
+  },
+  "P2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M3",
+    "C": "M4",
+    "D": "M3"
+   },
+   "stem": "Which working gives 6⁹ ÷ 6³ correctly?",
+   "opts": [
+    "Subtract the indices: 9 − 3 = 6, so 6⁶",
+    "Divide the indices: 9 ÷ 3 = 3, so 6³",
+    "Divide the bases and subtract: 6 ÷ 6 = 1, so 1⁶",
+    "Add the indices: 9 + 3 = 12, so 6¹²"
+   ],
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "b), c) quotient law"
+  },
+  "P3": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M7",
+    "C": "calc",
+    "D": "M4"
+   },
+   "stem": "Write (5²)³ as a single power.",
+   "opts": [
+    "5⁶",
+    "5⁵",
+    "5⁸",
+    "10⁶"
+   ],
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "b), c) power of a power"
+  },
+  "P4": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M8",
+    "B": "M8",
+    "C": "M1"
+   },
+   "stem": "What is the value of 4⁰ × 4²?",
+   "opts": [
+    "0",
+    "64",
+    "8",
+    "16"
+   ],
+   "lines": null,
+   "lessons": "L2, L5",
+   "outcome": "b), c) zero index"
+  },
+  "P5": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M5",
+    "C": "M3",
+    "D": "M1"
+   },
+   "stem": "What is the value of 2³ + 2²?",
+   "opts": [
+    "32",
+    "12",
+    "64",
+    "10"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "c) numerical computation (laws apply to products, not sums)"
+  },
+  "T1": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "F",
+    "T",
+    "T",
+    "F"
+   ],
+   "wrong": {
+    "i": "M4",
+    "ii": "M7",
+    "iii": "M8",
+    "iv": "M1"
+   },
+   "stem": "Decide whether each statement is True or False.",
+   "opts": null,
+   "lines": [
+    "2³ × 3² = 6⁵",
+    "(2⁴)² = 2⁸",
+    "0⁴ = 0",
+    "4³ = 12"
+   ],
+   "lessons": "L1, L2, L4, L5",
+   "outcome": "a), b), c) notation and laws"
+  },
+  "A1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M9",
+    "C": "M3",
+    "D": "M1"
+   },
+   "stem": "A shop in Kisumu packs 3² sweets in a packet and 3³ packets in a box. How many sweets are in one box?",
+   "opts": [
+    "243",
+    "36",
+    "729",
+    "54"
+   ],
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "c), d) use of indices in computations (real life)"
+  },
+  "A2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M9",
+    "B": "M4",
+    "D": "M5"
+   },
+   "stem": "A store in Eldoret has a stack of maize bags 5 long, 5 wide and 5 high, so it holds 5³ bags. An identical second stack is added. Which expression gives the total number of bags?",
+   "opts": [
+    "5⁴",
+    "10³",
+    "2 × 5³",
+    "5⁶"
+   ],
+   "lines": null,
+   "lessons": "L7",
+   "outcome": "c), d) use of indices in computations (real life)"
+  },
+  "A3": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "calc",
+    "B": "M1",
+    "C": "calc"
+   },
+   "stem": "A ward has 63 480 people. Rounded to the nearest thousand, which shows this number using a power of 10?",
+   "opts": [
+    "64 × 10³",
+    "63 × 30",
+    "63 × 10⁴",
+    "63 × 10³"
+   ],
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "a), d) index form in different situations (nearest thousand)"
+  },
+  "S1": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M4",
+   "stem": "When two powers are multiplied, you can add the indices.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "Understanding check (b)"
+  },
+  "S2": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M2",
+   "stem": "Squaring a negative number gives a negative answer.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "Understanding check (a)"
+  },
+  "S3": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M8",
+   "stem": "A number other than 0, raised to the power 0, is equal to 1.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "Understanding check (b)"
+  },
+  "W1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M7",
+    "C": "M7",
+    "D": "calc"
+   },
+   "stem": "Who is right?",
+   "opts": [
+    "Wanjiru",
+    "Otieno",
+    "Both of them",
+    "Neither of them"
+   ],
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "b), c) power of a power"
+  },
+  "W2": {
+   "paper": "ess",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "stem": null,
+   "opts": null,
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "b), c) power of a power"
+  }
+ }
+}

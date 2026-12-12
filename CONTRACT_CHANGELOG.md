@@ -11,6 +11,40 @@ only the current version.
 
 ---
 
+## No change (record only) — 2026-12-12 — teacher line + shorter Production & Layout (Mark)
+
+No schema change; `schemaVersion` stays 1.2.0; no `*_data.json` touched. `config/attribution.yaml`: new
+full-block item "Teacher Involvement: Designed with, reviewed, and validated by Kenyan teachers." directly
+after "Content & Pedagogy"; "Production & Layout" now Mark's wording (the sentence "Lessons drafted and
+compiled by ARES Education (with AI assistance)." removed; URL still printed); the short line
+(`lesson_footer`) gains the teacher sentence. `slide_footer` and the pre/post / Teacher Guide footer
+unchanged. Applied in place to the docx/pptx/html/PDF outputs only (`scripts/patch_attribution_2026_12.py`,
+P0 brief 20261212T181530Z-P1). **Partner:** nothing to do.
+
+---
+
+## No change (record only) — 2026-12-12 — short attribution line: links inside the names (Mark)
+
+No schema change; `schemaVersion` stays 1.2.0; no `*_data.json` touched. The short attribution line
+(`lesson_footer` in `config/attribution.yaml`) no longer prints URLs: "SeaVuria", "ARES Education" and
+"CC BY-NC 4.0" (first mention of each) are the hyperlinks. The full attribution block at the top of each
+document still prints all three URLs. Applied in place to the docx/pptx/html/PDF outputs only
+(`scripts/patch_attribution_2026_12.py`, P0 brief 20261212T180039Z-P1). **Partner:** nothing to do.
+
+---
+
+## Data note (no revision) — 2026-12-12 — resource `source` label "Seavuria" → "SeaVuria" (Mark: correct spelling)
+
+No schema change; `schemaVersion` stays 1.2.0; no ID, lesson or link changed. In 18 `*_data.json` under
+`data/outputs/v2` (Bio, Chem, Phys, GS 2.4, Grade 11 Bio), 202 `resourceLinks.*.source` values changed from
+`"Seavuria"` to `"SeaVuria"`. `direct_url` / `search_url` keep the real ARES folder name
+(`http://ares.local/modules/Seavuria/...`), so every link is unchanged. Code: `src/ares_recommender.py`
+(`display_source`) and `generators/aresResources.js` (the "Source:" credit) now print "SeaVuria".
+Attribution text is not part of the JSON (it comes from `config/attribution.yaml` at render time).
+**Partner:** nothing to do, unless something matches on the exact source string `Seavuria`.
+
+---
+
 ## Data note (no revision) — 2026-12-11 — Chemistry Grade 10 `substrand_id` values match KICD (issue #28)
 
 No schema change; `schemaVersion` stays 1.2.0; every `unitId` and `lessonId` is unchanged; no lesson added,

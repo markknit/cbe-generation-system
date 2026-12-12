@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Essential_Mathematics/SS2.4_Area_of_Polygons",
     "filePrefix": "Codex_Essential_Mathematics_Area_of_Polygons",
     "titleDoc": "ESSENTIAL MATHEMATICS GRADE 10: AREA OF POLYGONS",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.4 • 11 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.4 • 11 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Measurement and Geometry",

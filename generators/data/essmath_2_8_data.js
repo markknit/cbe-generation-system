@@ -10,7 +10,7 @@ module.exports = {
     "outputDir": "v2/Essential_Mathematics/SS2.8_Commercial_Arithmetic_1",
     "filePrefix": "Codex_Essential_Mathematics_Commercial_Arithmetic_1",
     "titleDoc": "ESSENTIAL MATHEMATICS GRADE 10: COMMERCIAL ARITHMETIC 1",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.8 • 9 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.8 • 9 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Measurements and Geometry",

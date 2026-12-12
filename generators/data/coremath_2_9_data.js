@@ -10,7 +10,7 @@ module.exports = {
     "outputDir": "v2/Core_Mathematics/SS2.9_Linear_Motion",
     "filePrefix": "Codex_Core_Mathematics_Linear_Motion",
     "titleDoc": "CORE MATHEMATICS GRADE 10: LINEAR MOTION",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.9 • 12 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.9 • 12 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Measurements and Geometry",

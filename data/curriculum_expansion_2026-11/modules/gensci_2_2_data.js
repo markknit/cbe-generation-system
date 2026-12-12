@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS2.2_Chemical_Families",
     "filePrefix": "Codex_General_Science_Chemical_Families",
     "titleDoc": "GENERAL SCIENCE GRADE 10: CHEMICAL FAMILIES",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.2 • 12 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.2 • 12 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Matter and Chemical Reactions",

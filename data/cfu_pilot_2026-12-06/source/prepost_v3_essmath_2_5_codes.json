@@ -1,0 +1,315 @@
+{
+ "unitId": "ARES-U-NBGMVY5B",
+ "module": "essmath_2_5",
+ "version": "v3",
+ "papers": "essential",
+ "essential": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Mixes up the radius and the diameter: uses the diameter where the radius is needed.",
+  "M2": "Uses the wrong angle fraction: θ/180 instead of θ/360, 360/θ, no fraction at all (the whole circle), or reads a fraction such as ¼ as 25°.",
+  "M3": "Mixes up length and area: uses the arc length (θ/360 × 2πr) or the circumference instead of the area.",
+  "M4": "Mixes up the regions: calls the region between two radii and an arc a segment (or a chord and an arc a sector), or works out the other part of the circle instead of the part asked for.",
+  "M5": "Splits a segment wrongly: adds the triangle to the sector, takes the triangle from the whole circle, or removes the triangle as well as the sector.",
+  "M6": "Treats the major segment as the major sector: leaves out the central triangle.",
+  "M7": "Thinks cutting off a cap removes a whole wedge: subtracts the sector, not the segment.",
+  "M8": "Gets the squared radius wrong: uses πr instead of πr², or thinks that doubling the radius doubles the area.",
+  "M9": "Uses the chord length as if it were the radius.",
+  "calc": "An arithmetic slip, or an operation unrelated to the idea being tested."
+ },
+ "items": {
+  "B1": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "T",
+    "F",
+    "F",
+    "F"
+   ],
+   "wrong": {
+    "i": "M4",
+    "ii": "M4",
+    "iii": "M5",
+    "iv": "M8"
+   },
+   "stem": "Decide whether each statement is True or False.",
+   "opts": null,
+   "lines": [
+    "A sector is the region between two radii and an arc.",
+    "The region between two radii and the minor arc is called a minor segment.",
+    "A minor segment has a larger area than the minor sector with the same two ends.",
+    "If the radius of a sector is doubled and the angle stays the same, the area is doubled."
+   ],
+   "lessons": "L1, L4, L9",
+   "outcome": "a) sector; b) segment (boundaries); radius scaling"
+  },
+  "R1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M3",
+    "C": "M1",
+    "D": "M2"
+   },
+   "stem": "A round mat in Nyeri has a diameter of 28 cm. A sector of the mat with a central angle of 135° is painted. What is the area of the painted sector?   (Use π = 22/7.)",
+   "opts": [
+    "33 cm²",
+    "231 cm²",
+    "924 cm²",
+    "462 cm²"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "a) area of a sector"
+  },
+  "R2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M3",
+    "C": "M2",
+    "D": "M1"
+   },
+   "stem": "Which working gives the area of a sector with radius 6 cm and central angle 120°?",
+   "opts": [
+    "(120/360) × π × 6²",
+    "(120/360) × 2 × π × 6",
+    "(360/120) × π × 6²",
+    "(120/360) × π × 12²"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "a) area of a sector"
+  },
+  "R3": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M8",
+    "B": "M3",
+    "D": "M2"
+   },
+   "stem": "A sector has radius 10 cm and central angle 72°. What is its area, in terms of π?",
+   "opts": [
+    "2π cm²",
+    "4π cm²",
+    "20π cm²",
+    "40π cm²"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "a) area of a sector (exact form)"
+  },
+  "R4": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M2",
+    "B": "M2",
+    "D": "M4"
+   },
+   "stem": "A circle has an area of 616 cm². A sector of this circle has an area of 154 cm². What is the central angle of the sector?",
+   "opts": [
+    "25°",
+    "45°",
+    "90°",
+    "270°"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "a) sector fraction of the circle"
+  },
+  "G1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M5",
+    "B": "M5",
+    "C": "calc"
+   },
+   "stem": "A chord cuts off a minor segment from a circle of radius 4 cm. The ends of the chord make an angle of 90° at the centre. What is the area of the minor segment, in terms of π?",
+   "opts": [
+    "(4π + 8) cm²",
+    "(16π − 8) cm²",
+    "(4π − 16) cm²",
+    "(4π − 8) cm²"
+   ],
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "b) area of a segment"
+  },
+  "G2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M6",
+    "C": "M5",
+    "D": "calc"
+   },
+   "stem": "A round table top in Machakos has radius 21 cm. A straight cut removes a minor segment of area 126 cm². The ends of the cut make an angle of 90° at the centre. What is the area of the major segment that is left?   (Use π = 22/7.)",
+   "opts": [
+    "1 039.5 cm²",
+    "1 260 cm²",
+    "1 165.5 cm²",
+    "1 512 cm²"
+   ],
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "b) area of a segment (major segment)"
+  },
+  "G3": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M9",
+    "C": "M3",
+    "D": "M2"
+   },
+   "stem": "A circle has centre O and radius 10 cm. The chord AB is about 14.1 cm long and angle AOB is 90°. Which working gives the area of sector AOB?",
+   "opts": [
+    "(90/360) × π × 10²",
+    "(90/360) × π × 14.1²",
+    "(90/360) × 2 × π × 10",
+    "(90/180) × π × 10²"
+   ],
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "a), b) the radius, not the chord"
+  },
+  "A1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M8",
+    "B": "M3",
+    "C": "M2"
+   },
+   "stem": "A school gate in Nakuru is 1.4 m wide. It swings through 90° about its hinge. On a plan of the ground, the region it sweeps is a sector. What is the area of this sector?   (Use π = 22/7.)",
+   "opts": [
+    "1.1 m²",
+    "2.2 m²",
+    "6.16 m²",
+    "1.54 m²"
+   ],
+   "lines": null,
+   "lessons": "L7",
+   "outcome": "c) apply in real-life situations"
+  },
+  "A2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M7",
+    "B": "M5",
+    "D": "M6"
+   },
+   "stem": "A decorator cuts a cap (a minor segment) off a round board along the chord AB. O is the centre. Which expression gives the area of the board that is left?",
+   "opts": [
+    "circle − sector AOB",
+    "circle − sector AOB − triangle AOB",
+    "major sector AOB + triangle AOB",
+    "major sector AOB on its own"
+   ],
+   "lines": null,
+   "lessons": "L5, L8",
+   "outcome": "b), c) major segment in an application"
+  },
+  "A3": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M3",
+    "C": "M1",
+    "D": "M2"
+   },
+   "stem": "A round cake in Mombasa has a diameter of 28 cm. It is cut into 8 equal slices from the centre. What is the area of the top of one slice?   (Use π = 22/7.)",
+   "opts": [
+    "77 cm²",
+    "11 cm²",
+    "308 cm²",
+    "154 cm²"
+   ],
+   "lines": null,
+   "lessons": "L2, L7",
+   "outcome": "a), c) sector in a real-life situation"
+  },
+  "S1": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M4",
+   "stem": "A sector of a circle has a larger area than a segment of the same circle.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L5, L9",
+   "outcome": "Understanding check (a, b)"
+  },
+  "S2": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M2",
+   "stem": "The central angle of a sector is doubled, the radius stays the same and the new angle is less than 360°. The area of the sector is doubled.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L2, L9",
+   "outcome": "Understanding check (a)"
+  },
+  "S3": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M6",
+   "stem": "A chord that is not a diameter cuts a circle into two segments. The major segment has the same area as the major sector with the same two ends.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "Understanding check (b)"
+  },
+  "W1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M7",
+    "C": "M7",
+    "D": "calc"
+   },
+   "stem": "Who is right?",
+   "opts": [
+    "Wanjiru",
+    "Otieno",
+    "Both of them",
+    "Neither of them"
+   ],
+   "lines": null,
+   "lessons": "L8",
+   "outcome": "b), c) area left after a cap is removed"
+  },
+  "W2": {
+   "paper": "ess",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "stem": null,
+   "opts": null,
+   "lines": null,
+   "lessons": "L4, L8",
+   "outcome": "b), c) area left after a cap is removed"
+  }
+ }
+}

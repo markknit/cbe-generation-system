@@ -198,7 +198,13 @@ class AresResource:
 
     @property
     def display_source(self) -> str:
-        return self.channel if self.channel else self.source
+        name = self.channel if self.channel else self.source
+        return _DISPLAY_NAMES.get(name, name)
+
+# Display spelling for source names: the ARES web module folder is "Seavuria",
+# the organisation is always "SeaVuria" (Mark, 2026-12-12). Paths/URLs keep
+# the folder name; only the displayed source label changes.
+_DISPLAY_NAMES = {"Seavuria": "SeaVuria", "SEAVURIA": "SeaVuria", "seavuria": "SeaVuria"}
 
 # ---------------------------------------------------------------------------
 # Matching rules — config/link_matching.yaml (shared with the pipeline gate)

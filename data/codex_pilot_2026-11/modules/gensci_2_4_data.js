@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS2.4_Acids_Bases_and_Salts",
     "filePrefix": "Codex_General_Science_Acids_Bases_and_Salts",
     "titleDoc": "GENERAL SCIENCE GRADE 10: ACIDS BASES AND SALTS",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.4 • 10 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.4 • 10 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Matter and Chemical Reactions",

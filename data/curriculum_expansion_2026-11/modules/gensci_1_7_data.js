@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS1.7_Microorganisms",
     "filePrefix": "Codex_General_Science_Microorganisms",
     "titleDoc": "GENERAL SCIENCE GRADE 10: MICROORGANISMS",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 1.7 • 12 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 1.7 • 12 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "1.0 Life Science",

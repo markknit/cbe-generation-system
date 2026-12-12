@@ -514,8 +514,8 @@ def teacher_guide(core_only=False):
 
 # ------------------------------------------------------------------ build log
 def build_log(ranks):
-    d = new_doc("FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.")
-    para(d, "FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.", bold=True, color=PINK, size=10, after=2)
+    d = new_doc("For SeaVuria only. Not for teachers or schools.")
+    para(d, "For SeaVuria only. Not for teachers or schools.", bold=True, color=PINK, size=10, after=2)
     para(d, "Build Log: Indices and Logarithms Pre/Post Assessment (v3, Mathematics pilot, new Core / Essential format)", bold=True, size=15, after=2)
     para(d, f"Mathematics Grade 10  ·  KICD Sub-Strand 1.2 Indices and Logarithms (repo module {MODULE}, folder SS1.2_Indices_and_Logarithms)  ·  Unit ID {UNIT_ID}  ·  Built by Claude (P1), {BUILD_DATE}", after=6)
     cl, el = lines("core"), lines("ess")

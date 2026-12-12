@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Core_Mathematics/SS2.8_Vectors_I",
     "filePrefix": "Codex_Core_Mathematics_Vectors_I",
     "titleDoc": "CORE MATHEMATICS GRADE 10: VECTORS I",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.8 • 13 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.8 • 13 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Measurements and Geometry",

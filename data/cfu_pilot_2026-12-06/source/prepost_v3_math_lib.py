@@ -213,8 +213,8 @@ def teacher_guide(C):
 
 def build_log(C, ranks):
     cfg = C.cfg; BY = C.BY; ITEMS = C.ITEMS
-    d = new_doc("FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.")
-    para(d, "FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.", bold=True, color=T.PINK, size=10, after=2)
+    d = new_doc("For SeaVuria only. Not for teachers or schools.")
+    para(d, "For SeaVuria only. Not for teachers or schools.", bold=True, color=T.PINK, size=10, after=2)
     para(d, f"Build Log: {cfg['TITLE_SUB']} Pre/Post Assessment (v3, Mathematics, Core / Essential format)", bold=True, size=15, after=2)
     para(d, f"Mathematics Grade 10  ·  KICD Sub-Strand {cfg['KICD']} {cfg['TITLE_SUB']} (repo module {cfg['MODULE']}, folder {cfg['FOLDER']})  ·  Unit ID {cfg['UNIT_ID']}  ·  Built by Claude (P1), {T.BUILD_DATE}", after=6)
     cl, el = lines(C, "core"), lines(C, "ess"); nles = len(cfg["LESSONS"])

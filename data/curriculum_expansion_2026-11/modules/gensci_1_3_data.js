@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS1.3_Nutrition_in_Animals",
     "filePrefix": "Codex_General_Science_Nutrition_in_Animals",
     "titleDoc": "GENERAL SCIENCE GRADE 10: NUTRITION IN ANIMALS",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 1.3 • 13 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 1.3 • 13 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "1.0 Life Science",

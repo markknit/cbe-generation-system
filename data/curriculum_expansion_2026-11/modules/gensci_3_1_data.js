@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS3.1_Turning_Effect_of_Force",
     "filePrefix": "Codex_General_Science_Turning_Effect_of_Force",
     "titleDoc": "GENERAL SCIENCE GRADE 10: TURNING EFFECT OF FORCE",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 3.1 • 12 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 3.1 • 12 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "3.0 Natural Physical Science",

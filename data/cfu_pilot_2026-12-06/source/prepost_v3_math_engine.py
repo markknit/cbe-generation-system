@@ -373,8 +373,8 @@ def teacher_guide():
 
 # ------------------------------------------------------------------ build log
 def build_log(ranks):
-    d = new_doc("FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS."); BY = S.BY
-    para(d, "FOR SEAVURIA ONLY. NOT FOR TEACHERS OR SCHOOLS.", bold=True, color=PINK, size=10, after=2)
+    d = new_doc("For SeaVuria only. Not for teachers or schools."); BY = S.BY
+    para(d, "For SeaVuria only. Not for teachers or schools.", bold=True, color=PINK, size=10, after=2)
     para(d, f"Build Log: {S.TITLE_SUB} Pre/Post Assessment (v3, Mathematics, Core / Essential format)", bold=True, size=15, after=2)
     para(d, f"Mathematics Grade 10  ·  KICD Sub-Strand {S.KICD_ID} {S.TITLE_SUB} (repo module {S.MODULE}, folder {S.FOLDER})  ·  Unit ID {S.UNIT_ID}  ·  Built by Claude (P1), {BUILD_DATE}", after=6)
     cl, el = lines("core"), lines("ess")

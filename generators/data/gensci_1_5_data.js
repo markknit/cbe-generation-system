@@ -10,7 +10,7 @@ module.exports = {
     "outputDir": "v2/General_Science/SS1.5_Respiration",
     "filePrefix": "Codex_General_Science_Respiration",
     "titleDoc": "GENERAL SCIENCE GRADE 10: RESPIRATION",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 1.5 • 12 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 1.5 • 12 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "1.0 Life Science",

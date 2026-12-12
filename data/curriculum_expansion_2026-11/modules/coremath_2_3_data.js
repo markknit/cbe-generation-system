@@ -9,7 +9,7 @@ module.exports = {
     "outputDir": "v2/Core_Mathematics/SS2.3_Rotation",
     "filePrefix": "Codex_Core_Mathematics_Rotation",
     "titleDoc": "CORE MATHEMATICS GRADE 10: ROTATION",
-    "subtitleDoc": "OpenAI-only evaluation • Sub-Strand 2.3 • 12 lessons • teacher review copy"
+    "subtitleDoc": "Sub-Strand 2.3 • 12 lessons • teacher review copy"
   },
   "UNIT": {
     "strand": "2.0 Measurements and Geometry",
