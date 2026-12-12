@@ -13,7 +13,7 @@ Layout (Mark, 2026-12-09):
       copied from the final folder the build resolves against (DECK_ART_DIR or data/presentations_art_v5, /final/); micrograph ids
       (micro_*) are the build's data/micrographs/final/<id>.jpg. A named id with no final file stops the packaging (issue 23, Mark 2026-12-11).
 The pipeline's own folders (data/outputs/presentations_<tag>, data/presentations_specs_<tag>) are left untouched.
-Pre/post: the highest version folder of data/pre_post_assessments/<Subject>_<Sub_strand_name>_v<N>; the build log is left out (P1's working document); Maths: Core papers only.
+Pre/post: the highest version folder of data/pre_post_assessments/<Subject>_<Sub_strand_name>_v<N> (or the PREPOST_ALIASES stem); the build log is left out (P1's working document); Maths: Core papers only.
 """
 import argparse
 import glob
@@ -69,9 +69,15 @@ def copy_art(spec_paths, dest, art_dir=None, micro_dir=None):
     return ids
 
 
-def latest_prepost(subject, name):
-    key = f"{subject}_{re.sub(r'[^A-Za-z0-9]+', '_', name).strip('_')}"
-    c = [d for d in glob.glob(os.path.join(ROOT, "data", "pre_post_assessments", key + "_v*")) if os.path.isdir(d)]
+# P1 names a few pre/post folders differently from the lesson data's substrand_name: (subject, substrand_name) -> P1's folder stem
+PREPOST_ALIASES = {
+    ("Physics", "Moments of Equilibrium"): "Physics_Moments_and_Equilibrium",   # P1 folder Physics_Moments_and_Equilibrium_v<N> (P0 brief 20261212T042616Z)
+}
+
+
+def latest_prepost(subject, name, root=None):
+    key = PREPOST_ALIASES.get((subject, name)) or f"{subject}_{re.sub(r'[^A-Za-z0-9]+', '_', name).strip('_')}"
+    c = [d for d in glob.glob(os.path.join(root or os.path.join(ROOT, "data", "pre_post_assessments"), key + "_v*")) if os.path.isdir(d)]
     return max(c, key=lambda d: int(re.search(r"_v(\d+)$", d).group(1))) if c else None
 
 

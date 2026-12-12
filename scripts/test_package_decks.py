@@ -48,5 +48,26 @@ class ArtCopy(unittest.TestCase):
         self.assertEqual(pk.copy_art([s1], os.path.join(self.t, "out3", "art"), self.art, self.micro), [])
 
 
+class PrePostLookup(unittest.TestCase):
+    def setUp(self):
+        self.t = tempfile.mkdtemp()
+        for d in ("Physics_Moments_and_Equilibrium_v1", "Physics_Moments_and_Equilibrium_v2", "Physics_Electrostatics_v1", "Physics_Electrostatics_v3"):
+            os.makedirs(os.path.join(self.t, d))
+
+    def test_alias_moments(self):   # lesson data says 'Moments of Equilibrium'; P1's folder says 'Moments_and_Equilibrium'
+        self.assertEqual(os.path.basename(pk.latest_prepost("Physics", "Moments of Equilibrium", self.t)), "Physics_Moments_and_Equilibrium_v2")
+
+    def test_plain_name_highest_version(self):
+        self.assertEqual(os.path.basename(pk.latest_prepost("Physics", "Electrostatics", self.t)), "Physics_Electrostatics_v3")
+
+    def test_missing(self):
+        self.assertIsNone(pk.latest_prepost("Physics", "Pressure", self.t))
+
+    def test_alias_on_repo_folders(self):   # the real P1 folder is found
+        d = pk.latest_prepost("Physics", "Moments of Equilibrium")
+        self.assertIsNotNone(d)
+        self.assertTrue(os.path.basename(d).startswith("Physics_Moments_and_Equilibrium_v"))
+
+
 if __name__ == "__main__":
     unittest.main()
