@@ -1,0 +1,578 @@
+{
+ "$comment": "Copied verbatim (re-serialised) from P3's frozen spec docs/PREPOST_ANSWER_SHEET_SPEC.md, markknit/ares_audit branch p3/prepost-design-v2 @ 9b4e9e0 (capture schema 1). Do not edit here; change the spec first.",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "oneOf": [
+  {
+   "$ref": "#/$defs/key"
+  },
+  {
+   "$ref": "#/$defs/layout"
+  }
+ ],
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,23}$"
+  },
+  "points": {
+   "type": "number",
+   "minimum": 0
+  },
+  "point": {
+   "type": "array",
+   "items": {
+    "type": "number",
+    "minimum": 0
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "rect": {
+   "type": "array",
+   "prefixItems": [
+    {
+     "type": "number",
+     "minimum": 0
+    },
+    {
+     "type": "number",
+     "minimum": 0
+    },
+    {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    {
+     "type": "number",
+     "exclusiveMinimum": 0
+    }
+   ],
+   "minItems": 4,
+   "items": false
+  },
+  "component": {
+   "type": "object",
+   "required": [
+    "component_id",
+    "descriptor",
+    "allowed_points",
+    "max_points"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "component_id": {
+     "$ref": "#/$defs/id"
+    },
+    "descriptor": {
+     "type": "string",
+     "minLength": 1
+    },
+    "allowed_points": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/points"
+     },
+     "minItems": 2,
+     "uniqueItems": true
+    },
+    "max_points": {
+     "$ref": "#/$defs/points"
+    }
+   }
+  },
+  "choice": {
+   "type": "object",
+   "required": [
+    "item_id",
+    "parent_item_id",
+    "printed_label",
+    "pair_item_id",
+    "primary_objective_id",
+    "secondary_objective_ids",
+    "max_points",
+    "kind",
+    "option_ids",
+    "correct_option_id",
+    "blank_points",
+    "multiple_points",
+    "misconceptions"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "item_id": {
+     "$ref": "#/$defs/id"
+    },
+    "parent_item_id": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/id"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "printed_label": {
+     "type": "string",
+     "minLength": 1
+    },
+    "pair_item_id": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/id"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "primary_objective_id": {
+     "$ref": "#/$defs/id"
+    },
+    "secondary_objective_ids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/id"
+     },
+     "uniqueItems": true
+    },
+    "max_points": {
+     "$ref": "#/$defs/points"
+    },
+    "kind": {
+     "const": "single_choice"
+    },
+    "option_ids": {
+     "enum": [
+      [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      [
+       "A",
+       "B",
+       "C"
+      ],
+      [
+       "T",
+       "F"
+      ],
+      [
+       "AGREE",
+       "DISAGREE"
+      ],
+      [
+       "ALWAYS",
+       "SOMETIMES",
+       "NEVER"
+      ]
+     ]
+    },
+    "correct_option_id": {
+     "$ref": "#/$defs/id"
+    },
+    "blank_points": {
+     "$ref": "#/$defs/points"
+    },
+    "multiple_points": {
+     "$ref": "#/$defs/points"
+    },
+    "misconceptions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "option_id",
+       "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "option_id": {
+        "$ref": "#/$defs/id"
+       },
+       "code": {
+        "$ref": "#/$defs/id"
+       }
+      }
+     },
+     "uniqueItems": true
+    }
+   }
+  },
+  "rubric": {
+   "type": "object",
+   "required": [
+    "item_id",
+    "parent_item_id",
+    "printed_label",
+    "pair_item_id",
+    "primary_objective_id",
+    "secondary_objective_ids",
+    "max_points",
+    "kind",
+    "components"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "item_id": {
+     "$ref": "#/$defs/id"
+    },
+    "parent_item_id": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/id"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "printed_label": {
+     "type": "string",
+     "minLength": 1
+    },
+    "pair_item_id": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/id"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "primary_objective_id": {
+     "$ref": "#/$defs/id"
+    },
+    "secondary_objective_ids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/id"
+     },
+     "uniqueItems": true
+    },
+    "max_points": {
+     "$ref": "#/$defs/points"
+    },
+    "kind": {
+     "const": "teacher_rubric"
+    },
+    "components": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/component"
+     },
+     "minItems": 1
+    }
+   }
+  },
+  "page": {
+   "type": "object",
+   "required": [
+    "page_index",
+    "registration_centres_mm",
+    "form_qr_mm",
+    "booklet_qr_mm",
+    "id_grid",
+    "identity_crops",
+    "choice_groups",
+    "written_regions"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "page_index": {
+     "enum": [
+      1,
+      2
+     ]
+    },
+    "registration_centres_mm": {
+     "const": [
+      [
+       15,
+       15
+      ],
+      [
+       195,
+       15
+      ],
+      [
+       195,
+       282
+      ],
+      [
+       15,
+       282
+      ]
+     ]
+    },
+    "form_qr_mm": {
+     "const": [
+      162,
+      23,
+      28,
+      28
+     ]
+    },
+    "booklet_qr_mm": {
+     "const": [
+      158,
+      60,
+      30,
+      30
+     ]
+    },
+    "id_grid": {
+     "type": "object",
+     "required": [
+      "column_x_mm",
+      "digit_y_mm"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "column_x_mm": {
+       "const": [
+        22,
+        30,
+        38,
+        46
+       ]
+      },
+      "digit_y_mm": {
+       "const": [
+        62,
+        68,
+        74,
+        80,
+        86,
+        92,
+        98,
+        104,
+        110,
+        116
+       ]
+      }
+     }
+    },
+    "identity_crops": {
+     "type": "object",
+     "required": [
+      "name_mm",
+      "class_mm",
+      "written_id_mm"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "name_mm": {
+       "$ref": "#/$defs/rect"
+      },
+      "class_mm": {
+       "$ref": "#/$defs/rect"
+      },
+      "written_id_mm": {
+       "$ref": "#/$defs/rect"
+      }
+     }
+    },
+    "choice_groups": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "item_id",
+       "bubbles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "item_id": {
+        "$ref": "#/$defs/id"
+       },
+       "bubbles": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "option_id",
+          "centre_mm"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "option_id": {
+           "$ref": "#/$defs/id"
+          },
+          "centre_mm": {
+           "$ref": "#/$defs/point"
+          }
+         }
+        },
+        "minItems": 2
+       }
+      }
+     }
+    },
+    "written_regions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "item_id",
+       "component_ids",
+       "rect_mm"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "item_id": {
+        "$ref": "#/$defs/id"
+       },
+       "component_ids": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/id"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+       },
+       "rect_mm": {
+        "$ref": "#/$defs/rect"
+       }
+      }
+     }
+    }
+   }
+  },
+  "key": {
+   "type": "object",
+   "required": [
+    "schema_version",
+    "unit_id",
+    "paper_id",
+    "stage",
+    "form_version",
+    "key_revision",
+    "comparison_scale_id",
+    "max_points",
+    "items"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "schema_version": {
+     "const": 1
+    },
+    "unit_id": {
+     "$ref": "#/$defs/id"
+    },
+    "paper_id": {
+     "$ref": "#/$defs/id"
+    },
+    "stage": {
+     "enum": [
+      "PRE",
+      "POST"
+     ]
+    },
+    "form_version": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9999
+    },
+    "key_revision": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9999
+    },
+    "comparison_scale_id": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/id"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "max_points": {
+     "$ref": "#/$defs/points"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "$ref": "#/$defs/choice"
+       },
+       {
+        "$ref": "#/$defs/rubric"
+       }
+      ]
+     },
+     "minItems": 1
+    }
+   }
+  },
+  "layout": {
+   "type": "object",
+   "required": [
+    "schema_version",
+    "unit_id",
+    "paper_id",
+    "stage",
+    "form_version",
+    "page_size_mm",
+    "registration_square_mm",
+    "bubble_diameter_mm",
+    "page_count",
+    "pages"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "schema_version": {
+     "const": 1
+    },
+    "unit_id": {
+     "$ref": "#/$defs/id"
+    },
+    "paper_id": {
+     "$ref": "#/$defs/id"
+    },
+    "stage": {
+     "enum": [
+      "PRE",
+      "POST"
+     ]
+    },
+    "form_version": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 9999
+    },
+    "page_size_mm": {
+     "const": [
+      210,
+      297
+     ]
+    },
+    "registration_square_mm": {
+     "const": 5
+    },
+    "bubble_diameter_mm": {
+     "const": 4
+    },
+    "page_count": {
+     "enum": [
+      1,
+      2
+     ]
+    },
+    "pages": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/page"
+     },
+     "minItems": 1
+    }
+   }
+  }
+ }
+}
