@@ -19,4 +19,11 @@ Logged = row in `logs/api_cost_log.md` or `logs/quiz_generation/usage.jsonl`; sc
 | phys_intro | fe_converge (2 clean rounds) | 0.32 | script |
 | phys_intro | Quick Check quizzes, batch, 7 lessons | 0.15 | usage.jsonl |
 | **phys_intro total** | | **1.57** | |
-| **Running total** | | **3.56** | |
+| **Running total after phys_intro** | | **3.56** | |
+| bio_specimen | batch submit: UNIT + fact sheet | 0.0892 | logged |
+| bio_specimen | collect: 14 lessons + FE loop + summary table | 1.3034 | logged |
+| bio_specimen | lesson_converge (1 round, CONVERGED) | 0.49 | script |
+| bio_specimen | fe_converge (2 clean rounds) | 0.58 | script |
+| bio_specimen | Quick Check quizzes: batch 14 + batch retry 1 + live retry L1 | 0.41 | usage.jsonl |
+| **bio_specimen total** | | **2.87** | |
+| **Running total (lesson plans, all three units)** | | **6.43** | |

@@ -1,0 +1,29 @@
+/home/markk/ares/cbe-generation-system/src/generate_substrand.py:126: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  timestamp = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+
+1. Extracting source content...
+  Curriculum text: 6948 chars
+
+Generating: Biology Grade 10 Sub-Strand 1.2: Specimen Collection and Preservation
+  Lessons: 14
+  Output:  generators/data/bio_specimen_data.js
+  Model:   claude-sonnet-5-5
+
+2. Generating content via Claude API...
+  Generating UNIT data...
+  UNIT generated ✓
+  Generating fact sheet (shared data + lesson map)...
+
+2b. Building batch requests...
+  Built 14 requests (14 lessons + 1 Final Explanation)
+  Submitting batch of 14 requests...
+  Batch ID: msgbatch_01KgPupE44ygvfPw7FPLkN45
+  Status:   in_progress
+  Logged run cost to /home/markk/ares/cbe-generation-system/logs/api_cost_log.md ($0.0892 estimated)
+
+✓ Batch submitted!
+  Batch ID saved to: /home/markk/ares/cbe-generation-system/generators/data/.bio_specimen_batch_id.txt
+  Collect results when ready:
+    python3 src/generate_substrand.py --collect bio_specimen --run
+  Or poll automatically:
+    python3 src/generate_substrand.py --collect bio_specimen --wait --run

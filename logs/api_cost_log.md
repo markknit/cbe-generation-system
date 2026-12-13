@@ -53,3 +53,5 @@ Actual per-run token usage and estimated cost, logged automatically by `generate
 | 2026-12-13T00:46:46Z | bio_1_1 | collect | 70,453.65/11,739 | 48,649/39,773 | $0.5058 |
 | 2026-12-13T02:06:50Z | phys_intro | batch-submit | 7,392.0/6,109 | 0/0 | $0.0759 |
 | 2026-12-13T02:11:46Z | phys_intro | collect | 171,050.15000000002/16,016 | 55,267/43,691 | $0.7760 |
+| 2026-12-13T02:16:31Z | bio_specimen | batch-submit | 7,806.0/7,362 | 0/0 | $0.0892 |
+| 2026-12-13T02:21:18Z | bio_specimen | collect | 287,064.80000000005/16,802 | 123,358/87,587 | $1.3034 |
