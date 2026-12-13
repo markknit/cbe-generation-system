@@ -1,0 +1,315 @@
+{
+ "unitId": "ARES-U-8PZ18J0K",
+ "module": "essmath_2_7",
+ "version": "v3",
+ "papers": "essential",
+ "essential": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Converts volume units wrongly: takes 1 m³ as 100 L, uses the length factor (100) instead of the cubed factor, or treats cm³ as litres.",
+  "M2": "Treats the outside volume, or the full geometric volume, as the usable capacity: ignores wall thickness, freeboard or a planned fill level.",
+  "M3": "Gets the one-third wrong: leaves it out of a cone or pyramid volume, or thinks any cone is one third of any cylinder.",
+  "M4": "Uses the slant height (or the face height) where the vertical height is needed in a volume.",
+  "M5": "Finds a frustum volume wrongly: averages the two end areas, leaves out the middle term, subtracts radii or heights instead of volumes.",
+  "M6": "Uses the diameter where the radius is needed (for example a measured diameter not halved).",
+  "M7": "Uses a cone (circle) formula for a pyramid frustum, or thinks any two end shapes fit one frustum formula.",
+  "M8": "Gets scaling wrong: thinks doubling (or halving) every length doubles (or halves) the volume, or uses the area factor.",
+  "M9": "Treats one photo or record as proof of more than it shows (that everyone built the model, or that it holds its ideal capacity).",
+  "calc": "A slip, or an idea unrelated to the one being tested."
+ },
+ "items": {
+  "T1": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "T",
+    "F",
+    "F",
+    "F"
+   ],
+   "wrong": {
+    "i": "M1",
+    "ii": "M7",
+    "iii": "M8",
+    "iv": "M2"
+   },
+   "stem": "Decide whether each statement is True or False.",
+   "opts": null,
+   "lines": [
+    "1 m³ is the same as 1 000 litres.",
+    "The cone frustum formula πh/3 × (R² + Rr + r²) can be used for a frustum of a square pyramid.",
+    "If every length of a cone is halved, its volume is halved.",
+    "The capacity of a container can be found from its outside measurements alone."
+   ],
+   "lessons": "L1, L6, L7",
+   "outcome": "a) units; b), c) frustums; d) capacity in real life"
+  },
+  "U1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "calc",
+    "D": "M1"
+   },
+   "stem": "A water tank holds 2.5 m³. How many litres is that?",
+   "opts": [
+    "250 L",
+    "2 500 L",
+    "25 000 L",
+    "2 500 000 L"
+   ],
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "a) volume and capacity units"
+  },
+  "C1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M4",
+    "B": "M3",
+    "D": "calc"
+   },
+   "stem": "A cone has base radius 7 cm, vertical height 24 cm and slant height 25 cm. What is its volume?   (Use π = 22/7.)",
+   "opts": [
+    "1 283⅓ cm³",
+    "3 696 cm³",
+    "1 232 cm³",
+    "176 cm³"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "a) volume of cones"
+  },
+  "P1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M4",
+    "C": "M3",
+    "D": "calc"
+   },
+   "stem": "A pyramid has a square base of side 6 cm. Its vertical height is 4 cm and each triangular face has a height of 5 cm. What is its volume?",
+   "opts": [
+    "48 cm³",
+    "60 cm³",
+    "144 cm³",
+    "8 cm³"
+   ],
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "a) volume of pyramids"
+  },
+  "R1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M3",
+    "B": "M1",
+    "C": "M1"
+   },
+   "stem": "Inside, a pyramid-shaped container has a rectangular base 30 cm by 20 cm and a vertical height of 25 cm. What is its capacity?",
+   "opts": [
+    "15 L",
+    "50 L",
+    "0.5 L",
+    "5 L"
+   ],
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "a) capacity of pyramids"
+  },
+  "F1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M5",
+    "B": "M5",
+    "D": "M6"
+   },
+   "stem": "A frustum of a cone has end radii 6 cm and 3 cm and a vertical height of 7 cm. Which working gives its volume?",
+   "opts": [
+    "π × 7 × (6² + 3²) ÷ 2",
+    "(π × 7 ÷ 3) × (6 − 3)²",
+    "(π × 7 ÷ 3) × (6² + 6 × 3 + 3²)",
+    "(π × 7 ÷ 3) × (12² + 12 × 6 + 6²)"
+   ],
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "b) volume of a frustum of a cone"
+  },
+  "F2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M5",
+    "C": "M5",
+    "D": "M3"
+   },
+   "stem": "A frustum of a square pyramid has a 10 cm square bottom, a 4 cm square top and a vertical height of 6 cm. Use V = (h ÷ 3) × (A₁ + A₂ + √(A₁ × A₂)). What is its volume?",
+   "opts": [
+    "312 cm³",
+    "232 cm³",
+    "348 cm³",
+    "936 cm³"
+   ],
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "c) volume of a frustum of a pyramid"
+  },
+  "K1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M8",
+    "B": "M8",
+    "C": "calc"
+   },
+   "stem": "Model B is a cone with every length twice that of model A. Model A holds 100 mL. How much does model B hold?",
+   "opts": [
+    "200 mL",
+    "400 mL",
+    "1 000 mL",
+    "800 mL"
+   ],
+   "lines": null,
+   "lessons": "L7, L8",
+   "outcome": "a), d) similar models (scale)"
+  },
+  "A1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M2",
+    "C": "calc",
+    "D": "calc"
+   },
+   "stem": "In Machakos, a tank’s inside volume is 2 000 L. It is filled only to 80%. Water flows in at 40 L a minute. How long does it take to fill to that level from empty?",
+   "opts": [
+    "50 minutes",
+    "40 minutes",
+    "10 minutes",
+    "64 000 minutes"
+   ],
+   "lines": null,
+   "lessons": "L10",
+   "outcome": "d) apply capacity in real life (usable fill)"
+  },
+  "A2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M2",
+    "B": "M6",
+    "D": "calc"
+   },
+   "stem": "A bucket’s rim measures 30 cm across from the outside. The wall is 0.5 cm thick. Which radius should a capacity estimate use?",
+   "opts": [
+    "15 cm",
+    "29 cm",
+    "14.5 cm",
+    "14 cm"
+   ],
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "d) apply capacity in real life (inside measurements)"
+  },
+  "D1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M9",
+    "C": "M2",
+    "D": "M9"
+   },
+   "stem": "A group report in Embu shows one photo of a finished paper cone model, with its ID and the date. What does the photo show?",
+   "opts": [
+    "That a model like this existed then",
+    "That every learner in the group built it",
+    "That it holds exactly its calculated capacity",
+    "That every step was done correctly"
+   ],
+   "lines": null,
+   "lessons": "L9",
+   "outcome": "d), e) records of model making"
+  },
+  "S1": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M3",
+   "stem": "The volume of a cone is one third of the volume of a cylinder.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "Understanding check (a)"
+  },
+  "S2": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M3",
+   "stem": "A pyramid has less volume than a cuboid with the same base and the same vertical height.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "Understanding check (a)"
+  },
+  "S3": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M4",
+   "stem": "Using the slant height in place of the vertical height gives the correct volume of a cone.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "Understanding check (a)"
+  },
+  "W1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M2",
+    "C": "M2",
+    "D": "calc"
+   },
+   "stem": "Who is right?",
+   "opts": [
+    "Achieng",
+    "Kiprotich",
+    "Both of them",
+    "Neither of them"
+   ],
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "a), d) outside volume is not usable capacity (the unit phenomenon)"
+  },
+  "W2": {
+   "paper": "ess",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "stem": null,
+   "opts": null,
+   "lines": null,
+   "lessons": "L1, L5",
+   "outcome": "a), d) outside volume is not usable capacity (the unit phenomenon)"
+  }
+ }
+}
