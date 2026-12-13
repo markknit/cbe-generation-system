@@ -23,7 +23,7 @@ LEGACY = set('bio_1_1 bio_1_2 bio_1_3 bio_2_1 bio_2_2 bio_2_3 bio_3_1 bio_3_2 bi
              'phys_3_1 phys_3_2 phys_3_3 phys_3_4 phys_4_1 phys_4_2 phys_intro'.split())
 
 # Units with a seeded order, in build order (append only; never reorder or remove, or later units' letters may change).
-SEEDED = ['essmath_2_4', 'essmath_3_1', 'gensci_1_7', 'gensci_2_4', 'gensci_2_2', 'essmath_2_1', 'essmath_2_3', 'gensci_2_1', 'gensci_2_3', 'gensci_2_5', 'essmath_2_6', 'essmath_2_7', 'gensci_3_1', 'gensci_3_2', 'gensci_3_3', 'gensci_3_4']
+SEEDED = ['essmath_2_4', 'essmath_3_1', 'gensci_1_7', 'gensci_2_4', 'gensci_2_2', 'essmath_2_1', 'essmath_2_3', 'gensci_2_1', 'gensci_2_3', 'gensci_2_5', 'essmath_2_6', 'essmath_2_7', 'gensci_3_1', 'gensci_3_2', 'gensci_3_3', 'gensci_3_4', 'gensci_1_1']
 
 
 def _same(a, b):
@@ -31,10 +31,18 @@ def _same(a, b):
     return sum(a[i] == b[i] for i in range(m)), m
 
 
-def too_close(a, b):
-    """The one closeness rule, used by both seeded_order and check_all: identical, or (over at least 6 shared positions) more than 40% equal."""
+# Per-unit closeness limit (P1, brief 20261213T220051Z-P1, 2026-12-13; NEEDS DECISION by P0). gensci_1_1 has only 6 CFUs: every one of
+# the 454 balanced 6-letter orders without repeats or XYXYX runs matches some earlier unit in 3 of 6 places (50%), so the 40% rule
+# cannot be met. For pairs involving a unit listed here the limit is its value instead of 0.4. Every other pair keeps 0.4, so no
+# released letter moves (seeded_order for any other unit is unchanged).
+CLOSE_LIMIT = {'gensci_1_1': 0.5}
+
+
+def too_close(a, b, limit=0.4):
+    """The one closeness rule, used by both seeded_order and check_all: identical, or (over at least 6 shared positions) more than
+    limit (0.4, or CLOSE_LIMIT for a listed unit) equal."""
     same, common = _same(a, b)
-    return a == b or (common >= 6 and same > 0.4 * common)
+    return a == b or (common >= 6 and same > limit * common)
 
 
 def _orders(skip=()):
@@ -68,7 +76,7 @@ def seeded_order(mod, unit_id, n):
             k = h[i % len(h)] % (i + 1); o[i], o[k] = o[k], o[i]
         s = ''.join(o)
         if any(s[i] == s[i + 1] for i in range(n - 1)) or alternates(s): continue
-        if any(too_close(s, x) for x in old): continue
+        if any(too_close(s, x, CLOSE_LIMIT.get(mod, 0.4)) for x in old): continue
         return s
     raise SystemExit(f'no order found for {unit_id}')
 
@@ -84,7 +92,7 @@ def check_all():
         if alternates(s): print('ALTERNATES', m, s); bad += 1
         for m2, s2 in rows:
             if m2 == m: continue
-            if too_close(s, s2):
+            if too_close(s, s2, max(CLOSE_LIMIT.get(m, 0.4), CLOSE_LIMIT.get(m2, 0.4))):
                 print('TOO CLOSE', m, s, m2, s2, '%d/%d' % _same(s, s2)); bad += 1
     new = [(m, s) for m, s in rows if m not in LEGACY]
     print(f'{len(rows)} units; {len(new)} with their own order:', ', '.join(f'{m} {s}' for m, s in new) or '-')
