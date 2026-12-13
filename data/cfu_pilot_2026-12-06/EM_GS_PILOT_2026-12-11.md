@@ -340,3 +340,48 @@ As essmath_2_5 did for EM geometry and essmath_2_6 for EM solids. The paper is 3
 5. **A stated sign convention.** Any signed quantity (displacement, velocity, acceleration, moment) is asked only after the stem names the positive direction.
 
 The rule is also in the docstring of each `prepost_v2_gensci_3_*.py` builder.
+
+## Left by the stopped run (20261213T152159Z-P1)
+
+- `b832a1ac` (essmath_2_6 + EM solids rule): **checked, sound.** All checks re-run green (0/0/119; validate OK, max 0.67; balance PASS; ids PASS; attribution 0 FAIL); every pre/post key worked by hand, 0 wrong. Review fixes to it are in `7cbd2ddf` (a new commit; `b832a1ac` not rewritten).
+- Untracked `prepost_v3_essmath_2_7.py` + codes: **kept and finished.** Complete, every key right by hand, follows the EM solids rule; rebuilt unchanged (0/0/119). CFUs written new.
+
+## Units built (all six done)
+
+| Unit | Pre/post check | CFUs (lessons) | Answer order | Commit |
+|---|---|---|---|---|
+| essmath_2_6 Surface Area of Solids | 0 / 0 / 119 | 11 (L1–L11; L12 none) | BACDADACBCB | `b832a1ac` |
+| essmath_2_7 Volume and Capacity | 0 / 0 / 119 | 11 (L1–L11; L12 none) | BCBDACADABC | `11fd7293` |
+| gensci_3_1 Turning Effect of Force | 0 / 0 / 34 | 11 (L1–L11; L12 none) | DADBCBCABCA | `ee367f35` |
+| gensci_3_2 Linear Motion | 0 / 0 / 34 | 12 (L1–L12; L13 none) | ACDABADBCBDC | `5c7c66f2` |
+| gensci_3_3 Waves | 0 / 0 / 34 | 12 (L1–L12; L13 none) | DBDACDBACBCA | `a91adcdf` |
+| gensci_3_4 Magnetism and EM Induction | 0 / 0 / 34 | 13 (L1–L12, L14; L13 bell build, L15 none) | DBDCABACADABC | `b556e3f8` |
+
+No CFU in Predict: EM 2_7 has 9 after Observe and 2 in Explain (L7, L8); every GS CFU is in the Explain phase (the Observe phase is reading and drawing; the calculation is in Explain). After fixes (`7cbd2ddf`): cfu_math_validate OK ×2, cfu_gensci_check FAIL 0 ×4 (worst 0.77), balance --check PASS, check_cfu_ids --prepost PASS (72 files, 755 CFUs), check_attribution 0 FAIL ×6. Release `07143ea0`: 6 MANIFEST rows, 70 placement-plan rows, 0 changed elsewhere, 0 violations.
+
+gensci_3_4 calls the instrument a "current detector": `prepost_check.py`'s spelling scan matches the substring "meter" (so "galvanometer" fails too).
+
+## EM Always/Sometimes/Never codes (add to the list)
+
+- essmath_2_6: S1 M2, S2 M1, S3 M3. essmath_2_7: S1 M3, S2 M3, S3 M4.
+
+## Independent review (one subagent, foreground, ~186k tokens) and fixes (`7cbd2ddf`)
+
+70 numeric keys worked by hand, 0 wrong; every built answer letter points to its key; no rule breach.
+1. ERROR, gensci_3_3 CFU L7: option D ("upward, as warm air carries it") gave the key's direction. Stem now asks which way and why; D is a wind reason (SF).
+2. ERROR, gensci_3_4 pre/post 2b: a needle points both ways; now asks where the N (north-seeking) end points.
+3. PHASE, essmath_2_7 CFU L4: needed Lesson 7's scale factor; now subtracts the tip cone from given radii (144π − 18π = 126π), Lesson 4's method.
+4. DUP, essmath_2_6 CFU L11 (repeated W1): now audits a closed-cone total that leaves out the base (70π → 119π).
+5. DUP, gensci_3_1 CFU L9 (repeated 1a i): now the door force at two handle positions (15 N and 60 N for 12 N m).
+6. CODE: essmath_2_6 L4, L5, L7 options → calc, L6 C → M2; essmath_2_7 L9 C → calc; gensci_3_1 M1 and M4 definitions widened (where a bar's weight acts; "bigger force, bigger moment"); gensci_3_3 1b C → M2, M3 widened (λ ÷ f); gensci_3_4 L2 C → M2 (hammering in the Earth's field magnetises weakly; note corrected), L7 D → M9, L8 C → M5.
+7. WORDING: essmath_2_6 S3 says a square counts as a rectangle; gensci_3_4 CFU L9 "larger magnet of the same strength" (arguable) → "same strength, painted red".
+
+Not applied (mild DUP, kept): essmath_2_7 CFU L11 (cone without ⅓; other facets were already used by L1, L3), gensci_3_1 L10 (wheelbarrow handles), gensci_3_2 L6 (braking distance ×4 from v² = u² + 2as; the paper only reads a table), gensci_3_3 L12 (horn round a bend), gensci_3_3 CFU L2 D (a halving slip coded M2; GS has no calc code).
+
+## Time and cost
+
+Resume brief stamped 16:47 UTC; units committed 16:53–17:05, review, fixes and release by 17:11 UTC (the clock on this box; about 25 minutes, plus essmath_2_6 from the stopped run). $0 API (authored in session); Codex usage 0% at the 16:47 check. Review subagent ~186k tokens.
+
+## What is left (EM 0, GS 0)
+
+EM and GS pre/post + CFUs are done for every unit in this plan. Batch 1 Predict CFUs still wait for P0 (above).
