@@ -1,0 +1,315 @@
+{
+ "unitId": "ARES-U-1WHZAW8J",
+ "module": "essmath_2_4",
+ "version": "v3",
+ "papers": "essential",
+ "essential": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Uses an angle that is not between the two given sides: puts any angle of the triangle into Area = ½ab sin C.",
+  "M2": "Gets the ½ wrong: leaves out the ½ for a triangle (½ab sin C, ½ × base × height, each triangle of a regular polygon) or puts a ½ into the parallelogram area ab sin θ.",
+  "M3": "Takes s in Heron’s formula as the whole perimeter, not half the perimeter.",
+  "M4": "Stops Heron’s formula before the square root (gives s(s − a)(s − b)(s − c) as the area).",
+  "M5": "Thinks any three lengths make a triangle: does not check that the two shorter sides add up to more than the longest.",
+  "M6": "Uses a sloping side as the height: multiplies two sides as if the angle were 90°, or thinks fixed side lengths fix the area of a parallelogram.",
+  "M7": "Gets the rhombus area wrong: multiplies the diagonals without the ½, or multiplies side by side as for a square.",
+  "M8": "Misuses the regular-polygon method: treats any shape with equal sides as regular, or uses the wrong number of equal triangles (one triangle, or five for a hexagon).",
+  "M9": "Treats an area result as exact for a real job or for scaling: takes area ÷ tile area as the exact tile count, or thinks doubling every length doubles the area.",
+  "calc": "A slip, or an idea unrelated to the one being tested."
+ },
+ "items": {
+  "T1": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "T",
+    "F",
+    "F",
+    "F"
+   ],
+   "wrong": {
+    "i": "M1",
+    "ii": "M3",
+    "iii": "M5",
+    "iv": "M8"
+   },
+   "stem": "Decide whether each statement is True or False.",
+   "opts": null,
+   "lines": [
+    "To use Area = ½ab sin C, the angle C must be between the sides a and b.",
+    "In Heron’s formula, s is the perimeter of the triangle.",
+    "Lengths of 2 cm, 3 cm and 5 cm make a triangle with an area.",
+    "A pentagon with five equal sides is always a regular pentagon."
+   ],
+   "lessons": "L1, L3, L4, L7",
+   "outcome": "a) two sides and the included angle; b) Heron’s formula; d) regular pentagon"
+  },
+  "A1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M2",
+    "C": "M6",
+    "D": "calc"
+   },
+   "stem": "In triangle PQR, PQ = 8 cm, PR = 10 cm and angle QPR = 30°. Use sin 30° = 0.5. What is the area of the triangle?",
+   "opts": [
+    "40 cm²",
+    "20 cm²",
+    "80 cm²",
+    "10 cm²"
+   ],
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "a) area from two sides and the included angle"
+  },
+  "A2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M1",
+    "B": "M2",
+    "D": "M6"
+   },
+   "stem": "In triangle ABC, AB = 6 cm, BC = 9 cm and angle BAC = 30°. Amina writes: Area = ½ × 6 × 9 × sin 30°. What is wrong?",
+   "opts": [
+    "Nothing: any angle of the triangle can be used here",
+    "The ½ is not needed when a sine is used",
+    "The 30° angle is not between those two sides",
+    "She should use 6 × 9 and leave out the sine"
+   ],
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "a) the angle must be included"
+  },
+  "H1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M3",
+    "C": "M4",
+    "D": "M6"
+   },
+   "stem": "A triangle has sides 5 cm, 5 cm and 6 cm. Which working gives its area using Heron’s formula?",
+   "opts": [
+    "s = 8; √(8 × 3 × 3 × 2) = 12 cm²",
+    "s = 16; √(16 × 11 × 11 × 10)",
+    "s = 8; 8 × 3 × 3 × 2 = 144 cm²",
+    "½ × 6 × 5 = 15 cm², with a side as the height"
+   ],
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "b) Heron’s formula"
+  },
+  "V1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M5",
+    "B": "M5",
+    "C": "M5"
+   },
+   "stem": "Which set of three lengths can form a triangle?",
+   "opts": [
+    "3 cm, 4 cm and 8 cm",
+    "4 cm, 5 cm and 9 cm",
+    "2 cm, 3 cm and 6 cm",
+    "5 cm, 6 cm and 9 cm"
+   ],
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "b) Heron’s formula needs a valid side set"
+  },
+  "P1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M6",
+    "B": "M2",
+    "D": "calc"
+   },
+   "stem": "A parallelogram has sides 10 cm and 6 cm, with an angle of 30° between them. Use sin 30° = 0.5. What is its area?",
+   "opts": [
+    "60 cm²",
+    "15 cm²",
+    "30 cm²",
+    "32 cm²"
+   ],
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "c) area of a parallelogram"
+  },
+  "R1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M7",
+    "B": "M7",
+    "C": "calc"
+   },
+   "stem": "A rhombus has diagonals 12 cm and 16 cm, and each side is 10 cm. What is its area?",
+   "opts": [
+    "192 cm²",
+    "100 cm²",
+    "56 cm²",
+    "96 cm²"
+   ],
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "c) area of a rhombus"
+  },
+  "G1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M8",
+    "C": "M8",
+    "D": "calc"
+   },
+   "stem": "A five-sided garden bed has all sides 4 m, but its angles are not all equal. A planner uses the regular-pentagon area method. What is wrong?",
+   "opts": [
+    "The method also needs all five angles equal",
+    "Nothing: five equal sides make a pentagon regular",
+    "The method works only for six-sided shapes",
+    "He should add the five sides and square the total"
+   ],
+   "lines": null,
+   "lessons": "L7",
+   "outcome": "d) regular pentagon (regularity)"
+  },
+  "G2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M2",
+    "B": "M8",
+    "D": "calc"
+   },
+   "stem": "A regular pentagon has sides of 10 cm. The perpendicular from its centre to a side is 6.9 cm. What is its area?",
+   "opts": [
+    "345 cm²",
+    "34.5 cm²",
+    "172.5 cm²",
+    "50 cm²"
+   ],
+   "lines": null,
+   "lessons": "L7",
+   "outcome": "d) area of a regular pentagon"
+  },
+  "X1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M8",
+    "B": "M8",
+    "C": "calc"
+   },
+   "stem": "A regular hexagon has sides of 4 cm. It splits into equilateral triangles, each of area 6.9 cm² (rounded). What is the area of the hexagon?",
+   "opts": [
+    "6.9 cm²",
+    "34.5 cm²",
+    "82.8 cm²",
+    "41.4 cm²"
+   ],
+   "lines": null,
+   "lessons": "L8",
+   "outcome": "d) area of a regular hexagon"
+  },
+  "U1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M9",
+    "C": "calc",
+    "D": "calc"
+   },
+   "stem": "A classroom floor of 6 m² in Nyeri is to be covered with tiles of 0.15 m² each. Which statement is best?",
+   "opts": [
+    "Exactly 40 tiles: area ÷ tile area is the count",
+    "At least 40, plus spares for cut edges",
+    "4 tiles, as 6 ÷ 0.15 = 4",
+    "0.9 tiles, as 6 × 0.15 = 0.9"
+   ],
+   "lines": null,
+   "lessons": "L9",
+   "outcome": "e) apply areas of polygons in real life"
+  },
+  "S1": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M6",
+   "stem": "Two parallelograms, each with sides 10 cm and 6 cm, have the same area.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "Understanding check (c)"
+  },
+  "S2": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M9",
+   "stem": "If a polygon is enlarged so that every side is doubled, its area is doubled.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L10",
+   "outcome": "Understanding check (scaling)"
+  },
+  "S3": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M7",
+   "stem": "The area of a rhombus is half the product of its diagonals.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "Understanding check (c)"
+  },
+  "W1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M6",
+    "C": "M6",
+    "D": "calc"
+   },
+   "stem": "Who is right?",
+   "opts": [
+    "Achieng",
+    "Kiprotich",
+    "Both of them",
+    "Neither of them"
+   ],
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "c) parallelogram height (the unit phenomenon)"
+  },
+  "W2": {
+   "paper": "ess",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "stem": null,
+   "opts": null,
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "c) parallelogram height (the unit phenomenon)"
+  }
+ }
+}

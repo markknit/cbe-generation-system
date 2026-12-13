@@ -1,0 +1,577 @@
+{
+ "module": "essmath_2_4",
+ "unitId": "ARES-U-1WHZAW8J",
+ "subject": "Essential Mathematics",
+ "unit": "Area of Polygons",
+ "prepost": "Essential_Mathematics_Area_of_Polygons_v3",
+ "status": "DRAFT",
+ "lessons": [
+  {
+   "lesson": 1,
+   "lessonId": "ARES-L-3J9W9V7Z",
+   "title": "Why must the two sides enclose the angle?",
+   "duration": "40 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 2,
+   "lessonId": "ARES-L-8ZEDTD15",
+   "title": "Can actual measurements check the sine-area method?",
+   "duration": "40 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 3,
+   "lessonId": "ARES-L-YV19GK05",
+   "title": "How does Heron use three sides?",
+   "duration": "40 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 4,
+   "lessonId": "ARES-L-HWRHY6VR",
+   "title": "Can every three lengths form a triangle?",
+   "duration": "40 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 5,
+   "lessonId": "ARES-L-6FXACP1B",
+   "title": "Which height belongs to a parallelogram base?",
+   "duration": "40 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 6,
+   "lessonId": "ARES-L-KCBV1QQY",
+   "title": "When do two rhombus area methods agree?",
+   "duration": "40 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 7,
+   "lessonId": "ARES-L-DEVW9JET",
+   "title": "How does regularity determine a pentagon area?",
+   "duration": "40 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 8,
+   "lessonId": "ARES-L-3G0W68R5",
+   "title": "Why does a regular hexagon split into equilateral triangles?",
+   "duration": "40 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 9,
+   "lessonId": "ARES-L-4RKM2HJB",
+   "title": "What can a measured design area actually predict?",
+   "duration": "40 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 10,
+   "lessonId": "ARES-L-J39MR45K",
+   "title": "Which area claims survive a formula audit?",
+   "duration": "40 minutes",
+   "cfu": true
+  },
+  {
+   "lesson": 11,
+   "lessonId": "ARES-L-XEX3WX6E",
+   "title": "Independent polygon area and application",
+   "duration": "40 minutes",
+   "cfu": false,
+   "reason": "Independent polygon area and application (the unit's summative task): individual work only, no shared checks; the task itself is the check."
+  }
+ ],
+ "cfus": [
+  {
+   "lesson": 1,
+   "lessonId": "ARES-L-3J9W9V7Z",
+   "phaseTag": "OBSERVE",
+   "when": "After pairs draw and solve both PA1 cases with included-angle labels, before the Explain phase linking the dropped height to ½ab sin C.",
+   "nextActivity": "the Explain phase (the dropped height and ½ab sin C)",
+   "bigIdea": "In Area = ½ab sin C, C is the angle between the two sides a and b: the angle they enclose.",
+   "code": "M1",
+   "codeText": "uses an angle that is not between the two given sides",
+   "question": "In triangle KLM, KL = 7 cm and LM = 10 cm; all its angles are known. Which angle goes in ½ × 7 × 10 × sin ( )?",
+   "options": [
+    "No angle: ½ × 7 × 10 is the area",
+    "Angle K, as K is named first",
+    "Any angle: all three give the same area",
+    "Angle L, between KL and LM"
+   ],
+   "answer": "D",
+   "correctNote": "D. KL and LM meet at L, so angle L is the angle they enclose.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M6",
+     "text": "multiplies two sides as if the angle were 90°."
+    },
+    {
+     "opt": "B",
+     "code": "M1",
+     "text": "takes the first letter of the triangle."
+    },
+    {
+     "opt": "C",
+     "code": "M1",
+     "text": "thinks any angle of the triangle can be used."
+    }
+   ],
+   "reasonLooks": [
+    "D reasoning: \"KL and LM meet at L, so angle L is the included angle.\"",
+    "A reasoning: \"half of side times side\" (M6).",
+    "B reasoning: \"start at the first corner\" (M1).",
+    "C reasoning: \"an angle is an angle\" (M1)."
+   ],
+   "ifs": [
+    "About 8 in 10 show D with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, B or C: 3-minute reteach. Draw the triangle and trace KL and LM with a finger until they meet. Ask: \"At which corner do these two sides meet?\" Then ask one similar question: sides PQ and QR."
+   ],
+   "prepostCheck": "Pre/post A2 (Amina's working with a non-included 30° angle) and T1 i test the same idea. This asks the learner to name the included angle from letters only.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 2,
+   "lessonId": "ARES-L-8ZEDTD15",
+   "phaseTag": "EXPLAIN",
+   "when": "During the Explain phase, when the class compares sine-area and base-height estimates at a sensible precision, before the Driving Question Board step.",
+   "nextActivity": "the Driving Question Board step (can three sides fix an area?)",
+   "bigIdea": "A measured area from a drawing is close to the formula value, not equal to it: rulers and protractors have small errors.",
+   "code": "M9",
+   "codeText": "treats an area result as exact for a real drawing",
+   "question": "Sides 6 cm and 9 cm with a 30° angle between them give 13.5 cm². Juma draws it and measures 13.2 cm². What is best?",
+   "options": [
+    "Fair: drawing and measuring give small errors",
+    "His drawing is wrong: it must give exactly 13.5",
+    "The formula is wrong: measuring is exact",
+    "Add them: 26.7 cm² is the area"
+   ],
+   "answer": "A",
+   "correctNote": "A. 13.2 is within a few per cent of 13.5; a ruler and protractor cannot be exact.",
+   "wrong": [
+    {
+     "opt": "B",
+     "code": "M9",
+     "text": "thinks a real drawing must match the formula exactly."
+    },
+    {
+     "opt": "C",
+     "code": "M9",
+     "text": "thinks a measurement is more exact than the formula."
+    },
+    {
+     "opt": "D",
+     "code": "calc",
+     "text": "adds the two results."
+    }
+   ],
+   "reasonLooks": [
+    "A reasoning: \"a ruler and protractor give a close value, not the exact one.\"",
+    "B reasoning: \"a right drawing gives the exact answer\" (M9).",
+    "C reasoning: \"what you measure is true\" (M9).",
+    "D reasoning: \"use both numbers\" (calc)."
+   ],
+   "ifs": [
+    "About 8 in 10 show A with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose B, C or D: 3-minute reteach. Ask three pairs for their measured areas and write them on the board. Ask: \"Are they all the same? Are they all close to 13.5?\" Then ask one similar question: a measured 19.8 cm² against a formula 20 cm²."
+   ],
+   "prepostCheck": "No pre/post item tests measurement error; pre/post A1 tests the formula itself. This checks the Lesson 2 idea that measurement only checks the formula.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 3,
+   "lessonId": "ARES-L-YV19GK05",
+   "phaseTag": "PREDICT",
+   "when": "During the Predict phase, when learners predict whether s is the perimeter or half the perimeter, before they work the PA3 side sets.",
+   "nextActivity": "the Observe phase (both PA3 side-set calculations)",
+   "bigIdea": "In Heron's formula, s is half the perimeter: s = (a + b + c) ÷ 2.",
+   "code": "M3",
+   "codeText": "takes s as the whole perimeter",
+   "question": "Wanjiru uses Heron's formula for a triangle with sides 6 cm, 8 cm and 10 cm. What should s be?",
+   "options": [
+    "24 cm, the whole perimeter",
+    "12 cm, half the perimeter",
+    "10 cm, the longest side",
+    "5 cm, half the longest side"
+   ],
+   "answer": "B",
+   "correctNote": "B. 6 + 8 + 10 = 24, and s = 24 ÷ 2 = 12.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M3",
+     "text": "takes s as the perimeter."
+    },
+    {
+     "opt": "C",
+     "code": "calc",
+     "text": "takes the longest side."
+    },
+    {
+     "opt": "D",
+     "code": "calc",
+     "text": "halves one side only."
+    }
+   ],
+   "reasonLooks": [
+    "B reasoning: \"s is half the perimeter: (6 + 8 + 10) ÷ 2 = 12.\"",
+    "A reasoning: \"s is the distance round\" (M3).",
+    "C reasoning: \"s is the biggest side\" (calc).",
+    "D reasoning: \"half of something\" (calc)."
+   ],
+   "ifs": [
+    "About 8 in 10 show B with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, C or D: 3-minute reteach. Write Area = √(s(s − a)(s − b)(s − c)) and try s = 24: ask \"What is s − a, s − b, s − c? Does the area match ½ × 6 × 8 = 24?\" Then ask one similar question: sides 5, 12 and 13 cm."
+   ],
+   "prepostCheck": "Pre/post H1 (5, 5, 6, which working) and T1 ii test the same idea. This asks for s alone, with a right-angled side set the learner can check.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 4,
+   "lessonId": "ARES-L-HWRHY6VR",
+   "phaseTag": "EXPLAIN",
+   "when": "After pairs complete the PA4 validity cases, during the Explain phase on impossible versus straight-line (degenerate) side sets, before the Driving Question Board step.",
+   "nextActivity": "the Driving Question Board step (which height matters for a sloping parallelogram?)",
+   "bigIdea": "Three lengths make a triangle only if the two shorter ones add up to more than the longest. If they add up to exactly the longest, the sides lie flat.",
+   "code": "M5",
+   "codeText": "thinks any three lengths make a triangle",
+   "question": "Can lengths of 4 cm, 7 cm and 11 cm make a triangle with an area?",
+   "options": [
+    "No: a triangle needs two equal sides",
+    "Yes: any three lengths make a triangle",
+    "Yes: 11 is less than 4 × 7 = 28",
+    "No: 4 + 7 = 11, so it lies flat"
+   ],
+   "answer": "D",
+   "correctNote": "D. The two shorter sides only reach the longest side: a straight line, area 0.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "calc",
+     "text": "an idea unrelated to the side rule."
+    },
+    {
+     "opt": "B",
+     "code": "M5",
+     "text": "thinks any three lengths make a triangle."
+    },
+    {
+     "opt": "C",
+     "code": "M5",
+     "text": "checks a product instead of the sum of the two shorter sides."
+    }
+   ],
+   "reasonLooks": [
+    "D reasoning: \"the two shorter sides add up to exactly 11, so the shape lies flat.\"",
+    "A reasoning: \"triangles have equal sides\" (calc).",
+    "B reasoning: \"three sticks, one triangle\" (M5).",
+    "C reasoning: \"the sides multiply to more\" (M5)."
+   ],
+   "ifs": [
+    "About 8 in 10 show D with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, B or C: 3-minute reteach. Lay three paper strips of 4, 7 and 11 units on the desk and try to close them. Ask: \"What must the two short strips do to make a corner?\" Then ask one similar question: 5, 6 and 10 cm."
+   ],
+   "prepostCheck": "Pre/post V1 and T1 iii (2, 3, 5) test the same rule. This uses a new straight-line set and asks for the reason.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 5,
+   "lessonId": "ARES-L-6FXACP1B",
+   "phaseTag": "OBSERVE",
+   "when": "After pairs draw and solve both PA5 cases with perpendicular heights, before the Explain phase on ab sin θ.",
+   "nextActivity": "the Explain phase (ab sin θ, and perimeter compared with area)",
+   "bigIdea": "The area of a parallelogram is base × perpendicular height, not base × sloping side.",
+   "code": "M6",
+   "codeText": "uses a sloping side as the height",
+   "question": "A parallelogram has a base of 8 cm, a sloping side of 5 cm and a perpendicular height of 4 cm. Find its area.",
+   "options": [
+    "40 cm², as 8 × 5",
+    "32 cm², as 8 × 4",
+    "16 cm², as ½ × 8 × 4",
+    "26 cm², as 2 × (8 + 5)"
+   ],
+   "answer": "B",
+   "correctNote": "B. Area = base × perpendicular height = 8 × 4 = 32.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M6",
+     "text": "uses the sloping side as the height."
+    },
+    {
+     "opt": "C",
+     "code": "M2",
+     "text": "puts the ½ of a triangle into the parallelogram area."
+    },
+    {
+     "opt": "D",
+     "code": "calc",
+     "text": "finds the perimeter."
+    }
+   ],
+   "reasonLooks": [
+    "B reasoning: \"the height is the perpendicular one: 8 × 4 = 32.\"",
+    "A reasoning: \"the side is the height\" (M6).",
+    "C reasoning: \"area formulas have a half\" (M2).",
+    "D reasoning: \"add up the sides\" (calc)."
+   ],
+   "ifs": [
+    "About 8 in 10 show B with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, C or D: 3-minute reteach. Push a stack of exercise books into a slant. Ask: \"Did the sides change? Did the height change?\" Then ask one similar question: base 10 cm, sloping side 7 cm, height 6 cm."
+   ],
+   "prepostCheck": "Pre/post P1 (ab sin θ), S1 and W1/W2 (sloping side 6 m) test the same idea. This gives the height directly and asks for the area.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 6,
+   "lessonId": "ARES-L-KCBV1QQY",
+   "phaseTag": "EXPLAIN",
+   "when": "After pairs complete the PA6 diagonal partition sketch, during the Explain phase on the half-diagonal product, before the Driving Question Board step.",
+   "nextActivity": "the Driving Question Board step (regularity and the pentagon)",
+   "bigIdea": "The diagonals of a rhombus cut it into four right-angled triangles, so the area is half the product of the diagonals.",
+   "code": "M7",
+   "codeText": "gets the rhombus area wrong",
+   "question": "A rhombus has diagonals of 10 cm and 6 cm; each side is about 5.8 cm. Which working gives its area?",
+   "options": [
+    "½ × 10 × 6 = 30 cm²",
+    "10 × 6 = 60 cm²",
+    "5.8 × 5.8, side times side",
+    "2 × (10 + 6) = 32 cm²"
+   ],
+   "answer": "A",
+   "correctNote": "A. Four right-angled triangles of ½ × 5 × 3 = 7.5 make 30.",
+   "wrong": [
+    {
+     "opt": "B",
+     "code": "M7",
+     "text": "multiplies the diagonals without the ½."
+    },
+    {
+     "opt": "C",
+     "code": "M7",
+     "text": "multiplies side by side as for a square."
+    },
+    {
+     "opt": "D",
+     "code": "calc",
+     "text": "adds and doubles the diagonals."
+    }
+   ],
+   "reasonLooks": [
+    "A reasoning: \"the diagonals make four triangles, so the area is ½ × 10 × 6 = 30.\"",
+    "B reasoning: \"times the two lines\" (M7).",
+    "C reasoning: \"a rhombus is a square\" (M7).",
+    "D reasoning: \"go round the lines\" (calc)."
+   ],
+   "ifs": [
+    "About 8 in 10 show A with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose B, C or D: 3-minute reteach. Fold a paper rhombus along both diagonals. Ask: \"How many triangles? What fraction of the rectangle round it is the rhombus?\" Then ask one similar question: diagonals 8 cm and 4 cm."
+   ],
+   "prepostCheck": "Pre/post R1 (diagonals 12 and 16) and S3 test the same idea. This asks which working, so the side length is a distractor.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 7,
+   "lessonId": "ARES-L-DEVW9JET",
+   "phaseTag": "OBSERVE",
+   "when": "After pairs derive the angles from the PA7 schematic and work the side-4 case, before the Explain phase on the perpendicular from the centre.",
+   "nextActivity": "the Explain phase (the perpendicular and equal-angle assumptions)",
+   "bigIdea": "A regular pentagon splits from its centre into five equal triangles; each has area ½ × side × perpendicular.",
+   "code": "M8",
+   "codeText": "uses the wrong number of equal triangles",
+   "question": "Each side of a regular pentagon is 6 cm and its centre is 4.1 cm from each side. Find the area of the pentagon.",
+   "options": [
+    "73.8 cm², six triangles",
+    "12.3 cm², just one triangle",
+    "61.5 cm², five triangles",
+    "123 cm², as 5 × 6 × 4.1"
+   ],
+   "answer": "C",
+   "correctNote": "C. One triangle is ½ × 6 × 4.1 = 12.3, and five of them make 61.5.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M8",
+     "text": "uses six triangles, as for a hexagon."
+    },
+    {
+     "opt": "B",
+     "code": "M8",
+     "text": "gives the area of one triangle only."
+    },
+    {
+     "opt": "D",
+     "code": "M2",
+     "text": "leaves out the ½ for each triangle."
+    }
+   ],
+   "reasonLooks": [
+    "C reasoning: \"five equal triangles, each ½ × 6 × 4.1 = 12.3, give 61.5.\"",
+    "A reasoning: \"centre shapes have six triangles\" (M8).",
+    "B reasoning: \"one triangle is the shape\" (M8).",
+    "D reasoning: \"base times height\" (M2)."
+   ],
+   "ifs": [
+    "About 8 in 10 show C with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, B or D: 3-minute reteach. Join the centre to each corner on a sketch. Ask: \"How many triangles? What is each one's base and height?\" Then ask one similar question: side 8 cm, 5.5 cm from the centre."
+   ],
+   "prepostCheck": "Pre/post G2 (side 10, 6.9) and G1 test the same method. This uses new numbers and states the perpendicular as a distance.",
+   "teacherCheck": "The 4.1 cm is rounded (6 ÷ (2 tan 36°) ≈ 4.13), as in the lesson."
+  },
+  {
+   "lesson": 8,
+   "lessonId": "ARES-L-3G0W68R5",
+   "phaseTag": "EXPLAIN",
+   "when": "After pairs complete PA8 by both methods, during the Explain phase on the central 60° geometry, before the Driving Question Board step.",
+   "nextActivity": "the Driving Question Board step (safe flat shapes for a measurement task)",
+   "bigIdea": "A regular hexagon splits from its centre into six equal triangles. The angle at the centre is 360° ÷ 6 = 60°, so each triangle is equilateral.",
+   "code": "M8",
+   "codeText": "uses the wrong number of equal triangles",
+   "question": "A regular hexagon is split from its centre into equal triangles. What is the angle at the centre of each one?",
+   "options": [
+    "72°, as 360° ÷ 5",
+    "60°, as 360° ÷ 6",
+    "120°, an angle of the hexagon",
+    "90°, as for a square"
+   ],
+   "answer": "B",
+   "correctNote": "B. There are six triangles round the centre, and 360 ÷ 6 = 60.",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "M8",
+     "text": "uses five triangles, as for a pentagon."
+    },
+    {
+     "opt": "C",
+     "code": "calc",
+     "text": "gives the hexagon's corner angle."
+    },
+    {
+     "opt": "D",
+     "code": "calc",
+     "text": "uses a right angle."
+    }
+   ],
+   "reasonLooks": [
+    "B reasoning: \"six triangles meet at the centre: 360 ÷ 6 = 60, so each is equilateral.\"",
+    "A reasoning: \"five, like the pentagon\" (M8).",
+    "C reasoning: \"the hexagon angle\" (calc).",
+    "D reasoning: \"centre angles are 90\" (calc)."
+   ],
+   "ifs": [
+    "About 8 in 10 show B with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, C or D: 3-minute reteach. Draw a hexagon and mark the centre. Count the triangles aloud. Ask: \"What is the full turn at the centre? Shared by how many?\" Then ask one similar question about a regular octagon."
+   ],
+   "prepostCheck": "Pre/post X1 (six triangles of 6.9 cm²) tests the number of triangles. This asks the reason the triangles are equilateral.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 9,
+   "lessonId": "ARES-L-4RKM2HJB",
+   "phaseTag": "EXPLAIN",
+   "when": "After pairs measure the PA9 template, during the Explain phase on cm² to m² conversion, before the Driving Question Board step.",
+   "nextActivity": "the Driving Question Board step (area claims that need an audit)",
+   "bigIdea": "1 m = 100 cm, so 1 m² = 100 × 100 = 10 000 cm². Area units change by the square of the length factor.",
+   "code": "M9",
+   "codeText": "thinks area scales like length",
+   "question": "A square tile is 20 cm by 20 cm, so its area is 400 cm². What is its area in m²?",
+   "options": [
+    "400 m², the number stays the same",
+    "4 m², as 400 ÷ 100",
+    "0.04 m², as 400 ÷ 10 000",
+    "0.4 m², as 400 ÷ 1 000"
+   ],
+   "answer": "C",
+   "correctNote": "C. 1 m² = 10 000 cm², so 400 cm² = 0.04 m².",
+   "wrong": [
+    {
+     "opt": "A",
+     "code": "calc",
+     "text": "keeps the number and changes the unit."
+    },
+    {
+     "opt": "B",
+     "code": "M9",
+     "text": "divides by 100, the length factor."
+    },
+    {
+     "opt": "D",
+     "code": "calc",
+     "text": "divides by 1 000."
+    }
+   ],
+   "reasonLooks": [
+    "C reasoning: \"a square metre holds 100 × 100 = 10 000 cm², so 400 cm² = 0.04 m².\"",
+    "A reasoning: \"just change the unit\" (calc).",
+    "B reasoning: \"100 cm in a metre\" (M9).",
+    "D reasoning: \"1 000 for a big unit\" (calc)."
+   ],
+   "ifs": [
+    "About 8 in 10 show C with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose A, B or D: 3-minute reteach. Draw a 1 m square split into 100 cm strips. Ask: \"How many 1 cm squares fit along one side? How many in the whole square?\" Then ask one similar question: a 50 cm by 50 cm tile."
+   ],
+   "prepostCheck": "Pre/post U1 (tiles on a 6 m² floor) uses m² only. This checks the unit change the lesson's tile case needs.",
+   "teacherCheck": ""
+  },
+  {
+   "lesson": 10,
+   "lessonId": "ARES-L-J39MR45K",
+   "phaseTag": "EXPLAIN",
+   "when": "After learners audit all four PA10 cases individually, during the Explain phase on length-versus-area scaling, before the Driving Question Board step.",
+   "nextActivity": "the Driving Question Board step (the final procedure)",
+   "bigIdea": "If every length of a shape is multiplied by k, its area is multiplied by k × k.",
+   "code": "M9",
+   "codeText": "thinks area scales like length",
+   "question": "A logo is a regular hexagon of area 12 cm². It is enlarged so every side is 3 times as long. What is the new area?",
+   "options": [
+    "108 cm², as 12 × 3 × 3",
+    "36 cm², as 12 × 3",
+    "15 cm², as 12 + 3",
+    "12 cm², as the shape is the same"
+   ],
+   "answer": "A",
+   "correctNote": "A. Every length × 3, so the area × 9: 12 × 9 = 108.",
+   "wrong": [
+    {
+     "opt": "B",
+     "code": "M9",
+     "text": "multiplies the area by the length factor."
+    },
+    {
+     "opt": "C",
+     "code": "calc",
+     "text": "adds the factor."
+    },
+    {
+     "opt": "D",
+     "code": "calc",
+     "text": "thinks the same shape has the same area."
+    }
+   ],
+   "reasonLooks": [
+    "A reasoning: \"lengths × 3 means area × 3 × 3 = 9, so 12 × 9 = 108.\"",
+    "B reasoning: \"three times bigger\" (M9).",
+    "C reasoning: \"add 3\" (calc).",
+    "D reasoning: \"same shape, same area\" (calc)."
+   ],
+   "ifs": [
+    "About 8 in 10 show A with a reason: say the answer and reason in one sentence, then move on.",
+    "Many choose B, C or D: 3-minute reteach. Draw a 1 cm square and a 3 cm square on squared paper. Ask: \"How many small squares fit in the big one?\" Then ask one similar question: a triangle of area 5 cm² with every side doubled."
+   ],
+   "prepostCheck": "Pre/post S2 (every side doubled, Never) tests the same idea. This asks for a new area with a factor of 3.",
+   "teacherCheck": ""
+  }
+ ],
+ "findings": [
+  "10 CFUs for 11 lessons, one per 40-minute lesson (Lessons 1 to 10); Lesson 11 (independent task) has none.",
+  "Code coverage as wrong options: M1 L1 (x2); M2 L5, L7; M3 L3; M5 L4 (x2); M6 L1, L5; M7 L6 (x2); M8 L7 (x2), L8; M9 L2 (x2), L9, L10; calc L2, L3 (x2), L4, L5, L6, L8 (x2), L9 (x2), L10 (x2). Codes M used: 8 of the unit's M codes..",
+  "No calculator and no diagrams: every value needed is printed (6.9 and 4.1 cm perpendiculars, rounded), and every figure is described in words.",
+  "Lesson 3's CFU is in the Predict phase because the lesson's own prediction (is s the perimeter or half of it?) is the misconception check.",
+  "The unit's companion cards (PA1 to PA11) are not in generators/data; 'when' lines name them as the lesson does, but their contents were not checked."
+ ]
+}

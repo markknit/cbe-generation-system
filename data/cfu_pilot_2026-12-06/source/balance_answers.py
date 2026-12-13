@@ -9,6 +9,85 @@ CYCLE = 'BDACBDCA'
 CYCLES = {
     'gensci_1_6': 'CADBDABCAC',
 }
+# From EM/GS batch 3 on (P0 brief 20261213T075353Z-P1, 2026-12-13): every unit NOT in LEGACY gets its own order, a pure
+# function of its unit ID (seeded_order), so a re-run gives the same letters. LEGACY = the 56 units built before batch 3;
+# they keep CYCLE / CYCLES exactly as before, so no released letter moves. Rules for a seeded order: each letter A-D used
+# floor or ceil of n/4 times; no letter twice in a row; no XYXYX run; not too_close (identical, or >40% equal over >=6 shared positions)
+# to any LEGACY unit's actual order, the old CYCLE or any CYCLES entry.
+# 'python3 -I balance_answers.py --check' compares every unit's order with every other unit's (exit 1 on a problem).
+LEGACY = set('bio_1_1 bio_1_2 bio_1_3 bio_2_1 bio_2_2 bio_2_3 bio_3_1 bio_3_2 bio_3_3 bio_specimen chem_1_1 chem_1_2 chem_1_3 '
+             'chem_1_4 chem_1_5 chem_2_1 chem_3_1 essmath_1_1 essmath_1_2 essmath_1_3 essmath_2_2 essmath_2_5 essmath_2_8 essmath_3_2 '
+             'gensci_1_2 gensci_1_3 gensci_1_4 gensci_1_5 gensci_1_6 math_1_1 math_1_2 math_1_3 math_2_1 math_2_2 math_2_3 math_2_4 '
+             'math_2_5 math_2_6 math_2_7 math_2_8 math_2_9 math_3_1 math_3_2 phys_1_1 phys_1_2 phys_1_3 phys_1_4 phys_1_5 phys_2_1 '
+             'phys_3_1 phys_3_2 phys_3_3 phys_3_4 phys_4_1 phys_4_2 phys_intro'.split())
+
+
+def _same(a, b):
+    m = min(len(a), len(b))
+    return sum(a[i] == b[i] for i in range(m)), m
+
+
+def too_close(a, b):
+    """The one closeness rule, used by both seeded_order and check_all: identical, or (over at least 6 shared positions) more than 40% equal."""
+    same, common = _same(a, b)
+    return a == b or (common >= 6 and same > 0.4 * common)
+
+
+def _orders(skip=()):
+    import glob, os
+    out = []
+    for f in sorted(glob.glob(H + 'substrands/*.json')):
+        m = os.path.basename(f)[:-5]
+        if m in skip: continue
+        out.append((m, ''.join(c['answer'] for c in json.load(open(f))['cfus'])))
+    return out
+
+
+def alternates(s):
+    """True if two letters alternate over five places (e.g. BABAB), a pattern a class could spot."""
+    return any(s[i] == s[i + 2] == s[i + 4] and s[i + 1] == s[i + 3] for i in range(len(s) - 4))
+
+
+def seeded_order(unit_id, n):
+    """Deterministic order of n letters from the unit ID (sha256 of 'unit_id:try'); first candidate meeting the rules wins.
+    It is compared with the LEGACY units' actual orders (frozen, so the result does not depend on later units) and the old cycles.
+    Two seeded units are compared only by check_all; if they clash, give one of them a CYCLES entry."""
+    import hashlib
+    old = [(CYCLE * 4)[:n]] + [(c * 4)[:n] for c in CYCLES.values()] + [s for m, s in _orders() if m in LEGACY]
+    base = [l for i in range(n) for l in 'ABCD'[i % 4:i % 4 + 1]]  # n//4 or n//4+1 of each letter
+    for t in range(200000):
+        h = hashlib.sha256(f'{unit_id}:{t}'.encode()).digest()
+        o = base[:]
+        for i in range(n - 1, 0, -1):  # Fisher-Yates driven by the hash bytes
+            k = h[i % len(h)] % (i + 1); o[i], o[k] = o[k], o[i]
+        s = ''.join(o)
+        if any(s[i] == s[i + 1] for i in range(n - 1)) or alternates(s): continue
+        if any(too_close(s, x) for x in old): continue
+        return s
+    raise SystemExit(f'no order found for {unit_id}')
+
+
+def check_all():
+    rows = _orders()
+    bad = 0
+    for i, (m, s) in enumerate(rows):
+        if m in LEGACY: continue
+        n = len(s); cnt = [s.count(l) for l in 'ABCD']
+        if max(cnt) - min(cnt) > 1: print('UNBALANCED', m, s); bad += 1
+        if any(s[k] == s[k + 1] for k in range(n - 1)): print('REPEAT', m, s); bad += 1
+        if alternates(s): print('ALTERNATES', m, s); bad += 1
+        for m2, s2 in rows:
+            if m2 == m: continue
+            if too_close(s, s2):
+                print('TOO CLOSE', m, s, m2, s2, '%d/%d' % _same(s, s2)); bad += 1
+    new = [(m, s) for m, s in rows if m not in LEGACY]
+    print(f'{len(rows)} units; {len(new)} with their own order:', ', '.join(f'{m} {s}' for m, s in new) or '-')
+    print('CHECK', 'FAIL' if bad else 'PASS', bad)
+    return bad
+
+
+if sys.argv[1:] == ['--check']:
+    sys.exit(1 if check_all() else 0)
 def remap_text(s, mp):
     s = re.sub(r'^([A-D])\. ', lambda m: mp[m.group(1)] + '. ', s)
     s = re.sub(r'\b([A-D]) reasoning', lambda m: mp[m.group(1)] + ' reasoning', s)
@@ -22,8 +101,10 @@ def remap_text(s, mp):
     return s
 for mod in sys.argv[1:]:
     f = H + f'substrands/{mod}.json'; j = json.load(open(f))
+    if mod in LEGACY: cyc = CYCLES.get(mod, CYCLE)
+    else: cyc = seeded_order(j['unitId'], len(j['cfus']))
     for k, c in enumerate(j['cfus']):
-        cyc = CYCLES.get(mod, CYCLE); tgt = cyc[k % len(cyc)]; cur = c['answer']
+        tgt = cyc[k % len(cyc)]; cur = c['answer']
         if cur == tgt: continue
         o = c['options']; ci, ti = 'ABCD'.index(cur), 'ABCD'.index(tgt)
         o[ci], o[ti] = o[ti], o[ci]
