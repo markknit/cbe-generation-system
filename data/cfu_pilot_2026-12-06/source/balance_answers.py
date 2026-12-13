@@ -23,7 +23,7 @@ LEGACY = set('bio_1_1 bio_1_2 bio_1_3 bio_2_1 bio_2_2 bio_2_3 bio_3_1 bio_3_2 bi
              'phys_3_1 phys_3_2 phys_3_3 phys_3_4 phys_4_1 phys_4_2 phys_intro'.split())
 
 # Units with a seeded order, in build order (append only; never reorder or remove, or later units' letters may change).
-SEEDED = ['essmath_2_4', 'essmath_3_1', 'gensci_1_7', 'gensci_2_4', 'gensci_2_2']
+SEEDED = ['essmath_2_4', 'essmath_3_1', 'gensci_1_7', 'gensci_2_4', 'gensci_2_2', 'essmath_2_1']
 
 
 def _same(a, b):
