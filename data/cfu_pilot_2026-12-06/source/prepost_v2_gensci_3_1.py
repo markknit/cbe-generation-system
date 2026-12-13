@@ -29,13 +29,13 @@ LESSONS = [
     (12, "ARES-L-VERE0E5S", "Can turning-effect evidence support an independent explanation?"),
 ]
 CODES = [
-    ("M1", "A moment is misread: the force alone is taken as the moment, a distance that is not the perpendicular distance is used, or a force whose line passes through the pivot is thought to have a moment.",
+    ("M1", "A moment is misread: the force alone is taken as the moment, a distance that is not the perpendicular distance is used, a force whose line passes through the pivot is thought to have a moment, or a bar's own weight is placed at the pivot or an end instead of its middle.",
      "Moment = force × perpendicular distance from the pivot; a force through the pivot has zero moment (L1).", "Moment misread"),
     ("M2", "Units are wrong: centimetres are used as metres, the conversion is left out, or a moment is given in N or N/m instead of N m.",
      "Distances in metres and moments in newton metres (N m) (L2).", "Units wrong"),
     ("M3", "The turning sense is taken from the force direction alone (every downward force turns the same way), without the side of the pivot.",
      "Turning sense depends on the force direction and which side of the pivot it acts (L3).", "Turning sense from direction alone"),
-    ("M4", "Balance is misread: equal forces (or equal distances) are thought to balance a bar, forces are added instead of moments, or a balanced bar is thought to have zero moments.",
+    ("M4", "Balance is misread: equal forces (or equal distances) are thought to balance a bar, forces are added instead of moments, a bigger force is thought always to give a bigger moment, or a balanced bar is thought to have zero moments.",
      "A bar balances when the clockwise moments equal the anticlockwise moments about any point (L4).", "Equal forces balance"),
     ("M5", "The support force is forgotten or wrong: the reaction is left out, or taken as only one of the weights.",
      "In equilibrium the upward support force equals the total downward force (L4).", "Support force forgotten"),

@@ -268,7 +268,7 @@
     },
     {
      "opt": "C",
-     "code": "M8",
+     "code": "calc",
      "text": "gives an area a length unit."
     }
    ],
@@ -316,7 +316,7 @@
     },
     {
      "opt": "D",
-     "code": "M5",
+     "code": "calc",
      "text": "uses the flat circle only."
     }
    ],
@@ -364,7 +364,7 @@
     },
     {
      "opt": "C",
-     "code": "M6",
+     "code": "M2",
      "text": "keeps one end without checking it is there."
     }
    ],
@@ -402,7 +402,7 @@
    "wrong": [
     {
      "opt": "B",
-     "code": "M2",
+     "code": "calc",
      "text": "keeps the faces of the whole pyramid."
     },
     {
@@ -579,23 +579,23 @@
    "phaseTag": "OBSERVE",
    "when": "After learners audit all five SF11 cases individually, before the Explain phase checking the net, slant height, end faces and units.",
    "nextActivity": "the Explain phase (net, slant height, end-face and unit checks)",
-   "bigIdea": "A cone's curved area is π × r × slant height; a claim using the vertical height fails the audit.",
-   "code": "M1",
-   "codeText": "uses the vertical height where the slant height is needed",
-   "question": "A claim uses π × 8 × 6 for a cone with radius 8 cm, vertical height 6 cm and slant 10 cm. Is it right?",
+   "bigIdea": "A closed cone's total area is the curved area plus the base: πrl + πr².",
+   "code": "M2",
+   "codeText": "counts the wrong faces",
+   "question": "A claim gives 70π cm² as the total area of a closed cone with radius 7 cm and slant 10 cm. Is it right?",
    "options": [
-    "Yes: it is π × radius × height",
-    "No: use the slant, π × 8 × 10",
-    "No: use the diameter, π × 16 × 10",
-    "No: add the base, π × 8 × 6 + π × 8²"
+    "Yes: πrl is the whole surface",
+    "No: add the base, so 119π cm²",
+    "No: use the diameter, so 140π cm²",
+    "No: add two bases, so 168π cm²"
    ],
    "answer": "B",
-   "correctNote": "B. The curved surface runs along the slant, so πrl = π × 8 × 10 = 80π.",
+   "correctNote": "B. 70π is the curved part only; the base adds π × 7² = 49π.",
    "wrong": [
     {
      "opt": "A",
-     "code": "M1",
-     "text": "uses the vertical height."
+     "code": "M2",
+     "text": "leaves out the base."
     },
     {
      "opt": "C",
@@ -605,26 +605,26 @@
     {
      "opt": "D",
      "code": "M2",
-     "text": "adds a face but keeps the wrong height."
+     "text": "counts the base twice."
     }
    ],
    "reasonLooks": [
-    "B reasoning: \"the curved area uses the slant height, so it is π × 8 × 10 = 80π cm².\"",
-    "A reasoning: \"the height is 6\" (M1).",
-    "C reasoning: \"the base is 16 across\" (M4).",
-    "D reasoning: \"it needs the base\" (M2)."
+    "B reasoning: \"70π cm² is the curved surface only; the closed cone adds its base, 49π, so 119π cm².\"",
+    "A reasoning: \"the cone is the sloping part\" (M2).",
+    "C reasoning: \"it is 14 across\" (M4).",
+    "D reasoning: \"top and bottom\" (M2)."
    ],
    "ifs": [
     "About 8 in 10 show B with a reason: say the answer and reason in one sentence, then move on.",
-    "Many choose A, C or D: 3-minute reteach. Draw the cone's right-angled triangle. Ask: \"Which side lies on the surface?\" Then ask one similar question: a claim that a square pyramid's face uses the vertical height."
+    "Many choose A, C or D: 3-minute reteach. Draw the cone's right-angled triangle. Ask: \"Which pieces does the net of a closed cone have?\" Then ask one similar question: a claim that leaves out a pyramid's base."
    ],
-   "prepostCheck": "Pre/post C1 asks for a curved area and W1 compares two workings. This asks the learner to audit a claim with the slant given.",
+   "prepostCheck": "Pre/post C1 asks for a curved area and S1 compares total and curved. This audits a total-area claim that leaves out the base.",
    "teacherCheck": ""
   }
  ],
  "findings": [
   "11 CFUs for 12 lessons, one per 40-minute lesson (Lessons 1 to 11); Lesson 12 (independent task) has none.",
-  "Code coverage as wrong options: M1 L1, L3, L11; M2 L2 (x2), L6, L7, L8 (x2), L11; M3 L3; M4 L1, L4, L11; M5 L5 (x3); M6 L6; M7 L7; M8 L4 (x2); M9 L9 (x2), L10; calc L1, L2, L3, L6, L7, L8, L9, L10 (x2). Codes M used: 9 of the unit's M codes..",
+  "Code coverage as wrong options: M1 L1, L3; M2 L2 (x2), L6 (x2), L8 (x2), L11 (x2); M3 L3; M4 L1, L4, L11; M5 L5 (x2); M7 L7; M8 L4; M9 L9 (x2), L10; calc L1, L2, L3, L4, L5, L6, L7 (x2), L8, L9, L10 (x2). Codes M used: 8 of the unit's M codes..",
   "No CFU is in the Predict phase (P0 decision 2026-12-13): 9 come after the Observe phase and 2 (L4, L8) are in the Explain phase.",
   "EM solids rule: no calculator; values in terms of π or simple; slant heights from Pythagorean triples; no diagrams.",
   "The unit's companion cards (SF1 to SF12) are not in generators/data; 'when' lines name them as the lesson does, but their contents were not checked."

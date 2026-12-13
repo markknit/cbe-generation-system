@@ -243,18 +243,18 @@
    "phaseTag": "OBSERVE",
    "when": "After pairs complete the VC4 similar-height work and the two-method volume calculation, before the Explain phase on R² + Rr + r².",
    "nextActivity": "the Explain phase (vertical height and R² + Rr + r² with geometry and units)",
-   "bigIdea": "Cutting off a similar cone with half the height removes ⅛ of the volume, not half.",
+   "bigIdea": "A cone frustum is the whole cone minus the cut-off tip cone: work out both volumes and subtract.",
    "code": "M5",
    "codeText": "subtracts heights instead of volumes",
-   "question": "A cone 12 cm tall holds 800 cm³. Its top 6 cm is cut off parallel to the base. How much does the frustum hold?",
+   "question": "A cone (radius 6 cm, height 12 cm) has its top 6 cm (radius 3 cm) cut off. What is the frustum's volume?",
    "options": [
-    "100 cm³, the cut-off tip",
-    "400 cm³, as half the height is left",
-    "600 cm³, as the tip is ¼",
-    "700 cm³"
+    "18π cm³, the cut-off tip",
+    "72π cm³, as half the height is left",
+    "108π cm³, as the tip is ¼",
+    "126π cm³"
    ],
    "answer": "D",
-   "correctNote": "D. The tip is a similar cone at half scale: ⅛ of 800 = 100 cm³; 800 − 100 = 700.",
+   "correctNote": "D. Whole cone ⅓ × π × 36 × 12 = 144π; tip ⅓ × π × 9 × 6 = 18π; 144π − 18π = 126π.",
    "wrong": [
     {
      "opt": "A",
@@ -273,16 +273,16 @@
     }
    ],
    "reasonLooks": [
-    "D reasoning: \"the tip has every length halved, so it holds ⅛ × 800 = 100 cm³, and the frustum holds 700 cm³.\"",
+    "D reasoning: \"the whole cone is 144π cm³ and the tip 18π cm³, so the frustum is 126π cm³.\"",
     "A reasoning: \"the part cut off\" (calc).",
     "B reasoning: \"half the height, half the volume\" (M5).",
     "C reasoning: \"half squared\" (M8)."
    ],
    "ifs": [
     "About 8 in 10 show D with a reason: say the answer and reason in one sentence, then move on.",
-    "Many choose A, B or C: 3-minute reteach. Put a cone model beside one twice its size. Ask: \"How many small cones fill the big one?\" Then ask one similar question: the top third cut off a cone of 270 cm³."
+    "Many choose A, B or C: 3-minute reteach. Put a cone model beside one twice its size. Ask: \"How many small cones fill the big one?\" Then ask one similar question: radius 3 cm, height 6 cm, top 3 cm cut off."
    ],
-   "prepostCheck": "Pre/post F1 asks which formula working is right and K1 scales a whole model. This uses the scale to subtract the tip.",
+   "prepostCheck": "Pre/post F1 asks which formula working is right. This finds a frustum by subtracting the tip cone (the Lesson 4 two-volume method).",
    "teacherCheck": ""
   },
   {
@@ -503,7 +503,7 @@
     },
     {
      "opt": "C",
-     "code": "M2",
+     "code": "calc",
      "text": "gives a result, not who did the step."
     },
     {
@@ -624,7 +624,7 @@
  ],
  "findings": [
   "11 CFUs for 12 lessons, one per 40-minute lesson (Lessons 1 to 11); Lesson 12 (independent task) has none.",
-  "Code coverage as wrong options: M1 L1 (x2), L7, L11; M2 L7, L9, L10; M3 L2, L7, L11; M4 L3; M5 L4, L5; M6 L5, L11; M7 L6 (x3), L8; M8 L4, L8; M9 L9 (x2); calc L1, L2 (x2), L3 (x2), L4, L5, L8, L10 (x2). Codes M used: 9 of the unit's M codes..",
+  "Code coverage as wrong options: M1 L1 (x2), L7, L11; M2 L7, L10; M3 L2, L7, L11; M4 L3; M5 L4, L5; M6 L5, L11; M7 L6 (x3), L8; M8 L4, L8; M9 L9 (x2); calc L1, L2 (x2), L3 (x2), L4, L5, L8, L9, L10 (x2). Codes M used: 9 of the unit's M codes..",
   "No CFU is in the Predict phase (P0 decision 2026-12-13): 9 come after the Observe phase and 2 (L7, L8) are in the Explain phase.",
   "EM solids rule: no calculator; π = 22/7 with radii that are multiples of 7; heights from Pythagorean triples; no diagrams.",
   "The unit's companion cards (VC1 to VC12) are not in generators/data; 'when' lines name them as the lesson does, but their contents were not checked."

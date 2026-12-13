@@ -83,7 +83,7 @@ Q = [
                      lines=[("At P, the field points away from the N pole.", "T", "M4"),
                             ("The field is strongest at R, beside the middle of the magnet.", "F", "M4"),
                             ("Two field lines can cross where the field is strong.", "F", "M4")]),
-                dict(p="2b", kind="mcq", stem="Which way does the needle at R (beside the middle) point?",
+                dict(p="2b", kind="mcq", stem="Which way does the N (north-seeking) end of the needle at R point?",
                      opts=[("Toward the N end of the magnet", "M4"), ("Straight at the middle of the magnet", "M4"),
                            ("Any way: there is no field there", "M4"), ("Along the magnet, toward its S end", None)]),
                 dict(p="2c", kind="mcq", stem="Which reason BEST supports your answer to 2b?",

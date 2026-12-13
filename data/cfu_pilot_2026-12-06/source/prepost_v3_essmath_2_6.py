@@ -94,7 +94,7 @@ ITEMS = [
          outcome="Understanding check (a)", lessons="L1"),
     dict(code="S2", kind="asn", paper=P, stem="The height of a triangular face of a pyramid is equal to the vertical height of the pyramid.", ans="Never", wrong="M1",
          outcome="Understanding check (a)", lessons="L2"),
-    dict(code="S3", kind="asn", paper=P, stem="The four triangular faces of a pyramid with a rectangular base have the same area.", ans="Sometimes", wrong="M3",
+    dict(code="S3", kind="asn", paper=P, stem="The four triangular faces of a pyramid with a rectangular base (a square counts as a rectangle) have the same area.", ans="Sometimes", wrong="M3",
          outcome="Understanding check (a)", lessons="L3"),
     # ---- Section 6: who is right (the unit phenomenon)
     mcq("W1", P, "Who is right?",
