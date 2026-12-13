@@ -1,0 +1,315 @@
+{
+ "unitId": "ARES-U-R7M0R665",
+ "module": "essmath_2_8",
+ "version": "v3",
+ "papers": "essential",
+ "essential": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Compares percentages instead of prices: thinks the bigger percentage discount always gives the lower price, whatever the marked price.",
+  "M2": "Uses the wrong base for a percentage: works out percentage profit or loss on the selling price, or percentage discount on the price paid, instead of the cost price or the marked price.",
+  "M3": "Mixes up the discount and the price paid: gives the discount as the price, adds the discount to the marked price, or compares discount amounts instead of prices.",
+  "M4": "Gets the commission agreement wrong: adds the commission to the buyer’s price, or counts a commission the employer pays as a cost of the club.",
+  "M5": "Handles a percentage as an ordinary number: 3% as 0.3 or 0.003, 15% as KES 15, or turns the rate fraction upside down (sales ÷ commission).",
+  "M6": "Chooses the wrong exchange rate: uses the bureau’s selling rate when the customer sells, or its buying rate when the customer buys.",
+  "M7": "Uses the wrong operation for a conversion: multiplies shillings by the KES-per-USD rate to get dollars, or divides the rate by the amount.",
+  "M8": "Builds the budget wrongly: leaves the reserve out of the planned allocation, counts it as spent, or thinks the allocation must always equal the income.",
+  "M9": "Thinks a currency round trip is free: changing money and straight back at a bureau returns the same amount, so the buying and selling rates make no difference.",
+  "calc": "An arithmetic slip, or an operation unrelated to the idea being tested."
+ },
+ "items": {
+  "B1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M8",
+    "B": "M8",
+    "D": "calc"
+   },
+   "stem": "A youth club in Embu has an income of KES 5 000. It plans KES 2 800 for equipment and KES 1 200 for transport, and keeps KES 600 in reserve. What is its total planned allocation, in KES?",
+   "opts": [
+    "4 000",
+    "5 000",
+    "4 600",
+    "400"
+   ],
+   "lines": null,
+   "lessons": "L1, L7",
+   "outcome": "a) prepare a budget"
+  },
+  "B2": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "F",
+    "T",
+    "F",
+    "T"
+   ],
+   "wrong": {
+    "i": "M8",
+    "ii": "M8",
+    "iii": "M4",
+    "iv": "M8"
+   },
+   "stem": "Decide whether each statement is True or False. About a club budget…",
+   "opts": null,
+   "lines": [
+    "A balanced budget must spend all of its income straight away.",
+    "Money kept in reserve is part of the plan, but it has not been spent.",
+    "If a shop pays its salesperson’s commission, the club adds that commission to its own costs.",
+    "The planned allocation plus the unallocated funds equals the income."
+   ],
+   "lessons": "L1, L3, L7",
+   "outcome": "a) prepare a budget (reserve, unallocated funds, who pays)"
+  },
+  "D1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M1",
+    "C": "M3",
+    "D": "calc"
+   },
+   "stem": "Shop P marks a pen at KES 60 and gives a 10% discount. Shop Q marks the same pen at KES 50 and gives a 4% discount. Which shop is cheaper for one pen?",
+   "opts": [
+    "Shop Q, by KES 6",
+    "Shop P, as 10% is a bigger discount than 4%",
+    "Shop P, as its discount of KES 6 is more than KES 2",
+    "Shop Q, by KES 10"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "b) discount and percentage discount"
+  },
+  "D2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M3",
+    "B": "M5",
+    "C": "M3"
+   },
+   "stem": "A school bag in Thika is marked KES 1 200. The shop gives a 15% discount. How much does a customer pay, in KES?",
+   "opts": [
+    "180",
+    "1 185",
+    "1 380",
+    "1 020"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "b) discount (price paid)"
+  },
+  "K1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M5",
+    "C": "M4",
+    "D": "M5"
+   },
+   "stem": "A salesperson earns 3% commission on her sales. One month she sells goods worth KES 40 000. How much commission does she earn, in KES?",
+   "opts": [
+    "120",
+    "1 200",
+    "41 200",
+    "12 000"
+   ],
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "c) commission"
+  },
+  "K2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M5",
+    "B": "calc",
+    "C": "M5"
+   },
+   "stem": "Wanjiku earned KES 900 commission on sales of KES 36 000. Which working gives her rate of commission?",
+   "opts": [
+    "(36 000 ÷ 900) × 100%",
+    "900 × 36 000 ÷ 100",
+    "900 ÷ 36 000",
+    "(900 ÷ 36 000) × 100%"
+   ],
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "c) percentage commission (finding the rate)"
+  },
+  "P1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M2",
+    "C": "M2",
+    "D": "calc"
+   },
+   "stem": "A trader in Kisumu buys oranges for KES 4 000 and sells them all for KES 5 000. What is her percentage profit?",
+   "opts": [
+    "25%",
+    "20%",
+    "125%",
+    "1 000%"
+   ],
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "d) percentage profit"
+  },
+  "P2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M2",
+    "B": "calc",
+    "C": "M2"
+   },
+   "stem": "A farmer spends KES 3 000 on a batch of eggs and sells them all for KES 2 400. Which is right?",
+   "opts": [
+    "A loss of 25%",
+    "A profit of 20%",
+    "A loss of 80%",
+    "A loss of 20%"
+   ],
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "d) percentage loss"
+  },
+  "X1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M6",
+    "B": "M7",
+    "D": "calc"
+   },
+   "stem": "A bureau in Mombasa buys US dollars at KES 120 per USD and sells them at KES 125 per USD. A visitor sells USD 60 to the bureau. How many shillings (KES) does she get?",
+   "opts": [
+    "7 500",
+    "2",
+    "7 200",
+    "180"
+   ],
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "e) convert currencies using exchange rates"
+  },
+  "X2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M6",
+    "B": "M7",
+    "D": "M7"
+   },
+   "stem": "At the same bureau (buys at KES 120, sells at KES 125 per USD), a learner buys US dollars with KES 6 000. How many dollars does he get?",
+   "opts": [
+    "USD 50",
+    "about USD 0.02",
+    "USD 48",
+    "USD 750 000"
+   ],
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "e) convert currencies (reverse conversion)"
+  },
+  "X3": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M9",
+    "C": "M6",
+    "D": "calc"
+   },
+   "stem": "At the same bureau, Juma sells USD 100 and at once uses all the shillings to buy dollars back. How many dollars does he get back?",
+   "opts": [
+    "USD 100, the same money both ways",
+    "USD 96, fewer than he started with",
+    "about USD 104, more than he started with",
+    "USD 4, the bureau’s share"
+   ],
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "e) convert currencies (round trip)"
+  },
+  "S1": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M1",
+   "stem": "A bigger percentage discount gives a lower price to pay.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "Understanding check (b)"
+  },
+  "S2": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M2",
+   "stem": "In this unit, percentage profit is worked out with the cost price as the base.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "Understanding check (d)"
+  },
+  "S3": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M9",
+   "stem": "Changing dollars to shillings and straight back at a bureau with different buying and selling rates returns the same number of dollars.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "Understanding check (e)"
+  },
+  "W1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M2",
+    "C": "M2",
+    "D": "calc"
+   },
+   "stem": "Who is right?",
+   "opts": [
+    "Wanjiru",
+    "Otieno",
+    "Both of them",
+    "Neither of them"
+   ],
+   "lines": null,
+   "lessons": "L2, L4",
+   "outcome": "b) percentage discount (the base)"
+  },
+  "W2": {
+   "paper": "ess",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "stem": null,
+   "opts": null,
+   "lines": null,
+   "lessons": "L2, L4",
+   "outcome": "b) percentage discount (the base)"
+  }
+ }
+}
