@@ -15,7 +15,8 @@ for i, n in enumerate(names):
     if any(w in t for w in want) and i not in hidden: keep.append(i)
 if not keep: print("ref_figures: no figure slides"); sys.exit(0)
 d = tempfile.mkdtemp()
-subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", d, deck], capture_output=True)
+# private LibreOffice profile: parallel make_aids --jobs runs collided on the shared one and lost the PDF
+subprocess.run(["soffice", f"-env:UserInstallation=file://{d}/lo_profile", "--headless", "--convert-to", "pdf", "--outdir", d, deck], capture_output=True)
 pdf = os.path.join(d, os.path.basename(deck)[:-5] + ".pdf")
 vis = [i for i in range(len(names)) if i not in hidden]
 pages = [vis.index(i) + 1 for i in keep]
