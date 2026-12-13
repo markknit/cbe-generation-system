@@ -37,7 +37,7 @@ cfus = [
    "Ask three pairs for their measured areas and write them on the board. Ask: \"Are they all the same? Are they all close to 13.5?\" Then ask one similar question: a measured 19.8 cm² against a formula 20 cm².",
    "No pre/post item tests measurement error; pre/post A1 tests the formula itself. This checks the Lesson 2 idea that measurement only checks the formula.",
    ""),
- C(3, 'PREDICT', "During the Predict phase, when learners predict whether s is the perimeter or half the perimeter, before they work the PA3 side sets.", "the Observe phase (both PA3 side-set calculations)",
+ C(3, 'OBSERVE', "After learners complete both PA3 side-set calculations and the right-triangle check, before the Explain phase on squared area units.", "the Explain phase (squared area units after the square root)",
    "In Heron's formula, s is half the perimeter: s = (a + b + c) ÷ 2.",
    "M3", "takes s as the whole perimeter",
    "Wanjiru uses Heron's formula for a triangle with sides 6 cm, 8 cm and 10 cm. What should s be?",
@@ -139,7 +139,7 @@ findings = [
  "10 CFUs for 11 lessons, one per 40-minute lesson (Lessons 1 to 10); Lesson 11 (independent task) has none.",
  coverage(cfus) + ".",
  "No calculator and no diagrams: every value needed is printed (6.9 and 4.1 cm perpendiculars, rounded), and every figure is described in words.",
- "Lesson 3's CFU is in the Predict phase because the lesson's own prediction (is s the perimeter or half of it?) is the misconception check.",
+ "Lesson 3's CFU checks the lesson's own prediction (is s the perimeter or half of it?); it comes after the Observe phase (no CFU is in the Predict phase; P0 decision 2026-12-13).",
  "The unit's companion cards (PA1 to PA11) are not in generators/data; 'when' lines name them as the lesson does, but their contents were not checked.",
 ]
 make(MOD, 'Essential Mathematics', 'Area of Polygons', PP, none, cfus, findings)

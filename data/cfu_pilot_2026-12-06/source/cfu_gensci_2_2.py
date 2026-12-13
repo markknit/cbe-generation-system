@@ -26,7 +26,7 @@ cfus = [
    "Show the periodic table and shade the transition block. Ask: \"What do the elements in this block share? Is lead in it?\" Then ask one similar question about magnesium.",
    "Pre/post 1b and 1c (lead and magnesium on the poster) test families of named metals. This asks for the criterion itself (reviewer fix: the first draft repeated 1b).",
    ""),
- C(2, 'PREDICT', "During the Predict phase, when learners predict placements for H and Al, before they sort all twenty elements.", "the Observe phase (sorting all twenty elements without forcing families)",
+ C(2, 'EXPLAIN', "After pairs read the CF2 labels and make the five sorting columns, during the Explain phase when they sort all twenty elements, before the Driving Question Board step.", "the Driving Question Board step (the H exception, the other-category members and the empty transition set)",
    "Only some of the first twenty elements belong to the four named main-group families; none of them is transition.",
    "M2", "forces every element into a named family",
    "Aluminium is in group 13. Which of the five named families does it belong to?",
@@ -37,7 +37,7 @@ cfus = [
    "aluminium is in group 13, which is not one of the named families.",
    "Write the five family names across the board and the first twenty elements below. Ask: \"Does every element need a home here?\" Then ask one similar question about carbon.",
    "Pre/post 1a ii (the first twenty) tests the same idea. This asks about one element the lesson names.",
-   "The CFU is in the Predict phase because the lesson's prediction is the misconception check."),
+   "The CFU is in the Explain phase, so learners answer with the lesson's evidence; it checks the idea the lesson's prediction raised."),
  C(3, 'EXPLAIN', "During the Explain phase, after pairs inspect the approved known solids (or analyse the supplied records with their sources), before the Driving Question Board step.", "the Driving Question Board step (what a property record establishes)",
    "Physical properties (state, appearance, conducting electricity) can be observed without making a new substance; a reaction is a chemical property.",
    "M3", "mixes up physical and chemical properties",
@@ -142,7 +142,7 @@ none = {
 findings = [
  "10 CFUs for 12 lessons, one per 40-minute lesson (Lessons 1 to 10). Lessons 11 (road-lighting decision task) and 12 (independent task) have none.",
  coverage(cfus) + ".",
- "Lesson 2's CFU is in the Predict phase because the lesson's prediction (where H and Al go) is the misconception check.",
+ "Lesson 2's CFU checks the lesson's prediction (where H and Al go); it is in the Explain phase, during the sort (no CFU is in the Predict phase; P0 decision 2026-12-13).",
  "No CFU asks learners to handle sodium or chlorine; both stay paper-only records, as in Lessons 4 and 6.",
  "The unit's companion cards (CF1 to CF12) are not in generators/data; 'when' lines name them as the lesson does, but their contents were not checked.",
 ]
