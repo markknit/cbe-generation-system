@@ -27,3 +27,5 @@ Logged = row in `logs/api_cost_log.md` or `logs/quiz_generation/usage.jsonl`; sc
 | bio_specimen | Quick Check quizzes: batch 14 + batch retry 1 + live retry L1 | 0.41 | usage.jsonl |
 | **bio_specimen total** | | **2.87** | |
 | **Running total (lesson plans, all three units)** | | **6.43** | |
+| **This run (20261213T065303Z-P1)** | pre/post v2 sets + CFUs, all three units (in-session, no API) | 0.00 | none |
+| **Running total, all work for the three units** | | **6.43** | |
