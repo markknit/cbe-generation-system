@@ -1,0 +1,315 @@
+{
+ "unitId": "ARES-U-X474VD19",
+ "module": "essmath_3_2",
+ "version": "v3",
+ "papers": "essential",
+ "essential": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Thinks two possible outcomes are always equally likely: gives each a probability of 1/2 because there are two of them (“it happens or it doesn’t”), whatever the counts or weights.",
+  "M2": "Gets the range of probability wrong: gives a probability above 1 or below 0, or thinks a certain event has probability 0.",
+  "M3": "Treats a short run of results as the exact probability: thinks a fair coin must give exactly half heads in 20 tosses, calls a coin unfair when it does not, or changes the record to fit the model.",
+  "M4": "Thinks a label makes a draw fair: does not see that mixing, drawing without looking and replacing are what make the outcomes equally likely.",
+  "M5": "Mixes up mutually exclusive and independent events: multiplies the probabilities of two events that cannot happen together, or thinks such events are independent.",
+  "M6": "Adds the probabilities of independent events when both must happen (P(head and 6) = 1/2 + 1/6), instead of multiplying.",
+  "M7": "Miscounts the outcomes of two experiments: lists three results for two coins (two heads, two tails, one of each), or counts 2 + 6 = 8 results for a coin and a die.",
+  "M8": "Picks the wrong joint outcomes: counts only one order (HT but not TH) for “exactly one”, or uses “not both” for “neither”.",
+  "M9": "Thinks chance has a memory: after a run of tails a head is “due”, or a probability promises a result.",
+  "calc": "An arithmetic slip, or an operation unrelated to the idea being tested."
+ },
+ "items": {
+  "E1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "calc",
+    "D": "calc"
+   },
+   "stem": "A bag in Kakamega holds 3 maize grains and 5 beans of the same size, well mixed. One seed is taken without looking. What is the probability that it is a maize grain?",
+   "opts": [
+    "1/2",
+    "3/8",
+    "3/5",
+    "1/8"
+   ],
+   "lines": null,
+   "lessons": "L1, L3",
+   "outcome": "b) probability of equally likely outcomes"
+  },
+  "E2": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "F",
+    "T",
+    "F",
+    "T"
+   ],
+   "wrong": {
+    "i": "M2",
+    "ii": "M2",
+    "iii": "M1",
+    "iv": "M4"
+   },
+   "stem": "Decide whether each statement is True or False.",
+   "opts": null,
+   "lines": [
+    "A probability can be greater than 1.",
+    "An event that is certain to happen has a probability of 1.",
+    "A drawing pin can land point up or point down, so each way has a probability of 1/2.",
+    "Shaking the bag and drawing without looking help to make each counter equally likely."
+   ],
+   "lessons": "L1, L3",
+   "outcome": "c) range of probability; a) equally likely outcomes (method)"
+  },
+  "E3": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M3",
+    "B": "calc",
+    "C": "calc"
+   },
+   "stem": "Akinyi tosses a coin 20 times and records 13 heads. What is the relative frequency of heads?",
+   "opts": [
+    "1/2",
+    "7/20",
+    "13/7",
+    "13/20"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "a) experiments; relative frequency"
+  },
+  "E4": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M3",
+    "C": "M3",
+    "D": "M9"
+   },
+   "stem": "A group tosses a fair coin 20 times, honestly, and gets 12 heads. Which conclusion is best?",
+   "opts": [
+    "A short run varies; 12 of 20 is near 1/2",
+    "The coin is unfair, because it was not 10 heads",
+    "The record must be wrong, so change it to 10 heads",
+    "Tails is now more likely, to even out the record"
+   ],
+   "lines": null,
+   "lessons": "L2, L6",
+   "outcome": "a) experiments (observed and ideal)"
+  },
+  "X1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M5",
+    "B": "calc",
+    "D": "M1"
+   },
+   "stem": "Ten cards are numbered 1 to 10. One card is picked without looking. What is the probability that it shows 3 or 8?",
+   "opts": [
+    "1/100",
+    "1/10",
+    "1/5",
+    "1/2"
+   ],
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "f) probability of a single chance (exclusive events)"
+  },
+  "X2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M5",
+    "B": "M5",
+    "C": "calc"
+   },
+   "stem": "A fair die is thrown once. Event A is “an even number”. Event B is “a 5”. Which statement is true?",
+   "opts": [
+    "P(A or B) = 1/2 × 1/6 = 1/12",
+    "A and B are independent, so P(A and B) = 1/2 × 1/6",
+    "A and B can both happen, as 5 is a number",
+    "A and B cannot both happen, so P(A and B) = 0"
+   ],
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "d) identify mutually exclusive events"
+  },
+  "I1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M7",
+    "B": "M7",
+    "D": "calc"
+   },
+   "stem": "Two fair coins are tossed together. How many different ordered results (such as HT) are possible?",
+   "opts": [
+    "2",
+    "3",
+    "4",
+    "8"
+   ],
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "g), h) independent events (listing outcomes)"
+  },
+  "I2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M6",
+    "B": "calc",
+    "D": "M7"
+   },
+   "stem": "A fair coin is tossed and a fair die is thrown. What is the probability of a head and a 6?",
+   "opts": [
+    "2/3",
+    "1/36",
+    "1/12",
+    "1/8"
+   ],
+   "lines": null,
+   "lessons": "L5, L7",
+   "outcome": "h) probability of independent events"
+  },
+  "I3": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M8",
+    "C": "M6",
+    "D": "calc"
+   },
+   "stem": "In a seed trial in Bungoma, each of two seeds grows with probability 3/4, independently. Which working gives the probability that neither seed grows?",
+   "opts": [
+    "1/4 × 1/4",
+    "1 − 3/4 × 3/4",
+    "1/4 + 1/4",
+    "1 − 3/4 − 3/4"
+   ],
+   "lines": null,
+   "lessons": "L7",
+   "outcome": "h) probability of independent events"
+  },
+  "I4": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M6",
+    "B": "calc",
+    "C": "calc"
+   },
+   "stem": "In the same trial, what is the probability that both seeds grow?",
+   "opts": [
+    "3/2",
+    "3/4",
+    "3/8",
+    "9/16"
+   ],
+   "lines": null,
+   "lessons": "L7",
+   "outcome": "h) probability of independent events"
+  },
+  "R1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M9",
+    "C": "M9",
+    "D": "calc"
+   },
+   "stem": "A seed packet says each seed grows with probability 9/10. Halima plants 10 of the seeds. Which statement is best?",
+   "opts": [
+    "Exactly 9 will grow, because the packet promises it",
+    "About 9 are expected to grow; it may be fewer",
+    "All 10 will grow, because 9/10 is nearly certain",
+    "Only 1 will grow, because 1/10 is what is left"
+   ],
+   "lines": null,
+   "lessons": "L8",
+   "outcome": "i) probability in real life (it does not promise a result)"
+  },
+  "S1": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M1",
+   "stem": "If an experiment has two possible outcomes, each has a probability of 1/2.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "Understanding check (a, b)"
+  },
+  "S2": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M5",
+   "stem": "Two mutually exclusive events, each with a probability above 0, are independent.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "Understanding check (d, h)"
+  },
+  "S3": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M9",
+   "stem": "After five tails in a row with a fair coin, the probability of a head on the next toss is 1/2.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L8",
+   "outcome": "Understanding check (i)"
+  },
+  "W1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M7",
+    "C": "M7",
+    "D": "calc"
+   },
+   "stem": "Who is right?",
+   "opts": [
+    "Wanjiru",
+    "Otieno",
+    "Both of them",
+    "Neither of them"
+   ],
+   "lines": null,
+   "lessons": "L5, L7",
+   "outcome": "h) independent events (exactly one)"
+  },
+  "W2": {
+   "paper": "ess",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "stem": null,
+   "opts": null,
+   "lines": null,
+   "lessons": "L5, L7",
+   "outcome": "h) independent events (exactly one)"
+  }
+ }
+}
