@@ -2,7 +2,13 @@
 """make_aids.py - teacher aids for a deck (System-A style): printable handouts, cards and sheets the slide notes refer to,
 plus a Word teacher-notes document and a PDF of the reference figures.
 
-  python3 scripts/make_aids.py SPEC_ROOT DECK_ROOT [--only L7,..] [--model gpt-6.2-sol] [--force]
+  python3 scripts/make_aids.py SPEC_ROOT DECK_ROOT [--subject Physics] [--unit SS1.2] [--only L7,..] [--model gpt-6.2-sol]
+                                [--force] [--usage-log PATH]
+
+--subject / --unit limit the run to one subject folder / one sub-strand folder (exact folder name, or its "SSx.y" prefix).
+Lessons outside the filter are not touched at all (no model call, no re-render), so existing aids elsewhere stay byte-identical.
+Every model call appends one JSON line (real token usage from the API response, response id, estimated cost) to the usage
+log (default logs/aids/usage_<UTC time>.jsonl).
 
 Per lesson one authoring call (OpenAI engine, same as the deck): it reads the lesson plan and the finished deck spec (slides,
 notes) and returns ONLY the aids this lesson needs: reference sheet, blank task / record table, observation sheet, data card,
@@ -10,7 +16,7 @@ matching cards, evidence card, poster plan, with a teacher answer key. Rendering
 the model writes content, never layout. Output beside the deck: <deck>_aids/. Aid JSON is kept in the spec folder (L<n>.aids.json).
 Teacher notes and the reference-figure PDF need no model call.
 """
-import glob, json, os, re, subprocess, sys
+import glob, json, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 import openai_engine as oe
@@ -26,7 +32,7 @@ AID = {"type": "object", "additionalProperties": False, "required": ["kind", "ti
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["aids", "no_aid_reason"],
           "properties": {"aids": {"type": "array", "items": AID}, "no_aid_reason": {"type": "string"}}}
 
-SYSTEM = """You write the printed teacher aids that go with ONE classroom science deck (Kenya Grade 10 CBE, many schools have only a blackboard, paper and a photocopier or hand-copied sheets).
+SYSTEM_TMPL = """You write the printed teacher aids that go with ONE classroom {subject} deck (Kenya Grade 10 CBE, many schools have only a blackboard, paper and a photocopier or hand-copied sheets).
 You are given the lesson plan (authoritative for content) and the finished deck: every slide with its student task and teacher notes.
 Make ONLY the aids this lesson genuinely needs, as the slide notes already imply: any printed or copied item the notes mention (a Food Card, a one-page reference, a record table, a data card, cards to cut and sort, an evidence card, a poster plan). If the notes need none, return an empty list and say why. Usually 1-4 aids. Do not pad.
 Kinds: reference_sheet (labelled information learners consult after predicting); blank_task (blank frames and tables learners fill in); observation_sheet (a record table for a practical or demonstration); data_card (numbers or readings learners use, sized to copy by hand); matching_cards (items to cut out and match, one per card in cards[], matching sets balanced); evidence_card (the evidence learners cite, two-sided allowed: put the sides in separate sections); poster_plan (a layout learners follow to make a group poster or model); other_handout.
@@ -36,6 +42,18 @@ Rules:
 - Keep text plain and short, Grade 10 reading level, one idea per line. No images. In a table, the FIRST row is the header row; use "" for cells learners fill in. Tables at most 5 columns and 10 rows. For writing space use lines (a count, 0 if none).
 - The aid is for PHOTOCOPYING or hand-copying: no colour needed, no fine detail.
 - Do not write quiz questions or checks for understanding."""
+
+SUBJECT_NAME = {"Maths": "Mathematics", "Mathematics": "Mathematics", "Essential_Mathematics": "Essential Mathematics",
+                "Core_Mathematics": "Mathematics", "General_Science": "General Science"}
+
+
+def system_for(subj):
+    """The prompt names the deck's real subject (it used to say 'science deck' for Maths too)."""
+    return SYSTEM_TMPL.format(subject=SUBJECT_NAME.get(subj, subj.replace("_", " ")))
+
+
+def unit_matches(sub, unit):
+    return unit is None or sub == unit or sub.startswith(unit + "_")
 
 
 def build_user(data_path, lesson_no, spec):
@@ -51,19 +69,33 @@ def main():
     only = a[a.index("--only") + 1].split(",") if "--only" in a else None
     model = a[a.index("--model") + 1] if "--model" in a else "gpt-6.2-sol"
     force = "--force" in a
-    total = 0.0
+    subject = a[a.index("--subject") + 1] if "--subject" in a else None
+    unit = a[a.index("--unit") + 1] if "--unit" in a else None
+    usage_log = a[a.index("--usage-log") + 1] if "--usage-log" in a else os.path.join(
+        ROOT, "logs", "aids", time.strftime("usage_%Y%m%dT%H%M%SZ.jsonl", time.gmtime()))
+    total = 0.0; seen = 0
     for sp in sorted(glob.glob(os.path.join(spec_root, "*", "*", "L*.spec.json"))):
         subj, sub, fn = sp.split(os.sep)[-3:]
         n = int(re.match(r"L(\d+)", fn).group(1))
+        if subject and subj != subject: continue
+        if not unit_matches(sub, unit): continue
         if only and f"L{n}" not in only: continue
+        seen += 1
         spec = json.load(open(sp)); ap = sp.replace(".spec.json", ".aids.json")
         import stamp_ids
         dp = stamp_ids.data_for("Mathematics" if subj in ("Maths", "Mathematics") else subj, sub)  # by subject, not glob order (Core Maths shares folder names)
         uid, lid = stamp_ids.ids_for(dp, n)
         if force or not os.path.exists(ap):
-            body = oe.responses_body(model, SYSTEM, build_user(dp, n, spec), SCHEMA, "aids", effort="high", max_output_tokens=60000)
-            out, u = oe.parse_response(oe.create_response(body))
+            body = oe.responses_body(model, system_for(subj), build_user(dp, n, spec), SCHEMA, "aids", effort="high", max_output_tokens=60000)
+            t0 = time.time(); resp = oe.create_response(body)
+            out, u = oe.parse_response(resp)
             c = oe.cost(u); total += c
+            os.makedirs(os.path.dirname(usage_log), exist_ok=True)
+            with open(usage_log, "a") as f:
+                f.write(json.dumps({"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "subject": subj, "unit": sub,
+                                    "lesson": n, "lessonId": lid, "model": resp.get("model", model), "response_id": resp.get("id"),
+                                    "seconds": round(time.time() - t0, 1), **u, "est_cost_usd": round(c, 4),
+                                    "price_per_mtok": oe.PRICE, "aids": len(out["aids"])}) + "\n")
             json.dump({"unitId": uid, "lessonId": lid, **out}, open(ap, "w"), indent=1, ensure_ascii=False)
             print(f"L{n}: {len(out['aids'])} aid(s) ~${c:.2f}  {[x['kind'] for x in out['aids']]} {out['no_aid_reason'][:80]}")
         decks = glob.glob(os.path.join(deck_root, subj, sub, f"*_L{n}_*.pptx"))
@@ -75,7 +107,9 @@ def main():
         print(r.stdout.strip() or r.stderr.strip()[-400:])
         # reference figures: the figure/diagram slides of the deck as a PDF (hidden slides are skipped by the export)
         subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "ref_figures.py"), deck, sp, os.path.join(base, "ReferenceFigures.pdf")], cwd=ROOT)
-    print(f"aids authoring total ~${total:.2f}")
+    if (subject or unit) and not seen:
+        sys.exit(f"no lesson matched --subject {subject} --unit {unit}")
+    print(f"aids authoring total ~${total:.2f}" + (f"  (usage log {usage_log})" if total else ""))
 
 
 if __name__ == "__main__":
