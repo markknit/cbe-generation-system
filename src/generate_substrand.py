@@ -2287,6 +2287,10 @@ def main():
             "lesson_count_source": lesson_count_source,
         }, ensure_ascii=False, indent=2))
 
+        # The UNIT + fact-sheet calls above are live (sync) calls; log them now, the collect row covers only
+        # the batch results (2026-12-13: before this, submit-phase spend was never logged).
+        log_run_cost(args.output, 'batch-submit')
+
         print(f"\n✓ Batch submitted!")
         print(f"  Batch ID saved to: {id_path}")
         print(f"  Collect results when ready:")

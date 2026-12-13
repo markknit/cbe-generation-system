@@ -50,3 +50,4 @@ Actual per-run token usage and estimated cost, logged automatically by `generate
 | 2026-11-12T17:56:19Z | pilot_gensci_2_4 | run | 197,338.34999999998/69,123 | 0/0 | $1.0859 |
 | 2026-11-12T18:12:23Z | pilot_essmath_2_8 | run | 221,373.94999999995/74,658 | 0/0 | $1.1893 |
 | 2026-11-12T18:21:34Z | pilot_coremath_2_4 | run | 187,522.75/61,383 | 0/0 | $0.9889 |
+| 2026-12-13T00:46:46Z | bio_1_1 | collect | 70,453.65/11,739 | 48,649/39,773 | $0.5058 |

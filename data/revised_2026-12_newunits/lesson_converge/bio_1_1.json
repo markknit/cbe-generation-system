@@ -1,0 +1,64 @@
+{
+ "module": "bio_1_1",
+ "status": "CONVERGED",
+ "rounds": [
+  {
+   "round": 1,
+   "raw": 8,
+   "verified": 6,
+   "confirmed": 1,
+   "autofix": 0,
+   "to_teachers": 1,
+   "fixed": 0,
+   "rejected_by_second_reviewer": [
+    {
+     "type": "INTERNAL_CONTRADICTION",
+     "problem": "Lesson 3 matches the nutritionist only to Physiology, while Lessons 5 and 6 say the nutritionist uses Physiology and Biochemistry. This is minor, because Biochemistry is taught in Lesson 4.",
+     "reason": "Lesson 3 only covers the six fields taught so far; Biochemistry is taught in Lesson 4, so mapping only Physiology there is a sequencing choice, not a contradiction."
+    },
+    {
+     "type": "INTERNAL_CONTRADICTION",
+     "problem": "Lesson 1 says the fish catch fell from 40 kg to 15 kg 'five years ago' while hyacinth went from 10 to 30 ha 'two years ago'; Lesson 2 attributes the fish drop to hyacinth even though the timeframes di",
+     "reason": "The different timeframes (five years versus two years) are not a numeric contradiction; the data supports the lesson's causal story as a teaching simplification."
+    },
+    {
+     "type": "INTERNAL_CONTRADICTION",
+     "problem": "Lesson 1 data card lists only 25 stagnant pools with no breakdown; Lessons 2-4 add a 72% breakdown and a water survey as 'raw observations' while Lesson 1 says it presents all raw observations. Minor;",
+     "reason": "Later lessons adding detail (18 of 25 pools in hyacinth mats) to Lesson 1's 25 pools is consistent elaboration, not a contradiction."
+    },
+    {
+     "type": "INTERNAL_CONTRADICTION",
+     "problem": "Lesson 3 maps only Physiology to the nutritionist, and says Lesson 4 Biochemistry is a separate field; Lesson 5 adds Biochemistry. Minor inconsistency in mapping.",
+     "reason": "Duplicate of candidate 0; Biochemistry is introduced in Lesson 4, so Lesson 3 legitimately omits it."
+    },
+    {
+     "type": "INTERNAL_CONTRADICTION",
+     "problem": "Consistent; no issue.",
+     "reason": "The candidate itself says the two statements are consistent; there is no defect."
+    }
+   ],
+   "dropped_by_code": [
+    {
+     "type": "ARITHMETIC",
+     "why": "recomputed in code: the lesson is right",
+     "problem": "The figures are correct: 25/40 = 62.5%. No error here."
+    },
+    {
+     "type": "INTERNAL_CONTRADICTION",
+     "why": "quote not found",
+     "problem": "Lesson 1 says the 5 professionals are introduced by job title only, but Lesson 2's Explain Phase recommends naming them; this is consistent. No contradiction."
+    }
+   ]
+  }
+ ],
+ "for_teachers": [
+  {
+   "type": "TIMING",
+   "where": "Lesson 3, Observe Phase",
+   "problem": "The 6 groups each give a 1-minute report (6 minutes), plus 8 minutes of stations, plus 3 minutes of Predict, plus 8 minutes of Explain, plus 4 minutes of DQB and 7 minutes of Model, totalling more than 40 minutes.",
+   "quote_a": "each group works at two of the six evidence stations (about 4 minutes each)",
+   "quote_b": "After 8 minutes, call each group for a 1-minute report",
+   "correct_value": ""
+  }
+ ]
+}

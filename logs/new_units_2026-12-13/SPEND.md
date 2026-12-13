@@ -1,0 +1,15 @@
+# API spend, P0 dispatch 20261213T004013Z-P1 / 20261213T015810Z-P1 (cap $20 hard)
+
+Logged = row in `logs/api_cost_log.md` or `logs/quiz_generation/usage.jsonl`; script = the converge script's printed
+"estimated spend"; EST = not logged anywhere, conservative estimate.
+
+| Unit | Step | $ | Source |
+|---|---|---|---|
+| bio_1_1 | batch submit: UNIT + fact sheet (sync calls; not logged before the 2026-12-13 fix) | 0.20 | EST |
+| bio_1_1 | collect: 6 lessons + FE loop + summary table | 0.5058 | logged |
+| bio_1_1 | lesson_converge round 1 (previous run, spend not captured) | 0.40 | EST |
+| bio_1_1 | lesson_converge re-run that failed to save its fix (missing change_records file) | 0.36 | script |
+| bio_1_1 | lesson_converge re-run | 0.05 | script |
+| bio_1_1 | fe_converge (2 clean rounds) | 0.31 | script |
+| bio_1_1 | Quick Check quizzes, batch, 6 lessons | 0.16 | usage.jsonl |
+| **bio_1_1 total** | | **1.99** | |

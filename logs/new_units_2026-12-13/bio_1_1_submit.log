@@ -1,0 +1,26 @@
+
+1. Extracting source content...
+  Curriculum text: 6521 chars
+
+Generating: Biology Grade 10 Sub-Strand 1.1: Introduction to Biology
+  Lessons: 6
+  Output:  generators/data/bio_1_1_data.js
+  Model:   claude-sonnet-5-5
+
+2. Generating content via Claude API...
+  Generating UNIT data...
+  UNIT generated ✓
+  Generating fact sheet (shared data + lesson map)...
+
+2b. Building batch requests...
+  Built 6 requests (6 lessons + 1 Final Explanation)
+  Submitting batch of 6 requests...
+  Batch ID: msgbatch_016a7peqs9xtsvjnSTrLckAJ
+  Status:   in_progress
+
+✓ Batch submitted!
+  Batch ID saved to: /home/markk/ares/cbe-generation-system/generators/data/.bio_1_1_batch_id.txt
+  Collect results when ready:
+    python3 src/generate_substrand.py --collect bio_1_1 --run
+  Or poll automatically:
+    python3 src/generate_substrand.py --collect bio_1_1 --wait --run
