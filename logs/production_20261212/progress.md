@@ -10,3 +10,10 @@ $ = engine list price (unverified), summed from per-call usage logs by `logs/pro
 | 2026-12-13 02:06 | 3 Chem 1.1: 8 decks $5.37 (8/8 checks pass, 3 residual majors), aids 8 lessons $0.48 | 8 | 52.612 | d64b8608 |
 | 2026-12-13 14:09 | 4 EM/GS 7 units: 72 decks (44 rebuilt with P1 batch-1 CFUs, 11 repaired, 1 hand fix), grade10_checks 70/72 (2 = C7 vs P1 PREDICT CFUs), 5 residual majors recorded; aids 72 lessons; stage $73.13 | 72 | 101.895 | (this commit) |
 | 2026-12-13 14:37 | 5 package (no model call): 484 lessons + 22 EM/GS plans-only units, 7,642 files (0 removed, 1 changed = README); full zip 4,244,719,667 B sha256 86dd7320…; teacher zip 3,274,013,545 B sha256 78973f03…; testzip clean; Teacher_aids 484/484 | 484 | 101.895 | (this commit) |
+
+## EM/GS batches 2-4 (P0 brief 20261213T165110Z-P2; run cap $200 incl. the $101.895 above)
+
+| UTC | Step | Lessons | $ so far | Commit |
+|---|---|---|---|---|
+| 2026-12-13 | P1 release taken (P1 4e6c555d): MANIFEST 66 units incl. all 15, plan, 15 CFU files, 15 pre/post sets (all found by latest_prepost); check_cfu_ids + --prepost PASS | 0 | 101.895 | 2f332984 |
+| 2026-12-13 | diagram survey 176 lessons (15 units), 176 ok, $0.745; deck runs g10_emgs_b2 (54, PID 2051419) and g10_emgs_b3 (56, PID 2051420) launched; baseline deck_usage line 3680 | 0 | 102.640 | (this commit) |
