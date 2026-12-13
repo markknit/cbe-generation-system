@@ -3,7 +3,7 @@
 P0 brief 20261213T000229Z-P1, Part A. Mark's decision 2026-12-12. Same method as Chemistry
 (`data/chem_renumber_plan_2026-12-11.md`, option A; commits `110b04fd`, `a75c94d0`). No model calls.
 
-Source of the new numbers: KICD Grade 10 curricula, "Summary of Strands and Sub Strands", printed p. xii (PDF p. 12):
+Source of the new numbers: KICD Grade 10 curricula, "Summary of Strands and Sub Strands", printed p. xii (Biology PDF p. 16; Physics PDF p. 16; heading on PDF p. 15):
 - Biology (`data/raw/curriculum_pdfs/Grade10_Biology_CBE_Curriculum.pdf`): 1.1 Introduction to Biology (6), 1.2 Specimen
   Collection and Preservation (14), 1.3 Cell Structure and Specialisation (20), 1.4 Chemicals of life (24), 2.1 Nutrition (12),
   2.2 Transport (22), 2.3 Gaseous Exchange and Respiration (22), 3.1 Nutrition (12), 3.2 Transport (24), 3.3 Gaseous Exchange and Respiration (24).
