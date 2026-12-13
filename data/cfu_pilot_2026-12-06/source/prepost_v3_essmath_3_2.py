@@ -68,7 +68,7 @@ ITEMS = [
     mcq("I4", P, "In the same trial, what is the probability that both seeds grow?",
         [("3/2", "M6"), ("3/4", "calc"), ("3/8", "calc"), ("9/16", None)], "h) probability of independent events", "L7"),
     mcq("R1", P, "A seed packet says each seed grows with probability 9/10. Halima plants 10 of the seeds. Which statement is best?",
-        [("Exactly 9 will grow, because the packet promises it", "M9"), ("About 9 are expected to grow; it may be fewer", None),
+        [("Exactly 9 will grow, because the packet promises it", "M9"), ("About 9 are expected; it could be more or fewer", None),
          ("All 10 will grow, because 9/10 is nearly certain", "M9"), ("Only 1 will grow, because 1/10 is what is left", "calc")],
         "i) probability in real life (it does not promise a result)", "L8"),
     # ---- Section 4: always / sometimes / never
@@ -192,7 +192,7 @@ spec = dict(
         ["I2", "a head and a 6", "1/2 × 1/6 = 1/12 (key). 2/3 (added, M6); 1/8 (2 + 6 results, M7); 1/36 (two dice, slip)."],
         ["I3", "two seeds, 3/4 each, neither", "1/4 × 1/4 = 1/16 (key). 1 − 9/16 (not both, M8); 1/4 + 1/4 (added, M6); 1 − 3/4 − 3/4 (slip)."],
         ["I4", "both grow", "3/4 × 3/4 = 9/16 (key). 3/2 (added, M6); 3/4 (one seed, slip); 3/8 (3/4 × 1/2, slip)."],
-        ["R1", "10 seeds, 9/10 each", "About 9 expected, may be fewer (key). Exactly 9 promised (M9); all 10 (M9); only 1 (slip)."],
+        ["R1", "10 seeds, 9/10 each", "About 9 expected, could be more or fewer (key). Exactly 9 promised (M9); all 10 (M9); only 1 (slip)."],
         ["S1 to S3", "two outcomes; exclusive; coin memory", "S1 Sometimes (a fair coin yes, a drawing pin no). S2 Never (P(A and B) = 0 but P(A) × P(B) > 0). S3 Always (a coin has no memory)."],
         ["W1, W2", "two coins, exactly one head", "Otieno is right: HT or TH, 2/4 = 1/2. Wanjiru counts “one of each” once (M7)."]],
     BL_JUDGE=[

@@ -52,7 +52,7 @@ ITEMS = [
         [("180", "M3"), ("1 185", "M5"), ("1 380", "M3"), ("1 020", None)], "b) discount (price paid)", "L2"),
     mcq("K1", P, "A salesperson earns 3% commission on her sales. One month she sells goods worth KES 40 000. How much commission does she earn, in KES?",
         [("120", "M5"), ("1 200", None), ("41 200", "M4"), ("12 000", "M5")], "c) commission", "L3"),
-    mcq("K2", P, "Wanjiku earned KES 900 commission on sales of KES 36 000. Which working gives her rate of commission?",
+    mcq("K2", P, "Wanjiku earned KES 900 commission on sales of KES 36 000. Which working gives her percentage commission?",
         [("(36 000 ÷ 900) × 100%", "M5"), ("900 × 36 000 ÷ 100", "calc"), ("900 ÷ 36 000", "M5"), ("(900 ÷ 36 000) × 100%", None)], "c) percentage commission (finding the rate)", "L3"),
     # ---- Section 3: profit and loss (L4)
     mcq("P1", P, "A trader in Kisumu buys oranges for KES 4 000 and sells them all for KES 5 000. What is her percentage profit?",

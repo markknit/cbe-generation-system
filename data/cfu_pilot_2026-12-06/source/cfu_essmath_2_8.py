@@ -31,7 +31,7 @@ cfus = [
    ("Offer B: KES 142.50 against KES 180", "A: 200 − 20 = 180. B: 150 − 7.50 = 142.50, so B is cheaper."),
    [("Offer A, because 10% is a bigger discount", "M1", "compares the percentages only.", '"the bigger percent saves more" (M1).'),
     ("Offer A, because it takes KES 20 off, not 7.50", "M3", "compares the discount amounts, not the prices.", '"more shillings off" (M3).'),
-    ("Offer B, because 5% is the smaller discount", "calc", "a reason unrelated to the price paid.", '"smaller is cheaper" (calc).')],
+    ("Offer A, as a dearer shop gives better value", "calc", "a reason unrelated to the price paid.", '"dearer is better" (calc).')],
    "work out the price paid for each offer: 180 against 142.50.",
    "Write each offer as marked price − discount = price paid. Ask: \"What does 10% refer to? Which price would you actually pay?\" Then ask one similar question: KES 100 less 20% against KES 90 less 10%.",
    "Pre/post D1 (two shops, 10% and 4%) and S1 test the same idea. This uses new prices and asks for the cheaper offer with its two prices.",

@@ -347,8 +347,8 @@
    "wrong": [
     {
      "opt": "A",
-     "code": "M5",
-     "text": "changes only y, as for y = 0."
+     "code": "M7",
+     "text": "changes a sign instead of swapping."
     },
     {
      "opt": "B",
@@ -363,7 +363,7 @@
    ],
    "reasonLooks": [
     "D reasoning: \"y = x swaps the coordinates, so (−2, 5) becomes (5, −2).\"",
-    "A reasoning: \"reflect in the axis\" (M5).",
+    "A reasoning: \"reflect means change a sign\" (M7).",
     "B reasoning: \"a diagonal mirror makes it opposite\" (M7).",
     "C reasoning: \"swap and flip\" (M7)."
    ],
@@ -479,43 +479,43 @@
    "bigIdea": "In a symmetric design, each point and its match are the same distance from the fold, on one line at right angles to it.",
    "code": "M2",
    "codeText": "places the match at a different distance",
-   "question": "A school badge design has a star 4 cm to the left of its fold line. Where must the matching star go?",
+   "question": "In a badge design, star P is 4 cm left of the fold and star Q is 6 cm right of it, straight across. Do they match?",
    "options": [
-    "Straight across, but 8 cm from the fold",
-    "Straight across the fold, 4 cm from it",
-    "On the fold line, so it sits in the middle",
-    "4 cm right of the fold, at any height"
+    "Yes: any two points across the fold match",
+    "No: they must be equally far away",
+    "Yes: the two distances add up to 10 cm",
+    "Only if the fold line is turned to 45°"
    ],
    "answer": "B",
-   "correctNote": "B. Same perpendicular distance on the other side.",
+   "correctNote": "B. Matching points are the same perpendicular distance from the fold.",
    "wrong": [
     {
      "opt": "A",
      "code": "M2",
-     "text": "doubles the distance."
+     "text": "ignores the distances."
     },
     {
      "opt": "C",
-     "code": "M9",
-     "text": "moves the star onto the mirror."
+     "code": "calc",
+     "text": "an idea unrelated to matching."
     },
     {
      "opt": "D",
      "code": "M4",
-     "text": "keeps the distance but not the right angle."
+     "text": "thinks a slanted fold fixes unequal distances."
     }
    ],
    "reasonLooks": [
-    "B reasoning: \"the match is 4 cm from the fold on the other side, straight across.\"",
-    "A reasoning: \"the image is twice as far\" (M2).",
-    "C reasoning: \"the middle is fair\" (M9).",
-    "D reasoning: \"just 4 cm away\" (M4)."
+    "B reasoning: \"matching points are equally far from the fold; 4 cm and 6 cm do not match.\"",
+    "A reasoning: \"opposite sides is enough\" (M2).",
+    "C reasoning: \"they make 10\" (calc).",
+    "D reasoning: \"tilt the mirror\" (M4)."
    ],
    "ifs": [
     "About 8 in 10 show B with a reason: say the answer and reason in one sentence, then move on.",
-    "Many choose A, C or D: 3-minute reteach. Fold the badge sheet and prick through the star. Ask: \"How far from the fold is the hole? Is it straight across?\" Then ask one similar question about a corner 2.5 cm from the fold."
+    "Many choose A, C or D: 3-minute reteach. Fold the badge sheet and prick through star P. Ask: \"Does the hole land on Q? How far from the fold is each?\" Then ask one similar question with stars 3 cm and 3 cm from the fold."
    ],
-   "prepostCheck": "Pre/post A1 (the emblem corner, 5 cm) tests the same idea. This uses a new design and distance.",
+   "prepostCheck": "Pre/post A1 (place the emblem corner) tests the same property. This asks learners to check whether two given points match, a different facet.",
    "teacherCheck": "Use fictional designs; no personal images, roads or vehicles (Lesson 9)."
   },
   {
@@ -527,7 +527,7 @@
    "bigIdea": "A single counterexample refutes a rule. Reflection in an axis changes one coordinate; changing both is not a reflection in an axis.",
    "code": "M6",
    "codeText": "accepts the both-sign rule",
-   "question": "A claim says: reflecting any point in either axis changes both signs. Which point shows the claim is false?",
+   "question": "A claim says: reflecting any point in either axis changes both signs. Which statement shows the claim is false?",
    "options": [
     "(0, 0) stays at (0, 0), so the claim is true",
     "(3, 2) in y = 0 goes to (−3, −2), so it is true",
@@ -569,7 +569,7 @@
  ],
  "findings": [
   "10 CFUs for 11 lessons, one per 40-minute lesson (Lessons 1 to 10); Lesson 11 (independent task) has none.",
-  "Code coverage as wrong options: M1 L1 (x2); M2 L2, L7, L9; M3 L2; M4 L3 (x2), L7, L9; M5 L4, L5, L6, L10; M6 L4, L5, L10; M7 L4, L5, L6 (x2); M8 L7; M9 L8 (x2), L9; calc L1, L2, L3, L8, L10. Codes M used: 9 of the unit's M codes..",
+  "Code coverage as wrong options: M1 L1 (x2); M2 L2, L7, L9; M3 L2; M4 L3 (x2), L7, L9; M5 L4, L5, L10; M6 L4, L5, L10; M7 L4, L5, L6 (x3); M8 L7; M9 L8 (x2); calc L1, L2, L3, L8, L9, L10. Codes M used: 9 of the unit's M codes..",
   "No diagram: figures are described in words and points by coordinates (EM geometry rule 4). No calculator.",
   "Lessons 3, 5 and 7 CFUs are in the Predict phase because each lesson's prediction is the misconception check.",
   "The unit's companion cards (RF1 to RF12) are not in generators/data; 'when' lines name them as the lesson does, but their contents were not checked."

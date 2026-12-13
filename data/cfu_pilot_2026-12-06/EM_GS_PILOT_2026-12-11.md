@@ -124,3 +124,68 @@ The run took about 35 minutes of session time: 14:22 PST (the release commit) to
 ## Not done
 
 `build_cfu_outputs.py` (CFU docx/pptx) cannot run: `python-pptx` is not installed in any Python on jhm-spark. It is not part of this brief.
+
+---
+
+# Batch 2 (brief 20261213T070804Z-P1, 2026-12-13)
+
+Batch 1 was released first: its five units were added to `MANIFEST.json` and the placement plan (commit 71d86b3e; 44 rows, 0 violations; plan 475 BUILD / 55 RESERVE). P2's `NO CFU` for gensci_1_4 is explained by this: P2's `src/cfu_data.py` holds back any CFU whose lessonId has no BUILD row in the placement plan. gensci_1_4 had no rows until 71d86b3e, even though `substrands/gensci_1_4.json` held its 10 CFUs.
+
+## Units built
+
+| Unit | Unit ID | Lessons | Pre/post folder | Pre/post check | CFUs | CFU check |
+|---|---|---|---|---|---|---|
+| essmath_2_8 Commercial Arithmetic 1 | ARES-U-R7M0R665 | 9 | Essential_Mathematics_Commercial_Arithmetic_1_v3 | 0 FAIL, 0 WARN, 119 PASS | 8 (L1–L8; L9 none) | validate OK, max ratio 0.69 |
+| essmath_3_2 Probability I | ARES-U-X474VD19 | 10 | Essential_Mathematics_Probability_I_v3 | 0 / 0 / 119 | 9 (L1–L9; L10 none) | OK, 0.74 |
+| essmath_2_2 Reflection | ARES-U-Y2QY5Q9C | 11 | Essential_Mathematics_Reflection_v3 | 0 / 0 / 119 | 10 (L1–L10; L11 none) | OK, 0.73 |
+| gensci_1_5 Respiration | ARES-U-421W4A98 | 12 | General_Science_Respiration_v2 | 0 / 0 / 34 (`--lines 17-18`) | 10 (L1–L10; L11–L12 none) | FAIL 0, worst 0.65 |
+| gensci_1_6 Plant Growth and Development | ARES-U-1NH66YKF | 12 | General_Science_Plant_Growth_and_Development_v2 | 0 / 0 / 34 | 10 (L1–L10; L11–L12 none) | FAIL 0, worst 0.75 |
+
+Every set has 18 lines and 21 points. The EM papers are one paper, with no calculator and no tables; any value needed (the exchange rates in 2_8) is printed in the question. `check_cfu_ids.py --prepost` PASS. Self-rules were also checked on all 47 CFUs: no key is the strictly longest option, every question is at most 115 characters and every option at most 85.
+
+**EM geometry rules on Reflection (essmath_2_2).** Rule 4 applies: there are no diagrams, every figure is described in words and every point is given by its coordinates. Rule 5 applies: C3 is a "which working" item. Rules 1–3 and 6 (π, angles, segments, chords) do not arise. KICD outcomes c–e say "draw", so drawing is flagged as not tested.
+
+**Other judgement calls (in each Build Log, Section 8):**
+- 2_8: the KICD outcome names "exchange rates tables", but the paper prints the bureau's two rates in the stem. The engine has no table for multiple-choice items.
+- 3_2: I2 (a coin and a die) goes beyond KICD's "two outcomes".
+- 3_2: the "perform experiments" outcomes cannot be tested on paper.
+- gensci_1_5 Q4: the yoghurt batch is "not eaten" (the no-tasting rule).
+
+## EM Always/Sometimes/Never codes (add to the batch-1 list)
+
+- essmath_2_8: S1 M1, S2 M2, S3 M9.
+- essmath_3_2: S1 M1, S2 M5, S3 M9.
+- essmath_2_2: S1 M1, S2 M7, S3 M2.
+
+## Independent review (one subagent, foreground) and fixes
+
+The reviewer worked every key by hand and confirmed that the answer letters in the JSON are correct. It found 0 wrong keys and 0 wrong science facts. It found 4 items with a defensible second answer, 9 code mismatches, 3 duplicates and 3 wording issues. 18 of the 19 findings were applied and every check was re-run green.
+
+1. **ERROR, essmath_2_8 K2:** "900 ÷ 36 000" is defensible as the rate written as a decimal. The stem now asks for her *percentage* commission (KICD c).
+2. **ERROR, essmath_2_8 CFU L2:** a distractor named the cheaper offer, Offer B, with a wrong reason. It is now "Offer A, as a dearer shop gives better value" (calc).
+3. **ERROR, gensci_1_5 CFU L10:** "Exactly KES 200" was defensible because no other costs were stated. The stem now says that fuel and cups are not counted.
+4. **ERROR, gensci_1_6 Q2:** "Only temperature differs between A and C" was arguable, because a closed fridge is dark. The context now says all four trays are in the dark.
+5. essmath_2_2 R3, A1 and CFU L9: the "on the mirror/fold line" options were recoded M9 → M2 (the distance changes).
+6. essmath_2_2 C3 "(3, 5)": M6 → M7. CFU L6 "(−2, −5)": M5 → M7 (a sign changed instead of a swap for y = x).
+7. essmath_2_2 L1: "y = 0" (M6) became "y = −x" (M7). "x = 0" was M5 and is now calc, because neither axis produces the pair.
+8. essmath_2_2 R2: "Clockwise, but smaller" carried two errors. It is now "Anticlockwise, but smaller" (M2 only).
+9. essmath_3_2 CFU L3: not replacing the token, M8 → M4.
+10. gensci_1_5 CFU L5: "stays the same", M7 → SF.
+11. gensci_1_5 CFU L3: "no oxygen means no respiration", M1 → M4.
+12. gensci_1_6 CFU L2 and L3: the wrong options that answered "No" now answer "Yes" with an M2 reason, so only the key says "No".
+13. gensci_1_6 CFU L4: the code is now M4, and the CFU uses a temperature pair; the light pair it had was not in Lessons 3–4.
+14. essmath_3_2 CFU L2 duplicated pre/post E3. It now asks about leaving out an invalid toss (8/20, not 8/21).
+15. essmath_2_2 CFU L9 duplicated pre/post A1. It now asks whether two given stars, 4 cm and 6 cm from the fold, match.
+16. essmath_3_2 CFU L7: the stem was reworded ("exactly one of: a head, token A").
+17. essmath_3_2 R1: the key is now "could be more or fewer".
+18. essmath_2_2 CFU L10: the stem now reads "Which statement shows…".
+
+Not applied: the reviewer called essmath_2_8 CFU L6 (the round trip in the Predict phase) a near-duplicate of pre/post X3 "with new numbers". The reviewer said this is acceptable, and it is kept because the CFU asks the lesson's own prediction before any calculation.
+
+## Time and cost
+
+The run took about 26 minutes of session time, from about 07:08 to 07:34 UTC, including the review. That is about 5 minutes per unit. There was no API or Codex spend; the Codex check read 0% used. The review subagent used about 136k tokens for the five units.
+
+## Not done
+
+CFU docx/pptx (`build_cfu_outputs.py`) were not built, as in batch 1. The brief did not ask for them.
