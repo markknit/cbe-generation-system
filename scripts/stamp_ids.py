@@ -11,10 +11,23 @@ import glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+FOLDER_SUBJECT = {"Maths": "Mathematics"}   # spec/deck/v2 folder name -> META.subject where the two differ
+
+
+def subject_of(folder):
+    """META.subject for a subject folder name: 'Maths' -> 'Mathematics', 'Essential_Mathematics' or 'Essential Mathematics' -> 'Essential Mathematics'."""
+    return FOLDER_SUBJECT.get(folder, folder.replace("_", " "))
+
+
 def data_for(subject, substrand_folder):
-    c = sorted(glob.glob(os.path.join(ROOT, "data/outputs/v2", "*", substrand_folder, "*_data.json")))
-    for p in c:
-        if json.load(open(p, encoding="utf8"))["META"]["subject"] == subject: return p
+    """The lesson data for (subject, sub-strand folder). Keyed by BOTH: four Essential Mathematics folders (SS1.1_Real_Numbers,
+    SS2.1_Similarity_and_Enlargement, SS3.1_Statistics_I, SS3.2_Probability_I) and the Core Mathematics folders share their names
+    with Mathematics. The subject may be given as a folder name ('Maths', 'Essential_Mathematics') or as META.subject."""
+    subject = subject_of(subject)
+    c = sorted(p for p in glob.glob(os.path.join(ROOT, "data/outputs/v2", "*", substrand_folder, "*_data.json")) if os.sep + "PDF" + os.sep not in p)
+    hits = [p for p in c if json.load(open(p, encoding="utf8"))["META"]["subject"] == subject]
+    if len(hits) == 1: return hits[0]
+    if hits: return None   # two data files for one subject + folder: never guess
     return c[0] if len(c) == 1 else None
 
 
@@ -50,7 +63,7 @@ def main():
     for sp in sorted(glob.glob(os.path.join(root, "*", "*", "L*.spec.json"))):
         subj, sub, fn = sp.split(os.sep)[-3:]
         no = int(re.match(r"L(\d+)", fn).group(1))
-        dp = data_for("Mathematics" if subj in ("Maths", "Mathematics") else subj, sub)
+        dp = data_for(subj, sub)
         if not dp: errs.append(f"{sp}: no unique lesson data for {subj}/{sub}"); continue
         uid, lid = ids_for(dp, no)
         bad = problems(uid, lid)

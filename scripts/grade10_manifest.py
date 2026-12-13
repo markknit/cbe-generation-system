@@ -51,7 +51,7 @@ def surveyed():
         for line in open(SURVEY, encoding="utf8"):
             if line.strip():
                 r = json.loads(line)
-                s.add((os.path.basename(os.path.dirname(r.get("file") or r.get("data") or "")), r.get("lesson")))
+                s.add((os.path.abspath(os.path.join(ROOT, r.get("file") or r.get("data") or "")), r.get("lesson")))   # by data file, not folder name (EM/Maths share folder names)
     return s
 
 
@@ -67,7 +67,6 @@ def build():
             problems.append(f"{m}: {len(paths)} lesson data files carry unitId {cf['unitId']}")
             units.append(u); continue
         d = json.load(open(paths[0], encoding="utf8"))
-        sub = os.path.basename(os.path.dirname(paths[0]))
         cfu_lids = {c["lessonId"] for c in cf.get("cfus", [])}
         data_lids = {l.get("lessonId") for l in d["LESSONS"]}
         for lid in sorted(cfu_lids - data_lids):
@@ -80,7 +79,7 @@ def build():
             held = [{"id": c["id"], "code": c.get("code", ""), "reason": c.get("hold_reason") or "do not release (teacherCheck)"} for c in cs if cfu_data.holds(c)]
             u["lessons"].append({"lesson": l["number"], "lessonId": l.get("lessonId"), "title": l.get("title", ""), "duration": l.get("duration", ""),
                                  "cfus_built": [c["id"] + " " + c.get("code", "") for c in cs if not cfu_data.holds(c)], "held": held,
-                                 "reserve_not_built": reserve.get(l.get("lessonId"), []), "surveyed": (sub, l["number"]) in surv})
+                                 "reserve_not_built": reserve.get(l.get("lessonId"), []), "surveyed": (os.path.abspath(paths[0]), l["number"]) in surv})
         if m.startswith("math_"):
             pp = package_decks.latest_prepost(d["META"]["subject"], d["META"]["substrand_name"])
             g = sorted(f for f in os.listdir(pp) if "_TeacherGuide_Core_" in f) if pp else []

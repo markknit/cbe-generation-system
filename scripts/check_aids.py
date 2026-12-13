@@ -185,7 +185,7 @@ def main():
         if unit and not (sub == unit or sub.startswith(unit + "_")): continue
         if only and f"L{n}" not in only: continue
         spec = json.load(open(ap.replace(".aids.json", ".spec.json"))); aids = json.load(open(ap))
-        dp = stamp_ids.data_for("Mathematics" if subj in ("Maths", "Mathematics") else subj, sub)
+        dp = stamp_ids.data_for(subj, sub)
         d = json.load(open(dp)); lesson = next(l for l in d["LESSONS"] if l["number"] == n)
         res = check_lesson(spec, aids, lesson, d)
         nles += 1

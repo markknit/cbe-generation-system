@@ -87,7 +87,7 @@ def submit(a):
             continue
         if a.lesson and l["number"] != a.lesson:
             continue
-        if a.only and a.only not in f:
+        if a.only and not any(x and x in f for x in a.only.split(",")):   # comma list: any of these path parts
             continue
         if a.limit and a.per_subject:
             s = d["META"]["subject"]
@@ -141,6 +141,9 @@ def collect(a):
                     n_err += 1; out.write(json.dumps({**info, "error": r.result.type}) + "\n"); continue
                 u = gd.usage_dict(r.result.message.usage)
                 cost += gd.cost(u) * 0.5
+                if a.usage_log:   # one line per call: real token usage from the batch result
+                    with open(a.usage_log, "a") as ul:
+                        ul.write(json.dumps({"tag": f"survey {info['file']} L{info['lesson']}", "model": MODEL, "batch": True, **u, "usd_est": round(gd.cost(u) * 0.5, 5)}) + "\n")
                 text = next(x.text for x in r.result.message.content if x.type == "text")
                 out.write(json.dumps({**info, **json.loads(text)}, ensure_ascii=False) + "\n"); n_ok += 1
     print(f"ended: {n_ok} ok, {n_err} failed; estimated cost ${cost:.2f}")
@@ -181,7 +184,8 @@ if __name__ == "__main__":
     ap.add_argument("--subject", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--lesson", type=int, default=0, help="only this lesson number (for test samples)")
-    ap.add_argument("--only", default="", help="only lesson files whose path contains this text (e.g. SS1.2_Indices)")
+    ap.add_argument("--only", default="", help="only lesson files whose path contains this text (e.g. SS1.2_Indices); a comma list matches any")
+    ap.add_argument("--usage-log", default="", help="collect: append each call's token usage to this JSONL file")
     ap.add_argument("--append", action="store_true", help="add these lessons to survey.jsonl instead of replacing it")
     ap.add_argument("--manifest", default="", help="only the lessons listed in this run manifest json (use with --append: later records replace earlier ones)")
     ap.add_argument("--per-subject", action="store_true", help="--limit applies per subject")

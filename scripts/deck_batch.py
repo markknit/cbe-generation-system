@@ -53,8 +53,14 @@ def save(run, st):
     os.replace(p + ".tmp", p)
 
 
+# Job keys are the sub-strand folder + lesson. Four Essential Mathematics folders share their names with Mathematics (and Core
+# Mathematics shares 13), so subjects other than the original four get a short prefix: keys of the existing runs do not change.
+KEY_PREFIX = {"Essential_Mathematics": "EM-", "Core_Mathematics": "CM-", "General_Science": "GS-"}
+
+
 def jkey(data, lesson):
-    return f"{os.path.basename(os.path.dirname(data))}_L{lesson}"
+    subj_dir, sub = os.path.dirname(data).split(os.sep)[-2:]
+    return f"{KEY_PREFIX.get(subj_dir, '')}{sub}_L{lesson}"
 
 
 def cid(key, stage):

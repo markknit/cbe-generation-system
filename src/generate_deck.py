@@ -29,7 +29,14 @@ import cfu_data  # noqa: E402
 
 CFG = yaml.safe_load(open(os.path.join(ROOT, "config", "deck_generation.yaml")))
 USAGE_LOG = os.path.join(ROOT, "logs", "deck_usage.jsonl")
-ABBR = {"Biology": "Bio", "Chemistry": "Chem", "Physics": "Phys"}
+ABBR = {"Biology": "Bio", "Chemistry": "Chem", "Physics": "Phys", "Essential Mathematics": "EssMath", "Core Mathematics": "CoreMath", "General Science": "GenSci"}
+# Subjects that get the Mathematics rules (black-and-white figures, notation). Matched exactly on META.subject, not by a "math" prefix
+# (the prefix test missed "Essential Mathematics" and "Core Mathematics"). Keep in step with MATHS_SUBJECTS in generators/presentations/build_deck.js.
+MATHS_SUBJECTS = {"Mathematics", "Essential Mathematics", "Core Mathematics"}
+
+
+def is_maths(subject):
+    return str(subject or "").strip() in MATHS_SUBJECTS
 PRICE = {"in": 2.0, "out": 10.0, "cache_read": 0.2, "cache_write": 2.5}  # $/MTok, sync (WORKFLOW.md; cache rates assumed)
 
 
@@ -234,7 +241,7 @@ def payload(data, lesson, resources, tpl_labels, data_path=None):
         "figure_families_you_may_use": figure_docs(),
         "required_figures": required_figures(data_path, lesson["number"]),
         "cfus_to_place": [cfu_data.placement(c) for c in cfu_data.cfus_for(lesson.get("lessonId", "")) if not cfu_data.holds(c)],
-        **({"mathematics_rules": MATHS_RULES} if str(data["META"].get("subject", "")).lower().startswith("math") else {}),
+        **({"mathematics_rules": MATHS_RULES} if is_maths(data["META"].get("subject")) else {}),
         "icon_names_you_may_use": icon_names(),
         "existing_illustrations_reuse_these_ids_when_they_fit": art_catalogue(),
         "micrograph_library_real_photographs_id_to_what_it_shows": micrograph_library(),
