@@ -1,0 +1,315 @@
+{
+ "unitId": "ARES-U-J856DRZD",
+ "module": "essmath_2_6",
+ "version": "v3",
+ "papers": "essential",
+ "essential": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Uses the vertical height where the slant height (or the face height) is needed.",
+  "M2": "Counts the wrong faces: leaves out the base of a closed solid, counts the base twice, adds a face to a curved-surface answer, or adds both ends to an open-top container.",
+  "M3": "Gives every triangular face of a rectangular-based pyramid the same height, or matches each face height to the wrong base edge.",
+  "M4": "Uses the diameter where the radius is needed (for example in 4πr² or πrl).",
+  "M5": "Gets the hemisphere faces wrong: takes 3πr² as the curved surface alone, or uses 2πr² or 4πr² for a closed hemisphere.",
+  "M6": "Leaves out the wrong end of an open-top frustum: leaves out the smaller bottom disk instead of the open top.",
+  "M7": "Uses a cone (circle) formula for a pyramid frustum, whose faces are trapezia and squares.",
+  "M8": "Mixes up area and volume: uses a volume formula or cubic units for an area, or thinks a volume ratio gives the same area ratio.",
+  "M9": "Treats an ideal formula or one rough measurement as an exact physical surface (a real ball is not a perfect sphere).",
+  "calc": "A slip, or an idea unrelated to the one being tested."
+ },
+ "items": {
+  "T1": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "T",
+    "T",
+    "F",
+    "F"
+   ],
+   "wrong": {
+    "i": "M1",
+    "ii": "M4",
+    "iii": "M3",
+    "iv": "M8"
+   },
+   "stem": "Decide whether each statement is True or False.",
+   "opts": null,
+   "lines": [
+    "The curved surface area of a cone uses its slant height, not its vertical height.",
+    "Using the diameter in place of the radius in 4πr² gives an area four times too big.",
+    "All four triangular faces of a pyramid with an 8 cm by 6 cm base have the same height.",
+    "A cone has one third of the volume of a cylinder with the same base and height, so it has one third of its surface area."
+   ],
+   "lessons": "L1, L3, L4, L10",
+   "outcome": "a) cones and pyramids; b) sphere; d) volume and area are different"
+  },
+  "N1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "calc",
+    "B": "M1",
+    "D": "M4"
+   },
+   "stem": "A cone has base radius 6 cm and vertical height 8 cm. Its net is a sector and a circle. What is the radius of the sector?",
+   "opts": [
+    "6 cm, the base radius",
+    "8 cm, the vertical height",
+    "10 cm",
+    "12 cm, the base diameter"
+   ],
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "a) surface area of cones from the net"
+  },
+  "C1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "M2",
+    "D": "M4"
+   },
+   "stem": "A cone has base radius 5 cm and vertical height 12 cm. What is its curved surface area, in terms of π?",
+   "opts": [
+    "60π cm²",
+    "65π cm²",
+    "90π cm²",
+    "130π cm²"
+   ],
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "a) surface area of cones"
+  },
+  "P1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M1",
+    "B": "M2",
+    "C": "M2"
+   },
+   "stem": "A closed pyramid has a square base of side 6 cm. Its vertical height is 4 cm and each triangular face has a height of 5 cm. What is its total surface area?",
+   "opts": [
+    "84 cm²",
+    "132 cm²",
+    "60 cm²",
+    "96 cm²"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "a) surface area of pyramids from the net"
+  },
+  "P2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M3",
+    "C": "M3",
+    "D": "M2"
+   },
+   "stem": "A pyramid has a rectangular base 8 cm by 6 cm. The faces on the 8 cm edges have height 5 cm; the faces on the 6 cm edges have height 5.7 cm. Which working gives the area of the four triangular faces?",
+   "opts": [
+    "2 × ½ × 8 × 5 + 2 × ½ × 6 × 5.7",
+    "4 × ½ × 8 × 5",
+    "2 × ½ × 8 × 5.7 + 2 × ½ × 6 × 5",
+    "2 × ½ × 8 × 5 + 2 × ½ × 6 × 5.7 + 8 × 6"
+   ],
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "a) surface area of pyramids (rectangular base)"
+  },
+  "B1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "calc",
+    "C": "M4",
+    "D": "M8"
+   },
+   "stem": "A ball has a diameter of 14 cm. What is its surface area?   (Use π = 22/7.)",
+   "opts": [
+    "616 cm²",
+    "154 cm²",
+    "2 464 cm²",
+    "1 437⅓ cm³"
+   ],
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "b) surface area of a sphere"
+  },
+  "H1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M5",
+    "B": "M5",
+    "C": "M4"
+   },
+   "stem": "A solid hemisphere has radius 7 cm. What is its total surface area, flat face included?   (Use π = 22/7.)",
+   "opts": [
+    "308 cm²",
+    "616 cm²",
+    "1 848 cm²",
+    "462 cm²"
+   ],
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "b) surface area of a hemisphere"
+  },
+  "F1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "M2",
+    "D": "M6"
+   },
+   "stem": "An open-top bucket is a frustum of a cone. The top radius is 14 cm, the bottom radius is 7 cm, the vertical height is 24 cm and the slant height is 25 cm. What is the area of its outside surface (the curved side and the bottom)?   (Use π = 22/7.)",
+   "opts": [
+    "1 738 cm²",
+    "1 804 cm²",
+    "2 420 cm²",
+    "2 266 cm²"
+   ],
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "c) surface area of frustums of cones"
+  },
+  "F2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M2",
+    "B": "M7",
+    "D": "M1"
+   },
+   "stem": "A closed box is a frustum of a square pyramid. The top is 4 cm square, the bottom is 10 cm square, each trapezium face has height 5 cm and the vertical height is 4 cm. Which working gives its total surface area?",
+   "opts": [
+    "4 × ½ × (4 + 10) × 5",
+    "π × (2 + 5) × 5 + π × 2² + π × 5²",
+    "4 × ½ × (4 + 10) × 5 + 4² + 10²",
+    "4 × ½ × (4 + 10) × 4 + 4² + 10²"
+   ],
+   "lines": null,
+   "lessons": "L7, L8",
+   "outcome": "c) surface area of frustums of pyramids"
+  },
+  "A1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M1",
+    "B": "M2",
+    "D": "M4"
+   },
+   "stem": "A grain-store cover in Kitui is a cone with no base. Its radius is 0.7 m, its vertical height 2.4 m and its slant height 2.5 m. What area of canvas does it need?   (Use π = 22/7.)",
+   "opts": [
+    "5.28 m²",
+    "7.04 m²",
+    "5.5 m²",
+    "11 m²"
+   ],
+   "lines": null,
+   "lessons": "L10",
+   "outcome": "d) apply surface area of cones in real life"
+  },
+  "U1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M9",
+    "C": "M9",
+    "D": "M4"
+   },
+   "stem": "In Kakamega, a group measures a ball’s diameter in three directions: 13.8 cm, 14.2 cm and 14.0 cm. They use 4πr² with r = 7 cm. Which is best?",
+   "opts": [
+    "It is an estimate: a real ball is not a perfect sphere",
+    "Say the area is exact, because the formula is exact",
+    "Two of the readings must be mistakes, as a ball has one diameter",
+    "Use 4πd², because they measured the diameter"
+   ],
+   "lines": null,
+   "lessons": "L9",
+   "outcome": "d) apply surface area in real life (measurement limits)"
+  },
+  "S1": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M2",
+   "stem": "The total surface area of a closed cone is greater than its curved surface area.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "Understanding check (a)"
+  },
+  "S2": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M1",
+   "stem": "The height of a triangular face of a pyramid is equal to the vertical height of the pyramid.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "Understanding check (a)"
+  },
+  "S3": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M3",
+   "stem": "The four triangular faces of a pyramid with a rectangular base have the same area.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "Understanding check (a)"
+  },
+  "W1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M1",
+    "C": "M1",
+    "D": "calc"
+   },
+   "stem": "Who is right?",
+   "opts": [
+    "Achieng",
+    "Kiprotich",
+    "Both of them",
+    "Neither of them"
+   ],
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "a), d) slant height, not vertical height (the unit phenomenon)"
+  },
+  "W2": {
+   "paper": "ess",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "stem": null,
+   "opts": null,
+   "lines": null,
+   "lessons": "L1, L11",
+   "outcome": "a), d) slant height, not vertical height (the unit phenomenon)"
+  }
+ }
+}
