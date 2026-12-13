@@ -40,6 +40,8 @@ science CFU rules (codes, lengths, banned words, correct option not the longest,
 - Teacher checks noted in the CFU drafts: bio_1_1 L2 (stem uses the tea card; switch to fish if that card was used),
   L6 (percentage rise; confirm learners have met percentage change); phys_intro L5 heights rounded (Nakuru ~1 850 m,
   Mau Summit ~2 600 m); named people in phys_intro L6/L7 are fictional.
-- Lesson-plan points found while drafting CFUs (not fixed; for P1/Mark): phys_intro L5 Biology Link Card says the eye
-  "works like a mirror and lens system" (the eye has no mirror); bio_specimen L3 says keep methylated spirit away from the
-  Tullgren funnel lamp, but L9 Station 4 collects into methylated spirit under the lamp.
+- Lesson-plan points found while drafting CFUs, FIXED 2026-12-13 (P0 brief 20261213T070127Z; log
+  `logs/new_units_2026-12-13/content_fixes.md`): phys_intro L5 Biology Link Card now says the cornea and lens focus light
+  onto the retina (it said "mirror and lens system"; the L5 quiz item was fixed too); bio_specimen L9 Station 4 now collects
+  into a covered jar of 70% ethanol below the funnel, away from the lamp's heat, with a ~25 W bulb (it said methylated spirit
+  under the lamp). Build decks from the current data.
