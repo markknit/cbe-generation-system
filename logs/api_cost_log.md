@@ -51,3 +51,5 @@ Actual per-run token usage and estimated cost, logged automatically by `generate
 | 2026-11-12T18:12:23Z | pilot_essmath_2_8 | run | 221,373.94999999995/74,658 | 0/0 | $1.1893 |
 | 2026-11-12T18:21:34Z | pilot_coremath_2_4 | run | 187,522.75/61,383 | 0/0 | $0.9889 |
 | 2026-12-13T00:46:46Z | bio_1_1 | collect | 70,453.65/11,739 | 48,649/39,773 | $0.5058 |
+| 2026-12-13T02:06:50Z | phys_intro | batch-submit | 7,392.0/6,109 | 0/0 | $0.0759 |
+| 2026-12-13T02:11:46Z | phys_intro | collect | 171,050.15000000002/16,016 | 55,267/43,691 | $0.7760 |

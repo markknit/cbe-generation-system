@@ -1,0 +1,48 @@
+{
+ "module": "phys_intro",
+ "status": "CONVERGED",
+ "rounds": [
+  {
+   "round": 1,
+   "raw": 2,
+   "verified": 2,
+   "confirmed_fixable": 0,
+   "lesson_conflicts": 0,
+   "fixed": 0,
+   "rejected_by_second_reviewer": [
+    {
+     "type": "ARITHMETIC",
+     "problem": "Lessons give 110 W at 12 V. 110/12 is about 9.2 A, so 'about 9 A' is consistent. No error. (Included only if the figure were wrong; it is not.)",
+     "reason": "110 W / 12 V is about 9.2 A, so 'about 9 A' matches Lessons 1 and 3; the candidate itself says there is no error."
+    },
+    {
+     "type": "ARITHMETIC",
+     "problem": "The lessons give 110 W total at 12 V. Current = 110/12, about 9.2 A, so 'about 9 A' is consistent. The FE figure is correct and no defect exists.",
+     "reason": "The FE figure of about 9 A matches the lessons (110 W at 12 V is about 9.2 A), so there is no defect."
+    }
+   ],
+   "dropped_by_code": []
+  },
+  {
+   "round": 2,
+   "raw": 2,
+   "verified": 1,
+   "confirmed_fixable": 0,
+   "lesson_conflicts": 0,
+   "fixed": 0,
+   "rejected_by_second_reviewer": [
+    {
+     "type": "ARITHMETIC",
+     "problem": "The lessons' own figures conflict with each other. 110 W at 12 V gives about 9.17 A, which is roughly 9 A, so this is consistent and not an error. No defect.",
+     "reason": "110 W / 12 V ≈ 9.2 A, so 'about 9 A' is consistent with Lessons 1 and 3; the FE correctly uses the lessons' figures."
+    }
+   ],
+   "dropped_by_code": []
+  }
+ ],
+ "residual_for_teachers": {
+  "cannot_fix": [],
+  "lesson_conflicts": [],
+  "unfixed": []
+ }
+}

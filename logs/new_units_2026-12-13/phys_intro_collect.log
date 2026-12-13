@@ -1,0 +1,50 @@
+Collecting batch: msgbatch_01NVf5TycX77t1VMqgNmaGmb
+  Status: in_progress
+  Polling batch msgbatch_01NVf5TycX77t1VMqgNmaGmb (checking every 60s)...
+    in_progress: 0/7 done (0 succeeded, 0 errored)    in_progress: 0/7 done (0 succeeded, 0 errored)    in_progress: 0/7 done (0 succeeded, 0 errored)    ended: 7/7 done (7 succeeded, 0 errored)/home/markk/ares/cbe-generation-system/src/generate_substrand.py:126: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  timestamp = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+
+  Collecting results...
+  Got 7 results (7 succeeded)
+  Checking lessons agree with each other (and the fact sheet)...
+  Lesson consistency: 0 major contradiction(s) left after repair (see logs/lesson_drift/phys_intro.json)
+  Generating Final Explanation (from lesson content)...
+    FE review round 1: 4 Final Explanation issue(s), 0 lesson-sequence conflict(s)
+    FE review round 2: 4 Final Explanation issue(s), 0 lesson-sequence conflict(s)
+    FE review round 3: 3 Final Explanation issue(s), 1 lesson-sequence conflict(s)
+    WARNING: best attempt has 3 unresolved finding(s): written, but flagged for human review — see /home/markk/ares/cbe-generation-system/logs/final_explanation_issues/phys_intro.json
+  Generating Summary Table (synchronous — needs lesson data)...
+  Building Summary Table from lessons...
+  Summary Table generated ✓
+
+  Writing data file...
+  Written: /home/markk/ares/cbe-generation-system/generators/data/phys_intro_data.js
+  NEXT (permanent IDs, issue 23): node scripts/ids.js mint phys_intro --write   (mints IDs for new units/lessons only; for a regeneration, first read 'scripts/ids.js assign')
+
+  Running generator...
+Generating Physics — PHYSICS GRADE 10: INTRODUCTION TO PHYSICS
+  Output: v2/Physics/SS1.1_Introduction_to_Physics
+
+Generator errors: Error: data module breaks the contract (8 problem(s)); nothing rendered:
+    - META.unitId is missing or malformed (expected ARES-U- plus 8 characters; mint with scripts/ids.js)
+    - L1: lessonId is missing or malformed (expected ARES-L- plus 8 characters; mint with scripts/ids.js)
+    - L2: lessonId is missing or malformed (expected ARES-L- plus 8 characters; mint with scripts/ids.js)
+    - L3: lessonId is missing or malformed (expected ARES-L- plus 8 characters; mint with scripts/ids.js)
+    - L4: lessonId is missing or malformed (expected ARES-L- plus 8 characters; mint with scripts/ids.js)
+    - L5: lessonId is missing or malformed (expected ARES-L- plus 8 characters; mint with scripts/ids.js)
+    - L6: lessonId is missing or malformed (expected ARES-L- plus 8 characters; mint with scripts/ids.js)
+    - L7: lessonId is missing or malformed (expected ARES-L- plus 8 characters; mint with scripts/ids.js)
+    at run (/home/markk/ares/cbe-generation-system/generators/lib/build_docs.js:277:11)
+    at generateOne (/home/markk/ares/cbe-generation-system/generators/generate.js:153:23)
+    at main (/home/markk/ares/cbe-generation-system/generators/generate.js:73:11)
+    at Object.<anonymous> (/home/markk/ares/cbe-generation-system/generators/generate.js:161:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+  Logged run cost to /home/markk/ares/cbe-generation-system/logs/api_cost_log.md ($0.7760 estimated)
+
+✓ Done! Data file: /home/markk/ares/cbe-generation-system/generators/data/phys_intro_data.js

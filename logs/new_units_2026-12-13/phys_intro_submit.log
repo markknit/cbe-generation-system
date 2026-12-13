@@ -1,0 +1,29 @@
+/home/markk/ares/cbe-generation-system/src/generate_substrand.py:126: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  timestamp = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+
+1. Extracting source content...
+  Curriculum text: 5920 chars
+
+Generating: Physics Grade 10 Sub-Strand 1.1: Introduction to Physics
+  Lessons: 7
+  Output:  generators/data/phys_intro_data.js
+  Model:   claude-sonnet-5-5
+
+2. Generating content via Claude API...
+  Generating UNIT data...
+  UNIT generated ✓
+  Generating fact sheet (shared data + lesson map)...
+
+2b. Building batch requests...
+  Built 7 requests (7 lessons + 1 Final Explanation)
+  Submitting batch of 7 requests...
+  Batch ID: msgbatch_01NVf5TycX77t1VMqgNmaGmb
+  Status:   in_progress
+  Logged run cost to /home/markk/ares/cbe-generation-system/logs/api_cost_log.md ($0.0759 estimated)
+
+✓ Batch submitted!
+  Batch ID saved to: /home/markk/ares/cbe-generation-system/generators/data/.phys_intro_batch_id.txt
+  Collect results when ready:
+    python3 src/generate_substrand.py --collect phys_intro --run
+  Or poll automatically:
+    python3 src/generate_substrand.py --collect phys_intro --wait --run
