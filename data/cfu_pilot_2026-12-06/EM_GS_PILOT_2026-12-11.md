@@ -189,3 +189,21 @@ The run took about 26 minutes of session time, from about 07:08 to 07:34 UTC, in
 ## Not done
 
 CFU docx/pptx (`build_cfu_outputs.py`) were not built, as in batch 1. The brief did not ask for them.
+
+## Follow-up (brief 20261213T074945Z-P1, 2026-12-13): release and answer-letter order
+
+**Release.** The five batch-2 units were added to `MANIFEST.json` and the placement plan (commit e4e3712b). `regen_placement_plan.py` re-run gave output identical to the work tree: 47 rows added (essmath_2_8 8, essmath_3_2 9, essmath_2_2 10, gensci_1_5 10, gensci_1_6 10), all BUILD, 0 changed, 0 violations. Plan: 577 rows, 522 BUILD / 55 RESERVE. MANIFEST: 56 rows. `check_cfu_ids.py --prepost`: PASS (56 files, 577 CFUs).
+
+**Answer-letter order.** P0 found that gensci_1_5 and gensci_1_6 had the same CFU answer order, `BDACBDCABD`. The cause is wider: `balance_answers.py` applied one fixed cycle (`BDACBDCA`) to every unit, so 43 of the 56 CFU units start with `BDACBDC` (the rest differ only where a unit was rebalanced differently or is short).
+- Fix for this brief: `balance_answers.py` now has a per-unit `CYCLES` override. Only gensci_1_6 is listed, with `CADBDABCAC` (C 3, A 3, D 2, B 2; no letter twice in a row; no position matches gensci_1_5). Every other unit keeps the old cycle, so re-running the script moves no released letters.
+- gensci_1_6 was rebuilt with `cfu_gensci_1_6.py`: FAIL 0, worst ratio 0.75 (unchanged). A before/after comparison showed 0 mismatches: each answer, wrong-option code and note, reasoning line and "show X / Many choose" letter still points to the same option text, and no other field changed. Placement plan and MANIFEST unchanged on re-run; `check_cfu_ids.py --prepost` PASS.
+- Not done: the other 42 units still share the `BDACBDC…` start. Giving every unit its own order would change released letters P2 may already have built from. Pre/post answer orders were not checked for the same pattern.
+
+## What is left (EM 6, GS 10; gensci_1_1 skipped since the pilot)
+
+Suggested order (lesson counts in brackets):
+- **Batch 3:** essmath_2_4 Area of Polygons (11), essmath_3_1 Statistics I (11), gensci_1_7 Microorganisms (12), gensci_2_4 Acids, Bases and Salts (10), gensci_2_2 Chemical Families (12). It finishes GS strand 1 and starts strand 2 with its shortest units. 2_4 uses the EM geometry rules already worked out.
+- **Batch 4:** essmath_2_1 Similarity and Enlargement (12), essmath_2_3 Trigonometry (12), gensci_2_1 The Periodic Table (15), gensci_2_3 Chemical Bonding (14), gensci_2_5 Rates of Reactions (13).
+- **Batch 5:** essmath_2_6 Surface Area of Solids (12), essmath_2_7 Volume and Capacity (12), gensci_3_1 Turning Effect of Force (12), gensci_3_2 Linear Motion (13), gensci_3_3 Waves (13), gensci_3_4 Magnetism and Electromagnetic Induction (15). The GS physics units need a no-calculator, no-diagram rule set first (as essmath_2_5 did for EM geometry). Trigonometry needs a no-sine-tables rule.
+
+**Batch 3 estimate:** about 30 to 45 minutes of session time (batches 1 and 2 took 5 to 7 minutes per unit, plus the review and fixes), one review subagent of about 140k to 170k tokens, and $0 API or Codex spend (authored in the Claude Code session, as before). Release (MANIFEST and plan rows) adds about 5 minutes.

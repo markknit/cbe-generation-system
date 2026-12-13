@@ -3,6 +3,12 @@ Swaps the correct option with the option at the target letter, then remaps every
 import sys, json, re
 H = '/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/'
 CYCLE = 'BDACBDCA'
+# Per-unit overrides (P0 brief 20261213T074945Z-P1, 2026-12-13): the single CYCLE gave most units the same
+# answer order, a pattern a class could learn. A unit listed here uses its own order; every other unit keeps
+# CYCLE, so re-running this script does not move any released unit's letters.
+CYCLES = {
+    'gensci_1_6': 'CADBDABCAC',
+}
 def remap_text(s, mp):
     s = re.sub(r'^([A-D])\. ', lambda m: mp[m.group(1)] + '. ', s)
     s = re.sub(r'\b([A-D]) reasoning', lambda m: mp[m.group(1)] + ' reasoning', s)
@@ -17,7 +23,7 @@ def remap_text(s, mp):
 for mod in sys.argv[1:]:
     f = H + f'substrands/{mod}.json'; j = json.load(open(f))
     for k, c in enumerate(j['cfus']):
-        tgt = CYCLE[k % len(CYCLE)]; cur = c['answer']
+        cyc = CYCLES.get(mod, CYCLE); tgt = cyc[k % len(cyc)]; cur = c['answer']
         if cur == tgt: continue
         o = c['options']; ci, ti = 'ABCD'.index(cur), 'ABCD'.index(tgt)
         o[ci], o[ti] = o[ti], o[ci]
