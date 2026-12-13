@@ -326,3 +326,17 @@ Brief stamped 14:40 UTC. Re-placement and the 5 units committed by 15:07 UTC; re
 
 - Batch 5: essmath_2_6, essmath_2_7, gensci_3_1 to 3_4. The GS physics units still need a no-calculator, no-diagram rule set first.
 - Batch 1 Predict CFUs (above): P0 to decide whether they move, since P2 has built batch 1.
+
+# Batch 5 (briefs 20261213T152159Z-P1, stopped at the 5-hour limit; resumed by 20261213T164721Z-P1, 2026-12-13)
+
+## GS physics rule set: no calculator, no diagrams (set before gensci_3_1; used for gensci_3_1 to 3_4)
+
+As essmath_2_5 did for EM geometry and essmath_2_6 for EM solids. The paper is 30 minutes, General Science, no calculator.
+
+1. **Numbers work out by hand.** Every calculation is one or two steps with whole numbers or simple decimals (halves, tenths). Distances in moments are given in metres or as simple cm values that convert exactly (20 cm = 0.2 m). No square roots, no trigonometry, no quadratic.
+2. **Any value needed is printed in the question.** g = 10 m/s² (or 10 N/kg), the speed of sound (e.g. 340 m/s) and any equation of motion used (v = u + at, s = ut + ½at², v² = u² + 2as) are printed where an item needs them. Only the unit's core definitions are not printed where using them is the tested idea: moment = force × perpendicular distance, speed = distance ÷ time, v = fλ and T = 1/f (as EM leaves 1 L = 1 000 cm³ unprinted).
+3. **Any set-up a diagram would show is described in words**, and where there are several items, in a table: positions along a beam measured from the pivot with the side named (left/right), each force's size and direction (up/down), the line of action, a stated positive direction or turning sense ("take east as positive", "anticlockwise positive"), the medium on each side of a boundary, the pole and the direction of motion of a magnet. No graph is printed; a graph is given as a table of values. No item asks the learner to draw.
+4. **Supplied data only.** Every record is supplied sample data; no experiment, demonstration or apparatus is used during the test, and no record claims the class did it.
+5. **A stated sign convention.** Any signed quantity (displacement, velocity, acceleration, moment) is asked only after the stem names the positive direction.
+
+The rule is also in the docstring of each `prepost_v2_gensci_3_*.py` builder.
