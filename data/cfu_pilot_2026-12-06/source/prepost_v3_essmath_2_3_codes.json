@@ -1,0 +1,315 @@
+{
+ "unitId": "ARES-U-Y7JKY2B9",
+ "module": "essmath_2_3",
+ "version": "v3",
+ "papers": "essential",
+ "essential": {
+  "lines": 18,
+  "points": 21,
+  "minutes": 30
+ },
+ "codes": {
+  "M1": "Names the sides wrongly: thinks the hypotenuse changes with the angle or the page’s turn, calls the hypotenuse “adjacent” because it touches the angle, or swaps opposite and adjacent.",
+  "M2": "Uses the wrong pair of sides for a ratio: puts the hypotenuse on top, turns the ratio upside down, or uses cosine’s or tangent’s sides for sine.",
+  "M3": "Thinks a ratio depends on the size of the triangle: doubling the sides doubles the sine, or a ratio carries a length unit.",
+  "M4": "Uses a calculator or table result without checking it: ignores the degree mode, or accepts a sine or cosine greater than 1.",
+  "M5": "Gets the complementary relation wrong: thinks sin θ = cos θ, or pairs sin θ with cos θ or sin (90° − θ) instead of cos (90° − θ).",
+  "M6": "Chooses the ratio from a word, not from the sides: thinks “height” always means sine, whatever sides are known.",
+  "M7": "Measures elevation or depression from the wrong line: from the vertical instead of the horizontal, or uses the sightline as the horizontal distance.",
+  "M8": "Leaves out the eye height: reports the rise above eye level as the total height (or subtracts the eye height).",
+  "M9": "Treats one reading or a neat diagram as exact: expects repeat readings to be identical, or ignores calibration, level ground and a vertical pole.",
+  "calc": "A slip, or an idea unrelated to the one being tested."
+ },
+ "items": {
+  "T1": {
+   "paper": "ess",
+   "kind": "tf",
+   "key": [
+    "T",
+    "F",
+    "T",
+    "F"
+   ],
+   "wrong": {
+    "i": "M1",
+    "ii": "M3",
+    "iii": "M5",
+    "iv": "M7"
+   },
+   "stem": "Decide whether each statement is True or False.",
+   "opts": null,
+   "lines": [
+    "In a right-angled triangle, the hypotenuse is always the side opposite the right angle.",
+    "If every side of a right-angled triangle is doubled, the sine of each acute angle is doubled.",
+    "sin 30° = cos 60°.",
+    "An angle of depression is measured down from the vertical."
+   ],
+   "lessons": "L1, L2, L4, L7",
+   "outcome": "a) sides; b) ratios; c) complementary angles; d) elevation and depression"
+  },
+  "N1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M1",
+    "C": "M1",
+    "D": "calc"
+   },
+   "stem": "Triangle ABC has its right angle at C. AB = 13 cm, BC = 5 cm and AC = 12 cm. Which side is adjacent to angle A?",
+   "opts": [
+    "AC, 12 cm",
+    "AB, 13 cm, as it also touches angle A",
+    "BC, 5 cm, the side across from A",
+    "BC, 5 cm, as it is the shortest side"
+   ],
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "a) identify the sides in relation to a particular angle"
+  },
+  "R1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M2",
+    "B": "M2",
+    "D": "M2"
+   },
+   "stem": "Triangle PQR has its right angle at R. PQ = 13 cm, QR = 5 cm and PR = 12 cm. What is sin P?",
+   "opts": [
+    "12/13",
+    "13/5",
+    "5/13",
+    "5/12"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "b) sine of an acute angle in a right-angled triangle"
+  },
+  "R2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M3",
+    "B": "M2",
+    "C": "M3"
+   },
+   "stem": "Triangle XYZ has its right angle at Z. XY = 10 cm, YZ = 6 cm and XZ = 8 cm. A similar triangle has every side 3 times as long. What is sin X in the larger triangle?",
+   "opts": [
+    "9/5, three times 3/5",
+    "4/5",
+    "18 cm, the side opposite X",
+    "3/5"
+   ],
+   "lines": null,
+   "lessons": "L2",
+   "outcome": "b) ratios are the same in similar triangles"
+  },
+  "C1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M4",
+    "C": "M4",
+    "D": "calc"
+   },
+   "stem": "A learner works out that sin A = 1.25 for an acute angle A in a right-angled triangle. What is best?",
+   "opts": [
+    "Accept it: a sine can be any number, even more than 1",
+    "It is wrong: no side is longer than the hypotenuse",
+    "Accept it, but round it to 1.3",
+    "Change it to 125°, as 1.25 × 100"
+   ],
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "b) a reasonableness check on a sine value"
+  },
+  "K1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M5",
+    "C": "M5",
+    "D": "calc"
+   },
+   "stem": "Use sin 25° ≈ 0.42 (rounded). Which of these is also about 0.42?",
+   "opts": [
+    "cos 65°",
+    "cos 25°",
+    "sin 65°",
+    "tan 25°"
+   ],
+   "lines": null,
+   "lessons": "L4",
+   "outcome": "c) relate sines and cosines of complementary angles"
+  },
+  "H1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M6",
+    "B": "M2",
+    "C": "M6"
+   },
+   "stem": "A ramp is modelled as triangle ABC with the right angle at B. Angle A = 40° and the flat length AB = 20 m. Which working gives the height BC?",
+   "opts": [
+    "BC = 20 × sin 40°, as height means sine",
+    "BC = 20 ÷ tan 40°",
+    "BC = 20 × cos 40°",
+    "BC = 20 × tan 40°"
+   ],
+   "lines": null,
+   "lessons": "L5",
+   "outcome": "b) choose the ratio from the known and needed sides"
+  },
+  "E1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "C",
+   "wrong": {
+    "A": "M7",
+    "B": "calc",
+    "D": "calc"
+   },
+   "stem": "Achieng looks up at a roof. Her line of sight makes an angle of 60° with the vertical. What is the angle of elevation?",
+   "opts": [
+    "60°, the angle she measured",
+    "15°, a quarter of 60°",
+    "30°",
+    "120°, as 180° − 60°"
+   ],
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "d) angle of elevation is measured from the horizontal"
+  },
+  "D1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "A",
+   "wrong": {
+    "B": "M7",
+    "C": "M7",
+    "D": "M2"
+   },
+   "stem": "From the top of a cliff 50 m high, the angle of depression of a boat is 35°. Which working gives the horizontal distance d to the boat?",
+   "opts": [
+    "tan 35° = 50 ÷ d",
+    "tan 55° = 50 ÷ d",
+    "sin 35° = 50 ÷ d, with d along the sightline",
+    "tan 35° = d ÷ 50"
+   ],
+   "lines": null,
+   "lessons": "L7",
+   "outcome": "d) apply trigonometric ratios to angles of depression"
+  },
+  "D2": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M7",
+    "C": "calc",
+    "D": "calc"
+   },
+   "stem": "From the top of a tower, the angle of depression of a gate on level ground is 28°. What is the angle of elevation of the tower top from the gate?",
+   "opts": [
+    "62°, as 90° − 28°",
+    "28°",
+    "14°, half of 28°",
+    "152°, as 180° − 28°"
+   ],
+   "lines": null,
+   "lessons": "L7",
+   "outcome": "d) depression and elevation angles are equal"
+  },
+  "U1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "D",
+   "wrong": {
+    "A": "M9",
+    "B": "M9",
+    "C": "calc"
+   },
+   "stem": "In Machakos, a group measures the same angle of elevation three times with a home-made clinometer: 31°, 33° and 32°. Which is best?",
+   "opts": [
+    "Only one can be right, so two are mistakes",
+    "Use 31°, the first reading",
+    "Add them: the angle is 96°",
+    "Use about 32°, with a spread of about 1°"
+   ],
+   "lines": null,
+   "lessons": "L9",
+   "outcome": "e) recognise the use of trigonometry in real-life situations (repeat readings)"
+  },
+  "S1": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Always",
+   "wrong": "M4",
+   "stem": "The sine of an acute angle is less than 1.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L3",
+   "outcome": "Understanding check (b)"
+  },
+  "S2": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Sometimes",
+   "wrong": "M1",
+   "stem": "In a right-angled triangle, the side opposite an acute angle is longer than the side adjacent to it.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L1",
+   "outcome": "Understanding check (a)"
+  },
+  "S3": {
+   "paper": "ess",
+   "kind": "asn",
+   "key": "Never",
+   "wrong": "M7",
+   "stem": "The angle of depression from A down to B is greater than the angle of elevation from B up to A.",
+   "opts": null,
+   "lines": null,
+   "lessons": "L7",
+   "outcome": "Understanding check (d)"
+  },
+  "W1": {
+   "paper": "ess",
+   "kind": "mcq",
+   "key": "B",
+   "wrong": {
+    "A": "M8",
+    "C": "M8",
+    "D": "calc"
+   },
+   "stem": "Who is right?",
+   "opts": [
+    "Achieng",
+    "Kiprotich",
+    "Both of them",
+    "Neither of them"
+   ],
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "d) elevation with eye height (the unit phenomenon)"
+  },
+  "W2": {
+   "paper": "ess",
+   "kind": "w2",
+   "key": null,
+   "wrong": null,
+   "stem": null,
+   "opts": null,
+   "lines": null,
+   "lessons": "L6",
+   "outcome": "d) elevation with eye height (the unit phenomenon)"
+  }
+ }
+}
