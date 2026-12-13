@@ -207,3 +207,70 @@ Suggested order (lesson counts in brackets):
 - **Batch 5:** essmath_2_6 Surface Area of Solids (12), essmath_2_7 Volume and Capacity (12), gensci_3_1 Turning Effect of Force (12), gensci_3_2 Linear Motion (13), gensci_3_3 Waves (13), gensci_3_4 Magnetism and Electromagnetic Induction (15). The GS physics units need a no-calculator, no-diagram rule set first (as essmath_2_5 did for EM geometry). Trigonometry needs a no-sine-tables rule.
 
 **Batch 3 estimate:** about 30 to 45 minutes of session time (batches 1 and 2 took 5 to 7 minutes per unit, plus the review and fixes), one review subagent of about 140k to 170k tokens, and $0 API or Codex spend (authored in the Claude Code session, as before). Release (MANIFEST and plan rows) adds about 5 minutes.
+
+---
+
+# Batch 3 (brief 20261213T092644Z-P1, a re-send of 20261213T075353Z-P1, 2026-12-13)
+
+**Left by the first send.** The first send stopped ("Not logged in") and left two files. Both were checked first.
+- `balance_answers.py` (+61 lines, uncommitted): **kept and finished.** Its design was sound: an order seeded from the unit ID, a `LEGACY` set of the 56 earlier units that keep their letters, and a `--check` mode. One flaw: the generator compared a candidate only with the ideal cycle, but `--check` compares it with every unit's actual order. Its first essmath_2_4 order therefore failed `--check` against 26 units. Fixes: one shared `too_close` rule; the generator compares with the LEGACY units' actual orders and with the units listed before it in a new `SEEDED` build-order list (never with later ones, so a re-run gives the same letters); no XYXYX run and no ABCD or DCBA. These fixes also stopped a gensci_2_4 / essmath_2_4 clash (5 of 9 equal).
+- `prepost_v3_essmath_2_4.py` (untracked): **kept and finished.** It was complete and every key was right when worked by hand. Two changes: S2 now reads "enlarged so that every side is doubled" ("Never" was arguable for a non-similar polygon), and the P1 key moved to C (B had 4 of 11 keys, above the 35% cap).
+
+## Units built
+
+| Unit | Unit ID | Lessons | Pre/post check | CFUs | CFU check | CFU answer order |
+|---|---|---|---|---|---|---|
+| essmath_2_4 Area of Polygons | ARES-U-1WHZAW8J | 11 | 0 FAIL, 0 WARN, 119 PASS | 10 (L1–L10; L11 none) | validate OK, max 0.65 | DABDBACBCA |
+| essmath_3_1 Statistics I | ARES-U-3G9WY9XM | 11 | 0 / 0 / 119 | 10 (L1–L10; L11 none) | OK, 0.63 | ABDBADCBCA |
+| gensci_1_7 Microorganisms | ARES-U-9V0NX787 | 12 | 0 / 0 / 34 (`--lines 17-18`) | 11 (L1–L11; L12 none) | FAIL 0, worst 0.71 | CBCABADCDAB |
+| gensci_2_4 Acids, Bases and Salts | ARES-U-CRRFYMVB | 10 | 0 / 0 / 34 | 9 (L1–L9; L10 none) | FAIL 0, worst 0.77 | CADABCADB |
+| gensci_2_2 Chemical Families | ARES-U-K4W5CRC0 | 12 | 0 / 0 / 34 | 10 (L1–L10; L11 road-lighting task and L12 none) | FAIL 0, worst 0.71 | ACBABDBADC |
+
+Every set has 18 lines and 21 points. EM: one paper, no calculator; any value needed is printed (sin 30° = 0.5, the pentagon perpendicular, the hexagon triangle area). Statistics I prints no graph; each graph is described in words and numbers. GS: no learner handles chemicals or microorganisms (sodium and chlorine are paper-only; the mould bags stay sealed), and no treatment is named. `check_cfu_ids.py --prepost` PASS; `balance_answers.py --check` PASS (61 units, 5 with their own order). Self-rules hold on all 50 CFUs: no key is strictly the longest option, questions are at most 115 characters and options at most 85.
+
+## EM Always/Sometimes/Never codes (add to the list)
+
+- essmath_2_4: S1 M6, S2 M9, S3 M7.
+- essmath_3_1: S1 M6, S2 M3, S3 M8.
+
+## Pre/post answer keys across units (checked, not changed)
+
+The pre/post keys are hand-set, not cycled. 32 of the 41 code files could be parsed (the 9 older Core science files use another format). They give 31 distinct key orders. One exact share: gensci_1_4 and gensci_1_6, both `BDACCAB`. 18 pairs are more than 60% equal, mostly the 7-key GS sets. The new gensci_1_7 (`BDACDAB`) and gensci_2_2 (`DBACDAB`) are close to that pattern. No key was changed, as the brief says.
+
+## Independent review (one subagent, foreground) and fixes
+
+The reviewer worked every maths key by hand (0 wrong) and checked every science fact. It found 25 findings. 23 were applied and every check was re-run green; the answer orders did not change.
+1. **ERROR, gensci_2_2 pre/post 2a iii:** R4 was copper in dilute HCl with "no record". Copper really does not react, so "copper must not react" (key F) was defensible as T. R4 is now zinc, which does react.
+2. **ERROR, gensci_2_2 CFU L7:** "Zinc does not react" with cold water is true in fact. Changed to magnesium, which reacts slowly.
+3. **ERROR (safety wording), gensci_2_2 CFU L6:** the key implied some halogen–water tests are done in class. It now asks whether every pair must appear in the comparison.
+4. gensci_2_2 3b C: a false line coded SF was replaced by a true, irrelevant one (argon is in the air).
+5. gensci_2_2 CFU L4 B: a safety option coded M4 was replaced by a true M4 error ("the class saw the reaction").
+6. gensci_2_2 CFU L3 and L7: retagged EXPLAIN, to match where the lesson does the work.
+7. gensci_2_2 CFU L5: "a source saw no bubbles", not a class test.
+8. gensci_2_2 CFU L1 (criterion for a family) and L3 (a physical/chemical pair): new facets; they repeated 1b and 1a iii.
+9. gensci_1_7 CFU L9: the "when" line moved into the Explain phase.
+10. gensci_1_7 CFU L8: a new facet (why drying works); it repeated 3b with a fridge.
+11. gensci_1_7 CFU L5 D: "close the windows" became "cover coughs and sneezes".
+12. gensci_1_7 2b D: M4 → M5, like the other mismatched measures.
+13. gensci_2_4 CFU L4: "why do we expect" the gas, not "how do we know".
+14. gensci_2_4 CFU L9: grammar. 15. gensci_2_4 CFU L7: options now say what is kept the same. 16. gensci_2_4 2b stem word order; Q3: the teacher puts out the dishes (washing soda irritates).
+17–20. essmath_2_4 CFUs L4 (the possible third side), L5 (what slanting does to the area), L6 (a diagonal from the area), L7 (which working): new facets; each repeated a pre/post item with new numbers.
+21. essmath_2_4 U1: a 6 m² storeroom, not a classroom.
+22. essmath_3_1 D1 D (5.5, the midrange): M4 → calc.
+23. essmath_3_1 CFU L4: the list is now 0, 0, 0, 1, 2, 3, 4, 5, so the mode option (0) no longer equals the 4th value.
+24. essmath_3_1 CFU L3 (a missing mark from the mean) and L7 (a count from a sector angle): new facets; they repeated A1 and P1.
+
+Not applied:
+- gensci_2_4 CFU L3 (nitric acid in place of hydrochloric): the reviewer called it acceptable.
+- gensci_1_7 CFU L6 (prevention or control): mildly close to 3a iii, kept. A "close the well" control example is arguable both ways.
+- **Predict-phase CFUs (finding 25, for P0/Mark):** essmath_2_4 L3; essmath_3_1 L5, L8, L10; gensci_1_7 L1, L2, L5, L6, L7, L10, L11; gensci_2_2 L2. The reviewer says a keyed CFU in the Predict phase marks a prediction before teaching. Batches 1 and 2 did the same (gensci_1_6 has seven), so nothing was moved.
+
+## Time and cost
+
+The brief is stamped 09:26 UTC. The units were committed from 09:31 to 09:46 UTC, and the review and release were done by 09:54 UTC, so the run took about 30 to 35 minutes, about 6 to 7 minutes per unit including the review. There was no API or Codex spend; the Codex check read 0% used. The review subagent used about 146k tokens for five units.
+
+## What is left (EM 4, GS 7)
+
+- Batch 4 as proposed: essmath_2_1, essmath_2_3, gensci_2_1, gensci_2_3, gensci_2_5.
+- Batch 5: essmath_2_6, essmath_2_7, gensci_3_1 to 3_4. The GS physics units still need a no-calculator, no-diagram rule set first.
+- A new unit must be appended to `SEEDED` in `balance_answers.py` before it is built.
