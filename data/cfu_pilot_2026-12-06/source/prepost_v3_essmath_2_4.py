@@ -75,7 +75,7 @@ ITEMS = [
     mcq("X1", P, "A regular hexagon has sides of 4 cm. It splits into equilateral triangles, each of area 6.9 cm² (rounded). What is the area of the hexagon?",
         [("6.9 cm²", "M8"), ("34.5 cm²", "M8"), ("82.8 cm²", "calc"), ("41.4 cm²", None)], "d) area of a regular hexagon", "L8"),
     # ---- Section 4: using areas (L9)
-    mcq("U1", P, "A classroom floor of 6 m² in Nyeri is to be covered with tiles of 0.15 m² each. Which statement is best?",
+    mcq("U1", P, "A storeroom floor of 6 m² in Nyeri is to be covered with tiles of 0.15 m² each. Which statement is best?",
         [("Exactly 40 tiles: area ÷ tile area is the count", "M9"), ("At least 40, plus spares for cut edges", None),
          ("4 tiles, as 6 ÷ 0.15 = 4", "calc"), ("0.9 tiles, as 6 × 0.15 = 0.9", "calc")],
         "e) apply areas of polygons in real life", "L9"),
@@ -135,7 +135,7 @@ spec = dict(
                  "True / False (T1) checks four facts: the included angle, s in Heron’s formula, a side set that cannot make a triangle, and regularity.",
                  "Always / Sometimes / Never (Section 5) tests understanding, not procedure.",
                  "Who is right? (W1, W2) is the only written answer. It uses the unit phenomenon (a sloping side taken as the height).",
-                 "The real-life question (U1) uses floor tiles in a Nyeri classroom: it asks what the area result can and cannot promise."],
+                 "The real-life question (U1) uses floor tiles in a Nyeri storeroom: it asks what the area result can and cannot promise."],
     MAP_NOTE="Outcome letters refer to the KICD Grade 10 Essential Mathematics design, Sub-Strand 2.4 Area of Polygons, as printed in the unit data (UNIT.learningOutcomes): a) area of a triangle from two sides and an included acute angle, b) area of a triangle from three sides (Heron’s formula), c) area of a rhombus and parallelogram, d) area of a regular pentagon and hexagon, e) appreciate the application of areas of polygons (attitude, not scored; U1 tests the application). Lesson numbers are the lessons of the 11-lesson unit essmath_2_4. Lesson 11 (the independent task) has no question of its own (see the Build Log).",
     NOTES=[("Section 1: Area of a Triangle", "Whether learners use the angle between the two given sides, halve the perimeter and take the square root in Heron’s formula, and check that three lengths can make a triangle.",
             "A non-included angle (M1); the ½ left out (M2); s as the whole perimeter (M3); no square root (M4); 2, 3, 5 or 3, 4, 8 accepted as a triangle (M5); a side used as the height (M6).",
@@ -176,7 +176,7 @@ spec = dict(
     BL_NOTATION="Notation: Area = ½ab sin C with the angle named (angle QPR), s for half the perimeter, √( ) for the square root, cm² and m² for areas, the true minus sign. Magenta headings print as dark grey in black and white; no question depends on colour.",
     BL_LEVELS="Levels: for the whole paper and for Sections 1 to 3 together (13 lines); the other sections have too few lines for a level. Cut-offs 80, 60 and 40 per cent are SeaVuria suggestions, not official KICD figures. Points: one per circled line plus 3 for W2.",
     BL_CODES_NOTE="All nine come from the unit’s predictions and knowledge statements: M1 (Lesson 1: must the two sides enclose the angle?), M2 (Lessons 1, 5 and 7: the ½ of a triangle against ab sin θ), M3 and M4 (Lesson 3: is s the perimeter or half of it; the square root and squared units), M5 (Lesson 4: is 2, 3, 5 a triangle?), M6 (Lesson 5 and the unit phenomenon: a sloping side taken as the height; do fixed sides force a fixed area?), M7 (Lesson 6: half the product of the diagonals), M8 (Lessons 7 and 8 and the unit phenomenon: do five equal sides justify the regular formula; any six-sided outline), M9 (Lessons 9 and 10: does area division guarantee a tile count; length-versus-area scaling).",
-    BL_REAL_LIFE="Real-life items: U1 (floor tiles in a Nyeri classroom; Lesson 9), G1 (a garden bed), W1 (a plot). All numbers invented.",
+    BL_REAL_LIFE="Real-life items: U1 (floor tiles in a Nyeri storeroom; Lesson 9), G1 (a garden bed), W1 (a plot). All numbers invented.",
     BL_PROBLEMS=[
         "1. KICD outcome a) says “included acute angle”. The paper uses only 30°, because it is the one sine value learners can use without a calculator or table (printed as 0.5). Other angles are left to the lessons, where calculators are used.",
         "2. The lessons rely on companion cards PA1 to PA11 (Student Materials, Teacher Materials Key) that are not in generators/data; items were checked against the lesson text, the summary-table prompts and the Final Explanation only.",

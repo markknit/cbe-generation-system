@@ -239,43 +239,43 @@
    "bigIdea": "Three lengths make a triangle only if the two shorter ones add up to more than the longest. If they add up to exactly the longest, the sides lie flat.",
    "code": "M5",
    "codeText": "thinks any three lengths make a triangle",
-   "question": "Can lengths of 4 cm, 7 cm and 11 cm make a triangle with an area?",
+   "question": "Two sides of a triangle are 4 cm and 7 cm. Which length can the third side be, so the triangle has an area?",
    "options": [
-    "No: a triangle needs two equal sides",
-    "Yes: any three lengths make a triangle",
-    "Yes: 11 is less than 4 × 7 = 28",
-    "No: 4 + 7 = 11, so it lies flat"
+    "2 cm",
+    "11 cm",
+    "12 cm",
+    "9 cm"
    ],
    "answer": "D",
-   "correctNote": "D. The two shorter sides only reach the longest side: a straight line, area 0.",
+   "correctNote": "D. 4 + 7 = 11 > 9 and 4 + 9 > 7, so the sides close into a triangle.",
    "wrong": [
     {
      "opt": "A",
-     "code": "calc",
-     "text": "an idea unrelated to the side rule."
+     "code": "M5",
+     "text": "does not check that 4 + 2 must be more than 7."
     },
     {
      "opt": "B",
      "code": "M5",
-     "text": "thinks any three lengths make a triangle."
+     "text": "accepts a set whose two shorter sides only equal the longest (a straight line)."
     },
     {
      "opt": "C",
      "code": "M5",
-     "text": "checks a product instead of the sum of the two shorter sides."
+     "text": "does not check that 4 + 7 must be more than the longest side."
     }
    ],
    "reasonLooks": [
-    "D reasoning: \"the two shorter sides add up to exactly 11, so the shape lies flat.\"",
-    "A reasoning: \"triangles have equal sides\" (calc).",
-    "B reasoning: \"three sticks, one triangle\" (M5).",
-    "C reasoning: \"the sides multiply to more\" (M5)."
+    "D reasoning: \"the two shorter sides must add up to more than the longest: only 9 cm works.\"",
+    "A reasoning: \"any short side works\" (M5).",
+    "B reasoning: \"11 is allowed\" (M5).",
+    "C reasoning: \"any longer side works\" (M5)."
    ],
    "ifs": [
     "About 8 in 10 show D with a reason: say the answer and reason in one sentence, then move on.",
     "Many choose A, B or C: 3-minute reteach. Lay three paper strips of 4, 7 and 11 units on the desk and try to close them. Ask: \"What must the two short strips do to make a corner?\" Then ask one similar question: 5, 6 and 10 cm."
    ],
-   "prepostCheck": "Pre/post V1 and T1 iii (2, 3, 5) test the same rule. This uses a new straight-line set and asks for the reason.",
+   "prepostCheck": "Pre/post V1 and T1 iii (2, 3, 5) test the rule on given sets. This asks for a missing third side (reviewer fix: the first draft repeated T1 iii).",
    "teacherCheck": ""
   },
   {
@@ -287,43 +287,43 @@
    "bigIdea": "The area of a parallelogram is base × perpendicular height, not base × sloping side.",
    "code": "M6",
    "codeText": "uses a sloping side as the height",
-   "question": "A parallelogram has a base of 8 cm, a sloping side of 5 cm and a perpendicular height of 4 cm. Find its area.",
+   "question": "A parallelogram with sides 8 cm and 5 cm is pushed so that it slants further. The sides do not change. Its area…",
    "options": [
-    "40 cm², as 8 × 5",
-    "32 cm², as 8 × 4",
-    "16 cm², as ½ × 8 × 4",
-    "26 cm², as 2 × (8 + 5)"
+    "stays the same, as the sides are the same",
+    "gets smaller, as the height falls",
+    "gets bigger, as it is longer across",
+    "halves, as it turns into a triangle"
    ],
    "answer": "B",
-   "correctNote": "B. Area = base × perpendicular height = 8 × 4 = 32.",
+   "correctNote": "B. Area = base × perpendicular height; slanting lowers the height.",
    "wrong": [
     {
      "opt": "A",
      "code": "M6",
-     "text": "uses the sloping side as the height."
+     "text": "thinks fixed sides fix the area."
     },
     {
      "opt": "C",
-     "code": "M2",
-     "text": "puts the ½ of a triangle into the parallelogram area."
+     "code": "calc",
+     "text": "an idea unrelated to the height."
     },
     {
      "opt": "D",
-     "code": "calc",
-     "text": "finds the perimeter."
+     "code": "M2",
+     "text": "brings in the ½ of a triangle."
     }
    ],
    "reasonLooks": [
-    "B reasoning: \"the height is the perpendicular one: 8 × 4 = 32.\"",
-    "A reasoning: \"the side is the height\" (M6).",
-    "C reasoning: \"area formulas have a half\" (M2).",
-    "D reasoning: \"add up the sides\" (calc)."
+    "B reasoning: \"the base stays 8 cm but the perpendicular height falls, so the area gets smaller.\"",
+    "A reasoning: \"same sides, same area\" (M6).",
+    "C reasoning: \"wider is bigger\" (calc).",
+    "D reasoning: \"a slant makes a half\" (M2)."
    ],
    "ifs": [
     "About 8 in 10 show B with a reason: say the answer and reason in one sentence, then move on.",
     "Many choose A, C or D: 3-minute reteach. Push a stack of exercise books into a slant. Ask: \"Did the sides change? Did the height change?\" Then ask one similar question: base 10 cm, sloping side 7 cm, height 6 cm."
    ],
-   "prepostCheck": "Pre/post P1 (ab sin θ), S1 and W1/W2 (sloping side 6 m) test the same idea. This gives the height directly and asks for the area.",
+   "prepostCheck": "Pre/post P1, S1 and W1/W2 test the area with given numbers. This asks what happens when the slant changes, the Lesson 5 prediction (reviewer fix: the first draft repeated W1).",
    "teacherCheck": ""
   },
   {
@@ -335,43 +335,43 @@
    "bigIdea": "The diagonals of a rhombus cut it into four right-angled triangles, so the area is half the product of the diagonals.",
    "code": "M7",
    "codeText": "gets the rhombus area wrong",
-   "question": "A rhombus has diagonals of 10 cm and 6 cm; each side is about 5.8 cm. Which working gives its area?",
+   "question": "A rhombus has an area of 24 cm² and one diagonal of 8 cm. How long is the other diagonal?",
    "options": [
-    "½ × 10 × 6 = 30 cm²",
-    "10 × 6 = 60 cm²",
-    "5.8 × 5.8, side times side",
-    "2 × (10 + 6) = 32 cm²"
+    "6 cm, as ½ × 8 × 6 = 24",
+    "3 cm, as 8 × 3 = 24",
+    "about 4.9 cm, as side × side is 24",
+    "16 cm, as 24 − 8"
    ],
    "answer": "A",
-   "correctNote": "A. Four right-angled triangles of ½ × 5 × 3 = 7.5 make 30.",
+   "correctNote": "A. Area = ½ × d₁ × d₂, so 24 = ½ × 8 × d₂ and d₂ = 6.",
    "wrong": [
     {
      "opt": "B",
      "code": "M7",
-     "text": "multiplies the diagonals without the ½."
+     "text": "leaves out the ½."
     },
     {
      "opt": "C",
      "code": "M7",
-     "text": "multiplies side by side as for a square."
+     "text": "treats the rhombus as a square."
     },
     {
      "opt": "D",
      "code": "calc",
-     "text": "adds and doubles the diagonals."
+     "text": "subtracts."
     }
    ],
    "reasonLooks": [
-    "A reasoning: \"the diagonals make four triangles, so the area is ½ × 10 × 6 = 30.\"",
-    "B reasoning: \"times the two lines\" (M7).",
+    "A reasoning: \"area = ½ × 8 × d, so ½ × 8 × 6 = 24 gives the other diagonal 6 cm.\"",
+    "B reasoning: \"diagonal times diagonal\" (M7).",
     "C reasoning: \"a rhombus is a square\" (M7).",
-    "D reasoning: \"go round the lines\" (calc)."
+    "D reasoning: \"take away the diagonal\" (calc)."
    ],
    "ifs": [
     "About 8 in 10 show A with a reason: say the answer and reason in one sentence, then move on.",
     "Many choose B, C or D: 3-minute reteach. Fold a paper rhombus along both diagonals. Ask: \"How many triangles? What fraction of the rectangle round it is the rhombus?\" Then ask one similar question: diagonals 8 cm and 4 cm."
    ],
-   "prepostCheck": "Pre/post R1 (diagonals 12 and 16) and S3 test the same idea. This asks which working, so the side length is a distractor.",
+   "prepostCheck": "Pre/post R1 (diagonals 12 and 16) and S3 test the formula forwards. This works it backwards (reviewer fix: the first draft repeated R1).",
    "teacherCheck": ""
   },
   {
@@ -383,15 +383,15 @@
    "bigIdea": "A regular pentagon splits from its centre into five equal triangles; each has area ½ × side × perpendicular.",
    "code": "M8",
    "codeText": "uses the wrong number of equal triangles",
-   "question": "Each side of a regular pentagon is 6 cm and its centre is 4.1 cm from each side. Find the area of the pentagon.",
+   "question": "A regular pentagon has sides of 6 cm; its centre is 4.1 cm from each side. Which working gives its area?",
    "options": [
-    "73.8 cm², six triangles",
-    "12.3 cm², just one triangle",
-    "61.5 cm², five triangles",
-    "123 cm², as 5 × 6 × 4.1"
+    "6 × ½ × 6 × 4.1, six triangles",
+    "½ × 6 × 4.1, one triangle",
+    "5 × ½ × 6 × 4.1",
+    "5 × 6 × 4.1, with no ½"
    ],
    "answer": "C",
-   "correctNote": "C. One triangle is ½ × 6 × 4.1 = 12.3, and five of them make 61.5.",
+   "correctNote": "C. Five equal triangles, each ½ × 6 × 4.1.",
    "wrong": [
     {
      "opt": "A",
@@ -419,7 +419,7 @@
     "About 8 in 10 show C with a reason: say the answer and reason in one sentence, then move on.",
     "Many choose A, B or D: 3-minute reteach. Join the centre to each corner on a sketch. Ask: \"How many triangles? What is each one's base and height?\" Then ask one similar question: side 8 cm, 5.5 cm from the centre."
    ],
-   "prepostCheck": "Pre/post G2 (side 10, 6.9) and G1 test the same method. This uses new numbers and states the perpendicular as a distance.",
+   "prepostCheck": "Pre/post G2 (side 10, 6.9) asks for the value. This asks which working, with the triangle count shown (reviewer fix: the first draft repeated G2).",
    "teacherCheck": "The 4.1 cm is rounded (6 ÷ (2 tan 36°) ≈ 4.13), as in the lesson."
   },
   {
@@ -569,7 +569,7 @@
  ],
  "findings": [
   "10 CFUs for 11 lessons, one per 40-minute lesson (Lessons 1 to 10); Lesson 11 (independent task) has none.",
-  "Code coverage as wrong options: M1 L1 (x2); M2 L5, L7; M3 L3; M5 L4 (x2); M6 L1, L5; M7 L6 (x2); M8 L7 (x2), L8; M9 L2 (x2), L9, L10; calc L2, L3 (x2), L4, L5, L6, L8 (x2), L9 (x2), L10 (x2). Codes M used: 8 of the unit's M codes..",
+  "Code coverage as wrong options: M1 L1 (x2); M2 L5, L7; M3 L3; M5 L4 (x3); M6 L1, L5; M7 L6 (x2); M8 L7 (x2), L8; M9 L2 (x2), L9, L10; calc L2, L3 (x2), L5, L6, L8 (x2), L9 (x2), L10 (x2). Codes M used: 8 of the unit's M codes..",
   "No calculator and no diagrams: every value needed is printed (6.9 and 4.1 cm perpendiculars, rounded), and every figure is described in words.",
   "Lesson 3's CFU is in the Predict phase because the lesson's own prediction (is s the perimeter or half of it?) is the misconception check.",
   "The unit's companion cards (PA1 to PA11) are not in generators/data; 'when' lines name them as the lesson does, but their contents were not checked."

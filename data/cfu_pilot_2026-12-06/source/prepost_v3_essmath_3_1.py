@@ -56,7 +56,7 @@ ITEMS = [
          ("15, as it appears twice", "M5"), ("Order them; (15 + 16) ÷ 2 = 15.5", None)], "b) median of ungrouped data", "L4"),
     mcq("D1", P, "A group’s marks are 2, 3, 3, 6, 7, 8, 9. Which statement is right?",
         [("The mode is 3 and the median is 6", None), ("The mode is 2 and the median is 6", "M5"),
-         ("The mode is 3 and the median is 3", "M5"), ("The mode is 3 and the median is 5.5", "M4")], "b) mode and median", "L4"),
+         ("The mode is 3 and the median is 3", "M5"), ("The mode is 3 and the median is 5.5", "calc")], "b) mode and median", "L4"),
     # ---- Section 2: graphs (L5 to L8)
     mcq("L1", P, "A line graph joins a temperature of 18 °C read at 8 a.m. to 24 °C read at 10 a.m. What does it tell us about 9 a.m.?",
         [("Exactly 21 °C, as the line passes through there", "M7"), ("24 °C, the last reading taken", "calc"),
@@ -184,7 +184,7 @@ spec = dict(
         ["A1", "2 × 3, 5 × 4, 3 × 5", "4.1 (key: 41 ÷ 10). 4 (mean of 3, 4, 5 without frequencies, M3); about 13.7 (41 ÷ 3, M3); about 3.3 (mean of the frequencies, M5)."],
         ["A2", "total 40, 8 → 24", "11.2 (key: 56 ÷ 5). 8 (unchanged, M3); 14 (56 ÷ 4, M3); 16 (64 ÷ 4, slip)."],
         ["N1", "18, 14, 17, 15, 16, 15", "Order; (15 + 16) ÷ 2 = 15.5 (key). Middle two as listed (M4); one middle value, 16 (M4); 15, the mode (M5)."],
-        ["D1", "2, 3, 3, 6, 7, 8, 9", "Mode 3, median 6 (key). Mode 2, the frequency (M5); median 3, as the mode (M5); median 5.5, halfway between the ends (M4)."],
+        ["D1", "2, 3, 3, 6, 7, 8, 9", "Mode 3, median 6 (key). Mode 2, the frequency (M5); median 3, as the mode (M5); median 5.5, halfway between the ends (slip)."],
         ["L1", "18 °C at 8 a.m., 24 °C at 10 a.m.", "About 21 °C, an estimate (key). Exactly 21 (M7); 24 or 18 (slips)."],
         ["P1", "10 of 30 walk", "120° (key: 1/3 of 360°). 10° (the frequency, M8); 33° (the percentage, M8); 240° (the other learners, slip)."],
         ["P2", "12 bicycles in March, 30 buses in June, 8 cars in July", "Not one whole (key). Any counts (M8); angles add to 360° (M8); four sectors (slip)."],

@@ -73,7 +73,7 @@ Q = [
                      opts=[("Treat or boil drinking water, and wash hands after the toilet.", None),
                            ("Cover coughs and sneezes with a tissue or the elbow.", "M5"),
                            ("Sleep under a treated mosquito net every night.", "M5"),
-                           ("Open the classroom windows wide so that fresh air can move through.", "M4")]),
+                           ("Open the classroom windows wide so that fresh air can move through.", "M5")]),
                 dict(p="2c", kind="mcq", stem="Which reason BEST supports your answer to 2b?",
                      opts=[("Cholera spreads through the air when infected people cough or sneeze.", "M4"),
                            ("Cholera is caused by a fungus that grows on wet floors.", "M3"),
