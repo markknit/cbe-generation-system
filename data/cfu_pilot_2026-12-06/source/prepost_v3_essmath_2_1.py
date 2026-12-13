@@ -63,7 +63,7 @@ ITEMS = [
         "b) the centre needs two or more pairs of corresponding points", "L2"),
     mcq("N1", P, "Triangle PQR is enlarged with centre O and scale factor ½. Which statement is true?",
         [("It cannot be done: an enlargement must make it bigger", "M4"), ("Each side doubles, as ½ goes from image to object", "M4"),
-         ("Each side keeps its length; only the position moves", "calc"), ("Each side halves; each image point is halfway from O", None)],
+         ("Each side keeps its length; only the position moves", "calc"), ("Each side halves; each point is half as far from O", None)],
         "c) draw the image for a positive scale factor less than 1", "L3"),
     mcq("N2", P, "Point P(5, 3) is enlarged with centre E(1, 1) and scale factor 2. Where is its image P′?",
         [("P′(9, 5)", None), ("P′(10, 6), doubling each coordinate", "M5"),

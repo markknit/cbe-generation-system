@@ -73,7 +73,7 @@ ITEMS = [
     # ---- Section 2: choosing a ratio (L5)
     mcq("H1", P, "A ramp is modelled as triangle ABC with the right angle at B. Angle A = 40° and the flat length AB = 20 m. Which working gives the height BC?",
         [("BC = 20 × sin 40°, as height means sine", "M6"), ("BC = 20 ÷ tan 40°", "M2"),
-         ("BC = 20 × cos 40°", "M6"), ("BC = 20 × tan 40°", None)],
+         ("BC = 20 × cos 40°", "M2"), ("BC = 20 × tan 40°", None)],
         "b) choose the ratio from the known and needed sides", "L5"),
     # ---- Section 3: elevation and depression (L6, L7)
     mcq("E1", P, "Achieng looks up at a roof. Her line of sight makes an angle of 60° with the vertical. What is the angle of elevation?",
