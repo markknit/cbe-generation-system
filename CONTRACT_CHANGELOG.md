@@ -11,6 +11,29 @@ only the current version.
 
 ---
 
+## Data note (no revision) — 2026-12-12 — Biology and Physics Grade 10 `substrand_id` values match KICD
+
+No schema change; `schemaVersion` stays 1.2.0; every `unitId` and `lessonId` is unchanged; no lesson added,
+removed or renumbered. Source: KICD Grade 10 Biology and Physics curricula, "Summary of Strands and Sub Strands" (printed p. xii).
+P0 brief 20261213T000229Z-P1 (Mark's decision 2026-12-12).
+
+| unitId | Sub-strand | `substrand_id` | Folder |
+|---|---|---|---|
+| ARES-U-AMR2VCEA | Biology: Chemicals of Life | 1.2 → 1.4 | `Biology/SS1.2_Chemicals_of_Life` → `Biology/SS1.4_Chemicals_of_Life` |
+| ARES-U-B8G4F4X9 | Physics: Pressure | 1.1 → 1.2 | `SS1.1_Pressure` → `SS1.2_Pressure` |
+| ARES-U-TSC48A4C | Physics: Mechanical Properties of Materials | 1.2 → 1.3 | `SS1.2_…` → `SS1.3_…` |
+| ARES-U-0YH16NKS | Physics: Temperature and Thermal Expansion | 1.3 → 1.4 | `SS1.3_…` → `SS1.4_…` |
+| ARES-U-HRG76MSH | Physics: Energy, Work, Power and Machines | 1.4 → 1.6 | `SS1.4_…` → `SS1.6_…` |
+| ARES-U-AG5643JF | Physics: Radioactivity and Stability of Isotopes | 3.1 → 2.2 | `SS3.1_…` → `SS2.2_…` |
+| ARES-U-P3KAEX37 | Physics: Electrostatics | 3.4 → 3.1 | `SS3.4_Electrostatics` → `SS3.1_Electrostatics` |
+
+Also in `_data.json` for Pressure only: the printed labels `subtitleDoc`, `UNIT.substrand`, each lesson's `substrand`
+and the FE `subStrand` change "Sub-Strand 1.1" → "Sub-Strand 1.2"; for Temperature only, `subtitleDoc` "Sub-Strand 1.3" → "1.4"
+(all other units already printed the KICD number). Quick Check file stems follow (`_G10_SS<new>_`); file prefixes do not change.
+**Partner:** key on `unitId`/`lessonId`, never on the number or path; a release with these files uploads as an update.
+
+---
+
 ## No change (record only) — 2026-12-12 — teacher line + shorter Production & Layout (Mark)
 
 No schema change; `schemaVersion` stays 1.2.0; no `*_data.json` touched. `config/attribution.yaml`: new

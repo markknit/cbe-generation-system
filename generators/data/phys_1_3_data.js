@@ -8,12 +8,12 @@ const META = {
   "unitId": "ARES-U-0YH16NKS",
   "subject": "Physics",
   "grade": 10,
-  "substrand_id": "1.3",
+  "substrand_id": "1.4",
   "substrand_name": "Temperature and Thermal Expansion",
-  "outputDir": "v2/Physics/SS1.3_Temperature_and_Thermal_Expansion",
+  "outputDir": "v2/Physics/SS1.4_Temperature_and_Thermal_Expansion",
   "filePrefix": "Physics_Temperature_and_Thermal_Expansion",
   "titleDoc": "PHYSICS GRADE 10: TEMPERATURE AND THERMAL EXPANSION",
-  "subtitleDoc": "CBE Phenomenon-Driven Lesson Sequence — Sub-Strand 1.3 (6 Lessons)",
+  "subtitleDoc": "CBE Phenomenon-Driven Lesson Sequence — Sub-Strand 1.4 (6 Lessons)",
   "col3Label": "Teacher Moves",
   "col5Label": "Formative Assessment Strategy"
 };
