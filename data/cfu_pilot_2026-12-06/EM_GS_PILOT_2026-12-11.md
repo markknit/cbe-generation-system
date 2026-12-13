@@ -274,3 +274,55 @@ The brief is stamped 09:26 UTC. The units were committed from 09:31 to 09:46 UTC
 - Batch 4 as proposed: essmath_2_1, essmath_2_3, gensci_2_1, gensci_2_3, gensci_2_5.
 - Batch 5: essmath_2_6, essmath_2_7, gensci_3_1 to 3_4. The GS physics units still need a no-calculator, no-diagram rule set first.
 - A new unit must be appended to `SEEDED` in `balance_answers.py` before it is built.
+
+# Batch 4 (brief 20261213T144043Z-P1, 2026-12-13)
+
+## Predict phase: no CFU there (P0 decision 2026-12-13)
+
+From batch 4 on, no CFU goes in the Predict phase; each goes after the Observe phase or in the Explain phase. Batches 2 and 3 were re-placed in commit `72091ffc`. Only `phaseTag`, `when`, `nextActivity` and the placement wording in `prepostCheck` and `teacherCheck` changed; questions, options and letters did not (field diff checked against HEAD).
+
+- Batch 2, PREDICT → OBSERVE (20): essmath_2_8 L2, L6, L8; essmath_2_2 L3, L5, L7; gensci_1_5 L1, L3, L5, L6, L8, L9, L10; gensci_1_6 L1, L2, L3, L5, L7, L8, L9.
+- Batch 3, PREDICT → OBSERVE (10): essmath_2_4 L3; essmath_3_1 L5, L8, L10; gensci_1_7 L2, L5, L6, L7, L10, L11. PREDICT → EXPLAIN (2): gensci_1_7 L1, gensci_2_2 L2.
+- Batch 1 was not touched (P2 has built it). Still in Predict: essmath_2_5 L8 (ARES-L-DJERANP2), essmath_1_1 L6 (ARES-L-1AYAPXFM), gensci_1_3 L9 (ARES-L-QE6S66F0), gensci_1_4 L6 (ARES-L-5TVRYJTT) and L9 (ARES-L-EAGR7Y2P). The pilot unit gensci_1_2 L8 (ARES-L-M7FT2995) is also in Predict and was not touched.
+
+## Units built
+
+| Unit | Pre/post check | CFUs (lessons) | Answer order | Commit |
+|---|---|---|---|---|
+| essmath_2_1 Similarity and Enlargement | 0 FAIL / 0 WARN / 119 PASS | 11 (L1–L11; L12 independent audit none) | ABCACBCDABD | `13de64bd` |
+| essmath_2_3 Trigonometry | 0 / 0 / 119 | 11 (L1–L11; L12 none) | ACABADBCBDC | `a36e96d4` |
+| gensci_2_1 The Periodic Table | 0 / 0 / 34 | 12 (L1–L11, L14; L12–L13 projects, L15 none) | DABCACDACBDB | `6e55eb07` |
+| gensci_2_3 Chemical Bonding | 0 / 0 / 34 | 12 (L1–L11, L13; L12 models, L14 none) | ADBADBCBCDCA | `3d8e1a85` |
+| gensci_2_5 Rates of Reactions | 0 / 0 / 34 | 12 (L1–L12; L13 none) | CBCDCABABDAD | `606e6c40` |
+
+After the review fixes (`1b60df2f`): cfu_math_validate OK ×2, cfu_gensci_check FAIL 0 ×3, check_cfu_ids --prepost PASS (66 files, 685 CFUs), balance_answers --check PASS, check_attribution 0 FAIL ×5. Release `8dc870b9`: 5 MANIFEST rows, 58 placement-plan rows, 0 violations. The GS chemistry CFUs sit in the Explain phase because each lesson's Observe phase is an 8-minute reading and the Explain phase (18 minutes) holds the main task.
+
+## EM trigonometry rule (no sine tables)
+
+No calculator and no tables on the paper. Ratios come from printed Pythagorean triples (5-12-13, 6-8-10) as exact fractions. The only angle value used in a calculation is tan 45° = 1, printed. Other angles appear only in "which working" items, in 90° − θ reasoning, or with one printed rounded value (K1: sin 25° ≈ 0.42). No diagrams. Calculator mode is not tested on the paper (the learner paper may say "calculator" only in a "No calculators" sentence); it is checked in the L3 CFU only. The rule is in the `prepost_v3_essmath_2_3.py` docstring.
+
+## EM Always/Sometimes/Never codes (add to the list)
+
+- essmath_2_1: S1 M1, S2 M4, S3 M7.
+- essmath_2_3: S1 M4, S2 M1, S3 M7.
+
+## Independent review (one subagent, foreground) and fixes
+
+No wrong key, no wrong science fact, no second right answer, no letter mismatch in the built JSON; 67 maths keys worked by hand, 0 wrong. The no-sine-tables rule is obeyed. Fixed (commit `1b60df2f`):
+
+1. PHASE: essmath_2_1 L6 and essmath_2_3 L7 retagged EXPLAIN (the idea is taught there). gensci_2_1 L3 (is hydrogen an alkali metal; corrected only at the DQB) replaced by an Explain-phase period question (Na 2.8.1 and Cl 2.8.7). gensci_2_5 L5 (fridge spoilage; applied only at the DQB) replaced by why activity rises from 20 °C to 40 °C.
+2. DUP, new facets: essmath_2_1 L1 (which sides correspond), L3 (k from two lengths), L4 (the centre is its own image); essmath_2_3 L1 (which names switch), L4 (which two ratios are both 6/10), L7 (distance with tan 45° = 1), L8 (level check reads 88°); gensci_2_1 L6 (dot-and-cross count: chloride's outer shell); gensci_2_3 L10 (copper wire, not the aluminium pan of Question 4) and L13 option B (Wekesa's claim → "ions flow", M6); gensci_2_5 L7 (powder against a lump: faster start, same final gas).
+3. gensci_2_1 L7 and L11 repeated the lesson's own Predict example: now Na₂O, and Mg(OH)₂ + 2HNO₃. The old L11 distractor "6, adding the right side too" was wrong arithmetic (it is 8); fixed to 8.
+4. CODE: essmath_2_3 H1 and CFU L5 tangent options M6 → M2; essmath_2_1 CFU L6 D and L11 C → calc; gensci_2_1 2b D M1 → M4, 3b AlSO₄ M7 → M6, CFU L4 A M1 → M4; gensci_2_3 CFU L7 A and D → M7; gensci_2_5 CFU L4 D (now "use 32 s only", M3), L6 D, L10 D, L12 B → M3.
+5. Wording: essmath_2_1 N1 key "half as far from O"; L10 stem split into two clear sentences; gensci_2_3 L8 says the comparison is planned on paper; gensci_2_5 2c key now gives the particle reason ("Heat speeds particles, but too much stops an enzyme working"), not a repeat of 2b; 2c A became "the enzyme is used up" (M8), since "particles move more slowly" fitted no code.
+
+Not applied: gensci_2_5 CFU L1 "Q, as it kept going for longer" stays M1 (duration taken for rate). gensci_2_1 L9 (correct NaCO₃) kept as the Lesson 9 chart audit; with L6 changed, it is the unit's only ratio CFU. essmath_2_3 L4 kept in OBSERVE (the TR4 table is the Observe task).
+
+## Time and cost
+
+Brief stamped 14:40 UTC. Re-placement and the 5 units committed by 15:07 UTC; review, fixes and release by 15:19 UTC: about 40 minutes. $0 API (authored in session); Codex usage 0% at the 14:41 check.
+
+## What is left (EM 2, GS 4)
+
+- Batch 5: essmath_2_6, essmath_2_7, gensci_3_1 to 3_4. The GS physics units still need a no-calculator, no-diagram rule set first.
+- Batch 1 Predict CFUs (above): P0 to decide whether they move, since P2 has built batch 1.
