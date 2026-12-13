@@ -12,7 +12,7 @@ CYCLES = {
 # From EM/GS batch 3 on (P0 brief 20261213T075353Z-P1, 2026-12-13): every unit NOT in LEGACY gets its own order, a pure
 # function of its unit ID (seeded_order), so a re-run gives the same letters. LEGACY = the 56 units built before batch 3;
 # they keep CYCLE / CYCLES exactly as before, so no released letter moves. Rules for a seeded order: each letter A-D used
-# floor or ceil of n/4 times; no letter twice in a row; no XYXYX run; not too_close (identical, or >40% equal over >=6 shared positions)
+# floor or ceil of n/4 times; no letter twice in a row; no XYXYX run, no ABCD or DCBA; not too_close (identical, or >40% equal over >=6 shared positions)
 # to any LEGACY unit's actual order, the old CYCLE or any CYCLES entry.
 # 'python3 -I balance_answers.py --check' compares every unit's order with every other unit's (exit 1 on a problem).
 LEGACY = set('bio_1_1 bio_1_2 bio_1_3 bio_2_1 bio_2_2 bio_2_3 bio_3_1 bio_3_2 bio_3_3 bio_specimen chem_1_1 chem_1_2 chem_1_3 '
@@ -44,8 +44,8 @@ def _orders(skip=()):
 
 
 def alternates(s):
-    """True if two letters alternate over five places (e.g. BABAB), a pattern a class could spot."""
-    return any(s[i] == s[i + 2] == s[i + 4] and s[i + 1] == s[i + 3] for i in range(len(s) - 4))
+    """True if two letters alternate over five places (e.g. BABAB), or ABCD / DCBA appears: patterns a class could spot."""
+    return any(s[i] == s[i + 2] == s[i + 4] and s[i + 1] == s[i + 3] for i in range(len(s) - 4)) or 'ABCD' in s or 'DCBA' in s
 
 
 def seeded_order(unit_id, n):
