@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""General_Science_Introduction_to_General_Science_v2 (module gensci_1_1, unit ARES-U-8P9V4DHN): General Science pre/post set,
+30-minute paper, 18 circled lines + one written item (3 points) = 21 points. Engine: prepost_v2_gensci_engine.py.
+The last EM/GS unit (P0 brief 20261213T220051Z-P1); skipped since the pilot, built like the batch 5 GS units.
+GS rule set as batch 5 (scaling note): numbers work out by hand (two means of three whole-number readings); every record is
+supplied sample data; no diagram, no graph, nothing to draw; no experiment during the test.
+Run from the repo root:  venv/bin/python -I data/cfu_pilot_2026-12-06/source/prepost_v2_gensci_1_1.py"""
+import sys, os, datetime
+from fractions import Fraction as F
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prepost_v2_gensci_engine as G
+
+LESSONS = [
+    (1, "ARES-L-X19YVWBW", "What makes our notice-board questions scientific?"),
+    (2, "ARES-L-8M1AYYXY", "What did we observe, and what did we infer?"),
+    (3, "ARES-L-AR86MX10", "How do we collect evidence worth interpreting?"),
+    (4, "ARES-L-BZEAADP6", "When does a comparison fail to identify a cause?"),
+    (5, "ARES-L-NGDS6PBG", "Which careers use scientific evidence?"),
+    (6, "ARES-L-95M1PTEA", "Can we make our science-use message defensible?"),
+    (7, "ARES-L-AP0T7HG9", "Independent transfer: repair a new claim"),
+]
+CODES = [
+    ("M1", "A question about a preference or opinion is thought to be scientific (or a testable question is not seen as one): General Science is not seen as asking questions that evidence can answer.",
+     "General Science as systematic inquiry with evidence about living things, materials and physical processes; a testable question contrasted with a preference (L1).", "Testable question not recognised"),
+    ("M2", "Observation and inference are mixed up: an explanation of what was seen is recorded as if it had been seen.",
+     "Observations (what was seen or measured) kept separate from inferences (interpretations of them) (L2).", "Observation and inference mixed up"),
+    ("M3", "One explanation that fits the evidence is taken as proven, or as the only possible one: “consistent with” is read as “proves”.",
+     "Several inferences can fit the same observations; plausibility is not proof; a further check can change confidence (L2).", "A possible explanation taken as proven"),
+    ("M4", "The repeated readings and their mean are not used: a single reading or a general impression is trusted, or the mean is worked out wrongly.",
+     "Repeat readings, the mean and labelled units support a comparison (L3).", "Repeats and mean not used"),
+    ("M5", "A result is stretched beyond what was tested: one property under one set of conditions is taken to show “always best” or “best for every use”.",
+     "A conclusion is stated “in these conditions” and for the property measured; “always” claims are revised (L3, L6).", "Result stretched beyond the test"),
+    ("M6", "A difference is put down to one factor although another factor also changed (a confound is missed).",
+     "A confound is another changed factor that can explain the difference; a fairer comparison changes one factor and repeats (L4).", "Confound missed"),
+    ("M7", "A career claim goes beyond its source: training, pay or a sure job is read into a summary that does not state it, or science careers are thought to be only a few jobs.",
+     "Institutional source summaries support career directions, not qualifications, salaries or guaranteed jobs; claims name their source (L5).", "Career claim goes beyond the source"),
+    ("M8", "General Science is thought to be useful only in school or a laboratory, or a use is claimed with no link from evidence to a decision.",
+     "Uses in life, environment and technology, each with an evidence-to-decision link (L1, L6).", "Use of science too narrow or unsupported"),
+    ("SF", "Does not link the idea to the situation (a true or everyday idea that does not answer the question).", "The driving question and the final task (L1, L7).", "Does not link the idea to the situation"),
+]
+Q = [
+    dict(num=1, title="The Notice Board", lessons="L1, L6",
+         outcome="a) explain the meaning of General Science as a learning area; b) outline the importance of General Science in life, environment and technology",
+         context="The science club at a school in Embu puts three questions on its notice board: “Which colour is the most beautiful for our classroom wall?”, “Does the new roofing sheet keep the classroom cooler at noon?” and “Who is the kindest teacher in the school?”",
+         parts=[dict(p="1a", kind="tf", stem="Decide whether each statement is True or False. About General Science…",
+                     lines=[("General Science uses evidence to study living things, materials and physical processes.", "T", "M1"),
+                            ("Measuring can settle which colour is the most beautiful.", "F", "M1"),
+                            ("General Science is useful only in school laboratories and examinations.", "F", "M8")]),
+                dict(p="1b", kind="mcq", stem="Which ONE question could the club investigate BEST with evidence?",
+                     opts=[("Which colour is the most beautiful for the wall?", "M1"),
+                           ("Who is the kindest teacher in the whole school?", "M1"),
+                           ("Does the new roofing sheet keep the room cooler?", None),
+                           ("Should the club vote for its favourite colour?", "M1")]),
+                dict(p="1c", kind="mcq", stem="Which reason BEST supports your answer to 1b?",
+                     opts=[("It asks about something that can be measured and checked.", None),
+                           ("Science questions must be about chemicals in a laboratory.", "M1"),
+                           ("Embu is cool and wet for much of the year.", "SF"),
+                           ("Any question with a clear answer is a science question.", "M1")])]),
+    dict(num=2, title="Two Career Sources", lessons="L5",
+         outcome="c) identify career opportunities related to General Science",
+         context="Achieng reads two printed source summaries (invented for this paper) to make a careers chart.",
+         table=(["Source", "What the summary says"],
+                [["A (a national weather service)", "Staff observe the weather, analyse rainfall and temperature records, and issue forecasts and warnings."],
+                 ["B (a health research institute)", "Scientists plan approved health studies, collect data from them and report what the data show."]]),
+         widths=[2638, 7000],
+         parts=[dict(p="2a", kind="tf", stem="Decide whether each statement is True or False. About the sources…",
+                     lines=[("Source B shows that health researchers earn high salaries.", "F", "M7"),
+                            ("Source A supports the claim that weather forecasting uses scientific evidence.", "T", "M7"),
+                            ("Source A states the training a person needs to become a forecaster.", "F", "M7")]),
+                dict(p="2b", kind="mcq", stem="Which ONE line for Achieng’s chart does Source A support BEST?",
+                     opts=[("A forecaster is sure to find a job after school.", "M7"),
+                           ("Forecasters need five years at a university.", "M7"),
+                           ("Weather work needs no science, only experience.", "M8"),
+                           ("Weather staff use records to make forecasts.", None)]),
+                dict(p="2c", kind="mcq", stem="Which reason BEST supports your answer to 2b?",
+                     opts=[("Every science career pays well and is easy to enter.", "M7"),
+                           ("A career claim needs no source if it sounds sensible.", "M7"),
+                           ("The source describes the work, not training or pay.", None),
+                           ("Kenya has long rains and short rains each year.", "SF")])]),
+    dict(num=3, title="The Cloth Test", lessons="L2, L3, L6",
+         outcome="d) analyse the principle of inference in science education; b) importance in technology (choosing a material)",
+         context="A school club in Kisumu is choosing a cloth for cleaning mops. They hang three strips of each cloth, all the same size, with the bottom end in the same tray of water, and measure how far the water rises in 5 minutes (sample data). Looking closely, they also see that cloth X has thicker threads.",
+         table=(["Cloth", "Strip 1", "Strip 2", "Strip 3"],
+                [["X", "32 mm", "28 mm", "30 mm"],
+                 ["Y", "14 mm", "18 mm", "16 mm"]]),
+         widths=[2638, 2333, 2333, 2334],
+         parts=[dict(p="3a", kind="tf", stem="Decide whether each statement is True or False. About the cloth test…",
+                     lines=[("“Cloth X has thicker threads” is an observation; “thicker threads make water rise further” is an inference.", "T", "M2"),
+                            ("The mean rise for cloth Y is 16 mm.", "T", "M4"),
+                            ("One strip of each cloth would give as good a comparison as three.", "F", "M4")]),
+                dict(p="3b", kind="mcq", stem="A shop sign says: “Cloth X is always the best cloth.” Which ONE conclusion do the records support BEST?",
+                     opts=[("In this test, water rose further in X than in Y.", None),
+                           ("Cloth X is the best cloth for every job, as the sign says.", "M5"),
+                           ("Cloth Y is better, as one Y strip reached 18 mm.", "M4"),
+                           ("The thicker threads are seen, so they cause the rise.", "M2")]),
+                dict(p="3c", kind="mcq", stem="Which reason BEST supports your answer to 3b?",
+                     opts=[("A result from one test holds for every use of the cloth.", "M5"),
+                           ("Cloth X is the most expensive cloth in the shop.", "SF"),
+                           ("The records prove that thicker threads cause the rise.", "M3"),
+                           ("The means, 30 mm and 16 mm, come from a fair test.", None)])]),
+    dict(num=4, title="The Bean Plots", lessons="L4",
+         outcome="d) analyse the principle of inference (a comparison that cannot identify a cause); e) appreciate (attitude, not scored)",
+         context="Learners in Meru grew beans in two school plots for 4 weeks. Their records are in the table (sample data).",
+         table=(["Plot", "Manure", "Watering", "Light", "Mean height after 4 weeks"],
+                [["1", "Added", "Every day", "Under a shade net", "24 cm"],
+                 ["2", "None", "Twice a week", "Full sun", "15 cm"]]),
+         widths=[900, 1700, 2000, 2400, 2638],
+         claims=[("Wanjiku", "The manure alone made the beans in Plot 1 grow taller."),
+                 ("Kiprop", "Plot 1 had manure, more water and shade, so the records cannot show which one made the beans taller.")],
+         parts=[dict(p="4a", kind="ad", stem="Do you Agree or Disagree with each learner?", lines=[("Wanjiku", "Disagree", "M6"), ("Kiprop", "Agree", "M6")]),
+                dict(p="4b", kind="mcq3", stem="Which claim do the records in the table support BEST?",
+                     opts=[("Wanjiku’s claim", "M6"), ("Kiprop’s claim", None), ("Both claims equally", "M3")]),
+                dict(p="4c", kind="w", stem="On your answer sheet: (i) Explain how the records support the claim you chose. (ii) Describe one change that would make the comparison fairer, and say why.")]),
+]
+NOTES = {
+    1: ("Whether learners can say what General Science is (evidence-seeking inquiry about living things, materials and physical processes), tell a testable question from a preference, and see that science is useful beyond school (Lessons 1 and 6). It is the unit phenomenon’s notice board.",
+        "Learners may think a preference can be settled by measuring, or not see the roofing question as testable (M1), or think science matters only in laboratories and examinations (M8). Option C in 1c is true but does not answer the question (SF).",
+        "Lesson 1 (the notice-board cases and the class definition) and Lesson 6 (uses in life, environment and technology). Ask: “What could we measure to answer this question? Could any measurement decide a favourite colour?”"),
+    2: ("Whether learners can name a career direction that uses scientific evidence and keep each chart line within what its source says (Lesson 5).",
+        "Learners may read salary, training or a sure job into a summary that states none of these (M7), or think weather work uses no science (M8). Option D in 2c is true but does not answer the question (SF).",
+        "Lesson 5 (the two source summaries and the evidence-labelled career chart). Ask: “Which words in the source say this? What would we need to check with the institution itself?”"),
+    3: ("Whether learners can keep an observation apart from an inference, work a mean from three readings, and state a conclusion only for the property and conditions tested (Lessons 2, 3 and 6).",
+        "Learners may call the thread explanation an observation (M2), trust one reading over the means (M4), accept the sign’s “always best” (M5), or think the records prove why X rose further (M3). Option B in 3c is not about the test (SF).",
+        "Lesson 2 (sorting observations from inferences), Lesson 3 (repeated readings and means; “in these conditions”) and Lesson 6 (revising an “always” claim). Ask: “What did the club measure? Does that show the cloth is best for a shirt or a towel?”"),
+    4: ("Whether learners can see that a comparison where several factors changed together cannot show which factor caused the difference, and suggest a fairer design (Lesson 4).",
+        "Learners may agree with Wanjiku because manure is known to help plants (M6), or choose “both”, treating a possible cause as proven (M3). In 4c some suggest a change but not why it helps.",
+        "Lesson 4 (the garden claim, confounds and the written comparison plan). Ask: “What else was different between the plots? How could we change only the manure?”"),
+}
+W_RUBRIC = [
+    ("1 point: uses the records", "Quotes the table: Plot 1 had manure, daily watering and shade; Plot 2 had none, watering twice a week and full sun; the means were 24 cm and 15 cm. A learner who chose Kiprop’s claim should name at least two factors that differed."),
+    ("1 point: draws the conclusion", "Three factors changed together, so the records cannot show which one (or which mix) made the beans taller; Kiprop is right and Wanjiku’s “manure alone” goes beyond the records."),
+    ("1 point: a fairer design and why", "Gives one change AND its reason, e.g. water both plots the same and give both the same light, changing only the manure (so any difference can be put down to manure); use several plots or rows of each kind (so one unusual plot does not decide the result); start with the same seeds planted on the same day."),
+]
+
+
+def extra():
+    e = []
+    if F(32 + 28 + 30, 3) != 30 or F(14 + 18 + 16, 3) != 16: e.append("3 means X 30, Y 16")
+    if not (max(14, 18, 16) == 18 and 18 < 30): e.append("3b C: one Y strip 18 mm")
+    return e
+
+
+spec = dict(
+    MODULE="gensci_1_1", UNIT_ID="ARES-U-8P9V4DHN", SS="1.1", TITLE="Introduction to General Science", FOLDER="SS1.1_Introduction_to_General_Science",
+    OUT_NAME="General_Science_Introduction_to_General_Science_v2", PFX="General_Science_Introduction_to_General_Science_PrePost_",
+    HDR="Grade 10 General Science · Introduction to General Science · Pre/Post Assessment v2 (pilot draft) · Unit ARES-U-8P9V4DHN",
+    BUILD_DATE="13 December 2026", BUILD_DT=datetime.datetime(2026, 12, 13), EXTRA_VERIFY=extra,
+    LESSONS=LESSONS, CODES=CODES, Q=Q, NOTES=NOTES, W_RUBRIC=W_RUBRIC,
+    W_SHEET="4c (i) How do the records support the claim you chose?  (ii) Describe one change that would make the comparison fairer, and say why.",
+    W_NOTE="A learner who chose Wanjiku or “both” cannot earn the conclusion point, but can still earn the records point (if the plots are compared correctly) and the design point.",
+    TG_POST="It does not replace the independent task in Lesson 7, which is the unit's summative task.",
+    TG_NOT_TESTED=["Not tested on paper: measuring water rise in paper strips (Lesson 3, a teacher-supervised trial), the optional official-page digital check (Lesson 5), and drafting and peer-reviewing a science-use message (Lesson 6). Assess these with the unit’s own records.",
+                   "Rule set as for the batch 5 General Science units: the only arithmetic is two means of three whole-number readings (90 ÷ 3, 48 ÷ 3), done by hand; every record is supplied sample data; no diagram and nothing to draw; learners do no experiment during the test."],
+    TG_HOW_INTRO="Questions 1 to 3 follow three steps:",
+    TG_ARG="Question 4 is an argument from data (Agree/Disagree, one choice from the records, and one short written answer in two parts).",
+    TG_ATTITUDE="Outcome e) (“appreciate the importance of General Science in day-to-day life”) is an attitude. It is not scored.",
+    TG_BELOW_EG="measuring can settle a favourite colour; science is only for laboratories; a source summary shows a salary or a sure job; an explanation counts as an observation; one reading beats the mean; one test shows “always best”; manure alone made the beans taller",
+    BL_KICD="UNIT.learningOutcomes and UNIT.content in the data file (importance of General Science; careers in General Science; the principle of inference as used in science education). The General Science design PDF is in CBE_Curriculums/Grade 10/STEM/; it was not re-read for this build.",
+    BL_MODEL_EXTRA="The Core Biology, Chemistry and Physics introduction sets do not cover this sub-strand in the same form; no question was copied from any set.",
+    BL_COVER=[
+        ["a) explain the meaning of General Science as a learning area", "L1", "Yes", "1a i, 1a ii, 1b, 1c"],
+        ["b) outline the importance of General Science in life, environment and technology", "L1, L6", "Yes (beyond school; choosing a material)", "1a iii, 2b C, 3b, 3c"],
+        ["c) identify career opportunities related to General Science", "L5", "Yes (from source summaries)", "2a, 2b, 2c"],
+        ["d) analyse the principle of inference in science education", "L2, L3, L4, L6", "Yes", "3a, 3b, 3c, 4a, 4b, 4c"],
+        ["e) appreciate the importance of General Science in day-to-day life (attitude)", "L5, L6, L7", "Not scored", "—"]],
+    BL_PLAN=["Eight misconception codes (M1 to M8) and SF, each tied to a lesson (Teacher Guide Section 5). No calc code: the two means are coded through the idea they test (M4).",
+             "Four questions: 1 The Notice Board (a, b; the unit phenomenon), 2 Two Career Sources (c), 3 The Cloth Test (d, b; observation and inference, means, the “always best” claim), 4 The Bean Plots (d; a confounded comparison; argument from data and the one written item)."],
+    BL_PLACES="Every place and name is Kenyan (Embu, Kisumu, Meru; Achieng, Wanjiku, Kiprop). The two source summaries, the cloth readings and the bean records are invented sample data; no real institution is named. No diagram: everything is described in words and tables.",
+    BL_PROBLEMS=["1. The lessons rely on companion cards GS11 to GS17 (Student Materials, Teacher Materials Key) that are not in generators/data; item wording was checked against the lesson text, the summary-table prompts and the Final Explanation only.",
+                 "2. The lessons use paper strips (Lesson 3) and seedling trays (Lesson 4); the paper uses new cases (cloth strips, bean plots) so that it tests transfer, not recall of the lesson numbers.",
+                 "3. Lesson 5’s sources name real institutions; the paper uses invented summaries of the same two directions (weather/climate and human-health research) and claims nothing about real training or pay.",
+                 "4. The Final Explanation says a mean comparison may be called descriptive analysis rather than inference; 3b’s key (“in this test, water rose further in X”) is a conclusion from the data, and 3a i asks only about the thread explanation."],
+    BL_TIME="Claude’s estimate is 22 to 28 minutes; the reading load (four contexts, three tables) is the risk. Teachers should take the paper and record the time.",
+    BL_ASSUMPTIONS=["ASSUMPTION: 1b’s key (the roofing sheet) follows Lesson 1: a question about the material world that measurement can answer; colour preference and kindness are not settled by measuring.",
+                    "ASSUMPTION: 2b’s key follows Source A’s own words (observe, analyse records, forecast); training, pay and a sure job are not in the summary (Lesson 5: no invented qualifications, salaries or guaranteed jobs).",
+                    "ASSUMPTION: 3c’s key says the test was fair; the context states the strips were the same size, in the same tray, for the same 5 minutes.",
+                    "Exactly ONE written item (4c, 3 points): records, conclusion, and a fairer design with its reason."],
+    BL_INVENTED="The notice-board questions, the two source summaries, the cloth readings (X 32, 28, 30 mm, mean 30 mm; Y 14, 18, 16 mm, mean 16 mm) and the bean records (24 cm and 15 cm) are invented sample data.",
+    BL_JUDGE=["Size and time: 18 circled lines and 4c (21 points) in 30 minutes. Is the reading load right for General Science learners?",
+              "Question 2 tests careers only through reading sources. Should it also ask learners to name a career of their own (Lesson 5 asks for a personal choice, which the lessons say not to rank)?",
+              "3a ii asks for one mean (16 mm). Is one hand-worked mean enough for the Lesson 3 idea?",
+              "Should 4c ask for a fairer design (Lesson 4) or for an alternative cause (Lesson 2)?"],
+    BL_COVER_NOTE="Lessons-covered map (coverage): reached Lessons 1 to 6. NOT reached: Lesson 7 (the independent task, the unit’s summative task).",
+)
+
+if __name__ == "__main__":
+    G.run(spec)
