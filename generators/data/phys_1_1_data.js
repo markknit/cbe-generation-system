@@ -9,12 +9,12 @@ const META = {
   "unitId": "ARES-U-B8G4F4X9",
   "subject": "Physics",
   "grade": 10,
-  "substrand_id": "1.1",
+  "substrand_id": "1.2",
   "substrand_name": "Pressure",
-  "outputDir": "v2/Physics/SS1.1_Pressure",
+  "outputDir": "v2/Physics/SS1.2_Pressure",
   "filePrefix": "Physics_Pressure",
   "titleDoc": "PHYSICS GRADE 10: PRESSURE",
-  "subtitleDoc": "CBE Phenomenon-Driven Lesson Sequence — Sub-Strand 1.1 (7 Lessons)",
+  "subtitleDoc": "CBE Phenomenon-Driven Lesson Sequence — Sub-Strand 1.2 (7 Lessons)",
   "col3Label": "Teacher Moves",
   "col5Label": "Formative Assessment Strategy"
 };
@@ -23,7 +23,7 @@ const UNIT = {
   "gradeLevel": "10",
   "subject": "Physics",
   "strand": "Strand 1.0: Mechanics and Thermal Physics",
-  "substrand": "Sub-Strand 1.1: Pressure",
+  "substrand": "Sub-Strand 1.2: Pressure",
   "totalDuration": "7 lessons: 4 × 40 minutes + 3 × 80 minutes (Lessons 1, 4 and 7) = 400 minutes total",
   "content": "• Atmospheric pressure and its effects\n• Factors affecting pressure in liquids\n• Application of equation P = ρgh to determine pressure in liquid\n• Transmission of pressure in fluids\n• Applications of pressure in fluids: (drinking straw, syringe, syphon, hydraulic machines and bicycle pump)\n• Mechanisms of water pumping",
   "learningOutcomes": "By the end of the sub-strand, the learner should be able to:\na) describe atmospheric pressure as used in Physics\nb) demonstrate the existence of atmospheric pressure in nature\nc) investigate factors affecting pressure in fluids\nd) apply the equation P = ρgh to determine pressure in fluids\ne) demonstrate transmission of pressure in fluids\nf) appreciate the applications of atmospheric pressure and transmission of pressure in fluids in day-to-day life",
@@ -45,7 +45,7 @@ const LESSONS = [
     "number": 1,
     "title": "Anchoring Phenomenon and What Is Pressure? The Sharp and Blunt Knife, Force, Area and P = F/A",
     "duration": "80 minutes (double lesson: 2 x 40 minutes)",
-    "substrand": "Sub-Strand 1.1: Pressure",
+    "substrand": "Sub-Strand 1.2: Pressure",
     "aresKeywords": "pressure, force, area, P = F/A, pascal, sharp edge, blunt edge, brick on flour, camel feet, phenomenon, prediction, Driving Question Board, initial model, Mama Wanjiru, sukuma wiki",
     "slo": {
       "purpose": "To launch the unit with the knife phenomenon and, in the same double lesson, give learners everything they need about pressure in solids: they observe that the same force gives different results, test with a brick on flour how force and area change the dent, define pressure as force per unit area (P = F/A), and use it to explain the knives, camel feet and shoes. The class starts a Driving Question Board (DQB) and an initial model that later lessons revise.",
@@ -106,7 +106,7 @@ const LESSONS = [
     "number": 2,
     "title": "Pressure in Liquids and Depth: The Can with Holes and the Dam Wall",
     "duration": "40 minutes",
-    "substrand": "Sub-Strand 1.1: Pressure",
+    "substrand": "Sub-Strand 1.2: Pressure",
     "aresKeywords": "liquid pressure, depth, can with holes, dam wall, pascal, force per area, Masinga Dam",
     "slo": {
       "purpose": "Learners investigate how liquids exert pressure and how this pressure changes with depth, using a can with holes and a dam wall, so they can add liquids to their explanation of how pressure depends on force and area.",
@@ -167,7 +167,7 @@ const LESSONS = [
     "number": 3,
     "title": "Factors Affecting Pressure in Liquids: Depth, Density and Direction",
     "duration": "40 minutes",
-    "substrand": "Sub-Strand 1.1: Pressure",
+    "substrand": "Sub-Strand 1.2: Pressure",
     "aresKeywords": "liquid pressure, depth, density, direction, container shape, salt water, cooking oil, fluid",
     "slo": {
       "purpose": "Learners investigate which factors change the pressure in a liquid. They find that liquid pressure depends on depth and density, not on container shape or amount of liquid, and that it acts equally in all directions at the same depth. This gives them more evidence for the idea of pressure behind Mama Wanjiru's knives.",
@@ -228,7 +228,7 @@ const LESSONS = [
     "number": 4,
     "title": "Applying P = ρgh: Deriving the Liquid Pressure Equation and Calculating Pressure in Lake Victoria and Dams",
     "duration": "80 minutes (double lesson)",
-    "substrand": "Sub-Strand 1.1: Pressure",
+    "substrand": "Sub-Strand 1.2: Pressure",
     "aresKeywords": "liquid pressure, P = ρgh, weight of liquid column, density, depth, Lake Victoria, dam, pascal, kilopascal, W = mg, P = F/A, same force different area",
     "slo": {
       "purpose": "To help learners derive P = ρgh from P = F/A by thinking of the weight of a column of liquid pressing on its base, and to use the equation to calculate liquid pressure at given depths in Lake Victoria and a dam. This extends the pressure = force / area idea that explains why the sharp knife cuts (same force, different area) to liquids.",
@@ -289,7 +289,7 @@ const LESSONS = [
     "number": 5,
     "title": "Atmospheric Pressure and Its Effects",
     "duration": "40 minutes",
-    "substrand": "Sub-Strand 1.1: Pressure",
+    "substrand": "Sub-Strand 1.2: Pressure",
     "aresKeywords": "atmospheric pressure, P_atm, weight of air, altitude, inverted glass, crushed can, ears popping, drinking straw, pascal, kPa",
     "slo": {
       "purpose": "Learners use evidence from three demonstrations (card-and-glass, collapsing can, drinking straw), the ears-popping experience and Kenyan altitude data to explain, in their own words and in writing, that air has weight and so exerts atmospheric pressure (about 101 kPa at sea level) that decreases with altitude, and they link this to P = F/A, which also explains Mama Wanjiru's knives.",
@@ -350,7 +350,7 @@ const LESSONS = [
     "number": 6,
     "title": "Transmission of Pressure in Fluids: Pascal's Principle in Syringes, Hydraulic Jacks and Brakes",
     "duration": "40 minutes (single lesson)",
-    "substrand": "Sub-Strand 1.1: Pressure",
+    "substrand": "Sub-Strand 1.2: Pressure",
     "aresKeywords": "Pascal's principle, enclosed fluid, transmitted equally, piston, hydraulic jack, F1/A1 = F2/A2, syringe, brakes, matatu",
     "slo": {
       "purpose": "To help learners discover that pressure applied to an enclosed fluid is transmitted equally in all directions, so a small force on a small piston produces a larger force on a larger piston (F1/A1 = F2/A2), and to connect this to the knife phenomenon: pressure = force / area, where the area is what changes the effect.",
@@ -411,7 +411,7 @@ const LESSONS = [
     "number": 7,
     "title": "Applications and Consolidation: Siphon, Dams, Hydraulics, Water Pumps and the Final Explanation of the Knife Phenomenon",
     "duration": "80 minutes (double lesson)",
-    "substrand": "Sub-Strand 1.1: Pressure",
+    "substrand": "Sub-Strand 1.2: Pressure",
     "aresKeywords": "pressure, force, area, P = F/A, pascal, MPa, kPa, liquid pressure, depth, atmospheric pressure, siphon, dam, hydraulic jack, Pascal's principle, final explanation, model, lift pump, force pump, water pump, borehole, community water supply",
     "slo": {
       "purpose": "Learners consolidate Lessons 1-6 by applying pressure ideas to a siphon, a dam, a hydraulic jack and two types of water pump (lift pump and force pump), then finalise the class model and use it to give a complete evidence-based explanation of why Mama Wanjiru's sharp knife cuts while the blunt knife only squashes, with the same 40 N force.",
@@ -539,7 +539,7 @@ const FINAL_EXPLANATION = {
 };
 
 const SUMMARY_TABLE = {
-  "subStrand": "Sub-Strand 1.1: Pressure",
+  "subStrand": "Sub-Strand 1.2: Pressure",
   "drivingQuestion": "DRIVING QUESTION: Why does a sharp knife cut better than a blunt knife when using the same force?",
   "lessons": [
     {
