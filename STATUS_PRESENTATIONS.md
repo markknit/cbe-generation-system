@@ -882,3 +882,10 @@ Majors by type, whole run: timing 29, spoiler 12, fidelity to SoW 12, safety 6, 
 - Imported 25 exact P1 release files for `gensci_1_1` at `b8d91b4f` in `d07de5ec`. The seven lessons contain six released Explain CFUs and the exact v2 pre/post set. Corpus check passed with 73 CFU files and 761 CFUs.
 - Survey `msgbatch_01QF5XXjWFrKjUNw3Hrffu4h` returned 7/7 with no failures. Coverage was checked against the current manifest. The saved survey cache also contains a historical L8 from the earlier structure, which is outside the current seven-lesson plan.
 - The usage- and spend-guarded author run `g10_p2part2_gensci_1_1` is active. PID 168137, author batch `batch_6b1fee3f08848190bd903495bdd8de4b`. Recorded production $272.415, or $76.292 for Part 2 before pending author work. Session usage not visible. No push or upload.
+
+## Updates — 2026-12-14 13:35 UTC — General Science layout and assessment repairs
+
+- Both General Science author passes returned. The GB10 rendered three local scene illustrations with up to 25,307 MiB GPU memory and sampled 96% utilisation. Four initial decks passed local validation and entered independent review `msgbatch_01Q2xhqVfmPaxkhxYED9Sqat`.
+- The validated L1–L3 candidates keep the source activity and correct the five invalid empty flow boxes and two long timer labels. L7 now gives sections 1–2 16 minutes and sections 3–4 12 minutes. The remaining procedural, reflection and collection blocks each retain four minutes.
+- Candidate hashes and decks are saved under `_gensci_1_1_layout_095127` and `_gensci_1_1_l7_095127`. The reloaded worker PID 577481 is retaining the initial review and author-A repair batch `batch_6b1ff01dbd7481909492809661af34fc`. The worker installs local repairs only once the corresponding in-flight request settles.
+- Recorded production $274.107, or $77.984 for Part 2 before pending calls. Session usage not visible. No push or upload. Still open: General Science review and aids, both ZIPs and final package verification.
