@@ -1,0 +1,998 @@
+{
+ "unitId": "ARES-U-1WHZAW8J",
+ "lessonId": "ARES-L-DEVW9JET",
+ "unit_map_minutes": 1,
+ "goals_minutes": 1,
+ "hero": {
+  "art_id": "pentagon_planner_card_worktable",
+  "prompt": "Friendly flat black-and-white cartoon of a classroom worktable with a plain five-sided card offcut resting on a stack of paper, beside a ruler, a protractor and a sharpenened pencil.",
+  "alt": "A five-sided piece of card rests on a worktable beside a ruler, a protractor and a pencil.",
+  "icon": "ruler"
+ },
+ "slides": [
+  {
+   "phase": "predict",
+   "title": "Are five equal sides enough?",
+   "subtitle": "The planner wants to use the regular-pentagon area formula.",
+   "check_for_understanding": false,
+   "cfu_about": "",
+   "cfu_id": "",
+   "student_task": true,
+   "minutes": 2,
+   "time_note": "",
+   "timers": [
+    {
+     "label": "Write on your own",
+     "time": "1:30"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "style": "question",
+     "text": "Do five equal sides alone justify the regular-pentagon area formula? Give your reason.",
+     "items": [],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    }
+   ],
+   "resources": [],
+   "notes": {
+    "do": [
+     "Ask each learner to write a prediction and reason in their own book.",
+     "Keep PA7 closed until Observe."
+    ],
+    "say": [
+     "Our planner uses the regular formula for every five-sided outline. This time, the planner knows all five sides are equal. Is that enough? Write what you think and why."
+    ],
+    "wait_time": "90 seconds of silent writing before anyone shares.",
+    "look_for": [
+     "Scan four books for a prediction and a reason. Notice whether learners mention only sides or also mention angles or heights."
+    ],
+    "if_then": [
+     "If a learner writes only yes or no, ask: What are you assuming about the shape?"
+    ],
+    "why_this_works": "Writing first makes each learner’s assumption visible before a partner or the teacher influences it.",
+    "answer_key": [
+     "A possible starting prediction: No. I would also want to know whether the angles are equal. Accept other reasoned predictions without correcting them yet."
+    ],
+    "science_note": ""
+   }
+  },
+  {
+   "phase": "predict",
+   "title": "BEFORE - Our Predictions",
+   "subtitle": "",
+   "check_for_understanding": false,
+   "cfu_about": "",
+   "cfu_id": "",
+   "student_task": false,
+   "minutes": 2,
+   "time_note": "",
+   "timers": [
+    {
+     "label": "Share with a partner",
+     "time": "0:45"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "style": "normal",
+     "text": "Tell your partner your prediction and the reason for it.",
+     "items": [],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    },
+    {
+     "type": "illustration",
+     "style": "normal",
+     "text": "A drawing of a closed notebook and a pencil on a classroom desk.",
+     "items": [
+      "version_zero_notebook_and_pencil",
+      "A friendly flat black-and-white cartoon of a closed plain notebook and a sharpened pencil on a wooden desk in a Kenyan secondary classroom, with soft light from the window."
+     ],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    }
+   ],
+   "resources": [],
+   "notes": {
+    "do": [
+     "Give pairs 45 seconds to share their predictions.",
+     "Take a quick show of hands for yes, no and not sure.",
+     "Record the count and two contrasting reasons on the board under the slide heading.",
+     "Choose one learner who relied on equal sides and one who wanted more information. Hear both reasons without judging either."
+    ],
+    "say": [
+     "Tell your partner what you assumed. If you disagree, listen for the difference in your reasons.",
+     "We will keep these ideas on the board and come back to them after PA7."
+    ],
+    "wait_time": "5 seconds after asking for each reason.",
+    "look_for": [
+     "Listen for the claim that equal sides make a pentagon regular. Record it in the learner’s words."
+    ],
+    "if_then": [
+     "If everyone votes the same way, ask: What would someone who disagrees want the planner to check?"
+    ],
+    "why_this_works": "The board keeps a record of what learners thought before they used evidence.",
+    "answer_key": [],
+    "science_note": ""
+   }
+  },
+  {
+   "phase": "observe",
+   "title": "Work out the side-4 case",
+   "subtitle": "Exact design case: a regular pentagon",
+   "check_for_understanding": false,
+   "cfu_about": "",
+   "cfu_id": "",
+   "student_task": true,
+   "minutes": 7,
+   "time_note": "",
+   "timers": [],
+   "blocks": [
+    {
+     "type": "figure",
+     "style": "normal",
+     "text": "Drawing, not to scale. Use the given side length.",
+     "items": [],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": "{\"family\":\"geometry\",\"spec\":{\"points\":{\"A\":[-2,0],\"B\":[2,0],\"C\":[3.23606798,3.80422607],\"D\":[0,6.15536707],\"E\":[-3.23606798,3.80422607],\"O\":[0,2.75276384],\"M\":[0,0]},\"lines\":[{\"a\":\"A\",\"b\":\"M\",\"tick\":1},{\"a\":\"M\",\"b\":\"B\",\"tick\":1},{\"a\":\"B\",\"b\":\"C\",\"label\":\"4 units\"},{\"a\":\"C\",\"b\":\"D\"},{\"a\":\"D\",\"b\":\"E\"},{\"a\":\"E\",\"b\":\"A\"},{\"a\":\"O\",\"b\":\"A\"},{\"a\":\"O\",\"b\":\"B\"},{\"a\":\"O\",\"b\":\"C\"},{\"a\":\"O\",\"b\":\"D\"},{\"a\":\"O\",\"b\":\"E\"},{\"a\":\"O\",\"b\":\"M\",\"label\":\"a\",\"dash\":true}],\"angles\":[{\"at\":\"O\",\"from\":\"B\",\"to\":\"C\",\"label\":\"?\",\"right\":false},{\"at\":\"O\",\"from\":\"A\",\"to\":\"M\",\"label\":\"?\",\"right\":false},{\"at\":\"M\",\"from\":\"B\",\"to\":\"O\",\"label\":\"\",\"right\":true}],\"point_labels\":true,\"scale\":\"not_to_scale\"}}"
+    },
+    {
+     "type": "text",
+     "style": "normal",
+     "text": "Find the marked angles, half-side and dashed length. Label your drawing and show your working.",
+     "items": [],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    }
+   ],
+   "resources": [],
+   "notes": {
+    "do": [
+     "Put learners in pairs for the PA7 design calculation. Use the companion Student Materials and keep the Teacher Materials Key at hand.",
+     "Have each learner label their own PA7 drawing or sketch and write their angle and length calculations.",
+     "Keep the worked result off the board until learners have recorded their own work."
+    ],
+    "say": [
+     "How many equal angles fit around O? What happens to one of those angles when the triangle is split down the middle?",
+     "In the right triangle, which length is opposite the half-angle? Which shorter side touches that angle? Use these lengths to find the dashed height."
+    ],
+    "wait_time": "10 seconds after asking about the angles at O.",
+    "look_for": [
+     "Check four books for a full turn divided into five equal angles, a half-side in the right triangle, and the dashed perpendicular used as height."
+    ],
+    "if_then": [
+     "If a pair tries to measure the picture, say: This drawing is not to scale. Which value does the design give you, and which lengths must you calculate?",
+     "If learners use a sloping line as the height, ask: Which line meets your chosen base at a right angle?",
+     "If a PA7 template entry was not actually measured, say: Write ‘not measured’. A design value is not a tool reading."
+    ],
+    "why_this_works": "Learners work out the angles and height before seeing an explanation. The right-angle mark helps them test the planner’s choice of height.",
+    "answer_key": [
+     "Angle BOC = 360°/5 = 72°. Angle AOM = 72°/2 = 36°. The half-side AM = 4/2 = 2 units. In right triangle OAM, tan 36° = 2/a, so the apothem is a = 2/tan 36° units."
+    ],
+    "science_note": "In right triangle OAM, AM is opposite angle AOM, OM is adjacent and OA is the hypotenuse."
+   }
+  },
+  {
+   "phase": "observe",
+   "title": "Find the perimeter and area",
+   "subtitle": "Finish the same PA7 side-4 case.",
+   "check_for_understanding": false,
+   "cfu_about": "",
+   "cfu_id": "",
+   "student_task": true,
+   "minutes": 3,
+   "time_note": "",
+   "timers": [],
+   "blocks": [
+    {
+     "type": "numbered",
+     "style": "normal",
+     "text": "",
+     "items": [
+      "ruler :: Find the perimeter.",
+      "pencil :: Use the half-perimeter and dashed height to find the area.",
+      "check :: Give the area in square units."
+     ],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    }
+   ],
+   "resources": [],
+   "notes": {
+    "do": [
+     "Keep learners in the same pairs to finish PA7.",
+     "Ask each learner to write the perimeter, area calculation and unit beneath their drawing."
+    ],
+    "say": [
+     "Add the lengths around the outside. Then use half that total and the height you found. An exact expression for the area is enough."
+    ],
+    "wait_time": "",
+    "look_for": [
+     "Scan four books for the full perimeter and an area in square units."
+    ],
+    "if_then": [
+     "If a learner uses a single side in place of the perimeter, ask: Which lengths go all the way round the pentagon?"
+    ],
+    "why_this_works": "Finishing the calculation in the same record links the height learners derived to the area of the whole shape.",
+    "answer_key": [
+     "The perimeter is 5 × 4 = 20 units. Area = (20/2) × (2/tan 36°) = 20/tan 36° square units, or about 27.53 square units."
+    ],
+    "science_note": "The exact tangent expression is a valid result. Keep the apothem unrounded if a decimal area is needed."
+   }
+  },
+  {
+   "phase": "observe",
+   "subtitle": "",
+   "student_task": false,
+   "resources": [],
+   "blocks": [],
+   "check_for_understanding": true,
+   "cfu_id": "C1",
+   "title": "Check for understanding",
+   "cfu_about": "A regular pentagon splits from its centre into...",
+   "minutes": 2,
+   "time_note": "1.5 min",
+   "timers": [
+    {
+     "label": "Think, then show",
+     "time": "1:30"
+    }
+   ],
+   "cfu": {
+    "id": "C1",
+    "question": "A regular pentagon has sides of 6 cm; its centre is 4.1 cm from each side. Which working gives its area?",
+    "options": [
+     "6 × ½ × 6 × 4.1, six triangles",
+     "½ × 6 × 4.1, one triangle",
+     "5 × ½ × 6 × 4.1",
+     "5 × 6 × 4.1, with no ½"
+    ],
+    "answer": "C",
+    "module": "essmath_2_4",
+    "lesson_id": "ARES-L-DEVW9JET",
+    "part": 1
+   },
+   "notes": {
+    "ordered": [
+     [
+      "BIG IDEA BEING CHECKED",
+      [
+       "A regular pentagon splits from its centre into five equal triangles; each has area ½ × side × perpendicular."
+      ]
+     ],
+     [
+      "DO",
+      [
+       "Show the slide. Give 30 seconds of silent thinking. Say \"show me\" so everyone holds up a letter card (or 1 to 4 fingers) at once. Scan the cards and note roughly how many show the correct answer. Do not say which is correct yet."
+      ]
+     ],
+     [
+      "LOOK FOR",
+      [
+       "Correct answer: C. Five equal triangles, each ½ × 6 × 4.1."
+      ]
+     ],
+     [
+      "WHAT EACH WRONG ANSWER MEANS",
+      [
+       "Targets misconception M8: uses the wrong number of equal triangles",
+       "A (M8): uses six triangles, as for a hexagon.",
+       "B (M8): gives the area of one triangle only.",
+       "D (M2): leaves out the ½ for each triangle."
+      ]
+     ],
+     [
+      "NEXT",
+      [
+       "Go straight to the next slide (Why did you choose that?). Do not reveal the answer until after slide 2. If about 8 in 10 learners show the correct answer, you may give the answer and the reason in one sentence and skip slide 2."
+      ]
+     ]
+    ],
+    "do": [
+     "Show the slide. Give 30 seconds of silent thinking. Say \"show me\" so everyone holds up a letter card (or 1 to 4 fingers) at once. Scan the cards and note roughly how many show the correct answer. Do not say which is correct yet."
+    ],
+    "say": [],
+    "wait_time": "30 seconds of silent thinking.",
+    "look_for": [
+     "Correct answer: C. Five equal triangles, each ½ × 6 × 4.1.",
+     "Targets misconception M8: uses the wrong number of equal triangles",
+     "A (M8): uses six triangles, as for a hexagon.",
+     "B (M8): gives the area of one triangle only.",
+     "D (M2): leaves out the ½ for each triangle."
+    ],
+    "if_then": [],
+    "why_this_works": "",
+    "answer_key": [],
+    "science_note": ""
+   }
+  },
+  {
+   "phase": "observe",
+   "subtitle": "",
+   "student_task": false,
+   "resources": [],
+   "blocks": [],
+   "check_for_understanding": true,
+   "cfu_id": "C1",
+   "title": "Why did you choose that?",
+   "cfu_about": "",
+   "minutes": 2,
+   "time_note": "2.5 min",
+   "timers": [
+    {
+     "label": "Talk, share, show again",
+     "time": "2:30"
+    }
+   ],
+   "cfu": {
+    "id": "C1",
+    "question": "A regular pentagon has sides of 6 cm; its centre is 4.1 cm from each side. Which working gives its area?",
+    "options": [
+     "6 × ½ × 6 × 4.1, six triangles",
+     "½ × 6 × 4.1, one triangle",
+     "5 × ½ × 6 × 4.1",
+     "5 × 6 × 4.1, with no ½"
+    ],
+    "answer": "C",
+    "module": "essmath_2_4",
+    "lesson_id": "ARES-L-DEVW9JET",
+    "part": 2,
+    "returned": {
+     "side": "before",
+     "title": "Find the perimeter and area"
+    }
+   },
+   "notes": {
+    "ordered": [
+     [
+      "PURPOSE",
+      [
+       "Hear the reasoning behind each answer. A right letter with a guess for a reason is NOT YET understood."
+      ]
+     ],
+     [
+      "DO",
+      [
+       "Pairs say \"I chose __ because __\" (1 minute). Then hear one reason from each answer group, wrong groups first (1 minute). Then say \"show me again\" (30 seconds). Reveal the answer only after this."
+      ]
+     ],
+     [
+      "LOOK FOR",
+      [
+       "C reasoning: \"five equal triangles, each ½ × 6 × 4.1 = 12.3, give 61.5.\"",
+       "A reasoning: \"centre shapes have six triangles\" (M8).",
+       "B reasoning: \"one triangle is the shape\" (M8).",
+       "D reasoning: \"base times height\" (M2)."
+      ]
+     ],
+     [
+      "IF…",
+      [
+       "About 8 in 10 show C with a reason: say the answer and reason in one sentence, then move on.",
+       "Many choose A, B or D: 3-minute reteach. Join the centre to each corner on a sketch. Ask: \"How many triangles? What is each one's base and height?\" Then ask one similar question: side 8 cm, 5.5 cm from the centre.",
+       "The class is split: pair a correct learner with an incorrect one for 1 minute to convince each other, then show again.",
+       "When the check is done, go on to: the Explain phase (the perpendicular and equal-angle assumptions)."
+      ]
+     ]
+    ],
+    "do": [
+     "Pairs say \"I chose __ because __\" (1 minute). Then hear one reason from each answer group, wrong groups first (1 minute). Then say \"show me again\" (30 seconds). Reveal the answer only after this."
+    ],
+    "say": [],
+    "wait_time": "",
+    "look_for": [
+     "C reasoning: \"five equal triangles, each ½ × 6 × 4.1 = 12.3, give 61.5.\"",
+     "A reasoning: \"centre shapes have six triangles\" (M8).",
+     "B reasoning: \"one triangle is the shape\" (M8).",
+     "D reasoning: \"base times height\" (M2)."
+    ],
+    "if_then": [
+     "About 8 in 10 show C with a reason: say the answer and reason in one sentence, then move on.",
+     "Many choose A, B or D: 3-minute reteach. Join the centre to each corner on a sketch. Ask: \"How many triangles? What is each one's base and height?\" Then ask one similar question: side 8 cm, 5.5 cm from the centre.",
+     "The class is split: pair a correct learner with an incorrect one for 1 minute to convince each other, then show again.",
+     "When the check is done, go on to: the Explain phase (the perpendicular and equal-angle assumptions)."
+    ],
+    "why_this_works": "",
+    "answer_key": [],
+    "science_note": ""
+   }
+  },
+  {
+   "phase": "explain",
+   "title": "Revisit your prediction",
+   "subtitle": "",
+   "check_for_understanding": false,
+   "cfu_about": "",
+   "cfu_id": "",
+   "student_task": true,
+   "minutes": 2,
+   "time_note": "",
+   "timers": [
+    {
+     "label": "Mark and revise",
+     "time": "0:30"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "style": "question",
+     "text": "Which step in PA7 depended on more than equal sides?",
+     "items": [],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    },
+    {
+     "type": "text",
+     "style": "normal",
+     "text": "Mark your prediction right or wrong. Revise your reason in a different colour.",
+     "items": [],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    }
+   ],
+   "resources": [],
+   "notes": {
+    "do": [
+     "Point back to the board count and the contrasting reasons.",
+     "Ask learners to mark their original prediction as right or wrong and revise the reason in a different colour.",
+     "Choose a learner who changed their mind to name the step that changed it."
+    ],
+    "say": [
+     "We divided a full turn into five equal parts. Did we do that just because we counted five sides, or because we knew something else about this shape?"
+    ],
+    "wait_time": "10 seconds after the question, then 30 seconds to mark and revise.",
+    "look_for": [
+     "Read four revisions for a link between regularity and equal central angles."
+    ],
+    "if_then": [
+     "If a learner says five sides make five equal angles, say: Five angles can add to a full turn without being equal. What tells us they are equal in this design?"
+    ],
+    "why_this_works": "Learners identify the assumption that justified a step, rather than changing their vote just because they heard the answer.",
+    "answer_key": [
+     "No. PA7 gives a regular pentagon, with equal side lengths and equal interior angles. Its symmetry gives five equal central angles, so I can divide 360° by 5."
+    ],
+    "science_note": ""
+   }
+  },
+  {
+   "phase": "explain",
+   "title": "Which line is the height?",
+   "subtitle": "",
+   "check_for_understanding": false,
+   "cfu_about": "",
+   "cfu_id": "",
+   "student_task": false,
+   "minutes": 2,
+   "time_note": "",
+   "timers": [],
+   "blocks": [
+    {
+     "type": "text",
+     "style": "normal",
+     "text": "On your PA7 drawing, point to the base of triangle OAB, then to its height.",
+     "items": [],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    }
+   ],
+   "resources": [],
+   "notes": {
+    "do": [
+     "Have learners point to the base and then the height on their PA7 drawing.",
+     "Choose one learner who used a sloping line earlier and one who used the dashed line. Ask each to point to the right-angle mark.",
+     "Name the perpendicular as the apothem only after learners have identified it."
+    ],
+    "say": [
+     "Point to the base of triangle OAB.",
+     "Which line from O meets that base at a right angle?",
+     "The perpendicular from the centre to a side is the apothem. The sloping line from the centre to a vertex is not the height for this base."
+    ],
+    "wait_time": "8 seconds between asking for the base and asking for the height.",
+    "look_for": [
+     "Scan for learners pointing to OM rather than OA or OB. Ask two to explain their choice using the right angle."
+    ],
+    "if_then": [
+     "If several learners point to OA or OB, say: Run your finger along AB. Which line from O meets AB at a right angle?"
+    ],
+    "why_this_works": "Choosing the base first makes the height a geometric relationship, not just a line that looks upright.",
+    "answer_key": [],
+    "science_note": "In isosceles triangle OAB, the segment from O to the midpoint M both meets AB at a right angle and halves the angle at O."
+   }
+  },
+  {
+   "phase": "explain",
+   "title": "From one triangle to the whole pentagon",
+   "subtitle": "",
+   "check_for_understanding": false,
+   "cfu_about": "",
+   "cfu_id": "",
+   "student_task": false,
+   "minutes": 2,
+   "time_note": "",
+   "timers": [],
+   "blocks": [
+    {
+     "type": "text",
+     "style": "normal",
+     "text": "Use your PA7 working to connect one triangle’s area to the whole pentagon’s area.",
+     "items": [],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    }
+   ],
+   "resources": [],
+   "notes": {
+    "do": [
+     "Ask for one triangle’s area first. Then ask what happens when the five areas are added.",
+     "Use a learner’s working to connect five side lengths to the perimeter.",
+     "Write the general relation on the board only after learners explain why the height is the same for all five triangles."
+    ],
+    "say": [
+     "What are the base and height of one triangle?",
+     "What stays the same in the other four triangles?",
+     "When we add the five bases, what length have we found?",
+     "Why is the final area in square units?"
+    ],
+    "wait_time": "8 seconds after each question before taking an answer.",
+    "look_for": [
+     "Ask two learners to explain why the common height lets them use area = (perimeter/2) × apothem. Listen for square units in the area answer."
+    ],
+    "if_then": [
+     "If someone uses just one triangle’s area, ask: Which part of the outline have you covered? How many copies fill the whole pentagon?",
+     "If someone gives the area in length units, ask: You have multiplied two lengths. What kind of unit does that give?"
+    ],
+    "why_this_works": "Adding five triangle areas shows where the perimeter comes from and why the shortcut needs a common perpendicular height.",
+    "answer_key": [],
+    "science_note": "For a regular pentagon of side length s and apothem a, one triangle has area (s × a)/2. The total is (5 × s × a)/2 = (P/2) × a, since P = 5 × s."
+   }
+  },
+  {
+   "phase": "explain",
+   "title": "Explain the area claim to the planner",
+   "subtitle": "",
+   "check_for_understanding": false,
+   "cfu_about": "",
+   "cfu_id": "",
+   "student_task": true,
+   "minutes": 3,
+   "time_note": "",
+   "timers": [
+    {
+     "label": "Write on your own",
+     "time": "2:00"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "columns",
+     "style": "normal",
+     "text": "",
+     "items": [
+      "Claim :: Give the design area with its unit.",
+      "Evidence :: Use PA7 angles and lengths.",
+      "Reasoning :: Explain the perpendicular height and why regularity matters."
+     ],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    }
+   ],
+   "resources": [],
+   "notes": {
+    "do": [
+     "Ask each learner to write a short claim, evidence and reasoning in their own book.",
+     "Read five responses as learners write. Check the area and unit as well as the condition on the formula."
+    ],
+    "say": [
+     "Give the planner the design area. Use your PA7 working to justify it. Tell the planner why neither a sloping side nor five equal sides alone is enough."
+    ],
+    "wait_time": "2 minutes of silent writing.",
+    "look_for": [
+     "Check for an area in square units, a perpendicular apothem, and a regularity condition that goes beyond counting sides or measuring their lengths."
+    ],
+    "if_then": [
+     "If a learner gives only the formula, say: Tell the planner why all five triangles have the same height here.",
+     "If a template reading appears as an exact design value, ask: Was that measured or calculated? Keep the two records separate."
+    ],
+    "why_this_works": "Writing for the planner asks learners to justify both the number and when the method can be used.",
+    "answer_key": [
+     "The area of the regular side-4 design is 20/tan 36° square units, about 27.53 square units. PA7 shows five congruent central triangles. Each has base 4 units and perpendicular height 2/tan 36° units, so the area is (20/2) × (2/tan 36°) square units. The sloping line to a vertex is not the height. Five equal sides alone do not establish regularity."
+    ],
+    "science_note": ""
+   }
+  },
+  {
+   "phase": "dqb",
+   "title": "Driving Question Board",
+   "subtitle": "Use today’s evidence to ask about six sides.",
+   "check_for_understanding": false,
+   "cfu_about": "",
+   "cfu_id": "",
+   "student_task": true,
+   "minutes": 4,
+   "time_note": "",
+   "timers": [],
+   "blocks": [
+    {
+     "type": "columns",
+     "style": "normal",
+     "text": "",
+     "items": [
+      "Evidence :: Post one finding from PA7.",
+      "Question :: Post one question about a regular hexagon."
+     ],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    },
+    {
+     "type": "illustration",
+     "style": "normal",
+     "text": "A drawing of a classroom question board covered in blank sticky notes.",
+     "items": [
+      "dqb_sticky_notes_board",
+      "A friendly flat black-and-white cartoon of a classroom wall covered in blank sticky notes in two shades, with a small wooden desk and pencils underneath."
+     ],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    }
+   ],
+   "resources": [],
+   "notes": {
+    "do": [
+     "Ask groups to post one evidence note and one question note in two different colours.",
+     "Choose a group that cites the PA7 design drawing to read its evidence.",
+     "Ask for a show of hands on whether that evidence supports using the centre-to-side perpendicular as the height in this design.",
+     "Record the supported claim and leave the hexagon question open."
+    ],
+    "say": [
+     "Point to something we saw in the PA7 drawing or measured on the actual template. What claim does it support?",
+     "Which part of today’s triangle argument would you test with a regular hexagon? What could show that its central triangles are equilateral? Leave that question for next time."
+    ],
+    "wait_time": "10 seconds before the class vote.",
+    "look_for": [
+     "Read two groups’ notes for a specific feature from PA7 and a question that follows from the pentagon work."
+    ],
+    "if_then": [
+     "If a note just repeats a formula, say: Point to a line, angle mark or measurement that helped you decide.",
+     "If someone says the evidence settles the hexagon question, ask: We have evidence for the pentagon today. What will we need to check for the hexagon?"
+    ],
+    "why_this_works": "Linking a question to evidence helps learners carry a method forward without assuming that it will give the same result for another shape.",
+    "answer_key": [
+     "Evidence: In PA7 the dashed line from O meets the side at a right angle, so it shows the height for that base. Question: Why would the central triangles in a regular hexagon be equilateral?"
+    ],
+    "science_note": ""
+   }
+  },
+  {
+   "phase": "model",
+   "title": "Add the pentagon to your area model",
+   "subtitle": "Use a new colour. Work on your own.",
+   "check_for_understanding": false,
+   "cfu_about": "",
+   "cfu_id": "",
+   "student_task": true,
+   "minutes": 6,
+   "time_note": "",
+   "timers": [
+    {
+     "label": "Revise and check",
+     "time": "4:00"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "bullets",
+     "style": "normal",
+     "text": "",
+     "items": [
+      "ruler :: Mark the perpendicular height.",
+      "pencil :: Add your checked side-4 area and unit.",
+      "check :: State the regularity limit and cite PA7 evidence.",
+      "arrow_right :: Write one prediction for the regular hexagon."
+     ],
+     "rows": [],
+     "template": "none",
+     "labels": [],
+     "figure": ""
+    }
+   ],
+   "resources": [],
+   "notes": {
+    "do": [
+     "Have learners revise their ongoing polygon-area model in a new colour.",
+     "Ask each learner to mark the height, include their checked design calculation and cite PA7 evidence.",
+     "Have learners finish with one prediction sentence for the next lesson.",
+     "Collect each learner’s checked result and keep any actual measurement record separate."
+    ],
+    "say": [
+     "Show what the planner should use for the height and why the regular formula applies to this design. Begin your evidence sentence with: My model is based on PA7, where I saw…",
+     "Before you hand it in, check your area unit and write one sentence predicting what could change for a regular hexagon."
+    ],
+    "wait_time": "4 minutes of silent model revision and checking.",
+    "look_for": [
+     "Sample five models before collection for the correct perpendicular, square units, a justified limit and a prediction about the hexagon."
+    ],
+    "if_then": [
+     "If the rule says it works for every five-sided shape, ask: What let you use five copies of one triangle?",
+     "If a learner claims to have measured from the design drawing, ask: Which values came from the design, and which came from your tool?"
+    ],
+    "why_this_works": "An individual revision shows whether learners can transfer the side-4 work into a rule with a clear limit.",
+    "answer_key": [
+     "My model is based on PA7, where lines from the centre to the vertices form five congruent triangles, and the dashed height OM meets a side at a right angle. The apothem is 2/tan 36° units. With perimeter 20 units, the area is (20/2) × (2/tan 36°) = 20/tan 36° square units, about 27.53 square units. Five equal sides alone do not justify the regular-pentagon formula. I predict the central angle will be smaller in a regular hexagon because more equal angles share the same full turn."
+    ],
+    "science_note": ""
+   }
+  }
+ ],
+ "figure_coverage": [
+  {
+   "id": "F1",
+   "status": "drawn",
+   "slide": "Work out the side-4 case",
+   "reason": ""
+  }
+ ],
+ "build_log": [
+  {
+   "slide": "whole lesson",
+   "type": "trimmed_time",
+   "sow_says": "Pacing: Predict 4 min, Observe 16 min, Explain 10 min, Driving Question Board (DQB) Creation 4 min, Model Building 6 min.",
+   "deck_does": "Allocates 4, 14, 9, 4 and 6 minutes respectively, plus 1 minute each for the unit map, goals and summary. Observe gives the side-4 task 7 minutes for the diagram and apothem and 2 minutes for the perimeter and area, followed by the 5-minute C1 placement marker. Total: 40 minutes.",
+   "why": "The SoW phase times already fill the period. Removing the unspecified measurement activity gives the side-4 derivation sustained pair-work time before C1 while making room for the opening and summary."
+  },
+  {
+   "slide": "Work out the side-4 case",
+   "type": "missing_detail",
+   "sow_says": "Use PA7actual schematic to derive angles and compute side4case. Use16minutes on the supplied task;retain actual named construction/measurement work where specified.",
+   "deck_does": "Uses PA7 as a not-to-scale design schematic and leaves out the generic measurement and demonstration slides. Keeps only a conditional ‘not measured’ fallback in the Observe notes. No practical or demonstration is scheduled, so safety_minutes is 0.",
+   "why": "The available PA7 description names no physical feature to measure, no construction steps and no associated instrument or reading. The companion task and key are referenced but not reproduced. The teacher checker should confirm whether the companion PA7 specifies a hands-on task before release."
+  },
+  {
+   "slide": "Work out the side-4 case",
+   "type": "inconsistency",
+   "sow_says": "Check individual formula/validity/unit reasoning and actual F2/F4/F9measurement actions separately.",
+   "deck_does": "Builds the F1 schematic and keeps exact design calculations separate from any actual PA7 measurement record. Does not assign F2, F4 or F9 actions.",
+   "why": "F1 is the only required figure listed for Lesson 7. No F2, F4 or F9 measurement action is identified for this lesson."
+  },
+  {
+   "slide": "Work out the side-4 case",
+   "type": "other",
+   "sow_says": "central angle 72 degrees marked; half-angle 36 degrees at O in one triangle; apothem drawn perpendicular from O to the midpoint of one side; side length 4 (units per the PA7 case) with half-side marked; perimeter and half-perimeter×apothem relation referenced; students derive angles and apothem",
+   "deck_does": "Marks the two angles with question marks, shows equal half-side ticks and the right angle, and keeps the angle values and calculated lengths in the answer key.",
+   "why": "F1 is a student-completion figure. The marks locate the angles and lengths to find without revealing those answers."
+  },
+  {
+   "slide": "Find the perimeter and area",
+   "type": "added_fact",
+   "sow_says": "Derive apothem,perimeter and half-perimeter×apothem area.",
+   "deck_does": "Uses the midpoint and angle-bisector properties of the isosceles central triangle and the right-triangle tangent ratio in the teacher notes. Shows the derived result of 20/tan 36° square units, about 27.53 square units, in the Observe, Explain and Model Building answer keys.",
+   "why": "These are textbook geometry facts and calculations from the given side-4 case, not readings from the paper or card. The exact expression is sufficient."
+  },
+  {
+   "slide": "Lesson at a glance",
+   "type": "missing_detail",
+   "sow_says": "Materials: PA7. Use the companion Student Materials and Teacher Materials Key.",
+   "deck_does": "Lists materials by who uses them and gives no quantities per group.",
+   "why": "The SoW gives no copy counts or quantities per group."
+  }
+ ],
+ "lesson_title_short": "Pentagon area",
+ "lesson_oneliner": "Help the planner decide when a five-sided design justifies an area formula.",
+ "purpose": [
+  "Use the PA7 design to show how regularity fixes the angles and gives five congruent triangles.",
+  "Derive the perpendicular height and use it with the perimeter to find the area from one side length.",
+  "Help learners explain why five equal sides alone are not enough and why a sloping length is not the height."
+ ],
+ "before_class": [
+  "Prepare the PA7 Student Materials and keep the companion Teacher Materials Key at hand.",
+  "Check that the PA7 schematic and its marks are legible in black and white.",
+  "Keep any actual PA7 template records separate from the exact design calculations.",
+  "Set aside board space for the prediction tally and the Driving Question Board.",
+  "Prepare notes in two colours for the Driving Question Board."
+ ],
+ "do_not_show": [
+  "Keep PA7 closed until learners have written and shared their predictions.",
+  "Do not show the worked PA7 angles, lengths or area until learners have recorded their own calculations.",
+  "Leave the answer to the hexagon question for Lesson 8."
+ ],
+ "is_practical": false,
+ "so_far": "We checked which height goes with a parallelogram base and when two rhombus area methods agree.",
+ "unit_map_titles": [
+  "Why must sides enclose the angle?",
+  "Can measurements check the sine-area method?",
+  "How does Heron use three sides?",
+  "Can three lengths form a triangle?",
+  "Which height belongs to a base?",
+  "When do rhombus methods agree?",
+  "How does regularity determine pentagon area?",
+  "Why split a regular hexagon?",
+  "What can area predict?",
+  "Which area claims survive?",
+  "Independent polygon area and application"
+ ],
+ "goals": [
+  "Derive the height of a central triangle and find the perimeter.",
+  "Determine the area of a regular pentagon from its side length.",
+  "Explain when the planner can use the area formula."
+ ],
+ "key_words": [
+  {
+   "word": "Pentagon",
+   "definition": "A polygon with five sides."
+  },
+  {
+   "word": "Perimeter",
+   "definition": "The total length around a shape."
+  },
+  {
+   "word": "Area",
+   "definition": "The space inside a flat shape, measured in square units."
+  }
+ ],
+ "safety": {
+  "title": "",
+  "rules": [],
+  "minutes": 0,
+  "notes": {
+   "do": [],
+   "say": [],
+   "wait_time": "",
+   "look_for": [],
+   "if_then": [],
+   "why_this_works": "",
+   "answer_key": [],
+   "science_note": ""
+  }
+ },
+ "glance": {
+  "rows": [
+   {
+    "group": "opening",
+    "minutes": 2,
+    "what": "Locate Lesson 7 and read the goals and key words."
+   },
+   {
+    "group": "predict",
+    "minutes": 4,
+    "what": "Predict, share reasons and vote on whether equal sides suffice."
+   },
+   {
+    "group": "observe",
+    "minutes": 9,
+    "what": "Derive angles and apothem; calculate the side-4 perimeter and area."
+   },
+   {
+    "group": "observe",
+    "minutes": 5,
+    "what": "STOP at minute 16 - CFU on common perpendicular height"
+   },
+   {
+    "group": "explain",
+    "minutes": 9,
+    "what": "Revise predictions and justify height, area and regularity to the planner."
+   },
+   {
+    "group": "dqb",
+    "minutes": 4,
+    "what": "Post PA7 evidence, vote and ask a regular hexagon question."
+   },
+   {
+    "group": "model",
+    "minutes": 6,
+    "what": "Revise models individually, cite PA7 evidence and predict for the hexagon."
+   },
+   {
+    "group": "summary",
+    "minutes": 1,
+    "what": "Review PA7 findings and advise the planner."
+   }
+  ],
+  "materials": [
+   "Pairs: PA7 Student Materials",
+   "Learners: exercise books and pens in different colours",
+   "Groups: notes in two colours for the question board",
+   "Teacher: companion Teacher Materials Key and classroom board"
+  ],
+  "fallback": "If PA7 copies are short, project the schematic or sketch it on the board for learners to copy and label. Use the given side length. Write ‘not measured’ for any template reading not taken.",
+  "resource_notes": [],
+  "big_ideas": [
+   "A regular pentagon splits into five congruent triangles with the same perpendicular height, so its area is half its perimeter times that height."
+  ]
+ },
+ "summary": {
+  "observe_prompt": "Use your PA7 drawing to show what you found for the side-4 design.",
+  "learn_prompt": "Link the equal angles and matching triangles to regularity.",
+  "explain_prompt": "Tell the planner how you found the area and when the method applies.",
+  "next_lesson": "Try the central-triangle method on a regular hexagon.",
+  "answer_observe": "In PA7, the lines from O to the vertices split the pentagon into five triangles. The dashed line OM meets side AB at a right angle. Using the given side length of 4 units, I calculated an area of 20/tan 36° square units. This was a design calculation, not a measurement from the drawing.",
+  "answer_learn": "A regular pentagon has equal sides and equal interior angles. Its symmetry gives five congruent central triangles. Each central angle is 360°/5 = 72°. The perpendicular to the midpoint of a side halves that angle, giving 72°/2 = 36°.",
+  "answer_explain": "The half-side is 4/2 = 2 units. In the right triangle, tan 36° = 2/a, so the apothem a is 2/tan 36° units. The perimeter is 5 × 4 = 20 units. Adding the five triangle areas gives half the perimeter times the apothem: (20/2) × (2/tan 36°) = 20/tan 36° square units, about 27.53 square units. The planner must check that the angles as well as the sides are equal and use the perpendicular height, not the sloping line to a vertex.",
+  "reflection": [
+   "Which learners justified regularity rather than relying on five equal sides alone?",
+   "Who identified the perpendicular height and gave the calculated area in square units?",
+   "Did learners keep any actual template readings separate from design values and mark untaken readings ‘not measured’?",
+   "Was the schematic legible, and did pairs finish the side-4 calculation before the check?",
+   "Which question from the Driving Question Board should open the hexagon lesson?"
+  ],
+  "minutes": 1,
+  "notes": {
+   "do": [
+    "Ask learners to use their finished models to answer the three prompts briefly.",
+    "Scan two responses for square units and a clear limit on the formula.",
+    "Set the table for homework if learners need more time."
+   ],
+   "say": [
+    "Use your PA7 working to tell the planner what to check about the shape and which line to use as the height."
+   ],
+   "wait_time": "",
+   "look_for": [],
+   "if_then": [],
+   "why_this_works": "The summary checks whether learners can explain why the calculation works, not just report the area.",
+   "answer_key": [],
+   "science_note": ""
+  }
+ },
+ "unit_map_notes": {
+  "do": [
+   "Point to Lessons 6 and 7 on the map."
+  ],
+  "say": [
+   "Last time we checked when two rhombus area methods agree. Today we’ll check what the planner needs to know before using a pentagon area formula."
+  ],
+  "wait_time": "",
+  "look_for": [],
+  "if_then": [],
+  "why_this_works": "It carries forward the habit of checking the shape and its dimensions before choosing a formula.",
+  "answer_key": [],
+  "science_note": ""
+ },
+ "goals_notes": {
+  "do": [
+   "Read the goals and key words once.",
+   "Save the conditions for regularity and the name of the height for after learners have worked with PA7."
+  ],
+  "say": [
+   "You’ll work out the area from a side length, then explain when the planner can trust that calculation."
+  ],
+  "wait_time": "",
+  "look_for": [],
+  "if_then": [],
+  "why_this_works": "Learners know what their final explanation needs to do without hearing the answer to the prediction.",
+  "answer_key": [],
+  "science_note": ""
+ },
+ "cfu_expected": [
+  "C1"
+ ],
+ "cfu_held": []
+}
