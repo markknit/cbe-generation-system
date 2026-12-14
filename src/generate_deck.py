@@ -218,6 +218,16 @@ MATHS_RULES = ("This is a MATHEMATICS lesson: these rules add to the manual. (1)
                "(3) Where the lesson plan has learners use a calculator or a table of values, say so in DO and in the materials. Give worked values exactly as the lesson plan has them; never invent a number. (4) Kenyan contexts, plain English, British spelling.")
 
 
+GS_PHYSICS_ASSESSMENT_UNITS = {"ARES-U-9TQCRW8B", "ARES-U-F59Y1QEG", "ARES-U-RVZAHKQ2", "ARES-U-05N00KRY"}
+GS_PHYSICS_ASSESSMENT_RULES = (
+    "Preserve the released CFU wording and the assessment convention for this unit. "
+    "Use supplied sample data and hand-calculable numbers in the checks and paper assessment. "
+    "Describe their setups in words or tables. Do not add calculator or drawing steps to these assessments. "
+    "Keep source-required lesson diagrams, investigations and actual records in the teaching phases. "
+    "When the released wording names a current detector, retain that term."
+)
+
+
 def drivingQ(u):
     s = str(u.get("drivingQuestion", ""))
     m = re.search(r'DRIVING QUESTION:\s*["\u201c]([^"\u201d]+)["\u201d]', s, re.I)
@@ -241,6 +251,8 @@ def payload(data, lesson, resources, tpl_labels, data_path=None):
         "figure_families_you_may_use": figure_docs(),
         "required_figures": required_figures(data_path, lesson["number"]),
         "cfus_to_place": [cfu_data.placement(c) for c in cfu_data.cfus_for(lesson.get("lessonId", "")) if not cfu_data.holds(c)],
+        **({"released_assessment_rules": GS_PHYSICS_ASSESSMENT_RULES}
+           if data["META"].get("unitId") in GS_PHYSICS_ASSESSMENT_UNITS else {}),
         **({"mathematics_rules": MATHS_RULES} if is_maths(data["META"].get("subject")) else {}),
         "icon_names_you_may_use": icon_names(),
         "existing_illustrations_reuse_these_ids_when_they_fit": art_catalogue(),
