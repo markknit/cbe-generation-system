@@ -40,8 +40,11 @@ def student_materials(data_path, lesson):
     return material_sections(data_path, lesson, "StudentMaterials")
 
 
-def review_materials(data_path, lesson):
-    return {
+def review_materials(data_path, lesson, include_assessment=False):
+    materials = {
         "student_materials": student_materials(data_path, lesson),
         "materials_teacher_key": material_sections(data_path, lesson, "MaterialsTeacherKey"),
     }
+    if include_assessment:
+        materials["assessment_materials"] = material_sections(data_path, lesson, "AssessmentMaterials")
+    return materials

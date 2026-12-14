@@ -250,11 +250,16 @@ def payload(data, lesson, resources, tpl_labels, data_path=None):
     L = {k: v for k, v in lesson.items() if k != "resourceLinks"}
     others = [{"number": l["number"], "title": l["title"], "duration": l["duration"], "overview": l["overview"]} for l in data["LESSONS"]]
     u = data["UNIT"]
-    materials = review_materials(data_path, lesson) if data_path else {}
+    final_lesson = lesson["number"] == len(data["LESSONS"])
+    materials = review_materials(data_path, lesson, include_assessment=final_lesson) if data_path else {}
+    final_explanation = data.get("FINAL_EXPLANATION") if final_lesson else None
     return {
         "lesson_length_minutes": lesson_length(lesson),
         **({"sow_companions": materials, "materials_teacher_key_usage": "Use these answers only in private teacher notes."}
            if any(materials.values()) else {}),
+        **({"final_explanation": final_explanation,
+            "final_explanation_usage": "Use when this lesson calls for the final explanation. Keep exemplars and rubric scores private and observe the source’s timing and independent-work rules."}
+           if final_explanation else {}),
         "lesson_number": lesson["number"], "lessons_in_sub_strand": len(data["LESSONS"]),
         "meta": data["META"],
         "unit": {"phenomenon": u["phenomenon"], "drivingQuestion": drivingQ(u), "substrand": u["substrand"], "strand": u["strand"],
