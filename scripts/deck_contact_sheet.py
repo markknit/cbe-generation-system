@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -22,11 +23,17 @@ from PIL import Image, ImageDraw
 
 def render(deck, tmp, width):
     profile = Path(tmp, "lo_profile").as_uri()
-    subprocess.run(["soffice", f"-env:UserInstallation={profile}", "--headless", "--convert-to", "pdf", "--outdir", tmp, deck], check=True,
+    pdf_filter = 'pdf:impress_pdf_Export:{"ExportHiddenSlides":{"type":"boolean","value":"true"}}'
+    subprocess.run(["soffice", f"-env:UserInstallation={profile}", "--headless", "--convert-to", pdf_filter, "--outdir", tmp, deck], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
     pdf = os.path.join(tmp, os.path.splitext(os.path.basename(deck))[0] + ".pdf")
     subprocess.run(["pdftoppm", "-png", "-scale-to-x", str(width), "-scale-to-y", "-1", pdf, os.path.join(tmp, "p")], check=True, timeout=300)
-    return sorted(glob.glob(os.path.join(tmp, "p-*.png")), key=lambda p: int(p.rsplit("-", 1)[1].split(".")[0]))
+    pages = sorted(glob.glob(os.path.join(tmp, "p-*.png")), key=lambda p: int(p.rsplit("-", 1)[1].split(".")[0]))
+    with zipfile.ZipFile(deck) as pptx:
+        expected = sum(name.startswith("ppt/slides/slide") and name.endswith(".xml") for name in pptx.namelist())
+    if len(pages) != expected:
+        raise RuntimeError(f"rendered {len(pages)} of {expected} slides, including hidden slides")
+    return pages
 
 
 def cuda_thumbnails(images, width):
