@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """grade10_checks.py - re-run every automated deck check on the finished lessons of one or more deck_batch runs. No model call.
 
-  python3 scripts/grade10_checks.py --run RUN [--run RUN ...] [--sheets DIR] [--json OUT]
+  python3 scripts/grade10_checks.py --run RUN [--run RUN ...] [--sheets DIR [--cuda-sheets]] [--json OUT]
 
 Per finished lesson (stage done), on the saved deck and spec:
   V    validate_deck.js (C1-C8 CFU rules, L7 quiz links, N1 notes language and the rest) - ERROR lines
@@ -13,6 +13,7 @@ Per finished lesson (stage done), on the saved deck and spec:
   HELD no held CFU (P1 RESERVE / do not release) appears in the spec's CFU slides
 Once per call: stamp_ids.py --check on each spec root, check_cfu_ids.py --prepost, SHA256SUMS written beside the decks of each unit.
 --sheets DIR also writes one contact sheet per deck (scripts/deck_contact_sheet.py).
+--cuda-sheets requires CUDA for contact-sheet thumbnail resizing.
 Exit 1 if any check fails.
 """
 import argparse
@@ -86,8 +87,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", action="append", required=True)
     ap.add_argument("--sheets", default="")
+    ap.add_argument("--cuda-sheets", action="store_true")
     ap.add_argument("--json", default="")
     a = ap.parse_args()
+    if a.cuda_sheets and not a.sheets:
+        ap.error("--cuda-sheets requires --sheets")
     rows, fails = [], 0
     spec_roots, deck_dirs, decks = set(), set(), []
     for r in a.run:
@@ -116,9 +120,14 @@ def main():
         fails += rc != 0
         print(f"SHA256SUMS {os.path.relpath(d, ROOT)}: {n} deck(s), verify exit {rc}")
     if a.sheets:
-        rc, txt = run([sys.executable, "scripts/deck_contact_sheet.py", *decks, "--out", a.sheets])
+        cmd = [sys.executable, "scripts/deck_contact_sheet.py", *decks, "--out", a.sheets]
+        if a.cuda_sheets:
+            cmd.append("--cuda")
+        rc, txt = run(cmd)
         fails += rc != 0
         print(f"contact sheets: {txt.count('OK ')} written to {a.sheets}, {txt.count('FAIL')} failed")
+        if a.cuda_sheets or rc:
+            print(txt.rstrip())
     done = sum(r["checked"] for r in rows)
     print(f"SUMMARY: {done} lesson(s) checked, {sum(1 for r in rows if r['checked'] and not any(r['checks'].values()))} pass all lesson checks, "
           f"{len(rows) - done} not checked (not done, or kept from an earlier run with no deck built here); overall {'FAIL' if fails else 'PASS'}")
