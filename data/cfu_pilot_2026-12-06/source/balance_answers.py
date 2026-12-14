@@ -37,6 +37,20 @@ def _same(a, b):
 # released letter moves (seeded_order for any other unit is unchanged).
 CLOSE_LIMIT = {'gensci_1_1': 0.5}
 
+# Re-lettering pass (P0 brief 20261214T035603Z-P1; Mark's decision 2026-12-14): the units whose letters still came from the shared
+# CYCLE get their own order. scripts/reletter/cfu_reorder.py writes them to source/cfu_orders_reletter.json:
+#   cycles       unit -> new order; used for a LEGACY unit instead of CYCLE / CYCLES, so re-running this script on it changes nothing;
+#   close_limit  per-unit closeness limit where the 40% rule cannot be met (short units); merged into CLOSE_LIMIT for --check;
+#   legacy_orders_before  the LEGACY units' orders before the pass. seeded_order compares with these (not the new files), so
+#                re-running a SEEDED unit still gives the letters it was released with.
+RELETTER, LEGACY_FROZEN = {}, None
+_ov = H + 'source/cfu_orders_reletter.json'
+try:
+    _o = json.load(open(_ov))
+    RELETTER = _o.get('cycles', {}); CLOSE_LIMIT.update(_o.get('close_limit', {})); LEGACY_FROZEN = _o.get('legacy_orders_before')
+except FileNotFoundError:
+    pass
+
 
 def too_close(a, b, limit=0.4):
     """The one closeness rule, used by both seeded_order and check_all: identical, or (over at least 6 shared positions) more than
@@ -67,7 +81,8 @@ def seeded_order(mod, unit_id, n):
     import hashlib
     if mod not in SEEDED: raise SystemExit(f'{mod}: add it to the end of SEEDED in balance_answers.py (build order) first')
     before = set(SEEDED[:SEEDED.index(mod)])
-    old = [(CYCLE * 4)[:n]] + [(c * 4)[:n] for c in CYCLES.values()] + [s for m, s in _orders() if m in LEGACY or m in before]
+    legacy = list(LEGACY_FROZEN.values()) if LEGACY_FROZEN else [s for m, s in _orders() if m in LEGACY]
+    old = [(CYCLE * 4)[:n]] + [(c * 4)[:n] for c in CYCLES.values()] + legacy + [s for m, s in _orders() if m in before]
     base = [l for i in range(n) for l in 'ABCD'[i % 4:i % 4 + 1]]  # n//4 or n//4+1 of each letter
     for t in range(200000):
         h = hashlib.sha256(f'{unit_id}:{t}'.encode()).digest()
@@ -85,7 +100,8 @@ def check_all():
     rows = _orders()
     bad = 0
     for i, (m, s) in enumerate(rows):
-        if m in LEGACY: continue
+        if m in LEGACY and m not in RELETTER: continue
+        if m in RELETTER and s != (RELETTER[m] * 4)[:len(s)]: print('NOT ITS RELETTER ORDER', m, s, RELETTER[m]); bad += 1
         n = len(s); cnt = [s.count(l) for l in 'ABCD']
         if max(cnt) - min(cnt) > 1: print('UNBALANCED', m, s); bad += 1
         if any(s[k] == s[k + 1] for k in range(n - 1)): print('REPEAT', m, s); bad += 1
@@ -94,7 +110,7 @@ def check_all():
             if m2 == m: continue
             if too_close(s, s2, max(CLOSE_LIMIT.get(m, 0.4), CLOSE_LIMIT.get(m2, 0.4))):
                 print('TOO CLOSE', m, s, m2, s2, '%d/%d' % _same(s, s2)); bad += 1
-    new = [(m, s) for m, s in rows if m not in LEGACY]
+    new = [(m, s) for m, s in rows if m not in LEGACY or m in RELETTER]
     print(f'{len(rows)} units; {len(new)} with their own order:', ', '.join(f'{m} {s}' for m, s in new) or '-')
     print('CHECK', 'FAIL' if bad else 'PASS', bad)
     return bad
@@ -115,7 +131,7 @@ def remap_text(s, mp):
     return s
 for mod in sys.argv[1:]:
     f = H + f'substrands/{mod}.json'; j = json.load(open(f))
-    if mod in LEGACY: cyc = CYCLES.get(mod, CYCLE)
+    if mod in LEGACY: cyc = RELETTER.get(mod) or CYCLES.get(mod, CYCLE)
     else: cyc = seeded_order(mod, j['unitId'], len(j['cfus']))
     for k, c in enumerate(j['cfus']):
         tgt = cyc[k % len(cyc)]; cur = c['answer']

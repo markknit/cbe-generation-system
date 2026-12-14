@@ -1,0 +1,2026 @@
+{
+ "note": "Reviewed classification of option letters that letterrefs.py cannot classify by itself (P0 brief 20261214T035603Z-P1). keep: the letter is a label in the question context (bottle C, specimen D, point A, blood group B, Agree/Disagree \"D D A\", ...), reviewed by hand on the 2026-12-14 files. item: the letters in group \"lets\" are option letters of that item (_self = the CFU's own options). seq: group \"seq\" is a list of names in option order, permuted with the item. replace: fixed wording for one reviewed letter move (requires_map), else the script stops. A new unclassified letter (e.g. after teacher changes) stops the scripts; review it and add a rule here (the scripts print a suggested keep regex).",
+ "rules": [
+  {
+   "unit": "phys_3_2",
+   "doc": "BuildLog",
+   "re": "Q5 (?P<lets>D) and 5c A use the misconception",
+   "item": "5b",
+   "why": "\"Q5 D\" is option D of 5b (the next lines say \"Q5b D\")"
+  },
+  {
+   "unit": "phys_3_3",
+   "doc": "BuildLog",
+   "re": "Q6 gives claims in the order Akinyi, Mwende, Kiprop so that the correct claim is B\\.",
+   "item": "6b",
+   "requires_map": {
+    "B": "A"
+   },
+   "replace": "Q6 gives the claims in the order Akinyi, Mwende, Kiprop (stem and 6a); in 6b the correct claim, Mwende's, is A.",
+   "why": "the name order describes the stem and 6a, which do not change; only the 6b letter moves (review 2026-12-14)"
+  },
+  {
+   "unit": "gensci_1_7",
+   "doc": "source",
+   "re": "Opening windows \\((?P<lets>[A-D])\\) helps an airborne route",
+   "item": "2b",
+   "why": "option D of 2b"
+  },
+  {
+   "unit": "gensci_3_3",
+   "doc": "source",
+   "re": "option (?P<lets>[A-D]) is wrong because it says only sound reflects",
+   "item": "3b",
+   "why": "note 4 is about 3b"
+  },
+  {
+   "unit": "chem_1_3",
+   "doc": "cfu",
+   "re": "worksheet; (?P<lets>[A-D]) is balanced for Cl only",
+   "item": "_self",
+   "why": "the CFU's own option D"
+  },
+  {
+   "unit": "math_2_1",
+   "doc": "cfu",
+   "re": "\\ side\\ of\\ O\\ as\\ A\\ or\\ the\\ opposi",
+   "keep": true
+  },
+  {
+   "unit": "math_2_1",
+   "doc": "cfu",
+   "re": "each\\.\\ Draw\\ O,\\ A\\ and\\ the\\ ray\\ t",
+   "keep": true
+  },
+  {
+   "unit": "math_2_1",
+   "doc": "cfu",
+   "re": "e\\ ray\\ through\\ A\\.\\ Ask:\\ \"If\\ the",
+   "keep": true
+  },
+  {
+   "unit": "math_2_2",
+   "doc": "cfu",
+   "re": "e\\ midpoint\\ of\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_2",
+   "doc": "cfu",
+   "re": "at\\ is\\ the\\ area\\ of\\ B\\?",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "cfu",
+   "re": "oint\\ to\\ O\\ and\\ A\\.\\ Ask:\\ \"If\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "cfu",
+   "re": "\\.\\ Ask:\\ \"If\\ A\\ is\\ 4\\ cm\\ from\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "cfu",
+   "re": "ers\\ do\\ Tasks\\ A\\ to\\ C\\.",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "cfu",
+   "re": "A\\ to\\ C\\ in\\ their\\ exer",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "cfu",
+   "re": "rief\\ of\\ Tasks\\ A\\ to\\ C",
+   "keep": true
+  },
+  {
+   "unit": "math_2_4",
+   "doc": "cfu",
+   "re": "2\\ ask\\ for\\ sin\\ A,\\ tan\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_4",
+   "doc": "cfu",
+   "re": ",\\ tan\\ C\\ and\\ cos\\ N\\ fro",
+   "keep": true
+  },
+  {
+   "unit": "math_2_6",
+   "doc": "cfu",
+   "re": "formula\\ at\\ centre\\ A\\?",
+   "keep": true
+  },
+  {
+   "unit": "math_2_6",
+   "doc": "cfu",
+   "re": "two\\ angles\\ at\\ A\\.\\ Ask:\\ \"Which\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_6",
+   "doc": "cfu",
+   "re": "bout\\ the\\ angle\\ at\\ B\\.",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "cfu",
+   "re": "nds\\ and\\ South\\ B\\);\\ the\\ CFU\\ use",
+   "keep": true
+  },
+  {
+   "unit": "math_2_9",
+   "doc": "cfu",
+   "re": "nit's\\ puzzle\\ \\(B\\ leads\\ at\\ 30\\ k",
+   "keep": true
+  },
+  {
+   "unit": "math_2_9",
+   "doc": "cfu",
+   "re": "she\\ gained\\ on\\ B\\ and\\ overtook\\.",
+   "keep": true
+  },
+  {
+   "unit": "math_2_9",
+   "doc": "cfu",
+   "re": "\\ reasoning:\\ \"B\\ was\\ ahead,\\ so",
+   "keep": true
+  },
+  {
+   "unit": "math_2_9",
+   "doc": "cfu",
+   "re": "was\\ ahead,\\ so\\ B\\ is\\ faster\"\\ \\(M",
+   "keep": true
+  },
+  {
+   "unit": "math_3_2",
+   "doc": "cfu",
+   "re": "on\\ 1\\ or\\ 2\\ and\\ B\\ wins\\ on\\ 3\\ onl",
+   "keep": true
+  },
+  {
+   "unit": "math_3_2",
+   "doc": "cfu",
+   "re": "\\ chance\\.\\ Here\\ A\\ has\\ 2/6\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_3_2",
+   "doc": "cfu",
+   "re": "\\ has\\ 2/6\\ and\\ B\\ has\\ 1/6,\\ so\\ i",
+   "keep": true
+  },
+  {
+   "unit": "math_3_2",
+   "doc": "cfu",
+   "re": "g\\ numbers\\ for\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_3_2",
+   "doc": "cfu",
+   "re": "\\ and\\ B\\ under\\ a\\ row\\ o",
+   "keep": true
+  },
+  {
+   "unit": "math_3_2",
+   "doc": "cfu",
+   "re": "faces\\ win\\ for\\ A\\?\\ For\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_3_2",
+   "doc": "cfu",
+   "re": "\\?\\ For\\ B\\?\\ Are\\ the\\ chan",
+   "keep": true
+  },
+  {
+   "unit": "math_3_2",
+   "doc": "cfu",
+   "re": "n\\ 1,\\ 2,\\ 3\\ and\\ B\\ on\\ 4,\\ 5,\\ 6\\.",
+   "keep": true
+  },
+  {
+   "unit": "essmath_1_2",
+   "doc": "cfu",
+   "re": "A\\ to\\ C,\\ before\\ the\\ c",
+   "keep": true
+  },
+  {
+   "unit": "essmath_1_1",
+   "doc": "cfu",
+   "re": "ing:\\ \"BODMAS:\\ D\\ after\\ M\"\\ \\(M5\\)",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_5",
+   "doc": "cfu",
+   "re": "ger\\ from\\ O\\ to\\ A,\\ then\\ from\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_5",
+   "doc": "cfu",
+   "re": "\\ A,\\ then\\ from\\ A\\ to\\ B",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_5",
+   "doc": "cfu",
+   "re": "A\\ to\\ B\\.\\ Ask:\\ \"Which\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_4",
+   "doc": "cfu",
+   "re": "o\\ columns\\ for\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_4",
+   "doc": "cfu",
+   "re": "\\ and\\ B\\.\\ Ask:\\ \"Which\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_8",
+   "doc": "cfu",
+   "re": "(?<=\\. )A: 200 − 20 = 180",
+   "keep": true,
+   "why": "context label; written by hand so the CFU's own 'X. ' prefix is not inside the rule"
+  },
+  {
+   "unit": "essmath_2_8",
+   "doc": "cfu",
+   "re": "0\\ −\\ 20\\ =\\ 180\\.\\ B:\\ 150\\ −\\ 7\\.50\\ =",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_8",
+   "doc": "cfu",
+   "re": "\\ =\\ 142\\.50,\\ so\\ B\\ is\\ cheaper\\.",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "cfu",
+   "re": "ch\\ draw\\ gives\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "cfu",
+   "re": "\\ and\\ B\\ an\\ equal\\ chan",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "cfu",
+   "re": "d\\ and\\ a\\ token\\ \\(A\\ or\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "cfu",
+   "re": "\\(A\\ or\\ B\\)\\ is\\ drawn\\.\\ A",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "cfu",
+   "re": "ity\\ of\\ H\\ with\\ A\\ is\\ 1/2\\ ×\\ 1/2\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "cfu",
+   "re": "\"head\\ but\\ not\\ A\"\\ \\(M8\\)\\.",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "cfu",
+   "re": "ne\\ of\\ head\\ or\\ A\\.\\ Ask:\\ \"How\\ ma",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_4",
+   "doc": "cfu",
+   "re": "\\ Area\\ =\\ ½ab\\ sin\\ C,\\ C",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_4",
+   "doc": "cfu",
+   "re": "\\ C,\\ C\\ is\\ the\\ angle\\ b",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_4",
+   "doc": "cfu",
+   "re": "height\\ to\\ ½ab\\ sin\\ C\\.",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_4",
+   "doc": "cfu",
+   "re": "eight\\ and\\ ½ab\\ sin\\ C\\)",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "0\\ cm\\.\\ What\\ is\\ tan\\ D\\?",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "e\\ triangle\\ O,\\ A\\ and\\ H\\ from\\ an",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "Write\\ tan\\ =\\ O/A,\\ then\\ put\\ in\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "ight\\ angle\\ at\\ C;\\ AC\\ =\\ 8\\ cm,\\ B",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "6\\ is\\ opposite\\ A\\ and\\ adjacent\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "d\\ adjacent\\ to\\ B,\\ and\\ AB\\ =\\ 10\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "C\\ is\\ opposite\\ A\\ and\\ adjacent\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "d\\ adjacent\\ to\\ B,\\ so\\ sin\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "asoning:\\ \"tan\\ A\\ is\\ 6\\ over\\ som",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "\"6\\ is\\ next\\ to\\ A\"\\ \\(M1\\)\\.",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "e\\.\\ Ask:\\ \"From\\ A,\\ what\\ is\\ BC\\ c",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "\\ called\\?\\ From\\ B\\?\"\\ Then\\ ask\\ on",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "ch\\ ratio\\ uses\\ A\\ and\\ H\\?\"\\ Then\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "\\ right\\ angle\\ at\\ C\\.\\ A",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "\\.\\ From\\ A:\\ AC\\ is\\ adjace",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "C\\ ÷\\ AB\\ is\\ sin\\ A;\\ cos\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "cfu",
+   "re": "ach\\.\\ Label\\ O,\\ A\\ and\\ H\\ from\\ an",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_1",
+   "doc": "cfu",
+   "re": "\\-ion\\ claims\\ for\\ B,\\ C",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_1",
+   "doc": "cfu",
+   "re": "\\ B,\\ C,\\ Si\\ and\\ the\\ no",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_3",
+   "doc": "cfu",
+   "re": "\\-metals;\\ each\\ C–H\\ bond\\ is\\ a\\ s",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_7",
+   "doc": "cfu",
+   "re": "me\\ height\\.\\ Is\\ B\\ a\\ scaled\\ copy",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_7",
+   "doc": "cfu",
+   "re": "\\ a\\ scaled\\ copy\\ of\\ A\\?",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_1",
+   "doc": "cfu",
+   "re": "\\ they\\ calculate\\ A,\\ B",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_1",
+   "doc": "cfu",
+   "re": "late\\ A,\\ B\\ and\\ C\\ with",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_1",
+   "doc": "cfu",
+   "re": "\\ and\\ C\\ with\\ metre\\ co",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_2",
+   "doc": "cfu",
+   "re": "when\\ they\\ solve\\ A,\\ B",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_2",
+   "doc": "cfu",
+   "re": "olve\\ A,\\ B\\ and\\ C\\ with",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_2",
+   "doc": "cfu",
+   "re": "\\ and\\ C\\ with\\ substitu",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_4",
+   "doc": "cfu",
+   "re": ";\\ P\\ =\\ W/t,\\ so\\ B\\ has\\ twice\\ the",
+   "keep": true
+  },
+  {
+   "unit": "chem_2_1",
+   "doc": "cfu",
+   "re": "to\\ Experiment\\ B\\.\\ Ask:\\ \"Did\\ yo",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "llent\\.\\ Leaves\\ C\\ are\\ 3\\ weeks\\ o",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "for\\ A\\ vs\\ B\\ and\\ D\\ vs\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "\\ vs\\ B\\ and\\ D\\ vs\\ C,\\ be",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "D\\ vs\\ C,\\ before\\ they\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "up\\ CER\\ on\\ why\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "A\\ and\\ D\\ lasted\\ but\\ B",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "D\\ lasted\\ but\\ B\\ and\\ C",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "\\ but\\ B\\ and\\ C\\ decayed",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "\\ and\\ leaves\\ C\\ and\\ asks\\ what",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "(?<=\\. )D is the oldest yet the best kept",
+   "keep": true,
+   "why": "context label; written by hand so the CFU's own 'X. ' prefix is not inside the rule"
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "\\ group\\ claims\\ \\(A\\ or\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "aims\\ \\(A\\ or\\ D;\\ B\\ or\\ C",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "ims\\ \\(A\\ or\\ D;\\ B\\ or\\ C\\)",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "s\\ fill\\ in\\ the\\ D\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "\\ and\\ C\\ comparison\\ ta",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "s'\\ row\\ of\\ the\\ D\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "\\ and\\ C\\ table\\.\\ Ask:\\ \"",
+   "keep": true
+  },
+  {
+   "unit": "bio_3_2",
+   "doc": "cfu",
+   "re": "\\ has\\ antigen\\ B\\ on\\ the\\ red\\ ce",
+   "keep": true
+  },
+  {
+   "unit": "bio_3_2",
+   "doc": "cfu",
+   "re": "\\ reasoning:\\ \"B\\ means\\ antigen",
+   "keep": true
+  },
+  {
+   "unit": "bio_3_2",
+   "doc": "cfu",
+   "re": "means\\ antigen\\ B\\ on\\ the\\ cells;",
+   "keep": true
+  },
+  {
+   "unit": "bio_3_2",
+   "doc": "cfu",
+   "re": "\\ reasoning:\\ \"A\\ is\\ on\\ the\\ cel",
+   "keep": true
+  },
+  {
+   "unit": "bio_3_2",
+   "doc": "cfu",
+   "re": "gives\\ antigen\\ A\\ to\\ group\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_3_2",
+   "doc": "cfu",
+   "re": "ells;\\ antigen\\ A\\ in\\ the\\ plasma",
+   "keep": true
+  },
+  {
+   "unit": "bio_3_2",
+   "doc": "cfu",
+   "re": "Antigen\\ B\\ on\\ the\\ red\\ ce",
+   "keep": true
+  },
+  {
+   "unit": "bio_3_2",
+   "doc": "cfu",
+   "re": "Antigen\\ A\\ on\\ the\\ red\\ ce",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_1",
+   "doc": "cfu",
+   "re": "y\\ area\\ \\(P\\ =\\ F/A\\)\\.\\ The\\ same\\ fo",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_1",
+   "doc": "cfu",
+   "re": "A\\ to\\ C\\ are\\ recorded\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_4",
+   "doc": "cfu",
+   "re": "A\\ to\\ C\\),\\ before\\ they",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_1",
+   "doc": "cfu",
+   "re": "Sulphur\\ D\\ and\\ iron\\ E\\ ar",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_1",
+   "doc": "cfu",
+   "re": "\\ \\(for\\ example\\ A\\ and\\ H\\)\\.\\ Ask:\\ ",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_3",
+   "doc": "cfu",
+   "re": "calcium\\ \\(both\\ A_r\\ 40\\)\\ are\\ on\\ ",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_3",
+   "doc": "cfu",
+   "re": "Potassium\\ \\(A_r\\ 39\\)\\ and\\ cal",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_3",
+   "doc": "cfu",
+   "re": "\\ and\\ calcium\\ \\(A_r\\ 40\\)\\ have\\ al",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_3",
+   "doc": "cfu",
+   "re": "ning:\\ \"Ca\\ and\\ C\\ match,\\ so\\ it\\ ",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_4",
+   "doc": "cfu",
+   "re": "eteach\\.\\ Write\\ C\\ as\\ 2,4\\ and\\ ci",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_4",
+   "doc": "cfu",
+   "re": "ms\\ for\\ H,\\ He,\\ C\\ and\\ Na\\ on\\ the",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "cfu",
+   "re": "nce\\ from\\ O\\ to\\ A,\\ because\\ poin",
+   "keep": true
+  },
+  {
+   "unit": "math_2_9",
+   "doc": "cfu",
+   "re": "B\\ was\\ faster\\ overall",
+   "keep": true
+  },
+  {
+   "unit": "math_2_9",
+   "doc": "cfu",
+   "re": "A\\ was\\ faster\\ over\\ th",
+   "keep": true
+  },
+  {
+   "unit": "math_2_9",
+   "doc": "cfu",
+   "re": "ght\\ up\\ and\\ passed\\ B\\.",
+   "keep": true
+  },
+  {
+   "unit": "math_2_9",
+   "doc": "cfu",
+   "re": "same\\ speed\\ as\\ B\\ throughout\\.",
+   "keep": true
+  },
+  {
+   "unit": "math_3_2",
+   "doc": "cfu",
+   "re": "No:\\ A\\ has\\ a\\ 2/6\\ chan",
+   "keep": true
+  },
+  {
+   "unit": "math_3_2",
+   "doc": "cfu",
+   "re": "/6\\ chance\\ and\\ B\\ has\\ a\\ 1/6\\ cha",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "C\\ is\\ young;\\ it\\ will\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "D\\ must\\ be\\ made\\ from\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "cfu",
+   "re": "C\\ rotted\\ because\\ it\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_1_2",
+   "doc": "source",
+   "re": "e;\\ key\\ table\\ “A:\\ M1\\ \\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_1_2",
+   "doc": "source",
+   "re": "ble\\ “A:\\ M1\\ \\ B:\\ M2\\ …”",
+   "keep": true
+  },
+  {
+   "unit": "math_2_1",
+   "doc": "source",
+   "re": "4\\.\\ L\\.S\\.F,\\ A\\.S\\.F\\ and\\ V\\.S\\.F",
+   "keep": true
+  },
+  {
+   "unit": "math_2_2",
+   "doc": "source",
+   "re": "letters\\ F,\\ H,\\ A,\\ Z",
+   "keep": true
+  },
+  {
+   "unit": "math_2_2",
+   "doc": "source",
+   "re": "A\\ has\\ one\\ line;\\ F\\ ha",
+   "keep": true
+  },
+  {
+   "unit": "math_2_2",
+   "doc": "source",
+   "re": "r\\ F\\ has\\ none,\\ A\\ has\\ one\\.\\ S2:\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "source",
+   "re": "\\ line\\ through\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "source",
+   "re": "\\ line\\ joining\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "source",
+   "re": "the\\ centre\\ is\\ C\\ \\(M6\\)\\.",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "source",
+   "re": "\\ \\(−1,\\ 3\\);\\ add\\ C:\\ \\(2,\\ 4\\)\\.\\ \\(−2,",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "source",
+   "re": "A\\ to\\ A′",
+   "keep": true
+  },
+  {
+   "unit": "math_2_3",
+   "doc": "source",
+   "re": "idistant\\ from\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_4",
+   "doc": "source",
+   "re": "t\\ angle\\ is\\ at\\ B,\\ AB\\ =\\ 3\\ cm,\\ B",
+   "keep": true
+  },
+  {
+   "unit": "math_2_4",
+   "doc": "source",
+   "re": "angles,\\ where\\ A\\ is\\ the\\ angle\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_4",
+   "doc": "source",
+   "re": "What\\ is\\ sin\\ A\\?",
+   "keep": true
+  },
+  {
+   "unit": "math_2_4",
+   "doc": "source",
+   "re": "What\\ is\\ tan\\ C\\?",
+   "keep": true
+  },
+  {
+   "unit": "math_2_4",
+   "doc": "source",
+   "re": "5\\ \\(right\\ angle\\ at\\ B\\)",
+   "keep": true
+  },
+  {
+   "unit": "math_2_5",
+   "doc": "source",
+   "re": "eaves\\ out\\ sin\\ C,\\ or\\ leaves\\ ou",
+   "keep": true
+  },
+  {
+   "unit": "math_2_5",
+   "doc": "source",
+   "re": "ice\\ \\(M2\\),\\ sin\\ C\\ left\\ out\\ \\(M3\\)",
+   "keep": true
+  },
+  {
+   "unit": "math_2_5",
+   "doc": "source",
+   "re": "\\),\\ and\\ ab\\ sin\\ C\\ for\\ a\\ paralle",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "ands\\ or\\ South\\ B\\?\\ Launching\\ th",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "A\\ is\\ the\\ point\\ \\(2,\\ 3",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "nt\\ \\(2,\\ 3\\)\\ and\\ B\\ is\\ the\\ point\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "he\\ vector\\ from\\ A\\ to\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "A\\ to\\ B\\ is\\ written\\ AB",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "he\\ vector\\ from\\ B\\ to\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "\\ vector\\ from\\ B\\ to\\ A\\.",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "e\\ journey\\ from\\ A\\ to\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "A\\ to\\ B,\\ so\\ you\\ take\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "he\\ end\\ point\\ \\(B\\)\\ minus\\ the\\ st",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "3\\)\\ =\\ \\(7,\\ 4\\)\\ =\\ B;\\ Otieno’s\\ vec",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "ver\\ −3\\)\\ takes\\ A\\ to\\ \\(−3,\\ −2\\),\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "\\ to\\ \\(−3,\\ −2\\),\\ not\\ B\\.",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "on\\ vectors\\ of\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "\\ and\\ B,\\ and\\ O\\ is\\ the",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "ck\\ by\\ starting\\ at\\ A\\.",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "n\\ 5:\\ start\\ at\\ A\\ and\\ add\\ the\\ v",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "\\ should\\ arrive\\ at\\ B\\.",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "or\\ BA\\.\\ Check:\\ A\\ \\+\\ \\(5\\ over\\ 3\\)\\ ",
+   "keep": true
+  },
+  {
+   "unit": "math_2_8",
+   "doc": "source",
+   "re": "ver\\ 3\\)\\ =\\ \\(7,\\ 4\\)\\ =\\ B\\.",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_5",
+   "doc": "source",
+   "re": "\\ its\\ two\\ ends\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_5",
+   "doc": "source",
+   "re": "\\ and\\ B\\.\\ Black\\ and\\ wh",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_4",
+   "doc": "source",
+   "re": "A\\ \\ Leafy\\ shoot",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_4",
+   "doc": "source",
+   "re": "B\\ \\ Leafy\\ shoot",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_4",
+   "doc": "source",
+   "re": "C\\ \\ No\\ shoot\\ \\(backgro",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_4",
+   "doc": "source",
+   "re": "D\\ \\ No\\ shoot\\ \\(backgro",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "source",
+   "re": "robability\\ of\\ A,\\ H\\ and\\ T\\ for\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "source",
+   "re": "A\\ and\\ B\\ are\\ independ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "source",
+   "re": "\\ and\\ B\\ are\\ independe",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "source",
+   "re": "A\\ and\\ B\\ can\\ both\\ hap",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "source",
+   "re": "\\ and\\ B\\ can\\ both\\ happ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "source",
+   "re": "A\\ and\\ B\\ cannot\\ both\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_2",
+   "doc": "source",
+   "re": "\\ and\\ B\\ cannot\\ both\\ h",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_2",
+   "doc": "source",
+   "re": "triangle\\ ABC\\ go\\ A,\\ B",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_2",
+   "doc": "source",
+   "re": "ABC\\ go\\ A,\\ B,\\ C\\ clock",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_2",
+   "doc": "source",
+   "re": "\\ B,\\ C\\ clockwise\\.\\ The",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_2",
+   "doc": "source",
+   "re": "\\ line\\ through\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_5",
+   "doc": "source",
+   "re": "A\\ \\ Germinating\\ maize",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_5",
+   "doc": "source",
+   "re": "B\\ \\ Germinating\\ groun",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_5",
+   "doc": "source",
+   "re": "C\\ \\ Yeast\\ in\\ a\\ sealed",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "tion\\ criterion;\\ A/B\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "n;\\ A/B\\ water\\ and\\ A/C",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "\\ A/B\\ water\\ and\\ A/C\\ t",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "\\ A/C\\ temperature\\ com",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "d\\ comparison:\\ A\\ against\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "\\ against\\ B\\ tests\\ water,\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "\\ tests\\ water,\\ A\\ against\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "\\ against\\ C\\ tests\\ tempera",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "erent\\ between\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "\\ and\\ C\\?\\ What\\ else\\ st",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "\\ context\\),\\ so\\ A\\ against\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_6",
+   "doc": "source",
+   "re": "\\ against\\ C\\ differs\\ only\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_4",
+   "doc": "source",
+   "re": "to\\ Area\\ =\\ ½ab\\ sin\\ C\\.",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_4",
+   "doc": "source",
+   "re": "ngle\\ \\(½ab\\ sin\\ C,\\ ½\\ ×\\ base\\ ×\\ h",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_4",
+   "doc": "source",
+   "re": "rea\\ =\\ ½ab\\ sin\\ C\\ with\\ the\\ angl",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_4",
+   "doc": "source",
+   "re": "rea\\ =\\ ½ab\\ sin\\ C,\\ the\\ angle\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_1",
+   "doc": "source",
+   "re": "\\ above\\ 40\\ and\\ B\\ shows\\ 10\\ abov",
+   "keep": true
+  },
+  {
+   "unit": "essmath_3_1",
+   "doc": "source",
+   "re": "\\ 10\\ above\\ 40:\\ B\\ sold\\ 50\\ \\(Less",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_4",
+   "doc": "source",
+   "re": "nnamed\\ except\\ C\\ \\(washing\\ soda",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_4",
+   "doc": "source",
+   "re": "C\\ \\(washing\\-soda\\ crys",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_1",
+   "doc": "source",
+   "re": "gle\\ is\\ similar\\ to\\ A\\?",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_1",
+   "doc": "source",
+   "re": "At\\ A,\\ the\\ first\\ poin",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "source",
+   "re": "ight\\ angle\\ at\\ C\\.\\ AB\\ =\\ 13\\ cm,\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "source",
+   "re": "ight\\ angle\\ at\\ B\\.\\ Angle\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "source",
+   "re": "ight\\ angle\\ at\\ C\\),\\ sides\\ by\\ th",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "source",
+   "re": "\\ down\\ to\\ B\\ is\\ greater\\ th",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "source",
+   "re": "levation\\ from\\ B\\ up\\ to\\ ",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "source",
+   "re": "tion\\ from\\ B\\ up\\ to\\ A\\.",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "source",
+   "re": "e\\ side\\ across\\ from\\ A",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "source",
+   "re": "ight\\ angle\\ at\\ C;\\ 13,\\ 5,\\ 12",
+   "keep": true
+  },
+  {
+   "unit": "essmath_2_3",
+   "doc": "source",
+   "re": "right\\ angle\\ at\\ B;\\ A\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_1",
+   "doc": "source",
+   "re": "ts\\ from\\ Z\\ and\\ A\\)\\ and\\ Lesson\\ 2",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_3",
+   "doc": "source",
+   "re": "Each\\ C\\ atom\\ bonded\\ t",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_5",
+   "doc": "source",
+   "re": "tieno\\ because\\ B\\ makes\\ more\\ \\(M",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_5",
+   "doc": "source",
+   "re": "es\\ the\\ table:\\ B\\ costs\\ KES\\ 2\\ 0",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_5",
+   "doc": "source",
+   "re": "ing\\ curve\\ for\\ A\\ and\\ a\\ steady\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_5",
+   "doc": "source",
+   "re": "teady\\ one\\ for\\ B,\\ both\\ ending\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_5",
+   "doc": "source",
+   "re": "ity\\ is\\ known;\\ B\\ is\\ faster\\ but",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_5",
+   "doc": "source",
+   "re": "A:\\ 40\\ °C",
+   "keep": true
+  },
+  {
+   "unit": "gensci_2_5",
+   "doc": "source",
+   "re": "B:\\ 60\\ °C",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_1",
+   "doc": "source",
+   "re": "ner\\ can\\ give;\\ B\\ needs\\ 150\\ N,\\ ",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_1",
+   "doc": "source",
+   "re": "A:\\ a\\ steering\\ wheel,",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_1",
+   "doc": "source",
+   "re": "ring\\ wheel,\\ centre\\ C",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_1",
+   "doc": "source",
+   "re": "o\\ the\\ left\\ of\\ C;\\ 20\\ N\\ down\\ at",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_1",
+   "doc": "source",
+   "re": "\\ the\\ right\\ of\\ C\\ \\(0\\.4\\ m\\ apart\\)",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_1",
+   "doc": "source",
+   "re": "B:\\ a\\ beam,\\ pivot\\ O",
+   "keep": true
+  },
+  {
+   "unit": "gensci_3_1",
+   "doc": "source",
+   "re": "C:\\ a\\ door,\\ hinge\\ H",
+   "keep": true
+  },
+  {
+   "unit": "gensci_1_1",
+   "doc": "source",
+   "re": "B\\ \\(a\\ health\\ research",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_2",
+   "doc": "BuildLog",
+   "re": "Stress\\ =\\ F\\ ÷\\ A\\ in\\ Pa,\\ strain",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "TeacherGuide",
+   "re": "C\\.O\\.G\\ and\\ stability:",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "TeacherGuide",
+   "re": "\\.\\ Or\\ compares\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "TeacherGuide",
+   "re": "\\ and\\ D:\\ 12\\ cm\\ wide\\ t",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "BuildLog",
+   "re": "Content:\\ C\\.O\\.G\\ and\\ stabi",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "BuildLog",
+   "re": "se\\ width\\ 12\\ cm\\ \\(A,\\ B",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "BuildLog",
+   "re": "12\\ cm\\ \\(A,\\ B,\\ C\\)\\ or\\ 1",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "BuildLog",
+   "re": ",\\ B,\\ C\\)\\ or\\ 18\\ cm\\ \\(D\\)",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "BuildLog",
+   "re": "\\)\\ or\\ 18\\ cm\\ \\(D\\);\\ sand\\ bag\\ 0\\.",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "BuildLog",
+   "re": "÷\\ CG\\ height\\)\\.\\ A:\\ arctan\\(6/8\\)\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "BuildLog",
+   "re": "=\\ 36\\.9°,\\ 37°\\.\\ B:\\ CG\\ =\\ \\(0\\.5×8\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "BuildLog",
+   "re": "=\\ 26\\.6°,\\ 27°\\.\\ C:\\ CG\\ =\\ \\(0\\.5×8\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "BuildLog",
+   "re": "=\\ 50\\.2°,\\ 50°\\.\\ D:\\ arctan\\(9/8\\)\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "BuildLog",
+   "re": "\\ empty\\ model\\ \\(C\\ above\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_1_5",
+   "doc": "BuildLog",
+   "re": "\\ above\\ A\\),\\ which\\ contr",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_1",
+   "doc": "TeacherGuide",
+   "re": "e\\ table\\ of\\ Z,\\ A\\ and\\ N\\ for\\ eac",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_1",
+   "doc": "TeacherGuide",
+   "re": "\\.\\ Or\\ compares\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_1",
+   "doc": "TeacherGuide",
+   "re": "\\ and\\ D:\\ the\\ lead\\ she",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_1",
+   "doc": "BuildLog",
+   "re": ",\\ isotope,\\ Z,\\ A,\\ N,\\ nuclide\\ n",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_1",
+   "doc": "BuildLog",
+   "re": "the\\ change\\ in\\ A\\ and\\ Z\\.",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_2",
+   "doc": "QuestionBooklet",
+   "re": "Current\\ and\\ P\\.D\\.\\ in\\ the\\ Dim\\ S",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_2",
+   "doc": "TeacherGuide",
+   "re": "Current\\ and\\ P\\.D\\.\\ in\\ the\\ Dim\\ S",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_2",
+   "doc": "BuildLog",
+   "re": "ge,\\ 1\\ V\\ =\\ 1\\ J/C;\\ e\\.m\\.f\\.\\ as\\ en",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_2",
+   "doc": "BuildLog",
+   "re": "tance,\\ R\\ =\\ ρL/A,\\ ammeter\\-volt",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_2",
+   "doc": "BuildLog",
+   "re": "6\\),\\ “removing\\ B\\ puts\\ out\\ ever",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_2",
+   "doc": "BuildLog",
+   "re": "Current\\ and\\ P\\.D\\.\\ in\\ the\\ Dim\\ S",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_2",
+   "doc": "BuildLog",
+   "re": "tivity\\ R\\ =\\ ρL/A\\ is\\ only\\ a\\ wor",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_2",
+   "doc": "BuildLog",
+   "re": "\\.25\\ V\\.\\ L6:\\ ρL/A\\ with\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_2",
+   "doc": "BuildLog",
+   "re": "tivity\\ R\\ =\\ ρL/A,\\ bridges,\\ app",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_3",
+   "doc": "BuildLog",
+   "re": "6\\ teaches\\ K\\ =\\ C\\ \\+\\ 273\\)\\.",
+   "keep": true
+  },
+  {
+   "unit": "phys_3_3",
+   "doc": "BuildLog",
+   "re": "on\\)\\.\\ The\\ same\\ B\\ value\\ reprodu",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "QuestionBooklet",
+   "re": "de\\ added,\\ and\\ C\\ has\\ more\\ than",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "QuestionBooklet",
+   "re": "has\\ more\\ than\\ B\\.\\ Bottles\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "QuestionBooklet",
+   "re": "e\\ same\\ gas\\ as\\ C\\ but\\ stands\\ in",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "TeacherGuide",
+   "re": "\\ 11\\ °C,\\ B\\ 13\\ °C,\\ C\\ 1",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "TeacherGuide",
+   "re": "\\ 13\\ °C,\\ C\\ 15\\ °C,\\ and",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "TeacherGuide",
+   "re": "°C,\\ and\\ D\\ only\\ 1\\ °C\\.",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "TeacherGuide",
+   "re": "o\\ \\(L4\\ Observe\\ C,\\ Explain;\\ L6\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "TeacherGuide",
+   "re": "xide\\ \\(L4\\ Observe\\ A\\)\\.",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "TeacherGuide",
+   "re": "\\.\\ Or\\ compares\\ C\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "TeacherGuide",
+   "re": "\\ and\\ D:\\ the\\ same\\ gas",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "°C;\\ B\\ \\(extra\\ CO2,\\ su",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "°C;\\ C\\ \\(more\\ extra\\ CO",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "°C;\\ D\\ \\(same\\ gas\\ as\\ C",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "\\ \\(same\\ gas\\ as\\ C,\\ shade\\)\\ 26\\ °",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "that\\ the\\ order\\ A\\ <\\ B",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "order\\ A\\ <\\ B\\ <\\ C\\ is\\ c",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "<\\ B\\ <\\ C\\ is\\ clear\\.\\ D\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "\\ is\\ clear\\.\\ D\\ stays\\ near\\ th",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "36\\ −\\ 25\\ =\\ 11,\\ B\\ 38\\ −\\ 25\\ =\\ 13,",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "38\\ −\\ 25\\ =\\ 13,\\ C\\ 40\\ −\\ 25\\ =\\ 15,",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "40\\ −\\ 25\\ =\\ 15,\\ D\\ 26\\ −\\ 25\\ =\\ 1\\.\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "ank\\.py\\ asserts\\ A\\ <\\ B",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "serts\\ A\\ <\\ B\\ <\\ C\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "\\ A\\ <\\ B\\ <\\ C\\ and\\ D\\ ≤\\ 2",
+   "keep": true
+  },
+  {
+   "unit": "phys_4_1",
+   "doc": "BuildLog",
+   "re": "\\ <\\ B\\ <\\ C\\ and\\ D\\ ≤\\ 2\\)\\.",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "TeacherGuide",
+   "re": "Says\\ that\\ atoms\\ A,\\ B",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "TeacherGuide",
+   "re": "\\ A,\\ B\\ and\\ E\\ are\\ all\\ ",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "TeacherGuide",
+   "re": "says\\ that\\ atoms\\ B,\\ C",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "TeacherGuide",
+   "re": "toms\\ B,\\ C\\ and\\ D\\ all\\ ",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "TeacherGuide",
+   "re": "\\ and\\ D\\ all\\ have\\ mass",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "TeacherGuide",
+   "re": "ys\\ that\\ atoms\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "TeacherGuide",
+   "re": "\\ and\\ D\\ both\\ have\\ 20\\ ",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "BuildLog",
+   "re": "9,\\ potassium\\.\\ B\\ 19,\\ 21,\\ 40,\\ p",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "BuildLog",
+   "re": "0,\\ potassium\\.\\ C\\ 18,\\ 22,\\ 40,\\ a",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "BuildLog",
+   "re": "2,\\ 40,\\ argon\\.\\ D\\ 20,\\ 20,\\ 40,\\ c",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "BuildLog",
+   "re": "\\ script\\)\\.\\ Atoms\\ B,\\ C",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "BuildLog",
+   "re": "toms\\ B,\\ C\\ and\\ D\\ shar",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "BuildLog",
+   "re": "\\ and\\ D\\ share\\ mass\\ nu",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "BuildLog",
+   "re": "ree\\ elements;\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "BuildLog",
+   "re": "\\ and\\ D\\ share\\ 20\\ neut",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "BuildLog",
+   "re": "\\ Q6\\ F\\ F\\ T\\.\\ Q7a:\\ D\\ D\\ ",
+   "keep": true
+  },
+  {
+   "unit": "chem_1_2",
+   "doc": "BuildLog",
+   "re": "6\\ F\\ F\\ T\\.\\ Q7a:\\ D\\ D\\ A\\.",
+   "keep": true
+  },
+  {
+   "unit": "chem_2_1",
+   "doc": "BuildLog",
+   "re": "\\ 2,\\ Ca\\ 1\\ =\\ 1,\\ C\\ 1\\ =\\ 1,\\ O\\ 3\\ =\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "hich\\ is\\ older,\\ D\\ or\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "D\\ or\\ C\\?\\ Which\\ looks\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "anges\\ do\\ that\\ C\\ never\\ had\\?'",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "Lesson\\ 8\\ \\(the\\ D\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "\\ and\\ C\\ comparison\\ ta",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "rson\\ who\\ made\\ D\\ do\\ that\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "\\ do\\ that\\ C\\ never\\ had\\?\\ Wh",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "store\\ losses:\\ B\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "\\ and\\ C\\ wasted\\ 23\\ ite",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "specimen\\ like\\ C\\ is\\ placed\\ in\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "store\\ losses\\ \\(B\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "TeacherGuide",
+   "re": "\\ and\\ C:\\ 23\\ items\\ was",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "BuildLog",
+   "re": "specimen\\ like\\ C\\ is\\ placed\\ in\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "BuildLog",
+   "re": ":\\ butterflies\\ A\\ and\\ herbarium",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "BuildLog",
+   "re": "\\ grasshoppers\\ B\\ and\\ leaves\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "BuildLog",
+   "re": "\\ and\\ leaves\\ C\\ decay\\ within\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "BuildLog",
+   "re": "unit\\ compares\\ D\\ with\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "BuildLog",
+   "re": "\\ with\\ C\\ but\\ never\\ a\\ w",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "BuildLog",
+   "re": "\\ unit's\\ boxes\\ A\\ and\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "BuildLog",
+   "re": "\\ and\\ B\\ without\\ reusi",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "BuildLog",
+   "re": "heir\\ numbers\\ \\(A:\\ 10\\ years,\\ 0\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "BuildLog",
+   "re": "f\\ 12\\ damaged;\\ B:\\ 12\\ weeks,\\ 6\\ ",
+   "keep": true
+  },
+  {
+   "unit": "bio_specimen",
+   "doc": "BuildLog",
+   "re": "rs\\ and\\ Leaves\\ C\\ Rotted\\ in\\ 3\\ W",
+   "keep": true
+  }
+ ]
+}
