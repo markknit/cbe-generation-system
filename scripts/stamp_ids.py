@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """stamp_ids.py - put unitId and lessonId at the TOP LEVEL of every L<n>.spec.json and L<n>.aids.json (coordination issue 23; Lesson3 reads them there).
 
-  python3 scripts/stamp_ids.py SPEC_ROOT [--check]
+  python3 scripts/stamp_ids.py SPEC_ROOT [--check] [--unit SUBJECT/SUBSTRAND ...]
 
 IDs are copied from the lesson data (`META.unitId`, `LESSONS[].lessonId`), spelled as there, and checked against data/id_ledger.json
 (active; the lesson belongs to the unit). A spec that already carries a different lessonId is an ERROR (it was authored for another lesson).
 The data file is chosen by subject (`META.subject` equals the spec folder name), never by glob order. Exit 1 on any problem; --check writes nothing.
 """
-import glob, json, os, re, sys
+import argparse, glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -58,9 +58,21 @@ def stamp(path, unit_id, lesson_id, write=True):
 
 
 def main():
-    root = os.path.abspath(sys.argv[1]); write = "--check" not in sys.argv
+    parser = argparse.ArgumentParser()
+    parser.add_argument("spec_root")
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--unit", action="append", default=[], metavar="SUBJECT/SUBSTRAND")
+    args = parser.parse_args()
+    root = os.path.abspath(args.spec_root)
+    write = not args.check
     errs, n = [], 0
-    for sp in sorted(glob.glob(os.path.join(root, "*", "*", "L*.spec.json"))):
+    specs = sorted(glob.glob(os.path.join(root, "*", "*", "L*.spec.json")))
+    if args.unit:
+        expected = set(args.unit)
+        specs = [sp for sp in specs if os.path.relpath(os.path.dirname(sp), root) in expected]
+        found = {os.path.relpath(os.path.dirname(sp), root) for sp in specs}
+        errs.extend(f"{unit}: no lesson specs found" for unit in sorted(expected - found))
+    for sp in specs:
         subj, sub, fn = sp.split(os.sep)[-3:]
         no = int(re.match(r"L(\d+)", fn).group(1))
         dp = data_for(subj, sub)

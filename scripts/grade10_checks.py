@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """grade10_checks.py - re-run every automated deck check on the finished lessons of one or more deck_batch runs. No model call.
 
-  python3 scripts/grade10_checks.py --run RUN [--run RUN ...] [--sheets DIR [--cuda-sheets]] [--json OUT]
+  python3 scripts/grade10_checks.py --run RUN [--run RUN ...] [--sheets DIR [--cuda-sheets]] [--unit-stamps] [--json OUT]
 
 Per finished lesson (stage done), on the saved deck and spec:
   V    validate_deck.js (C1-C8 CFU rules, L7 quiz links, N1 notes language and the rest) - ERROR lines
@@ -14,6 +14,7 @@ Per finished lesson (stage done), on the saved deck and spec:
 Once per call: stamp_ids.py --check on each spec root, check_cfu_ids.py --prepost, SHA256SUMS written beside the decks of each unit.
 --sheets DIR also writes one contact sheet per deck (scripts/deck_contact_sheet.py).
 --cuda-sheets requires CUDA for contact-sheet thumbnail resizing.
+--unit-stamps limits spec and aid ID checks to the units reviewed in this invocation.
 Exit 1 if any check fails.
 """
 import argparse
@@ -88,12 +89,13 @@ def main():
     ap.add_argument("--run", action="append", required=True)
     ap.add_argument("--sheets", default="")
     ap.add_argument("--cuda-sheets", action="store_true")
+    ap.add_argument("--unit-stamps", action="store_true")
     ap.add_argument("--json", default="")
     a = ap.parse_args()
     if a.cuda_sheets and not a.sheets:
         ap.error("--cuda-sheets requires --sheets")
     rows, fails = [], 0
-    spec_roots, deck_dirs, decks = set(), set(), []
+    spec_units, deck_dirs, decks = {}, set(), []
     for r in a.run:
         st = json.load(open(os.path.join(RUNS, r, "state.json")))
         for k, j in sorted(st["jobs"].items()):
@@ -103,14 +105,20 @@ def main():
             n_bad = sum(len(v) for v in c.values())
             fails += n_bad > 0
             rows.append({"run": r, "key": k, "stage": "done", "checked": True, "clean_build": j.get("clean"), "checks": c})
-            spec_roots.add(os.path.dirname(os.path.dirname(os.path.dirname(j["spec_path"]))))
+            unit_dir = os.path.dirname(j["spec_path"])
+            spec_root = os.path.dirname(os.path.dirname(unit_dir))
+            spec_units.setdefault(spec_root, set()).add(os.path.relpath(unit_dir, spec_root))
             deck_dirs.add(os.path.dirname(j["deck_path"])); decks.append(j["deck_path"])
             print(f"{'OK  ' if not n_bad else 'FAIL'} {k:52s} " + " ".join(f"{x}={len(v)}" for x, v in c.items()))
             for x, v in c.items():
                 for m in v[:5]:
                     print(f"       {x}: {m[:200]}")
-    for sr in sorted(spec_roots):
-        rc, txt = run([sys.executable, "scripts/stamp_ids.py", sr, "--check"])
+    for sr, units in sorted(spec_units.items()):
+        cmd = [sys.executable, "scripts/stamp_ids.py", sr, "--check"]
+        if a.unit_stamps:
+            for unit in sorted(units):
+                cmd.extend(["--unit", unit])
+        rc, txt = run(cmd)
         fails += rc != 0
         print(f"stamp_ids --check {os.path.relpath(sr, ROOT)}: exit {rc}: {txt.strip().splitlines()[-1] if txt.strip() else ''}")
     rc, txt = run([sys.executable, "scripts/check_cfu_ids.py", "--prepost"])
