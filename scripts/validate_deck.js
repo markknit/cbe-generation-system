@@ -84,7 +84,11 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
   const hasSafety = kinds[expectHead.length] === 'safety';
   if (spec.is_practical && !hasSafety) E('S12', 6, 'practical lesson without a Safety slide (Manual s9)');
   if (!spec.is_practical && hasSafety) W('S12', 6, 'Safety slide on a lesson not flagged as a practical');
-  slides.forEach((s, i) => { const want = kinds[i] === 'how' || kinds[i] === 'glance' || kinds[i] === 'resources'; if (s.hidden !== want) E('S1', i + 1, `slide ${i + 1} (${kinds[i]}) hidden=${s.hidden}, expected ${want}`); });
+  slides.forEach((s, i) => {
+    const kind = kinds[i];
+    const want = ['how', 'glance', 'resources'].includes(kind) || (kind === 'summary' && spec.summary.teacher_only === true);
+    if (s.hidden !== want) E('S1', i + 1, `slide ${i + 1} (${kind}) hidden=${s.hidden}, expected ${want}`);
+  });
   const firstPhase = kinds.indexOf('phase');
   const phaseSeq = slides.map((s, i) => (kinds[i] === 'phase' ? PHASE_ORDER.find(k => s.text.includes(CFG.phases[k].label.toUpperCase())) : null));
   let last = -1;
