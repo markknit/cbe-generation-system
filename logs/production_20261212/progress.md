@@ -54,3 +54,4 @@ The production baseline is $196.123 with deck usage line 4444. The Part 2 ceilin
 | UTC | Step | Lessons | $ so far | Commit |
 |---|---|---:|---:|---|
 | 2026-12-14 09:38 | Imported six P1 Batch 5 units at b8d91b4f. 73 MANIFEST rows, 70 BUILD CFUs, zero Predict placements and all six pre/post sets found. | 77 inputs | $196.123 | (this release commit) |
+| 2026-12-14 09:42 | Batch 5 diagram survey 77/77, estimated $0.366. Six independent unit runners launched with per-submission budget and usage checks. | 77 surveyed | $196.488 + pending | (this checkpoint) |
