@@ -860,3 +860,8 @@ Majors by type, whole run: timing 29, spoiler 12, fidelity to SoW 12, safety 6, 
 
 - Physics SS1.1 has 7/7 checked decks and aid sets, 7 released CFUs in their assigned phases, 14 ID stamps, 27 aid documents passing CRC and no residual MAJOR findings. All 138 slides were rendered to CUDA contact sheets. Two final PNGs were inspected. See `logs/production_20261212/intro_phys_intro_review.md`.
 - Both Biology runs have the remaining source and timing repairs back in independent review. Continue General Science SS1.1 only after those two complete. Recorded production spend $268.977 or $72.854 for Part 2 before pending calls. No push or upload. Native PowerPoint and teacher review remain open.
+
+## Updates — 2026-12-14 13:07 UTC — Introduction to Biology complete locally
+
+- Biology SS1.1 has 6/6 checked decks and aid sets, all six released CFUs in their assigned phases, 12 ID stamps, 24 aid DOCX files passing CRC and zero residual MAJOR findings. All 126 slides were rendered to CUDA contact sheets and two final PNGs were viewed. See `logs/production_20261212/intro_bio_1_1_review.md`.
+- Specimen has 13/14 lessons clear. L5 has cleared independent review. The remaining L9 finding concerns how to distribute fixed period time across the source activities. Recorded production spend $271.496, or $75.373 for Part 2. Usage not visible for context and 5-hour session. The auxiliary weekly guard last showed 40% used. No push or upload.
