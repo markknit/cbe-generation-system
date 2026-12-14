@@ -190,10 +190,11 @@ def read(p):
 
 
 def review_user(data_path, payload, spec):
-    materials = review_materials(data_path, payload["THIS_LESSON_FROM_THE_SOW"])
     packet = {"sow": payload, "deck_spec": spec}
-    if any(materials.values()):
-        packet["sow_companions"] = materials
+    if "sow_companions" not in payload:
+        materials = review_materials(data_path, payload["THIS_LESSON_FROM_THE_SOW"])
+        if any(materials.values()):
+            packet["sow_companions"] = materials
     return ("Review this deck spec. When provided, the lesson’s Student Materials and Materials Teacher Key "
             "are part of the source. Use them to verify case data and worked answers. The teacher key is private.\n\n"
             + json.dumps(packet, ensure_ascii=False))
@@ -249,8 +250,11 @@ def payload(data, lesson, resources, tpl_labels, data_path=None):
     L = {k: v for k, v in lesson.items() if k != "resourceLinks"}
     others = [{"number": l["number"], "title": l["title"], "duration": l["duration"], "overview": l["overview"]} for l in data["LESSONS"]]
     u = data["UNIT"]
+    materials = review_materials(data_path, lesson) if data_path else {}
     return {
         "lesson_length_minutes": lesson_length(lesson),
+        **({"sow_companions": materials, "materials_teacher_key_usage": "Use these answers only in private teacher notes."}
+           if any(materials.values()) else {}),
         "lesson_number": lesson["number"], "lessons_in_sub_strand": len(data["LESSONS"]),
         "meta": data["META"],
         "unit": {"phenomenon": u["phenomenon"], "drivingQuestion": drivingQ(u), "substrand": u["substrand"], "strand": u["strand"],
