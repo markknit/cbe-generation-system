@@ -11,7 +11,7 @@ $ = engine list price (unverified), summed from per-call usage logs by `logs/pro
 | 2026-12-13 14:09 | 4 EM/GS 7 units: 72 decks (44 rebuilt with P1 batch-1 CFUs, 11 repaired, 1 hand fix), grade10_checks 70/72 (2 = C7 vs P1 PREDICT CFUs), 5 residual majors recorded; aids 72 lessons; stage $73.13 | 72 | 101.895 | (this commit) |
 | 2026-12-13 14:37 | 5 package (no model call): 484 lessons + 22 EM/GS plans-only units, 7,642 files (0 removed, 1 changed = README); full zip 4,244,719,667 B sha256 86dd7320…; teacher zip 3,274,013,545 B sha256 78973f03…; testzip clean; Teacher_aids 484/484 | 484 | 101.895 | (this commit) |
 
-## EM/GS batches 2-4 (P0 brief 20261213T165110Z-P2; run cap $200 incl. the $101.895 above)
+## EM/GS batches 2-4 (P0 brief 20261213T165110Z-P2; run cap $200 above the $101.895 baseline)
 
 | UTC | Step | Lessons | $ so far | Commit |
 |---|---|---|---|---|
@@ -21,3 +21,4 @@ $ = engine list price (unverified), summed from per-call usage logs by `logs/pro
 | 2026-12-13 22:31 | EM 2.1 Similarity and Enlargement: 12 decks (g10_emgs_b4a), 1 hand fix (L1 N1 false positive), 0 MAJOR; unit map shared; aids 12; grade10_checks 12/12, stamp_ids 1016/0, check_cfu_ids PASS, 12 sheets, L1 + L4 viewed | 12 | 116.885 | (this commit) |
 | 2026-12-13 22:31 | EM 2.3 Trigonometry: 12 decks (g10_emgs_b4a), 1 MAJOR (L5 timing) fixed by hand from SoW pacing, L5 S11 cleared by shared unit map; aids 12; grade10_checks 12/12, stamp_ids 1016/0, check_cfu_ids PASS, 12 sheets, L3 + L5 viewed | 12 | 116.885 | (this commit) |
 | 2026-12-13 22:52 | b2/b3 author-A batches stuck 3 h on 5 requests (OpenAI server_is_overloaded); cancelled them, runners continued with 105 lessons; 5 re-run in g10_emgs_b23r (Reflection L1, Area of Polygons L6, Statistics I L6/L7, Acids L6; PID 1729586) | 24 | 128.197 | (this commit) |
+| 2026-12-14 00:04 | Codex takeover 20261214T000006Z-P2. Rechecked EM 2.1 and EM 2.3 at 12/12 each, IDs PASS, 4 existing PNGs viewed and existing ZIPs verified. b2/b3/b23r still polling outside the sandbox. New work paused on usage telemetry and GPU access. Details in STATUS_PRESENTATIONS.md | 24 inherited | 128.197 | (this checkpoint) |
