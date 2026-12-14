@@ -26,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from deck_spec_schema import SPEC_A, SPEC_B, REVIEW, merge  # noqa: E402
 import cfu_data  # noqa: E402
+from lesson_companions import review_materials  # noqa: E402
 
 CFG = yaml.safe_load(open(os.path.join(ROOT, "config", "deck_generation.yaml")))
 USAGE_LOG = os.path.join(ROOT, "logs", "deck_usage.jsonl")
@@ -186,6 +187,16 @@ severity major = a teacher would be misled, a result is spoiled, or the lesson n
 
 def read(p):
     return open(os.path.join(ROOT, p), encoding="utf8").read()
+
+
+def review_user(data_path, payload, spec):
+    materials = review_materials(data_path, payload["THIS_LESSON_FROM_THE_SOW"])
+    packet = {"sow": payload, "deck_spec": spec}
+    if any(materials.values()):
+        packet["sow_companions"] = materials
+    return ("Review this deck spec. When provided, the lesson’s Student Materials and Materials Teacher Key "
+            "are part of the source. Use them to verify case data and worked answers. The teacher key is private.\n\n"
+            + json.dumps(packet, ensure_ascii=False))
 
 
 def system_prompt():
@@ -484,7 +495,7 @@ def main():
         problems, out = build_and_validate(a.data, a.lesson, spec_path, deck_path)
         majors = []
         if client and not a.no_review and (not problems or rnd == a.repair_rounds):
-            rv_user = ("Review this deck spec.\n\n" + json.dumps({"sow": pay, "deck_spec": spec}, ensure_ascii=False))
+            rv_user = review_user(a.data, pay, spec)
             review, u = call(client, CFG["reviewer_model"], REVIEW_RULES, rv_user, REVIEW, f"review L{a.lesson} r{rnd}", max_tokens=16000)
             log["usage"].append({"step": f"review{rnd}", **u})
             majors = [f for f in review["findings"] if f["severity"] == "major"]

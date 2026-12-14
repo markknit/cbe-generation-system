@@ -238,7 +238,7 @@ def build_requests(st, stage_names):
         elif stage == "B":
             user, schema, nm = gd.msgs_b(pay_text, job["a"], job["fix"]), SPEC_B, "spec_b"
         elif stage == "R":
-            rv_user = "Review this deck spec.\n\n" + json.dumps({"sow": pay, "deck_spec": job["spec"]}, ensure_ascii=False)
+            rv_user = gd.review_user(job["data"], pay, job["spec"])
         else:
             continue
         if oa:

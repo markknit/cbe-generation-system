@@ -26,6 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 import openai_engine as oe
+from lesson_companions import student_materials
 
 SECTION = {"type": "object", "additionalProperties": False, "required": ["heading", "text", "table", "cards", "lines"],
            "properties": {"heading": {"type": "string"}, "text": {"type": "string"},
@@ -54,36 +55,6 @@ SUBJECT_NAME = {"Maths": "Mathematics", "Mathematics": "Mathematics", "Essential
 STUDENT_MATERIALS_SUBJECTS = {"Essential Mathematics", "General Science"}
 STUDENT_MATERIALS_RULE = """
 P1 STUDENT MATERIALS: the input also has STUDENT MATERIALS, the student sheets already written for this lesson's unit (the sections this lesson plan names). Reuse them: where a sheet the notes need is already there, make the aid FROM it (same title, same wording, same numbers and table layout) instead of writing a new one; only add an aid the notes need that the student materials do not cover. Answers stay off the student sheet, as above."""
-
-
-def student_materials(data_path, lesson):
-    """The StudentMaterials sections this lesson names: [{code, heading, text}] (empty if the unit has no StudentMaterials file)."""
-    fs = sorted(glob.glob(os.path.join(os.path.dirname(data_path), "*_StudentMaterials.docx")))
-    if not fs: return []
-    import docx
-    from docx.table import Table
-    from docx.text.paragraph import Paragraph
-    doc = docx.Document(fs[0]); secs, cur = [], None
-    for el in doc.element.body.iterchildren():
-        tag = el.tag.rsplit("}", 1)[-1]
-        if tag == "p":
-            p = Paragraph(el, doc)
-            if p.style.name == "Heading 1":
-                cur = {"heading": p.text.strip(), "lines": []}; secs.append(cur); continue
-            if cur is not None and p.text.strip(): cur["lines"].append(p.text.strip())
-        elif tag == "tbl" and cur is not None:
-            for row in Table(el, doc).rows:
-                cells = []
-                for c in row.cells:
-                    if not cells or cells[-1] != c.text.strip(): cells.append(c.text.strip())
-                cur["lines"].append(" | ".join(cells))
-    codes = set(re.findall(r"\b[A-Z]{1,4}\d{1,2}\b", json.dumps(lesson, ensure_ascii=False)))
-    out = []
-    for sct in secs:
-        m = re.match(r"([A-Z]{1,4}\d{1,2})\b", sct["heading"])
-        if m and m.group(1) in codes:
-            out.append({"code": m.group(1), "heading": sct["heading"], "text": "\n".join(sct["lines"])})
-    return out
 
 
 def system_for(subj):
