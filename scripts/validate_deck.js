@@ -21,7 +21,7 @@ const { artPath } = require('../generators/presentations/lib/art');
 const quizLinks = require('../generators/presentations/lib/quizlinks');
 
 const NOTE_ORDER = ['PHASE', 'TIME', 'PURPOSE', 'BIG IDEA BEING CHECKED', 'DO', 'SAY', 'WAIT TIME', 'LOOK FOR', 'WHAT EACH WRONG ANSWER MEANS', 'IF…', 'NEXT', 'WHY THIS WORKS', 'ANSWER KEY', 'SCIENCE NOTE FOR YOU', 'RESOURCE LINKS', 'TEACHER REFLECTION'];
-const BUILDER_RE = /\b(build[- ]log|source review|lesson-plan criterion|the (deck )?spec(ification)?\b|schema|validator|(retain|keep)[^.]{0,60}(unchanged|as supplied|as recorded))/i;
+const BUILDER_RE = /\b(build[- ]log|source review|lesson-plan criterion|the (deck )?spec(ification)?\b|schema\b|validator|(retain|keep)[^.]{0,60}(unchanged|as supplied|as recorded))/i;
 const US_SPELL = /\b(color|colors|colored|specialization|specialized|aluminum|center|centers|meter(?!s? reading)|liter|fiber|organize[sd]?|analyze[sd]?|behavior|favorite|neighbor|gray|recognize[sd]?|summarize[sd]?|catalog)\b/i;
 const LABEL_RE = /^(TIME:|PURPOSE$|BIG IDEA BEING CHECKED$|WHAT EACH WRONG ANSWER MEANS$|NEXT$|DO$|SAY$|WAIT TIME$|LOOK FOR$|IF…$|WHY THIS WORKS$|ANSWER KEY$|SCIENCE NOTE FOR YOU$|RESOURCE LINKS|TEACHER REFLECTION$|[A-Z][A-Z ]+ PHASE \(|DRIVING QUESTION BOARD \()/;
 
