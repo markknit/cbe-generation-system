@@ -15,12 +15,14 @@ import os
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 from PIL import Image, ImageDraw
 
 
 def render(deck, tmp, width):
-    subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", tmp, deck], check=True,
+    profile = Path(tmp, "lo_profile").as_uri()
+    subprocess.run(["soffice", f"-env:UserInstallation={profile}", "--headless", "--convert-to", "pdf", "--outdir", tmp, deck], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
     pdf = os.path.join(tmp, os.path.splitext(os.path.basename(deck))[0] + ".pdf")
     subprocess.run(["pdftoppm", "-png", "-scale-to-x", str(width), "-scale-to-y", "-1", pdf, os.path.join(tmp, "p")], check=True, timeout=300)

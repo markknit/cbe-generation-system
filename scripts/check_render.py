@@ -15,6 +15,7 @@ included). RO1 sees only text on text; RO2 sees text on drawing (phys_1_5 L4: 'A
 'Log fulcrum (pivot)' across the pivot circle, '200 N' across a force arrow).
 """
 import math, os, re, subprocess, sys, tempfile, zipfile, html
+from pathlib import Path
 
 
 def hidden_slides(path):
@@ -27,7 +28,9 @@ def hidden_slides(path):
 def check(path, frac=0.25):
     out = []
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", d, path], capture_output=True, timeout=300)
+        profile = Path(d, "lo_profile").as_uri()
+        subprocess.run(["soffice", f"-env:UserInstallation={profile}", "--headless", "--convert-to", "pdf", "--outdir", d, path],
+                       capture_output=True, timeout=300)
         pdf = os.path.join(d, os.path.splitext(os.path.basename(path))[0] + ".pdf")
         if not os.path.exists(pdf):
             return [(0, "RENDER FAILED", "")]
