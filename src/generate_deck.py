@@ -131,6 +131,9 @@ def resources_for(data_path, lesson_no):
 
 
 def lesson_length(lesson):
+    override = CFG.get("lesson_length_overrides", {}).get(lesson.get("lessonId"))
+    if override and re.match(rf"^3\s*[x×]\s*40 minutes\s*\({override} minutes\b", str(lesson["duration"])):
+        return override
     m = re.search(CFG["lesson_length_regex"], str(lesson["duration"]))
     n = int(m.group(1)) if m else None
     if n not in CFG["lesson_lengths_allowed"]:
@@ -255,6 +258,9 @@ def payload(data, lesson, resources, tpl_labels, data_path=None):
     final_explanation = data.get("FINAL_EXPLANATION") if final_lesson else None
     return {
         "lesson_length_minutes": lesson_length(lesson),
+        **({"source_schedule": "The source schedules this as a double period followed by a single period. "
+                                "Keep the source activities in order and identify the period break in teacher notes."}
+           if lesson_length(lesson) == 120 else {}),
         **({"sow_companions": materials, "materials_teacher_key_usage": "Use these answers only in private teacher notes."}
            if any(materials.values()) else {}),
         **({"final_explanation": final_explanation,

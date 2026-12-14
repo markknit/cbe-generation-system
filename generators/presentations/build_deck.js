@@ -35,7 +35,10 @@ const LOGO = { seavuria: path.join(ROOT, CFG.logos.seavuria), ares: path.join(AS
 const LOGO_AR = { seavuria: 460 / 92, ares: ARES_AR };
 
 function lessonLength(lesson) {
-  const m = String(lesson.duration).match(new RegExp(CFG.lesson_length_regex));
+  const override = CFG.lesson_length_overrides?.[lesson.lessonId];
+  const duration = String(lesson.duration);
+  if (override && new RegExp(`^3\\s*[x×]\\s*40 minutes\\s*\\(${override} minutes\\b`).test(duration)) return override;
+  const m = duration.match(new RegExp(CFG.lesson_length_regex));
   const n = m && +m[1];
   if (!CFG.lesson_lengths_allowed.includes(n)) throw new Error(`lesson ${lesson.number}: duration '${lesson.duration}' has no leading ${CFG.lesson_lengths_allowed.join('/')} minutes figure`);
   return n;
