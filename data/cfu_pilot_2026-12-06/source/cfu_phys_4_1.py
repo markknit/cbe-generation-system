@@ -55,7 +55,7 @@ cfus = [
    ("The farm gases come from the Sun getting hotter over the fields.", "M9", "thinks the Sun is the cause.", "the Sun makes the gases")],
   "Return to the bar graph: \"Which bar is taller, agriculture or industrial processes? What gas do cattle release?\" Then ask one similar question about the charcoal jiko in town.",
   "Pre/post item 2 (2a i, 2b, 2c) names jikos, matatus, cattle and forest clearing in words. This uses the Kenya data sheet graph and asks what it shows about farming and industry, with no list of activities.",
-  "Check the Kenya data sheet in the lesson pack: the question assumes agriculture is shown larger than industrial processes (it is in the national figures, but the sheet is the teacher's to confirm)."),
+  "Check the Kenya data sheet in the lesson pack: the question assumes agriculture is shown larger than industrial processes (it is in the national figures, but the sheet is the teacher's to confirm). If your emissions chart does not show farming larger than industry, skip the Lesson 2 check."),
  C(3, 'OBSERVE', "After the Photon Absorption tab (CO2, CH4, N2), before the direct-instruction segment.", "the direct-instruction segment",
   "Only some gases, such as CO2 and CH4, take in infrared. Nitrogen and oxygen do not, however much of them there is.",
   "M5", "thinks all gases trap heat in the same way, or that the amount of a gas decides its effect",

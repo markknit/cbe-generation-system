@@ -91,7 +91,7 @@ cfus = [
   reasons=["A reasoning: \"the gap is fixed; more energy, more electrons cross.\"","B reasoning: \"warming widens the gap\" (M5).","C reasoning: \"warming always lowers conduction\" (M4).","D reasoning: \"a wider gap lets more through\" (M5)."],
   ifs=IFS("Re-run Investigation 2 on the screen and let learners watch the dots. Ask: \"Did the gap change? What did the temperature change?\" Then ask one similar question about cooling."),
   pre="Pre/post item 3 (3a to 3c) compares materials with different gaps at room temperature; item 2 (2b, 2c) explains a thermistor. This keeps the gap fixed and raises the temperature in the simulation, so the question is about what the simulation shows, not about a named material.",
-  teacher="Needs the PhET simulation (or its screen shots). Without it teachers may use Lesson 3's thermistor table instead."),
+  teacher="Needs the PhET simulation (or its screen shots). If the PhET simulation was not used, ask the Electronics check from the Lesson 3 thermistor table instead."),
  dict(n=6, tag='EXPLAIN', when="After the corrected resistance against temperature graph is drawn, before the MRI explanation.", next="the MRI explanation",
   big="A superconductor has zero resistance only below its critical temperature. Above it, it has resistance again; it is not a very good copper.",
   code="M9", codeText="thinks a superconductor is a very good conductor at any temperature",

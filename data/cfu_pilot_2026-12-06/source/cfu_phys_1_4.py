@@ -118,7 +118,7 @@ cfus = [
   "the belt speed is the same at both pulleys, so the bigger pulley turns fewer times.",
   "Use two cardboard discs of 5 cm and 20 cm and a rubber band: turn the small one 4 times and count the turns of the large one. Then ask one similar question with a 10 cm and a 30 cm pulley.",
   "Closest pre/post item is 6a iii (the larger pulley of a posho mill turns more slowly than the small motor pulley: True or False, no numbers). This gives diameters and a speed and asks for the speed of the large pulley (a number), with different pulleys from the lesson's 10 cm and 20 cm.",
-  "teacherCheck: the lesson plan gives the 10 cm and 20 cm pulley case only (large turns once for two turns of the small); this CFU extends the same rule to 5 cm and 20 cm. Confirm the belt does not slip."),
+  "teacherCheck: the lesson plan gives the 10 cm and 20 cm pulley case only (large turns once for two turns of the small); this CFU extends the same rule to 5 cm and 20 cm. Confirm the belt does not slip. If time is short, this second Lesson 9 CFU and the Lesson 1 CFU are the first to drop."),
  C(10, 'OBSERVE', "After the three stations (pulley system, ramp, crowbar), before the Final Explanation is written.", "the Final Explanation",
   "Efficiency = work done on the load / work put in. No real machine is 100% efficient, because some work becomes heat.",
   "M3", "thinks a machine gives out as much or more than is put in, or muddles MA with efficiency",

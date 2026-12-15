@@ -55,7 +55,7 @@ cfus = [
    ("Both are stars, because anything that shines at night is a star.", "M3", "thinks anything shining is a star.", "shining means star")],
   "Return to the Stellarium data panel: \"What type does it say for Jupiter? For Canopus? What does a star make that a planet does not?\" Then ask one similar question about Venus.",
   "Pre/post item 2 (2a ii, 2b, 2c) sorts Sirius, Venus, the Moon and the Milky Way. This asks how to tell a star from a planet when both look bright (Jupiter and Canopus), with no list to sort.",
-  "Check in Stellarium that the data panel shows the object type for Jupiter and Canopus on the chosen night."),
+  "Check in Stellarium that the data panel shows the object type for Jupiter and Canopus on the chosen night. If Stellarium was not used, show the printed star and planet descriptions."),
  C(3, 'EXPLAIN', "After learners complete 'The Sun's gravity pulls the planet inward while its sideways motion carries it forward', before Part C.", "Part C, the Big Explanation Claim",
   "Gravity pulls a planet inward and its sideways motion carries it forward. If gravity switched off, the planet would move in a straight line.",
   "M4", "thinks gravity alone, or air, or something solid holds the planets",

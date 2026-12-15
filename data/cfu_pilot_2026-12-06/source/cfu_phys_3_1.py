@@ -82,7 +82,7 @@ cfus = [
   "\"alpha is 4 nucleons and 2 protons, so both numbers drop: 237 and 93.\"",
   "Write the equation with the alpha particle as 4 and 2 on the board. Ask: \"What does the top number do? What does the bottom number do?\" Then ask about the daughter of thorium-234 by beta decay.",
   "Pre/post item 5 (5a, 5b, 5c) is beta decay of iodine-131; 5a iii asks only for the mass number after a hypothetical alpha decay. This asks for the full daughter nucleus of a real alpha emitter.",
-  "Americium-241 is not named in the lesson plan (uranium, thorium and radium are). It is a standard alpha emitter, in smoke detectors."),
+  "Americium-241 is not named in the lesson plan (uranium, thorium and radium are). It is a standard alpha emitter, in smoke detectors. Teachers may swap in a nuclide from their own lesson."),
  mk(6, 'OBSERVE', "After the PhET fission simulation steps (single neutron, chain reaction, control rods), before the video on fusion.", "the video on fusion",
   "The 2 or 3 neutrons released can each split another nucleus, so the reaction can run on as a chain. Control rods absorb neutrons to slow it.",
   "M8", "treats a nuclear reaction like a chemical one, or misreads control rods",
