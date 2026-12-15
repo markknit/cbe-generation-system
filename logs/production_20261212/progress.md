@@ -120,3 +120,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Essential Mathematics/SS3.1_Statistics_I](reletter_20261215/units/29_Essential_Mathematics_SS3.1_Statistics_I.json) | 0 | 0 | 2 | 0 | 2 | 3 |
 | [Essential Mathematics/SS3.2_Probability_I](reletter_20261215/units/30_Essential_Mathematics_SS3.2_Probability_I.json) | 3 | 0 | 3 | 0 | 2 | 3 |
 | [General Science/SS1.1_Introduction_to_General_Science](reletter_20261215/units/31_General_Science_SS1.1_Introduction_to_General_Science.json) | 0 | 0 | 2 | 0 | 2 | 3 |
+| [General Science/SS1.2_The_Cell](reletter_20261215/units/32_General_Science_SS1.2_The_Cell.json) | 6 | 0 | 6 | 0 | 2 | 3 |
