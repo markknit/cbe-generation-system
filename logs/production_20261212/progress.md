@@ -137,3 +137,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [General Science/SS3.4_Magnetism_and_Electromagnetic_Induction](reletter_20261215/units/46_General_Science_SS3.4_Magnetism_and_Electromagnetic_Induction.json) | 0 | 0 | 2 | 0 | 2 | 3 |
 | [Mathematics/SS1.1_Real_Numbers](reletter_20261215/units/47_Mathematics_SS1.1_Real_Numbers.json) | 2 | 0 | 2 | 0 | 2 | 3 |
 | [Mathematics/SS1.2_Indices_and_Logarithms](reletter_20261215/units/48_Mathematics_SS1.2_Indices_and_Logarithms.json) | 7 | 0 | 7 | 0 | 2 | 3 |
+| [Mathematics/SS1.3_Quadratic_Expressions_and_Equations](reletter_20261215/units/49_Mathematics_SS1.3_Quadratic_Expressions_and_Equations.json) | 5 | 1 | 6 | 0 | 2 | 3 |
