@@ -102,3 +102,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Chemistry/SS1.1_Introduction_to_Chemistry](reletter_20261215/units/11_Chemistry_SS1.1_Introduction_to_Chemistry.json) | 4 | 0 | 4 | 0 | 2 | 3 |
 | [Chemistry/SS1.2_The_Atom](reletter_20261215/units/12_Chemistry_SS1.2_The_Atom.json) | 7 | 1 | 7 | 0 | 2 | 3 |
 | [Chemistry/SS1.3_The_Periodic_Table](reletter_20261215/units/13_Chemistry_SS1.3_The_Periodic_Table.json) | 12 | 1 | 12 | 1 | 2 | 3 |
+| [Chemistry/SS1.4_Chemical_Bonding](reletter_20261215/units/14_Chemistry_SS1.4_Chemical_Bonding.json) | 9 | 5 | 10 | 2 | 2 | 3 |
