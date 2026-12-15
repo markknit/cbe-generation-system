@@ -106,3 +106,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Chemistry/SS1.5_Periodicity](reletter_20261215/units/15_Chemistry_SS1.5_Periodicity.json) | 11 | 6 | 15 | 0 | 2 | 3 |
 | [Chemistry/SS2.1_Acids_and_Bases](reletter_20261215/units/16_Chemistry_SS2.1_Acids_and_Bases.json) | 5 | 3 | 6 | 0 | 2 | 3 |
 | [Chemistry/SS2.2_Introduction_to_Salts](reletter_20261215/units/17_Chemistry_SS2.2_Introduction_to_Salts.json) | 4 | 2 | 5 | 0 | 2 | 3 |
+| [Essential Mathematics/SS1.1_Real_Numbers](reletter_20261215/units/18_Essential_Mathematics_SS1.1_Real_Numbers.json) | 6 | 1 | 6 | 0 | 2 | 3 |
