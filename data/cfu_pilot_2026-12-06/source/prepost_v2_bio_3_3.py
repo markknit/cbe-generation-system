@@ -9,6 +9,9 @@ EDITS = {"QuestionBooklet": [
    "iii.  Breathing and pulse rise in exercise to cool the body, not to bring oxygen to the muscles."),
   ("C.  The air at Nyando is hotter than the air in the bank, so he breathes faster.",
    "C.  The air at Nyando is hotter than the air in the bank, so he breathes faster to cool his body."),
+  # BIO-N-24 (r2; Mark 2026-12-14): print the fuel RQ values in the Q5 stem; the key keeps 5a A (0.7) and 5b C (fat). No line added.
+  ("A clinical officer at a hospital in Kisumu measures the gases for a patient who is resting and has not eaten since yesterday. In one minute the patient uses 300 mL of oxygen and produces 210 mL of carbon dioxide (sample figures). The respiratory quotient is found with RQ = carbon dioxide produced ÷ oxygen used. RQ has no unit.",
+   "A clinical officer at a hospital in Kisumu measures the gases for a patient who is resting and has not eaten since yesterday. In one minute the patient uses 300 mL of oxygen and produces 210 mL of carbon dioxide (sample figures). The respiratory quotient is found with RQ = carbon dioxide produced ÷ oxygen used. RQ has no unit. The RQ of each fuel: carbohydrate 1.0, protein about 0.9, fat 0.7."),
 ], "TeacherGuide": [("DRAFT v1 FOR REVIEW", "DRAFT v2 FOR REVIEW")]}
 
 # v1 code -> v2 code: M1,M2->M1; M3,M4->M2; M5->M3; M6->M4; M7,M8,M9->M5; M10->M6; M11->M7; M12->M8; new M9
@@ -52,6 +55,8 @@ def code_tables(d):
                 else: t._tbl.remove(r._tr)
 def key(d, part, old, new, col=2, ): edit_key(d, part, col, old, new)
 def extra_guide(d):
+    sub(d, "The formula is given; the numbers divide exactly. The RQ values of the fuels are not given.",
+        "The formula is given; the numbers divide exactly. The RQ values of the fuels are printed in the stem (carbohydrate 1.0, protein about 0.9, fat 0.7; BIO-N-24, 14 December 2026), so 5b checks that learners use the RQ to name the fuel; 0.7 is accepted as fat.", 1)
     code_tables(d)
     key(d, "1a", "i: M1   ii: M1   iii: M2", "i: M1   ii: M1   iii: M1")
     key(d, "1b", "A: SF   B: M1   D: M2", "A: SF   B: M1   D: M1")
@@ -95,6 +100,10 @@ def extra_guide(d):
     sub(d, "so they are not tested either.",
         "so they are not tested either. Taught in the unit but not tested here (the 28 to 32 line limit leaves no room): substrate concentration, oxygen availability and surface area as factors on the rate of respiration (Lesson 10; only temperature is tested), the yeast ethanol route as a line of its own (Lesson 7; the muscle route is tested) and the model-building project (Lesson 11). The exercise response, why breathing and pulse rise (Lessons 1 and 12), is tested by lines 4a iii and 6b C.", 1)
 def extra_log(d):
+    sub(d, "It does not give the RQ values of the fuels (1.0, 0.9, 0.7); Q5b asks learners to recall which fuel gives 0.7.",
+        "v2 (14 December 2026, BIO-N-24, teachers and Mark): the stem prints the RQ values of the fuels (carbohydrate 1.0, protein about 0.9, fat 0.7), so Q5b asks learners to use them; an RQ of 0.7 is read as fat.", 1)
+    sub(d, "Q5 gives the formula but not the fuel RQ values. Is it fair to expect learners to recall that about 0.7 means fat? If not, the values could be printed in the stem, which would make 5b easier.",
+        "Answered 14 December 2026 (BIO-N-24): the fuel RQ values are printed in the Q5 stem, and an RQ of 0.7 is taken as fat.", 1)
     sub(d, "Build Log: Animal Gaseous Exchange and Respiration Pre/Post Assessment (v1)", "Build Log: Animal Gaseous Exchange and Respiration Pre/Post Assessment (v2)", 1)
     sub(d, "Built by Claude (P1), 5 December 2026", "Built by Claude (P1), 5 December 2026; v2 edit 6 December 2026", 1)
     sub(d, "Not scored (an attitude). The ideas appear in Q4 and Q6.", "Not scored (an attitude). The ideas appear in Q4 and Q6; v2 adds why breathing and pulse rise in exercise (lines 4a iii and 6b C).", 1)

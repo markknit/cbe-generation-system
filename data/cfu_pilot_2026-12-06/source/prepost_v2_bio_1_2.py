@@ -20,6 +20,9 @@ EDITS = {"QuestionBooklet": [
    "iii.  In the mouth, an enzyme in saliva starts to break down the starch in ugali into sugar."),
 ], "TeacherGuide": [("DRAFT v1 FOR REVIEW", "DRAFT v2 FOR REVIEW")]}
 def extra_guide(d):
+    # r3 #3 (Priority 2 teacher questions, Accept, 2026-12-14): Q3 stays as written; say why it is fair where the iodine alternative was used.
+    sub(d, "The composition of vitamins and minerals is not asked.",
+        "The composition of vitamins and minerals is not asked. The question explains the DCPIP method itself (juice added drop by drop until the blue colour disappears), so it stays fair where the class used the iodine-and-starch alternative in Lesson 5.", 1)
     edit_key(d, "1a", 2, "i: M1   ii: M1   iii: M1", "i: M1   ii: M1   iii: M3")
     edit_key(d, "2a", 1, "i F   ii T   iii T   iv F", "i F   ii T   iii T   iv T")
     edit_key(d, "2a", 2, "i: M2   ii: M2   iii: M4   iv: M4", "i: M2   ii: M2   iii: M4   iv: M2")
