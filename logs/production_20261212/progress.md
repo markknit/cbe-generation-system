@@ -129,3 +129,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [General Science/SS2.1_The_Periodic_Table](reletter_20261215/units/38_General_Science_SS2.1_The_Periodic_Table.json) | 0 | 0 | 2 | 0 | 2 | 3 |
 | [General Science/SS2.2_Chemical_Families](reletter_20261215/units/39_General_Science_SS2.2_Chemical_Families.json) | 0 | 0 | 2 | 0 | 2 | 3 |
 | [General Science/SS2.3_Chemical_Bonding](reletter_20261215/units/40_General_Science_SS2.3_Chemical_Bonding.json) | 0 | 0 | 2 | 0 | 2 | 3 |
+| [General Science/SS2.4_Acids_Bases_and_Salts](reletter_20261215/units/41_General_Science_SS2.4_Acids_Bases_and_Salts.json) | 0 | 0 | 2 | 0 | 2 | 3 |
