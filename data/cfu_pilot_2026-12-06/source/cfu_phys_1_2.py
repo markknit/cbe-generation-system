@@ -83,7 +83,7 @@ cfus = [
   "T: it stretches further, so the area under its graph is larger.", "For the same force, the soft spring stretches further and stores more energy (Ep = ½Fx).", "the same force, more extension, so a larger area.",
   [("S: a spring with a larger k always stores more energy.", "M3", "thinks a larger k always means more energy.", "stiff means more energy"),
    ("The same, because energy depends only on the force, which is equal.", "M8", "thinks the energy is unrelated to the area under the graph.", "same force, same energy"),
-   ("Neither: no energy is stored until the spring passes its elastic limit.", "SF", "an idea unrelated to the graph.", "energy is stored only beyond the limit")],
+   ("Neither: no energy is stored until the spring passes its elastic limit.", "SF", "an idea unrelated to the graph.", "energy is stored only beyond the elastic limit")],
   "Return to the rope data: \"Which rope stretched further under 784 N? Which stored more energy?\" Then ask one similar question about a bungee cord and a steel spring.",
   "Pre/post item 2 (2a i) and item 5 (5a i) are True/False lines about the area under the graph and a doubled compression. This compares a stiff and a soft spring under the same load, with no True/False wording.",
   "Lesson 6 is the final-explanation lesson but it teaches new calculations; teachers decide whether the CFU is needed.")
