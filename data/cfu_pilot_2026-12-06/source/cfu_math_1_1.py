@@ -14,7 +14,7 @@ cfus = [
    "natural numbers start at 1, and the whole numbers add 0.",
    "Draw a number line from -3 to 3. Ask: \"Which numbers do we count with? Which set adds 0? Which set adds the negatives?\" Then ask one similar question about -3.",
    "Pre/post item I5 asks which sets contain -7; S3 says every integer is rational. This asks about 0 and the natural numbers, which neither does.",
-   "Some Kenyan textbooks count 0 as a natural number. Lesson 2 uses 1, 2, 3 for the natural numbers and adds 0 for the whole numbers; confirm the class uses the same convention."),
+   "Natural numbers here are 1, 2, 3, ... (Lesson 2; Mathematics teachers confirmed this convention, 2026-12-14), so the expected answer is No. Some Kenyan textbooks count 0 as a natural number: if your class textbook does, accept 'Yes' when the learner gives a correct reason (for example, 'our textbook starts the natural numbers at 0, so every whole number is natural')."),
  C(2, 'OBSERVE', "After pairs sort the Kenyan number cards and the teacher asks which whole numbers are odd, even, prime or composite, before the teacher gives the definitions of the rational numbers.", "the definition of rational numbers",
    "A prime number has exactly two factors, 1 and itself. A composite number has more than two. 28 is divisible by 2, 4, 7 and 14, so it is composite.",
    "M5", "confuses prime and composite, for example thinks an even number can only be divisible by 2, so it is prime",
@@ -144,5 +144,5 @@ findings = [
  "7 CFUs for 8 lessons in the cfus list (what decks build); Lesson 1 has none (reason in the lesson list), Lessons 2 to 8 have one each. Lessons 2, 3, 5 and 8 are 40 minutes and had two; the other CFU of each is in reserveCfus with the reason (40-minute rule, 2026-12-09).",
  coverage(cfus) + " (Built CFUs only; reserve CFUs are not counted.)" + " M3 and M9 are not used here: the pre/post set covers them (roots in I1 and I4, 0 and 1 in R8 and S5). M5 is only in the reserve prime/composite CFU.",
  "Tables (L6) and calculators (L7) are not tested in the pre/post set; the CFUs for these lessons ask only about meaning (a ten times bigger number, a rounded display) and need no printed table.",
- "Teachers to decide: the natural-number convention (L2); whether 0.1234567891011… (L3) is too far from the lesson's numbers. The prime/composite CFU (L2) is in reserveCfus."]
+ "Natural-number convention (L2): teachers confirmed 1, 2, 3, ... (r3 #6, accepted 2026-12-14); the guide note accepts 'Yes' with a correct reason where a textbook counts 0. Teachers to decide: whether 0.1234567891011… (L3) is too far from the lesson's numbers. The prime/composite CFU (L2) is in reserveCfus."]
 make('math_1_1', 'Mathematics', 'Real Numbers', 'Mathematics_Real_Numbers_v3', none, cfus, findings, reserve=reserve)
