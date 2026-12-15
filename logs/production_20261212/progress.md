@@ -161,3 +161,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Physics/SS3.2_Current_Electricity](reletter_20261215/units/70_Physics_SS3.2_Current_Electricity.json) | 8 | 10 | 12 | 0 | 2 | 3 |
 | [Physics/SS3.3_Introduction_to_Electronics](reletter_20261215/units/71_Physics_SS3.3_Introduction_to_Electronics.json) | 6 | 3 | 7 | 0 | 2 | 3 |
 | [Physics/SS4.1_Greenhouse_Effect_and_Climate_Change](reletter_20261215/units/72_Physics_SS4.1_Greenhouse_Effect_and_Climate_Change.json) | 6 | 6 | 6 | 0 | 2 | 3 |
+| [Physics/SS4.2_Introduction_to_Space_Physics](reletter_20261215/units/73_Physics_SS4.2_Introduction_to_Space_Physics.json) | 6 | 2 | 7 | 0 | 2 | 3 |
