@@ -28,6 +28,11 @@ done
 say "5b Core-only Maths teacher guides";   $PY -I $H/source/make_core_guides.py | tail -1
                                            $PY -I $H/source/prepost_v3_math_1_2.py --core-guide | tail -1
 say "6 science sets (Word files)";         $PY -I "$HERE/prepost_science.py" --root "$ROOT" --plan "$PLAN" --apply --date "$DATE" | tail -1
+say "6b science 40-minute timing (r3 #1) still present"
+# prepost_timing_r3.py is idempotent: it changes a set only if the r3 #1 timing is missing (e.g. after a science builder
+# re-run; run_pass runs none, so expect 'changed' 0). It fails if a heading/row/time line is not found exactly once.
+T3=$($PY -I scripts/prepost_timing_r3.py --apply) || { echo "$T3" | grep FAIL; echo "prepost_timing_r3 FAILED"; exit 1; }
+echo "$T3" | tail -1; echo "sets changed: $(echo "$T3" | grep -c '^changed')"
 say "7 CFU citations of pre/post letters"; $PY -I "$HERE/cfu_prepost_refs.py" --root "$ROOT" --plan "$PLAN" --apply | tail -1
 say "8 CFU docx/pptx (released units only)"
 U=$($PY -I "$HERE/released_cfu_units.py" "$ROOT")
