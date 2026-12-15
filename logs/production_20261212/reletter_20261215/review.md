@@ -1,0 +1,17 @@
+# Grade 10 review revision from P1 `c365029f`
+
+P0 run `20261215T125529Z-P2`. The 73 unit receipts and commit IDs are in [unit_index.json](unit_index.json). [lesson_source_inventory.json](lesson_source_inventory.json) records the Git-derived 31 changed lesson-data units. Unit receipts record the deck and associated aid edits with before and after values. The separate revision uses the branch's original review decks as its baseline.
+
+The letter verifier read and matched the P1 JSON and placement-plan Git blobs, then checked the PPTX option order, native speaker-note keys, wrong-option codes and Word teacher notes. It passed 771 decks, 703 CFUs and 1,406 CFU parts. The packet contains 219 P1 pre/post files matched byte-for-byte. The separate Essential Indices capture prototype was outside the packet. The General Science introduction's teacher-only summary is a source final-explanation review and carries no CFU or pre/post option key. The packet preserves the existing teacher-only assessment handling.
+
+The deterministic pass refreshed 359 deck specs or outputs and checked the remaining decks against the new letters. It removed the three Plant Nutrition CFUs and applied the six revised post-evidence placements. The source work produced edits for 76 lesson decks and their affected aids. Current P1 lesson plans, Final Explanations and assessments are copied from the released inputs. No new questions were authored. This run used $0 in paid model calls, with the production ledger at $276.564.
+
+The automated deck checks covered 416 decks across all 73 units. Of these, 402 passed. Fourteen flagged decks gave the same results when rerun against the original deck files. The findings include CFU spacing or placement warnings and three figure-label or overlap findings. Two newly exposed false-positive labels and the iron-test figure reference were corrected during the revision. ID checks passed for 1,542 spec and aid files. The CFU and pre/post ID gate passed for 758 source checks, including reserve entries.
+
+Visual spot checks used two deck samples per unit. The host rendered all pages of those decks into 146 CUDA contact sheets, then selected a changed slide or a representative slide from each sample for the visual panels. Periodicity, the selected Space Physics slide and the other repaired slides were re-rendered and inspected after changes. Native PowerPoint, Presenter View, independent teacher approval and release remain open. Python/Node document assembly, LibreOffice conversion, Poppler rasterisation, ZIP, CRC and hash checks ran on CPU. The installed torch CUDA build executed the thumbnail resize on the GB10.
+
+## Source decision still open
+
+Plant Nutrition Lesson 10 still calls for leaf cross-sections, limiting factors and minerals in its model and says its written task is summative and uses ATP and mineral nutrition. P1's revised unit guidance makes Lessons 3, 8 and 9 optional, and the separate revised Final Explanation excludes that content. The learner slides for the optional lessons identify them as extensions. The Lesson 10 in-class task remains as P1 wrote it. P0 should ask P1 to align Lesson 10 with the approved assessment scope before classroom release.
+
+The 14 baseline automated findings remain open. The lesson-text inventory and receipts give the changes checked and applied in this run. The independent source and classroom timing reviews remain open. The archive CRC and answer integrity pass apply to the local review packages only.
