@@ -1,5 +1,13 @@
 # Generation Status — Kenya CBE Grade 10 Lesson Plans
 
+### 2026-12-15 — P0 brief 20261215T132935Z-P1: bio_2_1 Lesson 10 aligned with the revised scope (Mark #12), no API calls
+
+- DONE (local commit on `main`, NOT pushed): L10's group model, gallery stations, DQB notes, summative written task and its marking, SLO/overview and summary-table row now use only core content (what the revised Final Explanation tests). Leaf structure, limiting factors and minerals stay only as clearly marked, unmarked EXTENSION options; ATP/NADPH/Calvin/thylakoid removed from L10. Timing unchanged. 24 exact edits via wording_edit; log `data/teacher_replies_2026-12-14/CHANGES_bio.md` (BIO-L10) + `changes_bio.jsonl`. Reason: P2 review `reletter_20261215/review.md` line 15.
+- Rebuilt: `node generators/generate.js bio_2_1` (link + consistency PASS) -> LessonSequence.docx, SummaryTable.docx, data.json (only LESSONS[9] and SUMMARY_TABLE.lessons[9] differ); their 2 PDFs. FE docx re-rendered byte-identical. `source/cfu_*.py` not run. aresKeywords left as is (drives resource links).
+- Checks: validate_corpus PASS; ids 0 errors; check_cfu_ids --prepost PASS; check_attribution 0 FAIL; key_integrity vs c365029f 0 mismatches.
+- **Open (NEEDS DECISION):** the L10 Quick Check (`Biology_Plant_Nutrition_quiz.json`, L10) still asks about extension content in 5 of 7 items (Q3/Q4 ATP and NADPH, Q5 limiting factor, Q6 nitrogen, Q7 fertiliser) and its placements name the old Station 4/5 and "minerals" brief. It is formative, not summative; not changed in this brief.
+- P2 rebuild: bio_2_1 Lesson 10 slides (model brief, stations, written task) and anything using L10 summary-table text.
+
 ### 2026-12-15 — P0 brief 20261215T085627Z-P1 (resend 20261215T093001Z-P1 after a usage-limit stop): the real answer-letter pass (teacher-reply pass, step 2), no API calls
 
 - DONE (local commits on `main`, NOT pushed): run_pass step 6b `0cf2d575`; step 7 covers `findings` `b9b654c1`; CFUs `39cf5ccf`; pre/post `96a10997`; scan prototype `1a7cf6e3`; plan + logs `f113d16b` (`logs/reletter_2026-12-15/`). Rehearsed first on a scratch worktree (removed).
