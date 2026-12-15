@@ -35,7 +35,7 @@ GUIDE = os.path.join(SRC, "Essential_Mathematics_Indices_PrePost_TeacherGuide_v3
 UNIT_ID = "ARES-U-C1DF7840"     # permanent unit ID (contract R2) of module essmath_1_2
 PAPER_ID = "essential"          # the set's only paper (the engine's paper key is "ess", its name "Essential")
 FORM_VERSION = 1
-KEY_REVISION = 1                # Teacher Guide v3 as committed in 6c7b605a / 0a46dc5a
+KEY_REVISION = 2                # re-lettered 2026-12-15 (P0 brief 20261214T035603Z-P1); 1 = Teacher Guide v3 as committed in 6c7b605a / 0a46dc5a
 TITLE = "Indices · Essential Mathematics · Answer sheet"
 SUBTITLE = "Grade 10 Essential Mathematics · Sub-Strand 1.2 Indices"
 OBJ = "KICD-EM-1-2-"            # + outcome letter a..d (KICD Sub-Strand 1.2 outcomes, as in the Teacher Guide map)
