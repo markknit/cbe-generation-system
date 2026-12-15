@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build Mathematics_Vectors_v3 (module math_2_8, unit ARES-U-CQBCJ5SQ) in the Maths format of guide v0.4 (Core 40 min, Essential 30 min).
+"""Build Mathematics_Vectors_v3 (module math_2_8, unit ARES-U-CQBCJ5SQ) in the Maths format of guide v0.4 (Core about 35 min, Essential 30 min).
 Shared engine: prepost_v3_maths_lib.py (copy of the structure of prepost_v3_math_1_2.py, which is not modified).
 Run: venv/bin/python -I data/cfu_pilot_2026-12-06/source/prepost_v3_math_2_8.py   (from repo root)"""
+T_NOTE = "Give the test in one lesson; it is written to take well under 40 minutes, including handing out and collecting the papers. On first use, write down how many minutes the class needed and tell SeaVuria: we shorten a test if most learners cannot finish."   # teacher reply r3 #1
 import sys, math
 sys.path.insert(0, "/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source")
 import prepost_v3_maths_lib as lib
@@ -128,7 +129,7 @@ CFG = dict(
             right_h="Otieno’s working", right="AB = OA − OB\n= (2 − 7 over 1 − 4)\n= (−5 over −3)"),
     ESS_NOTE="The Essential paper has no questions on magnitude, midpoint or translation (Core only).",
     NOT_TESTED=["Not tested on paper: drawing vectors on a grid (the grid and arrow work of Lessons 2, 3, 4 and 7 is described in words), square roots other than the exact 3-4-5 type lengths, and the Final Explanation of Lesson 8. Check these during the lessons.",
-                "Column vectors are written (x over y) in these papers because a stacked column cannot be typed in plain text; the booklet explains the notation at the top."],
+                "Column vectors are printed as a stacked column, the top number above the bottom number (teacher reply r3 #8); the booklet explains the notation at the top. V6 and V11 have a small sketch of the journey."],
     HOW=["Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong.",
          "“Which working…?” (V5) shows whether a right answer came from the right method.",
          "True / False (E1, Essential only) checks four statements about vectors and column vectors.",
@@ -161,8 +162,8 @@ CFG = dict(
     COVERAGE_INTRO="The KICD design for 2.8 has twelve outcomes (a to l). This test forbids calculators and tables (decision by Mark, 7 December 2026). Square roots are used only with exact 3-4-5 type lengths (5-12-13, 9-12-15).",
     COVERAGE=[
         ["a) explain vector and scalar quantities", "L1", "Yes", "V1, E1, S1"],
-        ["b) use vector notation in different ways", "L2", "Partly: AB and BA, (x over y) reading; bold and underline notation not tested on plain text", "S2, E1"],
-        ["c) represent vectors geometrically", "L2, L3", "Not tested on paper (arrow drawing is a hands-on skill; the grid is described in words)", "—"],
+        ["b) use vector notation in different ways", "L2", "Partly: AB and BA, (x over y) reading; bold and underline notation not tested", "S2, E1"],
+        ["c) represent vectors geometrically", "L2, L3", "Not tested on paper (arrow drawing is a hands-on skill; V6 and V11 show a sketch of the journey, the learner does not draw)", "—"],
         ["d) identify equivalent vectors", "L2", "Yes", "V2, S1, S2"],
         ["e) add vectors", "L3, L4", "Yes (column form and tip to tail in words)", "V4, V5, V6, V8, S4, S5"],
         ["f) multiply vectors by scalars", "L4", "Yes", "V7, V8, S3"],
@@ -176,10 +177,10 @@ CFG = dict(
     CODE_SOURCES="M1 and M7 come from Lessons 1 and 2 (vector versus scalar, AB and BA); M2, M4 and M5 from Lessons 3 to 5; M3 from Lesson 6; M6 from Lesson 6; M8 from Lesson 7; M9 is the standard column-vector reading error and is NOT named in the unit.",
     TYPES="Question types follow the sample: diagnostic multiple choice, “Which working…?” (V5), a True/False set (E1, Essential only), Always / Sometimes / Never (key set has Sometimes AND Always or Never on both papers), Who Is Right? (W1 and W2).",
     REALLIFE="Real-life items: V2 (matatu journeys), V6 (Kamau’s walk), V11 (a boat on Lake Victoria). The others are clean worked problems; coordinates and column vectors are used without a context because a context would not add to the idea.",
-    DIAGRAMS="No diagrams. Every situation is described in words and numbers (a diagram of arrows on a grid was avoided). Black and white only.",
+    DIAGRAMS="Two small black-and-white sketches (teacher reply r3 #8, Priority 2 #8; Mark 2026-12-14): V6 (Kamau’s two walks as arrows, no grid, the resultant not drawn) and V11 (the boat’s path, the straight-line distance marked ?). Each sketch shows only what the stem gives; the stems are unchanged. Column vectors are printed as stacked columns (an equation object in the docx; the old text form stays as hidden text for the checks). Black and white only.",
     PROBLEMS=[
-        "1. Notation. KICD outcome b names several notations (bold, underline, letter pair with an arrow, column). A plain text paper cannot show an arrow over AB, bold or an underline. The test uses the letter pair (AB, BA), a column written (x over y), and names the vectors a, b, p, q. Recorded; the leads may want an image of the notation in the booklet.",
-        "2. Column vector in the lessons. Lesson 4 writes the column as (2, 1)ᵀ, Lesson 6 as (x; y), Lesson 7 as (x over y). The test uses (x over y). The unit is not consistent.",
+        "1. Notation. KICD outcome b names several notations (bold, underline, letter pair with an arrow, column). The paper does not show an arrow over AB, bold or an underline. The test uses the letter pair (AB, BA), the stacked column (x over y) (printed as a column since teacher reply r3 #8), and names the vectors a, b, p, q. Recorded.",
+        "2. Column vector in the lessons. Lesson 4 writes the column as (2, 1)ᵀ, Lesson 6 as (x; y), Lesson 7 in words as x over y. The test prints a stacked column. The unit is not consistent.",
         "3. Lesson 5 says the Nairobi grid is “not to scale”; no real distance is used in the test.",
         "4. Lesson 6 computes a magnitude of about 7.8 km for the 8 km routes (they are not exact 3-4-5 vectors); the test uses 5-12-13 and 9-12-15 so that no square root is needed.",
         "5. Spelling. The unit uses a mix of British and American spellings; the test uses British spelling."],
@@ -207,7 +208,7 @@ CFG = dict(
         ["W1, W2", "A(2, 1), B(7, 4)", "OB − OA = (5 over 3). Otieno’s (−5 over −3) is the vector BA. Check: A + (5 over 3) = (7, 4) = B."]],
     JUDGE=[
         "Essential scope (Section 5): do Essential learners meet vectors? If not, should this unit have an Essential paper at all?",
-        "Is the notation (x over y) clear to learners, or should the booklet show a drawn column?",
+        "Column vectors are now printed as stacked columns (teacher reply r3 #8). Is the booklet note on the notation still needed?",
         "S4 (length of a + b) is a hard understanding item, Core only. Keep or replace?",
         "V10 and V11 use exact lengths (5-12-13, 9-12-15). Is a square root of 225 expected without a calculator?",
         "Lesson 8 (consolidation) is not tested. Is that acceptable?"],
@@ -215,7 +216,7 @@ CFG = dict(
     GUIDE_ISSUES=[
         "1. The same guide issues as the pilot math_1_2 build log (85% rule against the size proposal; Essential-only items allowed?; Essential lesson numbers) apply here.",
         "2. The guide says Essential papers use only questions Essential learners are taught, but no Essential Vectors plan exists. The guide should say what to do when an Essential plan is missing.",
-        "3. The guide has no rule for column-vector notation in plain text. This build uses (x over y) and a note in the booklet."])
+        "3. The guide has no rule for column-vector notation. This build prints a stacked column (teacher reply r3 #8) and a note in the booklet."])
 
 if __name__ == "__main__":
     lib.main(CFG)

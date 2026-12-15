@@ -82,7 +82,7 @@ W1 = dict(intro="A water tank holds 100 litres. A similar tank is twice as high 
                 ("Otieno’s working", ["Volume scale factor = 2³ = 8,", "so the volume is 8 times as big:", "100 × 8 = 800 litres."])])
 
 PAPERS = {
-    "core": dict(name="Core", long="Core Mathematics", mins=40, sections=[
+    "core": dict(name="Core", long="Core Mathematics", mins=35, sections=[
         ("Similar Figures and Enlargement", ["I1", "I2", "I3", "I4", "I5", "I6"]),
         ("Scale Factors for Area, Volume and Real Life", ["A1", "A2", "V1", "V2", "R1", "P1", "P2"]),
         ("Always, Sometimes or Never True?", ["S1", "S2", "S3", "S4"]), ("Who Is Right?", ["W1", "W2"])]),
@@ -111,14 +111,14 @@ def check():
     assert 3 ** 2 == 9 and 3 ** 2 != 3
 
 PAPER_NOTE = "Negative scale factors (I4, S2), the reduction A2, the cube-root question V2, the map scale P2 and the statement S4 are Core only."
-NOT_TESTED = "Not tested on paper: constructing images with ruler and set square, and the model-building project (Lessons 3, 7 and 8). Enlargement is tested through coordinates and properties, and no diagrams are used. Check the constructions in the lessons."
+NOT_TESTED = "Not tested on paper: constructing images with ruler and set square, and the model-building project (Lessons 3, 7 and 8). Enlargement is tested through coordinates and properties; the only sketch is I2 (two similar triangles, teacher reply r3 #8). Check the constructions in the lessons."
 HOW_BULLETS = [
     "Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong.",
     "“Which working…?” (I3) shows whether a right answer came from the right method.",
     "True / False (I7, Essential only) checks four statements about similar figures and scale factors.",
     "Always / Sometimes / Never tests understanding, not procedure.",
     "Who is right? (W1, W2) is the only written answer.",
-    "Real-life questions (P1 a school plan, P2 a map, W1 a water tank) apply scale factors to Kenyan situations. No diagrams are used: every figure is described in words or by coordinates."]
+    "Real-life questions (P1 a school plan, P2 a map, W1 a water tank) apply scale factors to Kenyan situations. Every figure is described in words or by coordinates; I2 also has a small sketch (teacher reply r3 #8)."]
 MAP_NOTE = "Outcome letters refer to the KICD Grade 10 Mathematics design, Sub-Strand 2.1 (a to f). Lesson numbers are the Core lessons of the 8-lesson unit (Lessons 1 to 8). Lesson 8 has no question (see the Build Log). Essential lesson numbers are not shown: the Maths leads will add them."
 NOTES = [
     ("Section 1: Similar Figures and Enlargement", "Whether learners know what makes figures similar, find a linear scale factor, and locate an image on the Cartesian plane (and, on Core, with a negative factor).",
@@ -184,8 +184,8 @@ INVENTED = [
     ["W1, W2", "100 litres, tank twice as high", "2³ = 8, so 800 litres. Wanjiru’s 200 uses ×2 (M7). Invented tank."]]
 JUDGE = [
     "Essential scope (Section 5): do Essential learners meet a centre that is not the origin (I6) and the area scale factor as the square of the linear one (A1, R1, I7 iv, S5)? Is the reduction A2 also in the Essential plan?",
-    "Size: 18 (Core) and 17 (Essential) circled lines because of the 85% rule. Is 40 minutes (Core) and 30 minutes (Essential) right?",
-    "No diagram is used, so constructions are not tested (Section 4, problem 1). Is describing an enlargement by coordinates acceptable for outcome b?",
+    "Size: 18 (Core) and 17 (Essential) circled lines because of the 85% rule. Is about 35 minutes (Core) and 30 minutes (Essential), in one 40-minute lesson, right?",
+    "Learners do not draw on this paper, so constructions are not tested (Section 4, problem 1). Is describing an enlargement by coordinates acceptable for outcome b?",
     "V2 (a cube root without a calculator) uses 8 : 27 only. Is that within Core?",
     "S2 (the image is on the opposite side of the centre, “Sometimes”) is a hard understanding item. Keep or replace?",
     "W2: is the 3-point rubric (name, reason, check by a small example) easy to mark?",

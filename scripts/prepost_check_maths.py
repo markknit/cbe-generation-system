@@ -13,7 +13,7 @@ DIR holds six docx: <Subject>_<Unit>_PrePost_TeacherGuide_v3.docx, ..._Core_Ques
 downgrades rules the approved 3-sub-strand sample is known to break. Exit 1 on any FAIL. WARN lines need a human look.
 
 Rules (numbers as in the task brief):
- 1  six files exist and open; booklets state the time (Core 40 / Essential 30 minutes) and 'No calculators'
+ 1  six files exist and open; booklets state the time (Core 35 / Essential 30 minutes; Core was 40 before teacher reply r3 #1) and 'No calculators'
  2  codes (R1, I3, Q5, S2, W1...) unique per paper; booklet codes <-> Teacher Guide key agree; question map table
     (Code | Paper | outcome | lessons), Paper in {Core only, Essential only, Both}, agrees with booklets and key
  3  shared (Both) questions have identical stem, options and T/F lines in both booklets; Core-only / Essential-only counts;
@@ -31,7 +31,7 @@ Rules (numbers as in the task brief):
     no colour-dependent diagram language (WARN); 'calculator' only in a 'No calculators' sentence; no answers leaked in a booklet
  10 build log (single sub-strand only): unitId, every lessonId of the unit, words coverage / assumption / invented|sample data
  11 Teacher Guide map: lessons column non-empty for every code
- 12 Teacher Guide: Core 40 / Essential 30 timing, Levels table 80/60/40, the 5-minute settle line
+ 12 Teacher Guide: Core 35 / Essential 30 timing, Levels table 80/60/40, the 3- or 5-minute settle line
 Parsing relies on the sample layout. It does not judge mathematics or KICD scope.
 """
 import argparse, glob, os, re, sys
@@ -258,7 +258,7 @@ def main():
         bks[w] = parse_booklet(docs[k][0]) + (docs[k][2],)
     items = {w: bks[w][0] for w in bks}
     btext = {w: bks[w][3] for w in bks}
-    mins = {"Core": 40, "Essential": 30}
+    mins = {"Core": 35, "Essential": 30}   # r3 #1 (2026-12-14): the test fits one 40-minute lesson
     for w in bks:
         ok(re.search(r"Time:\s*%d\s*minutes" % mins[w], btext[w]) is not None, f"{w} booklet states time {mins[w]} minutes")
         ok(re.search(r"No calculators", btext[w]) is not None, f"{w} booklet states 'No calculators'")
@@ -506,13 +506,13 @@ def main():
 
     # ---- rule 12: teacher guide
     if not single:
-        ok(re.search(r"Core[^.]*?\b40\s*min", gtext) is not None, "Teacher Guide: Core timing 40 minutes")
+        ok(re.search(r"Core[^.]*?\b35\s*min", gtext) is not None, "Teacher Guide: Core timing 35 minutes")
     ok(re.search(r"Essential[^.]*?\b30\s*min", gtext) is not None, "Teacher Guide: Essential timing 30 minutes")
     lev = [t for t in gt if t and t[0] and "level" in " ".join(t[0]).lower()]
     ltxt = " ".join(" ".join(r) for t in lev for r in t)
     ok(bool(lev) and "80%" in ltxt and re.search(r"60\D+79", ltxt) is not None and re.search(r"40\D+59", ltxt) is not None,
        "Teacher Guide: Levels table with 80/60/40 cut-offs")
-    ok(re.search(r"\b5[\s-]*min", gtext) is not None and re.search(r"hand out", gtext, re.I) is not None, "Teacher Guide: 5-minute settle line")
+    ok(re.search(r"\b[35][\s-]*min", gtext) is not None and re.search(r"hand out", gtext, re.I) is not None, "Teacher Guide: settle line (5 minutes; 3 minutes on the two-paper Maths sets since r3 #1)")
     return report(res)
 
 

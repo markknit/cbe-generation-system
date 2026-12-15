@@ -188,7 +188,7 @@ spec = dict(
         ["W1, W2", "P(3, 2), 180°", "Wanjiru: (−3, −2) right. Otieno: (−3, 2) changes only the sign of x, a reflection in the y-axis."]],
     BL_JUDGE=[
         "Essential scope (Section 5): is the Essential paper right for rotation (no Essential Rotation unit exists here)? Do Essential learners meet the 90° and 180° rules, the order of rotational symmetry and direct congruence?",
-        "Size: the papers have 20 (Core) and 18 (Essential) circled lines because of the 85% rule; guide v0.4 proposes 9 to 12 and 6 to 9. Which should win? Is 40 minutes (Core) and 30 minutes (Essential) right?",
+        "Size: the papers have 20 (Core) and 18 (Essential) circled lines because of the 85% rule; guide v0.4 proposes 9 to 12 and 6 to 9. Which should win? Is about 35 minutes (Core) and 30 minutes (Essential), in one 40-minute lesson, right?",
         "Are the coordinate rules expected to be recalled (as here), or should the rule be shown in the stem?",
         "Y5: a square-based pyramid is used; should the paper use the triangular prism, cone or tetrahedron named in the KICD content instead?",
         "Constructions (outcome b on a plane surface, outcome c by construction) are not tested on paper. Accept?",

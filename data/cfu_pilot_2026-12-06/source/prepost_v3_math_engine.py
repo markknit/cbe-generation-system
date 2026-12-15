@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared engine for the Maths pre/post v3 sets (Core 40 min + Essential 30 min papers, one test per sub-strand).
+"""Shared engine for the Maths pre/post v3 sets (Core about 35 min + Essential 30 min, one 40-minute lesson papers, one test per sub-strand).
 Generalised from prepost_v3_math_1_2.py (the pilot builder, untouched). A unit file (prepost_v3_<module>.py) holds the unit data
 (items, codes, notes) and calls engine.main(sys.modules[__name__]). Writes six docx and a codes JSON, deterministically.
 Run a unit builder from the repo root:  venv/bin/python3 -I data/cfu_pilot_2026-12-06/source/prepost_v3_<module>.py"""
@@ -12,6 +12,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
+import prepost_math_figures as FIG   # sketches (teacher reply r3 #8); modules without figures are unchanged
+T_NOTE = "Give the test in one lesson; it is written to take well under 40 minutes, including handing out and collecting the papers. On first use, write down how many minutes the class needed and tell SeaVuria: we shorten a test if most learners cannot finish."   # teacher reply r3 #1
 
 ROOT = "/home/markk/ares/cbe-generation-system/"
 PINK = "CF128C"; BOXFILL = "E8F7FB"; GREY = "F2F2F2"
@@ -207,6 +209,7 @@ def booklet(pk):
     title_box(d, f"{S.TITLE_SUB}: Unit Test ({P['long']})", [
         (INSTR, dict(bold=True, color=PINK)),
         (f"Time: {P['mins']} minutes.  No calculators or mathematical tables are needed.  You may use the back of the answer sheet for working.  Answer every question; if you are not sure, make your best guess.", {}),
+        *([(FIG.note(S.MODULE, [c for _, cs in P["sections"] for c in cs]), dict(size=10))] if FIG.note(S.MODULE, [c for _, cs in P["sections"] for c in cs]) else []),
         ("Question numbers are fixed codes. Some numbers are skipped on purpose.", dict(italic=True, size=10))])
     for si, (sname, codes) in enumerate(P["sections"], 1):
         section_head(d, f"Section {si}: {sname}")
@@ -217,7 +220,7 @@ def booklet(pk):
             it = BY[c]
             if c == "W1":
                 W = S.W1
-                para(d, W["intro"], after=3, keep=True)
+                para(d, W["intro"], after=3, keep=True); FIG.add(d, S.MODULE, "W1")
                 t = d.add_table(rows=2, cols=2); t.autofit = False; borders(t, "000000"); cell_margins(t)
                 for ci, (h, ls) in enumerate(W["cols"]):
                     c0 = t.rows[0].cells[ci]; c0.width = Emu(4819 * 635); shade(c0, GREY); run(c0.paragraphs[0], h, bold=True)
@@ -230,10 +233,10 @@ def booklet(pk):
                 stem(d, "W1", "Who is right?")
                 for i, (tx, _) in enumerate(it["opts"]): optline(d, LET[i], tx, keep=i < 3)
             elif it["kind"] == "mcq":
-                stem(d, c, it["stem"])
+                stem(d, c, it["stem"]); FIG.add(d, S.MODULE, c)
                 for i, (tx, _) in enumerate(it["opts"]): optline(d, LET[i], tx, keep=i < 3)
             elif it["kind"] == "tf":
-                stem(d, c, it["stem"])
+                stem(d, c, it["stem"]); FIG.add(d, S.MODULE, c)
                 for i, (tx, _, _) in enumerate(it["lines"]):
                     p = para(d, "", after=2, keep=i < len(it["lines"]) - 1, indent=500); run(p, f"{ROM[i]}.  ", bold=True); run(p, tx)
             elif it["kind"] == "asn":
@@ -322,18 +325,19 @@ def teacher_guide():
     heading(d, "1  Before you start")
     para(d, f"The pretest and posttest are the SAME test. Learners take it before the first lesson of {S.TITLE_SUB} and again after the last lesson ({len(S.LESSONS)} lessons). One test covers this one sub-strand.")
     heading(d, "Two papers: Core and Essential", 2)
-    for t in (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, 40 minutes.",
+    for t in (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, about 35 minutes.",
               f"Essential Mathematics learners sit the Essential paper: {el} lines to circle plus the same written answer, 30 minutes.",
               "Most questions appear on BOTH papers with the same code. Those shared questions let SeaVuria compare growth in Core and Essential classes on the same skills. " + S.PAPER_NOTE):
         para(d, t, style="List Paragraph")
-    heading(d, "Timing (one 45-minute session)", 2)
+    heading(d, "Timing (one 40-minute lesson)", 2)   # teacher reply r3 #1
     table(d, ["Time", "What happens"], [
-        ["5 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
-        ["40 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
-        ["At the end", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
+        ["3 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
+        ["About 35 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
+        ["2 minutes", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
+    para(d, T_NOTE, after=4)   # teacher reply r3 #1: one 40-minute lesson, record the minutes
     for t in ("Say before the pretest: “This is not for marks. It shows what you know now. Answer honestly, even if you are guessing. You will take it again at the end to see how much you have grown.”",
               S.NOT_TESTED,
-              "The timings are not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 40 minutes (Core) or 30 minutes (Essential) is too short or too long."):
+              "The timings are not yet tested with learners (estimate: Core about 25 to 30 minutes, Essential about 20 to 25 minutes of work)."):
         para(d, t, style="List Paragraph")
     heading(d, "How the questions work", 2)
     for t in S.HOW_BULLETS: para(d, t, style="List Paragraph")
@@ -397,7 +401,7 @@ def build_log(ranks):
               S.CODE_ORIGIN,
               "Question types follow the guide: diagnostic multiple choice, a “Which working…?” item, True/False where a set of statements fits, Always / Sometimes / Never (key set has Sometimes AND Always or Never on both papers), Who Is Right? (W1 and W2).",
               S.REAL_LIFE,
-              "Diagrams: none. Every figure is described in words or by coordinates. Black and white only; no colour-dependent item.",
+              FIG.buildlog_line(S.MODULE, "Diagrams: none. Every figure is described in words or by coordinates. Black and white only; no colour-dependent item."),
               "Rank rule: the correct numeric value is never the largest or smallest option (rank among the four, 1 = smallest): " + ", ".join(f"{c} {r+1}" for c, r in sorted(ranks.items())) + ". No option is “all/none of the above”; no capital NOT in a stem; British spelling."] + S.MISC_BULLETS:
         para(d, t, style="List Bullet")
     heading(d, "Answer letters", 3)
@@ -411,7 +415,7 @@ def build_log(ranks):
     heading(d, "4  Unit problems found (recorded, not corrected; the unit is not changed)")
     for t in S.PROBS: para(d, t, style="List Bullet")
     heading(d, "5  Assumptions and cautious choices")
-    size_txt = (f"ASSUMPTION: size. Guide v0.4 resolves the size rule in the pilot: circled lines at least 85% of points, so with a 3-point written item at least 17 circled lines. This build has Core {cl} lines ({points('core')} points, 40 minutes) and Essential {el} lines ({points('ess')} points, 30 minutes). The leads have not set the size; the builder takes the item list as data, so lines can be dropped, but then the 85% rule cannot hold.")
+    size_txt = (f"ASSUMPTION: size. Guide v0.4 resolves the size rule in the pilot: circled lines at least 85% of points, so with a 3-point written item at least 17 circled lines. This build has Core {cl} lines ({points('core')} points, about 35 minutes) and Essential {el} lines ({points('ess')} points, 30 minutes). The leads have not set the size; the builder takes the item list as data, so lines can be dropped, but then the 85% rule cannot hold.")
     for t in S.ASSUMPTIONS + [size_txt,
         "ASSUMPTION: timing has NOT been tested with learners. Claude’s estimate is about 25 to 30 minutes for Core and 20 to 25 minutes for Essential (about 1 minute per multiple-choice line, a little more for word problems, W1 and the Always/Sometimes/Never lines, and 3 to 4 minutes for W2). Teachers should take each paper and record the time before any set goes to schools.",
         "Pretest and posttest are identical, taken before Lesson 1 and after the last lesson.",
@@ -479,7 +483,7 @@ def main(spec):
         d.core_properties.created = d.core_properties.modified = datetime.datetime(2026, 12, 8)
         d.save(out + name)
     BY = S.BY
-    meta = dict(unitId=S.UNIT_ID, module=S.MODULE, version="v3", core=dict(lines=lines("core"), points=points("core"), minutes=40),
+    meta = dict(unitId=S.UNIT_ID, module=S.MODULE, version="v3", core=dict(lines=lines("core"), points=points("core"), minutes=35),
                 essential=dict(lines=lines("ess"), points=points("ess"), minutes=30), codes={c: t for c, t, _ in S.CODES},
                 items={it["code"]: dict(paper=it["paper"], kind=it["kind"],
                        key=(LET[it["key"]] if it["kind"] == "mcq" else it.get("ans") or [a for _, a, _ in it.get("lines", [])] or None),

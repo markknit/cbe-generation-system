@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Mathematics_Linear_Motion_v3 (module math_2_9, unit ARES-U-S0GV4AQ2): one test for the sub-strand, a Core paper (40 min) and an
+"""Build Mathematics_Linear_Motion_v3 (module math_2_9, unit ARES-U-S0GV4AQ2): one test for the sub-strand, a Core paper (about 35 min) and an
 Essential paper (30 min) sharing questions under the same codes. Layout, question types and rules: PrePost_Assessment_Build_Guide_Maths_DRAFT_v0.4.docx
 and the pilot builder prepost_v3_math_1_2.py (via prepost_v3_math_lib.py). All questions are new.
 Run: python3 -I data/cfu_pilot_2026-12-06/source/prepost_v3_math_2_9.py   (from repo root; python-docx from venv)"""
@@ -75,7 +75,7 @@ ITEMS = [
 ]
 
 SECTIONS_CORE = [("Distance, Speed and Acceleration", ["I1", "I2", "I3", "I4", "I5", "I6"]),
-                 ("Graphs (Described in Words)", ["I9", "I10", "I11", "I12"]),
+                 ("Graphs", ["I9", "I10", "I11", "I12"]),
                  ("Relative Speed", ["I13", "I14"]),
                  ("Always, Sometimes or Never True?", ["S1", "S2", "S3", "S4"]),
                  ("Who Is Right?", ["W1", "W2"])]
@@ -107,7 +107,7 @@ def CHECKS():
 HOW = ["Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong.",
        "“Which working…?” (I3) shows whether a right answer came from the right method.",
        "True / False (I8, Essential only) checks four statements about distance, speed, acceleration and units.",
-       "Graph questions (I9 to I12) give the points of a graph in words, so no drawing is needed. Learners reason from the values; the line is “joined by straight lines”.",
+       "Graph questions (I9 to I12) give the points of a graph in words; I9, I10 and I12 also print the graph as a small sketch (teacher reply r3 #8). Learners read the graph; they do not draw one.",
        "Always / Sometimes / Never (Section 4 on Core, Section 3 on Essential) tests understanding, not procedure.",
        "Who is right? (W1, W2) is the only written answer. It uses the whole-journey average speed of a matatu that stops on the way."]
 
@@ -132,9 +132,9 @@ COVER_ROWS = [
     ["a) explain distance, displacement, speed, velocity and acceleration", "L1–L3", "Yes", "I1, I8, S1, S5"],
     ["b) determine velocity and acceleration in different situations", "L2, L3, L13", "Yes", "I2–I8, S2, W1, W2"],
     ["c) draw a displacement–time graph", "L4, L5", "NO: drawing cannot be tested on paper. The points are given and learners reason from them.", "—"],
-    ["d) interpret a displacement–time graph", "L4–L7", "Yes (points given in words)", "I9, I10, S3, S4"],
+    ["d) interpret a displacement–time graph", "L4–L7", "Yes (points given in words and sketched)", "I9, I10, S3, S4"],
     ["e) draw a velocity–time graph", "L8, L9", "NO: drawing is not tested on paper.", "—"],
-    ["f) interpret a velocity–time graph", "L9, L10", "Yes (Core; points given in words)", "I11, I12"],
+    ["f) interpret a velocity–time graph", "L9, L10", "Yes (Core; points given in words, I12 sketched)", "I11, I12"],
     ["g) determine relative speed of two moving bodies", "L11", "Yes", "I13, I14, I15"],
     ["h) appreciate the use of linear motion", "L1–L13", "Not scored (an attitude)", "—"]]
 
@@ -160,11 +160,11 @@ INVENTED = [
 def ASSUMPTIONS(C, cl, el):
     return [
         "ASSUMPTION FOR THE MATHS LEADS TO CHECK (Essential scope): there are NO Essential Mathematics lesson plans for Linear Motion in the repository (generators/data has essmath_* files for other sub-strands only). The Essential paper is therefore built from the Core lessons’ simplest ideas: distance and displacement, speed, acceleration with positive values only, one displacement–time reading (I9, steepness) and relative speed in both directions. Essential does NOT get the negative acceleration item (I6), the gradient from two points (I10), the velocity–time items (I11, I12) or the time-to-meet item (I14). The Essential-only items I7, I8, I15 and S5 are new and stay inside that scope; the leads must confirm what Essential learners are taught.",
-        f"ASSUMPTION: size. Guide v0.4 says circled lines must be at least 85% of points and the written item is 3 points, so at least 17 circled lines are needed. Core has {cl} circled lines (+ W2 = {cl + 3} points) in 40 minutes; Essential has {el} (+ W2 = {el + 3}) in 30 minutes. This equals the pilot math_1_2 density. Linear Motion has 13 lessons but the test stays the same size as the 8-lesson sets, so lessons 8 and 12 are not reached.",
+        f"ASSUMPTION: size. Guide v0.4 says circled lines must be at least 85% of points and the written item is 3 points, so at least 17 circled lines are needed. Core has {cl} circled lines (+ W2 = {cl + 3} points) in about 35 minutes; Essential has {el} (+ W2 = {el + 3}) in 30 minutes. This equals the pilot math_1_2 density. Linear Motion has 13 lessons but the test stays the same size as the 8-lesson sets, so lessons 8 and 12 are not reached.",
         "ASSUMPTION: timing has NOT been tested with learners. Claude’s estimate is about 25 to 30 minutes for Core and 20 to 25 minutes for Essential. Teachers should take each paper and record the time before any set goes to schools.",
         "Pretest and posttest are identical, taken before Lesson 1 and after Lesson 13.",
         "No calculators or tables (Mark, 7 December 2026). Every number is hand-friendly (divisions come out exactly, or to one simple decimal).",
-        "Graphs: drawing a graph is not tested on paper (outcomes c and e). Graph questions give the points in words and say “joined by straight lines”, as the build guide allows (diagrams must be described in words; no drawing needed here).",
+        "Graphs: drawing a graph is not tested on paper (outcomes c and e). Graph questions give the points in words and say “joined by straight lines”, as the build guide allows; since teacher reply r3 #8, I9, I10 and I12 also print the graph as a small black-and-white sketch.",
         "Formulas and meanings GIVEN: none. Speed = distance ÷ time, acceleration = change in velocity ÷ time, closing speed and the area under a velocity–time graph are recalled, because KICD outcomes b, f and g are about using them. The only given definition is “gradient from two points” wording in I10 (“from the gradient of this line”).",
         "Exactly ONE written item (W2, 3 points): 1 for naming the mistake (the stop left out), 1 for the reason (the average speed uses all the time, including the stop), 1 for a check (speed × time = distance).",
         "Real-life contexts: a boda-boda ride, a matatu from Nakuru, a car and a bus, a lorry, a cyclist and a walker. Names Achieng and Kiprop are the unit’s own group names.",
@@ -173,7 +173,7 @@ def ASSUMPTIONS(C, cl, el):
 
 JUDGE = [
     "Essential scope (Section 5): which of distance and displacement, speed, acceleration (positive only), reading a displacement–time graph and relative speed are taught to Essential learners? Is relative speed in the Essential syllabus at all?",
-    "I9 and I10 give graph points in words. Is that fair for learners who learned to read a drawn graph? Would the teachers rather have a small drawn graph (black and white)?",
+    "I9, I10 and I12 now print a small drawn graph (teacher reply r3 #8). Are the sketches clear?",
     "I6 (negative acceleration −4 m/s²): taught in Lesson 3, but is a negative answer expected of every Core learner?",
     "I14 uses m/s and a 40 m gap (cyclist and walker); the unit’s relative-speed lesson uses km/h and road examples. Keep, or change to km/h?",
     "W2: is the 3-point rubric (name, reason, check) easy to mark?",
@@ -206,9 +206,9 @@ cfg = dict(
                "1 point: gives the reason: the average speed of a whole journey uses the total time, including the time stopped.",
                "1 point: shows a check, e.g. 36 × 2.5 = 90 km, the total distance, but 45 × 2.5 = 112.5 km, which is too far."],
     KICD_NOTE=None,
-    COVER_INTRO="The KICD design for 2.9 has eight outcomes (a to h), listed in the unit as UNIT.learningOutcomes. Drawing graphs (c, e) cannot be tested on paper, so the questions give the points of each graph in words. No calculators or tables are used.",
+    COVER_INTRO="The KICD design for 2.9 has eight outcomes (a to h), listed in the unit as UNIT.learningOutcomes. Drawing graphs (c, e) cannot be tested on paper, so the questions give the points of each graph in words (and, since teacher reply r3 #8, a sketch of the graph). No calculators or tables are used.",
     COVER_ROWS=COVER_ROWS,
-    SECTION_LINE="Sections in order: Distance, Speed and Acceleration (diagnostic multiple choice, “Which working…?” I3, a True/False set I8 on Essential), Graphs described in words, Relative Speed (Core and Essential), Always / Sometimes / Never, Who Is Right? (W1 multiple choice, W2 the one written item, 3 points).",
+    SECTION_LINE="Sections in order: Distance, Speed and Acceleration (diagnostic multiple choice, “Which working…?” I3, a True/False set I8 on Essential), Graphs, Relative Speed (Core and Essential), Always / Sometimes / Never, Who Is Right? (W1 multiple choice, W2 the one written item, 3 points).",
     CODE_NOTE="Nine misconception codes (M1 to M9) plus calc, each written as a learner would think it (Teacher Guide Section 4). Each wrong option carries exactly one code. M1, M3, M4, M5 and M8 follow errors the unit names or builds against (Lesson 1 distance against displacement; Lesson 6 the downward slope and the flat line; Lesson 13 minutes and hours, the stop, and adding instead of subtracting); M6 and M7 follow from the graph lessons (4 to 10); M2 (formula turned round) and M9 (acceleration read as velocity) are common slips on the same ideas and are NOT named in the unit.",
     TYPES_NOTE="Question types follow the build guide: diagnostic multiple choice, “Which working…?” (I3), a True/False set (I8, Essential only), Always / Sometimes / Never (key set has Sometimes AND Always or Never on both papers), Who Is Right? (W1 and W2).",
     REAL_LIFE="Real-life items: I1 (boda-boda), I4 (matatu), I9 (matatu from Nakuru), I13 (car and bus), I14 (cyclist and walker), I15 (car and lorry), W1 (matatu with a stop). A real-life item is not forced elsewhere.",

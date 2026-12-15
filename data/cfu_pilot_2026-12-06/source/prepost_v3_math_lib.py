@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared builder for the Maths pre/post v3 sets (one test per sub-strand, Core 40 min + Essential 30 min).
+"""Shared builder for the Maths pre/post v3 sets (one test per sub-strand, Core about 35 min + Essential 30 min, one 40-minute lesson).
 Docx primitives, answer sheets and the document look come from prepost_v3_math_1_2.py (the approved pilot builder, imported, never run).
 A unit script (prepost_v3_<module>.py) supplies a config dict `cfg` and calls build(cfg). The generic booklet, Teacher Guide and Build Log
 writers live here so the two units built on 2026-12-08 (math_2_9, math_3_1) share one layout that the checker scripts/prepost_check_maths.py reads."""
@@ -9,6 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prepost_v3_math_1_2 as T
 from prepost_v3_math_1_2 import (para, run, heading, table, section_head, stem, optline, title_box, shade, borders, cell_margins, set_cols, no_split,
                                  new_doc, Emu, Pt, WD_BREAK)
+import prepost_math_figures as FIG   # sketches (teacher reply r3 #8); modules without figures are unchanged
+T_NOTE = "Give the test in one lesson; it is written to take well under 40 minutes, including handing out and collecting the papers. On first use, write down how many minutes the class needed and tell SeaVuria: we shorten a test if most learners cannot finish."   # teacher reply r3 #1
 
 LET = "ABCD"
 
@@ -32,7 +34,7 @@ def setup(cfg):
     C = Ctx(); C.cfg = cfg
     C.ITEMS = cfg["ITEMS"]; C.BY = {it["code"]: it for it in C.ITEMS}
     C.CODES = cfg["CODES"]; C.CODE_IDS = [c[0] for c in C.CODES]
-    C.PAPERS = {"core": dict(name="Core", long="Core Mathematics", mins=40, sections=cfg["SECTIONS_CORE"]),
+    C.PAPERS = {"core": dict(name="Core", long="Core Mathematics", mins=35, sections=cfg["SECTIONS_CORE"]),
                 "ess": dict(name="Essential", long="Essential Mathematics", mins=30, sections=cfg["SECTIONS_ESS"])}
     # push into the pilot module so its answer_sheet / helpers see this unit
     T.BY, T.ITEMS, T.PAPERS, T.CODES, T.CODE_IDS = C.BY, C.ITEMS, C.PAPERS, C.CODES, C.CODE_IDS
@@ -98,6 +100,7 @@ def booklet(C, pk):
     title_box(d, f"{cfg['TITLE_SUB']}: Unit Test ({P['long']})", [
         (INSTR, dict(bold=True, color=T.PINK)),
         (f"Time: {P['mins']} minutes.  No calculators or mathematical tables are needed.  You may use the back of the answer sheet for working.  Answer every question; if you are not sure, make your best guess.", {}),
+        *([(FIG.note(cfg["MODULE"], [c for _, cs in P["sections"] for c in cs]), dict(size=10))] if FIG.note(cfg["MODULE"], [c for _, cs in P["sections"] for c in cs]) else []),
         ("Question numbers are fixed codes (I, S, W). Some numbers are skipped on purpose.", dict(italic=True, size=10))])
     for si, (sname, codes) in enumerate(P["sections"], 1):
         section_head(d, f"Section {si}: {sname}")
@@ -107,7 +110,7 @@ def booklet(C, pk):
         for c in codes:
             it = C.BY[c]
             if c == "W1":
-                para(d, cfg["W1_INTRO"], after=3, keep=True)
+                para(d, cfg["W1_INTRO"], after=3, keep=True); FIG.add(d, cfg["MODULE"], "W1")
                 t = d.add_table(rows=2, cols=2); t.autofit = False; borders(t, "000000"); cell_margins(t)
                 for ci, (h, ls) in enumerate(cfg["W1_COLS"]):
                     c0 = t.rows[0].cells[ci]; c0.width = Emu(4819 * 635); shade(c0, T.GREY); run(c0.paragraphs[0], h, bold=True)
@@ -116,14 +119,16 @@ def booklet(C, pk):
                     for ln in ls[1:]:
                         q = c1.add_paragraph(); q.paragraph_format.space_after = Pt(1); run(q, ln)
                 for r in t.rows: no_split(r)
+                for c_ in t.rows[0].cells:   # keep the heading row with the working row (r3 #8: the W1 sketch can push the table to a page end)
+                    for p_ in c_.paragraphs: p_.paragraph_format.keep_with_next = True
                 set_cols(t, (4819, 4819)); para(d, "", after=2, keep=True)
                 stem(d, "W1", "Who is right?")
                 for i, (tx, _) in enumerate(it["opts"]): optline(d, LET[i], tx, keep=i < 3)
             elif it["kind"] == "mcq":
-                stem(d, c, it["stem"])
+                stem(d, c, it["stem"]); FIG.add(d, cfg["MODULE"], c)
                 for i, (tx, _) in enumerate(it["opts"]): optline(d, LET[i], tx, keep=i < 3)
             elif it["kind"] == "tf":
-                stem(d, c, it["stem"])
+                stem(d, c, it["stem"]); FIG.add(d, cfg["MODULE"], c)
                 for i, (tx, _, _) in enumerate(it["lines"]):
                     p = para(d, "", after=2, keep=i < 3, indent=500); run(p, f"{ROM[i]}.  ", bold=True); run(p, tx)
             elif it["kind"] == "asn":
@@ -163,18 +168,19 @@ def teacher_guide(C):
     heading(d, "1  Before you start")
     para(d, f"The pretest and posttest are the SAME test. Learners take it before the first lesson of {cfg['TITLE_SUB']} and again after the last lesson ({nles} lessons). One test covers this one sub-strand.")
     heading(d, "Two papers: Core and Essential", 2)
-    for t in (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, 40 minutes.",
+    for t in (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, about 35 minutes.",
               f"Essential Mathematics learners sit the Essential paper: {el} lines to circle plus the same written answer, 30 minutes.",
               "Most questions appear on BOTH papers with the same code (e.g. I3). Those shared questions let SeaVuria compare growth in Core and Essential classes on the same skills. " + cfg["ESS_NOTE"]):
         para(d, t, style="List Paragraph")
-    heading(d, "Timing (one 45-minute session)", 2)
+    heading(d, "Timing (one 40-minute lesson)", 2)   # teacher reply r3 #1
     table(d, ["Time", "What happens"], [
-        ["5 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
-        ["40 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
-        ["At the end", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
+        ["3 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
+        ["About 35 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
+        ["2 minutes", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
+    para(d, T_NOTE, after=4)   # teacher reply r3 #1: one 40-minute lesson, record the minutes
     for t in ("Say before the pretest: “This is not for marks. It shows what you know now. Answer honestly, even if you are guessing. You will take it again at the end to see how much you have grown.”",
               cfg["NOT_TESTED"],
-              "The timings are not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 40 minutes (Core) or 30 minutes (Essential) is too short or too long."):
+              "The timings are not yet tested with learners (estimate: Core about 25 to 30 minutes, Essential about 20 to 25 minutes of work)."):
         para(d, t, style="List Paragraph")
     heading(d, "How the questions work", 2)
     for t in cfg["HOW"]: para(d, t, style="List Paragraph")
@@ -239,7 +245,7 @@ def build_log(C, ranks):
         cfg["CODE_NOTE"],
         cfg["TYPES_NOTE"],
         cfg["REAL_LIFE"],
-        "No diagrams. Every situation is described in words, with any graph given as a list of points or a table in plain text. Black and white only; no colour-dependent item.",
+        FIG.buildlog_line(cfg["MODULE"], "No diagrams. Every situation is described in words, with any graph given as a list of points or a table in plain text. Black and white only; no colour-dependent item."),
         "Rank rule: the correct numeric value is never the largest or smallest option (rank among the four, 1 = smallest): " + ", ".join(f"{c} {r+1}" for c, r in sorted(ranks.items(), key=lambda x: int(x[0][1:]))) + ". No option is “all/none of the above”; no capital NOT in a stem; British spelling."]
     for t in bullets: para(d, t, style="List Bullet")
     heading(d, "Answer letters", 3)
@@ -311,7 +317,7 @@ def build(cfg):
         d.core_properties.author = "SeaVuria"; d.core_properties.title = name[:-5]
         d.core_properties.created = d.core_properties.modified = datetime.datetime(2026, 12, 8)
         d.save(OUT + name)
-    meta = dict(unitId=cfg["UNIT_ID"], module=cfg["MODULE"], version="v3", core=dict(lines=lines(C, "core"), points=points(C, "core"), minutes=40),
+    meta = dict(unitId=cfg["UNIT_ID"], module=cfg["MODULE"], version="v3", core=dict(lines=lines(C, "core"), points=points(C, "core"), minutes=35),
                 essential=dict(lines=lines(C, "ess"), points=points(C, "ess"), minutes=30), codes={c: t for c, t, _ in C.CODES},
                 items={it["code"]: dict(paper=it["paper"], kind=it["kind"],
                        key=(LET[it["key"]] if it["kind"] == "mcq" else it.get("ans") or [a for _, a, _ in it.get("lines", [])] or None),

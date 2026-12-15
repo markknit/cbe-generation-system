@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build Mathematics_Area_of_a_Part_of_a_Circle_v3 (module math_2_6, unit ARES-U-CW66Y5EG) in the Maths format of guide v0.4:
-ONE test for the sub-strand, a Core paper (40 min) and an Essential paper (30 min) sharing questions under the same codes.
+ONE test for the sub-strand, a Core paper (about 35 min) and an Essential paper (30 min) sharing questions under the same codes.
 Shared engine: prepost_v3_maths_lib.py (copy of the structure of prepost_v3_math_1_2.py, which is not modified).
 Run: venv/bin/python -I data/cfu_pilot_2026-12-06/source/prepost_v3_math_2_6.py   (from repo root)"""
+T_NOTE = "Give the test in one lesson; it is written to take well under 40 minutes, including handing out and collecting the papers. On first use, write down how many minutes the class needed and tell SeaVuria: we shorten a test if most learners cannot finish."   # teacher reply r3 #1
 import sys, math
 from fractions import Fraction as F
 sys.path.insert(0, "/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source")
@@ -134,7 +135,7 @@ CFG = dict(
     ITEMS=ITEMS, CODES=CODES, LESSONS=LESSONS, SECTIONS_CORE=SECTIONS_CORE, SECTIONS_ESS=SECTIONS_ESS, NUM=NUM, CHECKS=CHECKS,
     TITLE_SUB="Area of a Part of a Circle", UNIT_ID="ARES-U-CW66Y5EG", MODULE="math_2_6", PFX="Mathematics_Area_of_a_Part_of_a_Circle_",
     OUTDIR="Mathematics_Area_of_a_Part_of_a_Circle_v3", KICD_NO="2.6", LAST_OUTCOME="g",
-    BOOKLET_NOTES=["Use π = 22/7 in every question that needs π. The shapes are described in words; no diagram is needed."],
+    BOOKLET_NOTES=["Use π = 22/7 in every question that needs π."],
     W1=dict(intro="Two learners worked out the area of a sector of a circle of radius 21 cm with a central angle of 60°. Use π = 22/7.",
             left_h="Wanjiru’s working", left="(60/360) × (22/7) × 21²\n= (1/6) × (22/7) × 441\n= 231 cm²",
             right_h="Otieno’s working", right="(360/60) × (22/7) × 21²\n= 6 × (22/7) × 441\n= 8 316 cm²"),
@@ -183,7 +184,7 @@ CFG = dict(
     CODE_SOURCES="M1, M2, M4 and M9 are the standard errors with radius, fraction and area; M3 and M7 come from Lessons 1 and 4; M5 and M6 from Lessons 5 and 6 (the unit says: subtract the triangle, and the major segment is πr² minus the minor); M8 from Lessons 7 and 8. M9 is NOT named in the unit.",
     TYPES="Question types follow the sample: diagnostic multiple choice, “Which working…?” (D3, G2, N2), a True/False set (E1, Essential only), Always / Sometimes / Never (key set has Sometimes AND Always or Never on both papers), Who Is Right? (W1 and W2).",
     REALLIFE="Real-life items: D1 (chapati pan lid), D4 (Laikipia sprinkler), N1 (Kericho flower bed), L1 (fish ponds), G3 (lid with a crack). The others are clean worked problems.",
-    DIAGRAMS="No diagrams. Every shape is described in words (a sector, a ring, a chord, a common region). Black and white only; no colour-dependent item.",
+    DIAGRAMS="Ten small black-and-white sketches (teacher reply r3 #8, Priority 2 #8; Mark 2026-12-14): D1, D2, D4, N1, N3, G1, G3, L1, E2, W1, each printed after its stem. A sketch shows only what its stem gives; stems, options and keys are unchanged. The booklet says the sketches are not drawn to scale. Black and white only; no colour-dependent item.",
     PROBLEMS=[
         "1. Calculators and sine. Lessons 5 to 8 use calculators and sin values (sin 80°, sin 110°) and Pythagoras and cosine for the lens. The Maths guide says no calculators or tables. The test uses a 90° segment (triangle ½ r²) and gives the lens as two segment areas. Recorded as a conflict with the lessons (not corrected).",
         "2. π. Lesson 1 and Lesson 2 compute with π on a calculator (314.16 cm²); Lesson 3 uses π = 22/7. The test states π = 22/7 in every question that needs it.",

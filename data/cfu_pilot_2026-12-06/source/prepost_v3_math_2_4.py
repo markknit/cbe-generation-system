@@ -125,7 +125,7 @@ spec = dict(
             rows=(["tan 50° = h/40", "h = 40 × tan 50°"], ["tan 50° = h/40", "h = 40 ÷ tan 50°"])),
     ESS_NOTE="The Essential paper has no special-angle values (30°, 45°, 60°) and no tan θ = sin θ ÷ cos θ; it adds E1 (naming the sides) and E2 (a ratio from three given sides).",
     NOT_TESTED=["Not tested on this paper: reading values from mathematical tables and using a calculator. The paper allows no tables or calculators (decision of 7 December 2026), so check these skills in the lessons. In this unit: sines, cosines and tangents from tables or a calculator (Lessons 2 to 4 and the table work), and calculator mode checks. Also not tested: the model-building tasks (Lesson 8). No question needs a table value; every answer is a ratio of given sides, an exact value of a special angle, or an equation or working that is not evaluated.",
-                "The paper has no diagrams: each triangle is described in words with its right angle and side lengths given."],
+                "Each triangle is described in words with its right angle and side lengths given, and a small sketch, not to scale, is printed with it (teacher reply r3 #8)."],
     HOW_BULLETS=["Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong (for example opposite and adjacent swapped, or the wrong ratio chosen).",
                  "“Which working…?” (A1) shows whether a learner chooses the right ratio and the right operation, without needing a calculator.",
                  "True / False (T1, both papers) checks four statements about the ratios, the hypotenuse and angles of depression.",
@@ -173,7 +173,7 @@ spec = dict(
     BL_ASSUMPTIONS=[
         "ASSUMPTION FOR THE MATHS LEADS TO CHECK: the Essential scope is set from the Essential Trigonometry unit (essmath_2_3), which teaches sides, ratios, similar triangles, complementary angles, choosing a ratio and elevation and depression, but has no special angles and no tan θ = sin θ ÷ cos θ. The Essential paper keeps the shared items on ratios from sides (R1 to R3, T1), complementary angles (C1, C2, S3), choosing and setting up a ratio (A1, A2), elevation and depression (A3, W1) and the always/sometimes/never set (S1, S3, S4), and adds E1 and E2 (naming sides and cos from three sides). It drops C3, C4, A4 and A5. The leads must confirm that Essential learners do not need special angles, and that Essential learners meet the equation-only working in A1, A2 and W1 (the Essential lessons use a calculator for values).",
         "ASSUMPTION: no calculators and no tables, so no ratio is evaluated from an angle except the special angles 30°, 45°, 60° (Core): tan 45° = 1, sin 30° = 1/2, tan 60° = √3, which the unit derives in Lesson 5 and which are not given in the stem.",
-        "ASSUMPTION: R1 to R3 describe the triangle in words; learners have not been given a diagram. Teachers may prefer a printed diagram; none is used because the pilot is text only.",
+        "R1 to R3 describe the triangle in words and, since teacher reply r3 #8 (Mark 2026-12-14), a small black-and-white sketch shows it (not to scale).",
         "Notation: ratios as fractions on one line (4/5), surds as √3 and 1/√3, degrees with the degree sign, sin θ and cos(90° − θ) in plain text. Surds are not rationalised in the options."],
     BL_INVENTED=[
         ["R1, R2, C1 (triangle)", "AB = 3, BC = 4, AC = 5 (right angle at B)", "sin A = 4/5, tan C = 3/4. Wrong options: 3/5 = cos A (M2), 4/3 = tan A (M2 or M1), 5/4 = AC/BC upside down (M9), 4/3 for tan C = AB/BC swapped (M1)."],
@@ -194,9 +194,9 @@ spec = dict(
         ["W1, W2", "40 m, 50°", "h = 40 × tan 50° (Wanjiru). Otieno divides (M8). Check: tan 50° > tan 45° = 1."]],
     BL_JUDGE=[
         "Essential scope (Section 5): are special angles really outside the Essential course? Do Essential learners meet equation-only working (A1, A2, W1) and the 3-4-5 and 5-12-13 triangles (R1, R2, E1, E2)? Which Essential lessons teach each skill?",
-        "Size: the papers have 20 (Core) and 18 (Essential) circled lines because of the 85% rule; guide v0.4 proposes 9 to 12 and 6 to 9. Which should win? Is 40 minutes (Core) and 30 minutes (Essential) right?",
+        "Size: the papers have 20 (Core) and 18 (Essential) circled lines because of the 85% rule; guide v0.4 proposes 9 to 12 and 6 to 9. Which should win? Is about 35 minutes (Core) and 30 minutes (Essential), in one 40-minute lesson, right?",
         "Core: is it acceptable that tables and calculators are not tested at all (outcome a)? C4, A4 and A5 depend on learners knowing the exact special-angle values by heart.",
-        "Should a printed diagram go with R1, R2 and E1? None is used (text only).",
+        "R1, R2, R3, E1, E2, the A items and W1 now carry a small sketch (teacher reply r3 #8). Are the sketches clear?",
         "S4 (tangent less than 1) and S1 are the understanding items. Keep or replace?",
         "W2: is the 3-point rubric easy to mark? The check (45° gives height equal to distance) is the estimate taught in Lesson 5.",
         "Time check: take each paper yourself and record how long learners actually take. Claude has not timed any learner."],

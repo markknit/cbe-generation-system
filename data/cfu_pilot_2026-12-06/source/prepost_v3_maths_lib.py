@@ -10,6 +10,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
+import prepost_math_figures as FIG   # sketches and stacked column vectors (teacher reply r3 #8)
+T_NOTE = "Give the test in one lesson; it is written to take well under 40 minutes, including handing out and collecting the papers. On first use, write down how many minutes the class needed and tell SeaVuria: we shorten a test if most learners cannot finish."   # teacher reply r3 #1
 
 ROOT = "/home/markk/ares/cbe-generation-system/"
 PINK = "CF128C"
@@ -33,7 +35,7 @@ def configure(cfg):
     OUT = ROOT + "data/pre_post_assessments/" + cfg["OUTDIR"] + "/"
     CODES_JSON = ROOT + "data/cfu_pilot_2026-12-06/source/prepost_v3_%s_codes.json" % MODULE
     HEADER_TXT = "Grade 10 Mathematics · %s · Pre/Post Assessment v3 (pilot draft)" % TITLE_SUB
-    PAPERS = {"core": dict(name="Core", long="Core Mathematics", mins=40, sections=cfg["SECTIONS_CORE"]),
+    PAPERS = {"core": dict(name="Core", long="Core Mathematics", mins=35, sections=cfg["SECTIONS_CORE"]),
               "ess": dict(name="Essential", long="Essential Mathematics", mins=30, sections=cfg["SECTIONS_ESS"])}
 
 def in_paper(it, p): return it["paper"] == "both" or it["paper"] == p
@@ -122,11 +124,16 @@ def new_doc(header_text=None):
             e = OxmlElement("w:instrText"); e.set(qn("xml:space"), "preserve"); e.text = txt; r2._r.append(e)
     return d
 
-def run(p, text, bold=False, italic=False, size=None, color=None):
+def _run1(p, text, bold=False, italic=False, size=None, color=None):
     r = p.add_run(text); r.bold = bold or None; r.italic = italic or None
     if size: r.font.size = Pt(size)
     if color: r.font.color.rgb = RGBColor.from_string(color)
     return r
+
+def run(p, text, bold=False, italic=False, size=None, color=None):
+    if FIG.has_vector(text):   # "(x over y)" is printed as a stacked column (teacher reply r3 #8)
+        return FIG.write_with_vectors(p, text, lambda t: _run1(p, t, bold, italic, size, color), size or 11, bold)
+    return _run1(p, text, bold, italic, size, color)
 
 def para(d, text="", bold=False, italic=False, size=None, color=None, style=None, after=None, before=None, align=None, keep=False, indent=None):
     p = d.add_paragraph(style=style)
@@ -213,6 +220,7 @@ def booklet(pk):
         (INSTR, dict(bold=True, color=PINK)),
         (f"Time: {P['mins']} minutes.  No calculators or mathematical tables are needed.  You may use the back of the answer sheet for working.  Answer every question; if you are not sure, make your best guess.", {}),
         *[(t, dict(size=10)) for t in CFG.get("BOOKLET_NOTES", [])],
+        *([(FIG.note(MODULE, [c for _, cs in P["sections"] for c in cs]), dict(size=10))] if FIG.note(MODULE, [c for _, cs in P["sections"] for c in cs]) else []),
         ("Question numbers are fixed codes. Some numbers are skipped on purpose.", dict(italic=True, size=10))])
     for si, (sname, codes) in enumerate(P["sections"], 1):
         section_head(d, f"Section {si}: {sname}")
@@ -222,17 +230,17 @@ def booklet(pk):
         for c in codes:
             it = BY[c]
             if it["kind"] == "mcq" and c == "W1":
-                stem(d, "W1", "Who is right?")
+                stem(d, "W1", "Who is right?")   # (the W1 sketch goes after the intro, below)
                 for i, (t, _) in enumerate(it["opts"]): optline(d, LET[i], t, keep=i < 3)
             elif it["kind"] == "mcq":
-                stem(d, c, it["stem"])
+                stem(d, c, it["stem"]); FIG.add(d, MODULE, c)
                 for i, (t, _) in enumerate(it["opts"]): optline(d, LET[i], t, keep=i < 3)
             elif it["kind"] == "tf":
-                stem(d, c, it["stem"])
+                stem(d, c, it["stem"]); FIG.add(d, MODULE, c)
                 for i, (t, _, _) in enumerate(it["lines"]):
                     p = para(d, "", after=2, keep=i < 3, indent=500); run(p, f"{'i ii iii iv'.split()[i]}.  ", bold=True); run(p, t)
             elif it["kind"] == "asn":
-                stem(d, c, it["stem"])
+                stem(d, c, it["stem"]); FIG.add(d, MODULE, c)
             elif it["kind"] == "w2":
                 p = para(d, "", before=6, after=3); run(p, "W2  ", bold=True)
                 run(p, "On your answer sheet: (i) Explain the mistake the other learner made. (ii) Show how you could check that your answer is correct.")
@@ -258,7 +266,10 @@ def booklet(pk):
     set_cols(t, (4819, 4819))
     sp = para(d, "", after=2, keep=True)
     # move intro, table, spacer to just before W1
-    w1._p.addprevious(intro._p); w1._p.addprevious(t._tbl); w1._p.addprevious(sp._p)
+    w1._p.addprevious(intro._p)
+    fw = FIG.add(d, MODULE, "W1")
+    if fw is not None: w1._p.addprevious(fw._p)
+    w1._p.addprevious(t._tbl); w1._p.addprevious(sp._p)
     para(d, "")
     para(d, "End of test. Check that your admission number is on your answer sheet.", italic=True)
     return d
@@ -355,18 +366,19 @@ def teacher_guide():
     heading(d, "1  Before you start")
     para(d, f"The pretest and posttest are the SAME test. Learners take it before the first lesson of {TITLE_SUB} and again after the last lesson ({nl} lessons). One test covers this one sub-strand.")
     heading(d, "Two papers: Core and Essential", 2)
-    for t in (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, 40 minutes.",
+    for t in (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, about 35 minutes.",
               f"Essential Mathematics learners sit the Essential paper: {el} lines to circle plus the same written answer, 30 minutes.",
               "Most questions appear on BOTH papers with the same code. Those shared questions let SeaVuria compare growth in Core and Essential classes on the same skills. " + G["ESS_NOTE"]):
         para(d, t, style="List Paragraph")
-    heading(d, "Timing (one 45-minute session)", 2)
+    heading(d, "Timing (one 40-minute lesson)", 2)   # teacher reply r3 #1
     table(d, ["Time", "What happens"], [
-        ["5 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
-        ["40 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
-        ["At the end", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
+        ["3 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
+        ["About 35 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
+        ["2 minutes", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
+    para(d, T_NOTE, after=4)   # teacher reply r3 #1: one 40-minute lesson, record the minutes
     for t in ("Say before the pretest: “This is not for marks. It shows what you know now. Answer honestly, even if you are guessing. You will take it again at the end to see how much you have grown.”",
               *G["NOT_TESTED"],
-              "The timings are not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 40 minutes (Core) or 30 minutes (Essential) is too short or too long."):
+              "The timings are not yet tested with learners (estimate: Core about 25 to 30 minutes, Essential about 20 to 25 minutes of work)."):
         para(d, t, style="List Paragraph")
     heading(d, "How the questions work", 2)
     for t in G["HOW"]: para(d, t, style="List Paragraph")
@@ -473,7 +485,7 @@ def build_log(ranks):
         ["Every number re-worked by hand and by python", "Done (Section 6)."]], [5200, 4438], size=9)
     heading(d, "8  For the teacher to judge")
     for t in G["JUDGE"] + [
-        f"Size: the papers have {cl} (Core) and {el} (Essential) circled lines because of the 85% rule. Is 40 minutes (Core) and 30 minutes (Essential) right?",
+        f"Size: the papers have {cl} (Core) and {el} (Essential) circled lines because of the 85% rule. Is about 35 minutes (Core) and 30 minutes (Essential), in one 40-minute lesson, right?",
         "W2: is the 3-point rubric (name, reason, check) easy to mark?",
         "Time check: take each paper yourself; on first use record how long learners actually took. Claude has not timed any learner."]:
         para(d, t, style="List Bullet")
@@ -513,7 +525,7 @@ def main(cfg):
         d.core_properties.author = "SeaVuria"; d.core_properties.title = name[:-5]
         d.core_properties.created = d.core_properties.modified = __import__("datetime").datetime(2026, 12, 8)
         d.save(OUT + name)
-    meta = dict(unitId=UNIT_ID, module=MODULE, version="v3", core=dict(lines=lines("core"), points=points("core"), minutes=40),
+    meta = dict(unitId=UNIT_ID, module=MODULE, version="v3", core=dict(lines=lines("core"), points=points("core"), minutes=35),
                 essential=dict(lines=lines("ess"), points=points("ess"), minutes=30),
                 codes={c: t for c, t, _ in CODES},
                 items={it["code"]: dict(paper=it["paper"], kind=it["kind"],

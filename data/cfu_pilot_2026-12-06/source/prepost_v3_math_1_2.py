@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Build Mathematics_Indices_and_Logarithms_v3 (module math_1_2, unit ARES-U-RMM3PZ0P) in the NEW Maths format:
-ONE test for the ONE sub-strand, a Core paper (40 min) and an Essential paper (30 min) sharing most questions under the same codes.
+ONE test for the ONE sub-strand, a Core paper (about 35 min) and an Essential paper (30 min) sharing most questions under the same codes.
 Format and question types follow the teachers' Numbers and Algebra sample v0.1 and PrePost_Assessment_Build_Guide_Maths_DRAFT_v0.4.docx.
 Writes six docx (teacher guide, Core booklet + answer sheet, Essential booklet + answer sheet, build log) and a codes JSON, deterministically.
 All questions are NEW (written for this sub-strand); nothing is copied from the sample or from the v2 pilot.
 Run: python3 -I data/cfu_pilot_2026-12-06/source/prepost_v3_math_1_2.py   (from repo root; python-docx from venv)
 The old v2 folder is not read or touched."""
+T_NOTE = "Give the test in one lesson; it is written to take well under 40 minutes, including handing out and collecting the papers. On first use, write down how many minutes the class needed and tell SeaVuria: we shorten a test if most learners cannot finish."   # teacher reply r3 #1
 import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
 import os, sys, json, math
 from datetime import date
@@ -127,7 +128,7 @@ SECTIONS_CORE = [("Indices", ["I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "I
 SECTIONS_ESS = [("Indices", ["I1", "I2", "I3", "I4", "I5", "I6", "I7", "I10", "I11", "I12"]),
                 ("Always, Sometimes or Never True?", ["S1", "S3", "S5"]),
                 ("Who Is Right?", ["W1", "W2"])]
-PAPERS = {"core": dict(name="Core", long="Core Mathematics", mins=40, sections=SECTIONS_CORE),
+PAPERS = {"core": dict(name="Core", long="Core Mathematics", mins=35, sections=SECTIONS_CORE),
           "ess": dict(name="Essential", long="Essential Mathematics", mins=30, sections=SECTIONS_ESS)}
 
 def in_paper(it, p): return it["paper"] == "both" or it["paper"] == p
@@ -434,20 +435,21 @@ def teacher_guide(core_only=False):
     heading(d, "1  Before you start")
     para(d, "The pretest and posttest are the SAME test. Learners take it before the first lesson of Indices and Logarithms and again after the last lesson (8 lessons). One test covers this one sub-strand.")
     heading(d, "The paper: Core Mathematics" if core_only else "Two papers: Core and Essential", 2)
-    for t in ((f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, 40 minutes.",
+    for t in ((f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, about 35 minutes.",
                "Every learner in the pilot class sits this paper, before and after the unit.") if core_only else
-              (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, 40 minutes.",
+              (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, about 35 minutes.",
               f"Essential Mathematics learners sit the Essential paper: {el} lines to circle plus the same written answer, 30 minutes.",
               "Most questions appear on BOTH papers with the same code (e.g. I4). Those shared questions let SeaVuria compare growth in Core and Essential classes on the same skills. The Essential paper has no logarithm questions.")):
         para(d, t, style="List Paragraph")
-    heading(d, "Timing (one 45-minute session)", 2)
+    heading(d, "Timing (one 40-minute lesson)", 2)   # teacher reply r3 #1
     table(d, ["Time", "What happens"], [
-        ["5 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
-        ["40 minutes" if core_only else "40 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
-        ["At the end", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
+        ["3 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
+        ["About 35 minutes" if core_only else "About 35 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
+        ["2 minutes", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
+    para(d, T_NOTE, after=4)   # teacher reply r3 #1: one 40-minute lesson, record the minutes
     for t in ("Say before the pretest: “This is not for marks. It shows what you know now. Answer honestly, even if you are guessing. You will take it again at the end to see how much you have grown.”",
               "Not tested on this paper: reading values from mathematical tables and using a calculator. The paper allows no tables or calculators (decision of 7 December 2026), so check these skills in the lessons. In this unit: logarithms and antilogarithms from tables, and calculators (Lessons 4 to 7).",
-              "The timings are not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 40 minutes is too short or too long." if core_only else "The timings are not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 40 minutes (Core) or 30 minutes (Essential) is too short or too long."):
+              "The timings are not yet tested with learners (estimate: Core about 25 to 30 minutes of work)." if core_only else "The timings are not yet tested with learners (estimate: Core about 25 to 30 minutes, Essential about 20 to 25 minutes of work)."):
         para(d, t, style="List Paragraph")
     heading(d, "How the questions work", 2)
     for t in ("Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong.",
@@ -615,7 +617,7 @@ def build_log(ranks):
     heading(d, "8  For the teacher to judge")
     for t in (
         "Essential scope (Section 5): do Essential learners meet letters as bases (I11, I12), the zero-index statement (S5), the True/False set (I10) and simple evaluation with two powers (I7, 10² − 2³)? Which Essential lessons teach each skill?",
-        "Size: the papers have 18 (Core) and 17 (Essential) circled lines because of the 85% rule; guide v0.4 proposes 9 to 12 and 6 to 9. Which should win? Is 40 minutes (Core) and 30 minutes (Essential) right?",
+        "Size: the papers have 18 (Core) and 17 (Essential) circled lines because of the 85% rule; guide v0.4 proposes 9 to 12 and 6 to 9. Which should win? Is about 35 minutes (Core) and 30 minutes (Essential), in one 40-minute lesson, right?",
         "Core logarithm items (L1 to L4, S4) use no printed table value. Is that acceptable, given KICD outcome e (tables and calculators) is not tested?",
         "S4 (log (a + b) = log a + log b, “Sometimes”) is a hard understanding item. Keep or replace?",
         "I9 (27^(2/3)) and I8 (5⁻²) assume negative and fractional indices are expected at Grade 10 (Section 4, problem 2).",
@@ -675,7 +677,7 @@ def main():
         d.core_properties.author = "SeaVuria"; d.core_properties.title = name[:-5]
         d.core_properties.created = d.core_properties.modified = __import__("datetime").datetime(2026, 12, 8)
         d.save(OUT + name)
-    meta = dict(unitId=UNIT_ID, module=MODULE, version="v3", core=dict(lines=lines("core"), points=points("core"), minutes=40),
+    meta = dict(unitId=UNIT_ID, module=MODULE, version="v3", core=dict(lines=lines("core"), points=points("core"), minutes=35),
                 essential=dict(lines=lines("ess"), points=points("ess"), minutes=30),
                 codes={c: t for c, t, _ in CODES},
                 items={it["code"]: dict(paper=it["paper"], kind=it["kind"],

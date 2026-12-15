@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Mathematics_Statistics_I_v3 (module math_3_1, unit ARES-U-D3NRZH7V): one test for the sub-strand, a Core paper (40 min) and an
+"""Build Mathematics_Statistics_I_v3 (module math_3_1, unit ARES-U-D3NRZH7V): one test for the sub-strand, a Core paper (about 35 min) and an
 Essential paper (30 min) sharing questions under the same codes. Layout, question types and rules: PrePost_Assessment_Build_Guide_Maths_DRAFT_v0.4.docx
 and the pilot builder prepost_v3_math_1_2.py (via prepost_v3_math_lib.py). All questions are new; the unit's own Thika Road data are not used.
 Run: python3 -I data/cfu_pilot_2026-12-06/source/prepost_v3_math_3_1.py   (from repo root; python-docx from venv)"""
@@ -149,7 +149,7 @@ INVENTED = [
 def ASSUMPTIONS(C, cl, el):
     return [
         "ASSUMPTION FOR THE MATHS LEADS TO CHECK (Essential scope): the Essential plan essmath_3_1_data.js (11 lessons) teaches ungrouped data only: ungrouped frequency tables, the mean, median and mode of ungrouped data, and bar graphs, line graphs and pie charts. The Essential paper therefore has NO grouped-data questions (I9 to I13, S3 are Core only). The Essential lessons’ overviews do not show whether the mean is found from a table with a frequency × value column, or whether the range is taught; this test assumes yes to both (I2 to I5, I8). The Essential-only items I14 and S5 are new and stay inside ungrouped data. Bar graphs, line graphs and pie charts (Essential outcomes c and d) are not tested because drawing is not tested on paper.",
-        f"ASSUMPTION: size. Guide v0.4 says circled lines must be at least 85% of points and the written item is 3 points, so at least 17 circled lines are needed. Core has {cl} circled lines (+ W2 = {cl + 3} points) in 40 minutes; Essential has {el} (+ W2 = {el + 3}) in 30 minutes. Statistics I has 16 lessons, but the test stays the size of the 8-lesson sets, so Lessons 12 to 16 (polygons, spreadsheets, the final explanation, recommendations and the summative) are not reached.",
+        f"ASSUMPTION: size. Guide v0.4 says circled lines must be at least 85% of points and the written item is 3 points, so at least 17 circled lines are needed. Core has {cl} circled lines (+ W2 = {cl + 3} points) in about 35 minutes; Essential has {el} (+ W2 = {el + 3}) in 30 minutes. Statistics I has 16 lessons, but the test stays the size of the 8-lesson sets, so Lessons 12 to 16 (polygons, spreadsheets, the final explanation, recommendations and the summative) are not reached.",
         "ASSUMPTION: timing has NOT been tested with learners. Claude’s estimate is about 30 minutes for Core (the grouped questions take longer) and 20 to 25 minutes for Essential. Teachers should take each paper and record the time before any set goes to schools.",
         "Pretest and posttest are identical, taken before Lesson 1 and after Lesson 16.",
         "No calculators or tables (Mark, 7 December 2026). Every sum divides exactly (50 ÷ 20, 400 ÷ 8, 420 ÷ 20, 24 ÷ 10).",
@@ -164,7 +164,7 @@ JUDGE = [
     "Essential scope (Section 5): do Essential learners find the mean from a frequency table (frequency × value, I3, I4, W1) and the median from a frequency table (I5)? Is the range taught (I8, I14)?",
     "Range is taught in Lesson 6 but is not named in the KICD outcomes. Keep I8 and the range line of I14?",
     "I12 asks only for the class that holds the median, not the interpolated value (the Lesson 9 formula), to stay hand-friendly. Is that acceptable?",
-    "I13 describes a histogram with unequal widths in words (8 patients in a width-10 class, 12 in a width-20 class). Is this clear without a drawn figure?",
+    "I13 describes a histogram with unequal widths (8 patients in a width-10 class, 12 in a width-20 class); since teacher reply r3 #8 a sketch shows the two classes on the time axis, column heights not drawn and the vertical axis not named. Is it clear?",
     "S5 (the median is one of the numbers; reworded 2026-12-10 to state the rule for an even number of values): is “Sometimes” right for the leads’ definition of the median for an even number of values?",
     "W2: is the 3-point rubric (name, reason, check) easy to mark?",
     "Time check: take each paper yourself; on first use record how long learners really took."]

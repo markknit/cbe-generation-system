@@ -86,7 +86,7 @@ W1 = dict(intro="Two learners reflected the point P(1, 3) in the vertical mirror
                 ("Otieno’s working", ["Reflecting changes the sign of x,", "so P′ = (−1, 3)."])])
 
 PAPERS = {
-    "core": dict(name="Core", long="Core Mathematics", mins=40, sections=[
+    "core": dict(name="Core", long="Core Mathematics", mins=35, sections=[
         ("Lines of Symmetry and Properties of Reflection", ["I1", "I2", "I6", "I8", "R1"]),
         ("Reflection on the Cartesian Plane", ["I3", "I4", "I5", "I7", "I9", "E1", "E2"]),
         ("Congruence", ["C1"]),
@@ -127,14 +127,14 @@ def check():
     assert 1 + 5 == 6
 
 PAPER_NOTE = "The Core paper adds the lines y = −x (I9), finding the equation of a mirror line (E1, E2), the perpendicular bisector (I8) and the congruence tests (C1, S4); the Essential paper has none of these."
-NOT_TESTED = "Not tested on paper: drawing reflected images with ruler and set square (Lesson 6), planes of symmetry in solids and cut-outs (Lesson 2) and the Final Explanation poster (Lesson 8). Reflection is tested through coordinates and properties, and no diagrams are used. Check the constructions in the lessons."
+NOT_TESTED = "Not tested on paper: drawing reflected images with ruler and set square (Lesson 6), planes of symmetry in solids and cut-outs (Lesson 2) and the Final Explanation poster (Lesson 8). Reflection is tested through coordinates and properties; the only sketch is I6 (a point and a mirror line, teacher reply r3 #8). Check the constructions in the lessons."
 HOW_BULLETS = [
     "Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong.",
     "“Which working…?” (I5) shows whether a right answer came from the right method.",
     "True / False (I10, Essential only) checks four statements about symmetry and the properties of reflection.",
     "Always / Sometimes / Never tests understanding, not procedure.",
     "Who is right? (W1, W2) is the only written answer.",
-    "The real-life question (R1, the matatu mirror and a lorry) applies the properties of reflection to a Kenyan situation. No diagrams are used: every figure is described in words or by coordinates."]
+    "The real-life question (R1, the matatu mirror and a lorry) applies the properties of reflection to a Kenyan situation. Every figure is described in words or by coordinates; I6 also has a small sketch (teacher reply r3 #8)."]
 MAP_NOTE = "Outcome letters refer to the KICD Grade 10 Mathematics design, Sub-Strand 2.2 (a to f). Lesson numbers are the Core lessons of the 8-lesson unit (Lessons 1 to 8). Lesson 8 has no question (see the Build Log). Essential lesson numbers are not shown: the Maths leads will add them."
 NOTES = [
     ("Section 1: Lines of Symmetry and Properties of Reflection", "Whether learners count lines of symmetry, know that the image is the same size, the same distance from the mirror line and on the other side, and (Core) that the mirror line is the perpendicular bisector.",
@@ -162,7 +162,7 @@ W2_RUBRIC = ["1 point: says Otieno used the rule for the y-axis (change the sign
 FILES_ROWS = [
     ["KICD", "data/raw/curriculum_pdfs/Grade10_Mathematics_Curriculum.pdf, Strand 2.0, Sub-Strand 2.2; the outcomes a) to f) as printed in generators/data/math_2_2_data.js (UNIT.learningOutcomes)."],
     ["Essential plan", "generators/data/essmath_2_2_data.js (unit ARES-U-Y2QY5Q9C, titled Reflection, 11 lessons, read only) was used ONLY to check the Essential scope. Its outcomes: lines of symmetry, properties of reflection, drawing images on a plane surface and on the Cartesian plane, drawing the mirror line from an object and its image, applications. It has no congruence tests and no mirror-line equation. Its materials (RF1 to RF11) are not in the repository, so no Essential question was matched to an Essential lesson."]]
-KICD_PARA = "KICD outcomes a) to f). Outcome c (draw an image) is tested through coordinates, not by drawing, because no diagrams are used. Outcome f is an attitude and is not scored."
+KICD_PARA = "KICD outcomes a) to f). Outcome c (draw an image) is tested through coordinates, not by drawing, because learners do not draw on this paper. Outcome f is an attitude and is not scored."
 KICD_ROWS = [
     ["a) identify lines of symmetry", "L1", "Yes (planes of symmetry in solids, L2, not tested)", "I1, I2, I10, S1, S2"],
     ["b) properties of reflection", "L4", "Yes", "I6, I8, I10, R1, S3, S4, S5"],
@@ -204,10 +204,10 @@ INVENTED = [
     ["W1, W2", "P(1, 3) in x = 4", "P′ = (7, 3): P is 3 units from x = 4 and (1 + 7) ÷ 2 = 4. Otieno’s (−1, 3) uses the y-axis rule (M9)."]]
 JUDGE = [
     "Essential scope (Section 5): do Essential learners meet a vertical mirror line such as x = 4 (W1) and the equal-distance idea without axes (I6)? Is E3 (the mirror line is an axis) within the Essential plan?",
-    "Size: 18 (Core) and 17 (Essential) circled lines because of the 85% rule. Is 40 minutes (Core) and 30 minutes (Essential) right?",
+    "Size: 18 (Core) and 17 (Essential) circled lines because of the 85% rule. Is about 35 minutes (Core) and 30 minutes (Essential), in one 40-minute lesson, right?",
     "E1 and E2 give the equation of a mirror line (x = 3 and y = x) without a formula. Is that enough for outcome d, or must the test use the gradient method of Lesson 5?",
     "Congruence is only one multiple-choice line (C1) and S4. Is this enough for KICD outcome e on a Core paper?",
-    "No diagram is used, so constructions are not tested (Section 4, problem 1). Is testing reflection by coordinates acceptable for outcome c?",
+    "Learners do not draw on this paper, so constructions are not tested (Section 4, problem 1). Is testing reflection by coordinates acceptable for outcome c?",
     "S2 (a triangle has exactly two lines of symmetry, “Never”) is a hard understanding item. Keep or replace?",
     "W2: is the 3-point rubric (name, reason, check by the midpoint) easy to mark?",
     "Time check: take each paper yourself; on first use record how long learners actually took. Claude has not timed any learner."]

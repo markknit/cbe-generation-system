@@ -33,8 +33,8 @@ ITEMS = [
         [("½ × 12 × 10 = 60 m²", "M1"), ("½ × 12 × 8 = 48 m²", None), ("12 × 8 = 96 m²", "M2"), ("12 + 10 + 8 = 30 m²", "M9")], "area of a triangle (base and height)", "L1"),
     mcq("A2", "both", "A triangular solar panel has two sides of 8 m and 6 m, with an angle of 30° between them. Use sin 30° = 1/2. What is its area?",
         [("24 m²", "M3"), ("48 m²", "M3"), ("6 m²", "M2"), ("12 m²", None)], "b) area of a triangle given two sides and the included angle", "L3"),
-    mcq("A3", "both", "A triangle has sides 13 cm, 14 cm and 15 cm. What is its area, using Heron’s formula?",
-        [("84 cm²", None), ("7 056 cm²", "M4"), ("42 cm²", "M9"), ("21 cm²", "M4")], "c) area of a triangle using Heron’s formula", "L6"),
+    mcq("A3", "both", "A triangle has sides 5 cm, 5 cm and 6 cm. What is its area, using Heron’s formula?",
+        [("12 cm²", None), ("144 cm²", "M4"), ("16 cm²", "M9"), ("8 cm²", "M4")], "c) area of a triangle using Heron’s formula", "L6"),
     mcq("D2", "both", "A triangular plot has a base of 20 m and a perpendicular height of 15 m. One bag of fertiliser covers 10 m². How many bags are needed for the plot?",
         [("30", "M2"), ("7.5", "M2"), ("15", None), ("150", "calc")], "g) area in real life (a farming plot)", "L1"),
     # ---- Section 2: quadrilaterals
@@ -91,8 +91,8 @@ def extra():
     errs = []
     assert 0.5 * 12 * 10 == 60 and 0.5 * 12 * 8 == 48 and 12 * 8 == 96 and 12 + 10 + 8 == 30                              # A1
     assert 0.5 * 8 * 6 * 0.5 == 12 and 0.5 * 8 * 6 == 24 and 8 * 6 == 48 and 12 / 2 == 6 and abs(0.5 * 8 * 6 * math.sin(math.radians(30)) - 12) < 1e-9   # A2 (6 = a half used twice, then 1/2 again)
-    s = (13 + 14 + 15) / 2; area = math.sqrt(s * (s - 13) * (s - 14) * (s - 15))
-    assert s == 21 and area == 84 and s * (s - 13) * (s - 14) * (s - 15) == 7056 and 13 + 14 + 15 == 42                    # A3
+    s = (5 + 5 + 6) / 2; area = math.sqrt(s * (s - 5) * (s - 5) * (s - 6))   # A3: 5-5-6 triangle (teacher reply r3 #7, was 13-14-15)
+    assert s == 8 and area == 12 and s * (s - 5) * (s - 5) * (s - 6) == 144 and 5 + 5 + 6 == 16 and 0.5 * 6 * 4 == 12       # A3
     assert 0.5 * 20 * 15 == 150 and 150 / 10 == 15 and 20 * 15 / 10 == 30 and 150 / 10 / 2 == 7.5                          # D2
     assert 0.5 * (9 + 5) * 4 == 28 and (9 + 5) * 4 == 56 and 0.5 * (9 + 5) * 5 == 35 and 0.5 * 9 * 5 == 22.5               # B1
     assert 10 * 5 == 50 and 10 * 6 == 60 and 0.5 * 10 * 5 == 25 and 2 * (10 + 6) == 32                                      # B2
@@ -116,7 +116,7 @@ def extra():
 spec = dict(
     MODULE="math_2_5", UNIT_ID="ARES-U-R4K22G5J", TITLE_SUB="Area of Polygons", SS_NUM="2.5", SS_FOLDER="SS2.5_Area_of_Polygons", OUT_NAME="Mathematics_Area_of_Polygons_v3",
     LESSONS=LESSONS, CODES=CODES, ITEMS=ITEMS, SECTIONS_CORE=SECTIONS_CORE, SECTIONS_ESS=SECTIONS_ESS,
-    NUM={"A1": [60, 48, 96, 30], "A2": [24, 48, 6, 12], "A3": [84, 7056, 42, 21], "D2": [30, 7.5, 15, 150], "B1": [56, 35, 22.5, 28], "B2": [60, 25, 50, 32],
+    NUM={"A1": [60, 48, 96, 30], "A2": [24, 48, 6, 12], "A3": [12, 144, 16, 8], "D2": [30, 7.5, 15, 150], "B1": [56, 35, 22.5, 28], "B2": [60, 25, 50, 32],
          "E1": [60, 15, 32, 30], "E3": [78, 156, 169, 52], "C1": [5, 7, 6, 4], "C2": [15, 240, 120, 40], "C3": [135, 45, 22.5, 90], "E2": [42, 7, 84, 24],
          "C4": [320, 280, 68, 240], "C5": [400, 100, 6.25, 1600], "D1": [192, 384, 96, 1536]},
     EXTRA_VERIFY=extra,
@@ -124,7 +124,7 @@ spec = dict(
             rows=(["A = ½ × 10 × 24", "A = 120 cm²"], ["A = 10 × 24", "A = 240 cm²"])),
     ESS_NOTE="The Essential paper has no trapezium, no octagon or heptagon, no composite shapes and no scale drawing; it adds E1 (a parallelogram from two sides and the angle), E2 (a regular hexagon) and E3 (a rhombus from side and height).",
     NOT_TESTED=["Not tested on paper: measuring with rulers and geometrical sets, drawing scale diagrams, reading sines from tables or a calculator (Lesson 3), the shoelace extension (Lesson 6, not KICD), and the model-building tasks (Lesson 8). Where a sine is needed, the stem gives it (sin 30° = 1/2).",
-                "The paper has no diagrams: every shape is described in words with its measurements."],
+                "Every shape is described in words with its measurements, and a small sketch, not to scale, is printed with it (teacher reply r3 #8)."],
     HOW_BULLETS=["Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong (for example the sloping side used as the height, the ½ left out, or perimeter given for area).",
                  "“Which working…?” (A1) shows whether a learner uses the perpendicular height, not the sloping side.",
                  "True / False (F1, both papers) checks four statements about height, area units and decomposition.",
@@ -153,7 +153,7 @@ spec = dict(
     BL_COVER_ROWS=[
         ["a) derive the area of a triangle from two sides and the included angle", "L3", "Applied only (A2, E1, S-statements); a derivation cannot be tested on paper", "A2, E1"],
         ["b) area of a triangle from two sides and an included angle", "L3", "Yes (sin 30° given)", "A2"],
-        ["c) area of a triangle using Heron’s formula", "L6", "Yes (13, 14, 15)", "A3"],
+        ["c) area of a triangle using Heron’s formula", "L6", "Yes (5, 5, 6)", "A3"],
         ["d) area of quadrilaterals in different situations", "L2", "Yes: parallelogram (both), trapezium (Core), rhombus (W1, E3 Essential); kite not tested", "B1, B2, E1, E3, W1, W2"],
         ["e) area of regular heptagon and octagon", "L4, L5", "Partly (Core): splitting into triangles (heptagon) and the octagon from the apothem. The exact octagon formula 2(1 + √2)s² is not tested (it needs √2 values)", "C1, C2, C3, E2 (hexagon, Essential)"],
         ["f) area of irregular polygons", "L6, L7", "Yes (Core): composite shape by subtraction, scale; shoelace not tested (not KICD)", "C4, C5"],
@@ -177,7 +177,7 @@ spec = dict(
     BL_INVENTED=[
         ["A1", "base 12, slant 10, height 8", "½ × 12 × 8 = 48 m². 60 (slant, M1), 96 (no ½, M2), 30 (adds lengths, M9)."],
         ["A2", "8 m, 6 m, 30°", "½ × 8 × 6 × ½ = 12 m². 24 (no sin, M3), 48 (no ½ and no sin, M3), 6 (a second ½ on the answer, M2)."],
-        ["A3", "13, 14, 15", "s = 21, area √(21 × 8 × 7 × 6) = √7056 = 84 cm². 7 056 (no root, M4), 21 (s, M4), 42 (perimeter, M9)."],
+        ["A3", "5, 5, 6 (teacher reply r3 #7: was 13, 14, 15, whose √7056 is too heavy by hand)", "s = 8, area √(8 × 3 × 3 × 2) = √144 = 12 cm² (check: ½ × 6 × 4 = 12, the height to the 6 cm side is 4 cm). 144 (no root, M4), 8 (s, M4), 16 (perimeter, M9)."],
         ["D2", "base 20, height 15, 10 m² a bag", "Area 150 m², 15 bags. 30 (no ½, M2), 7.5 (½ twice, M2), 150 (area, calc)."],
         ["B1", "trapezium 9 m, 5 m, height 4, slant 5", "½ × 14 × 4 = 28 m². 56 (M2), 35 (slant, M1), 22.5 (½ × 9 × 5, M7)."],
         ["B2", "parallelogram 10, slant 6, height 5", "10 × 5 = 50 cm². 60 (slant, M1), 25 (½, M2), 32 (perimeter, M9)."],
@@ -195,7 +195,7 @@ spec = dict(
         ["W1, W2", "rhombus 10 cm and 24 cm", "½ × 10 × 24 = 120 cm² (Wanjiru). Otieno 240 (M2). Check: 240 is the rectangle."]],
     BL_JUDGE=[
         "Essential scope (Section 5): which shapes are in the Essential course? Is the hexagon from the apothem (E2) in scope, and are Heron (A3) and the trig area (A2, E1) taught in the same form?",
-        "Size: the papers have 20 (Core) and 17 (Essential) circled lines because of the 85% rule; guide v0.4 proposes 9 to 12 and 6 to 9. Which should win? Is 40 minutes (Core) and 30 minutes (Essential) right?",
+        "Size: the papers have 20 (Core) and 17 (Essential) circled lines because of the 85% rule; guide v0.4 proposes 9 to 12 and 6 to 9. Which should win? Is about 35 minutes (Core) and 30 minutes (Essential), in one 40-minute lesson, right?",
         "C2 and E2 give the apothem (rounded, invented). Is that acceptable, given that learners compute the apothem from tables in Lessons 4 and 5?",
         "Heron’s formula is not given in A3; sin 30° is given in A2 and E1. Right balance?",
         "Kites are not tested separately; the rhombus stands for the ½d₁d₂ formula. Accept?",

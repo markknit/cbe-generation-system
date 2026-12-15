@@ -83,7 +83,7 @@ W1 = dict(intro="Two learners solved  x(x + 2) = 15.",
                 ("Otieno’s working", ["x(x + 2) = 15", "x² + 2x − 15 = 0", "(x + 5)(x − 3) = 0", "x = −5  or  x = 3"])])
 
 PAPERS = {
-    "core": dict(name="Core", long="Core Mathematics", mins=40, sections=[
+    "core": dict(name="Core", long="Core Mathematics", mins=35, sections=[
         ("Expressions and Identities", ["I1", "I2", "I3", "I6", "I7"]), ("Factorising", ["I4", "I5", "I8"]),
         ("Quadratic Equations", ["E1", "E2", "E3", "E4", "E5"]),
         ("Always, Sometimes or Never True?", ["S1", "S2", "S3", "S4"]), ("Who Is Right?", ["W1", "W2"])]),
@@ -211,7 +211,7 @@ INVENTED = [
     ["W1, W2", "x(x + 2) = 15", "x = 3 or −5 (3 × 5 = 15). Wanjiru’s x = 13 gives 13 × 15 = 195."]]
 JUDGE = [
     "Essential scope (Section 5): do Essential learners expand (x + 3)² (I2, I3), factorise 2x² + 7x + 3 (I5), and meet x² − 25 as a difference of two squares (I9 iii)? Is E3 (reading a context equation) in the Essential plan?",
-    "Size: 18 (Core) and 17 (Essential) circled lines because of the 85% rule. Is 40 minutes (Core) and 30 minutes (Essential) right?",
+    "Size: 18 (Core) and 17 (Essential) circled lines because of the 85% rule. Is about 35 minutes (Core) and 30 minutes (Essential), in one 40-minute lesson, right?",
     "I7 gives the identity a² − b² = (a − b)(a + b). Should learners have to recall it?",
     "S4 (a quadratic equation has two different solutions, “Sometimes”) is a hard understanding item. Keep or replace?",
     "E2 (45 mandazi) differs from the lesson’s 60 mandazi on purpose. Is a new number acceptable, or should the pretest use the lesson’s own tray?",

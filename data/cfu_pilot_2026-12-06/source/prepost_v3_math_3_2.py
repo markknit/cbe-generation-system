@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build Mathematics_Probability_I_v3 (module math_3_2, unit ARES-U-A9KYGQBQ) in the Maths format of guide v0.4 (Core 40 min, Essential 30 min).
+"""Build Mathematics_Probability_I_v3 (module math_3_2, unit ARES-U-A9KYGQBQ) in the Maths format of guide v0.4 (Core about 35 min, Essential 30 min).
 Shared engine: prepost_v3_maths_lib.py (copy of the structure of prepost_v3_math_1_2.py, which is not modified).
 Run: venv/bin/python -I data/cfu_pilot_2026-12-06/source/prepost_v3_math_3_2.py   (from repo root)"""
+T_NOTE = "Give the test in one lesson; it is written to take well under 40 minutes, including handing out and collecting the papers. On first use, write down how many minutes the class needed and tell SeaVuria: we shorten a test if most learners cannot finish."   # teacher reply r3 #1
 import sys
 from fractions import Fraction as F
 sys.path.insert(0, "/home/markk/ares/cbe-generation-system/data/cfu_pilot_2026-12-06/source")
@@ -136,12 +137,12 @@ CFG = dict(
     ITEMS=ITEMS, CODES=CODES, LESSONS=LESSONS, SECTIONS_CORE=SECTIONS_CORE, SECTIONS_ESS=SECTIONS_ESS, NUM=NUM, CHECKS=CHECKS,
     TITLE_SUB="Probability I", UNIT_ID="ARES-U-A9KYGQBQ", MODULE="math_3_2", PFX="Mathematics_Probability_I_", OUTDIR="Mathematics_Probability_I_v3",
     KICD_NO="3.2", LAST_OUTCOME="g",
-    BOOKLET_NOTES=["Write probabilities as fractions or decimals. All coins and dice are fair. The events are described in words; no diagram is needed."],
+    BOOKLET_NOTES=["Write probabilities as fractions or decimals. All coins and dice are fair."],
     W1=dict(intro="Two learners worked out the probability that a student passes both Mathematics and English. The probability of passing Mathematics is 3/4, the probability of passing English is 2/3, and the two results are independent.",
             left_h="Wanjiru’s working", left="P(both) = 3/4 × 2/3\n= 6/12\n= 1/2",
             right_h="Otieno’s working", right="P(both) = 3/4 + 2/3\n= 9/12 + 8/12\n= 17/12"),
     ESS_NOTE="The Essential paper has no tree-diagram questions and no three-stage sample space (Core only).",
-    NOT_TESTED=["Not tested on paper: running experiments and pooling class data (Lessons 1, 2 and 7 are hands-on), drawing a tree diagram or a two-way table (the tree questions T1 and T2 describe the tree in words), Lesson 11 (the report) and Lesson 12 (designing and playing a game). Check these during the lessons."],
+    NOT_TESTED=["Not tested on paper: running experiments and pooling class data (Lessons 1, 2 and 7 are hands-on), drawing a tree diagram or a two-way table (T1 and T2 print a part-filled tree; the learner does not draw), Lesson 11 (the report) and Lesson 12 (designing and playing a game). Check these during the lessons."],
     HOW=["Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong.",
          "“Which working…?” (P7 and, on Core, T2) shows whether a right answer came from the right method.",
          "Always / Sometimes / Never (S1 to S4) tests understanding, not procedure.",
@@ -181,13 +182,13 @@ CFG = dict(
         ["c) generate the probability space of different events", "L4, L5", "Yes (counting the outcomes; Core adds three stops)", "P3, T3, P4"],
         ["d) determine the probability of mutually exclusive and independent events", "L6–L8", "Yes", "P6–P9, E1, E2, S1, S2, W1, W2"],
         ["e) apply the laws of probability", "L6–L10", "Yes", "P6–P9, E2, W1"],
-        ["f) determine the probability of independent events using tree diagrams", "L8–L10", "Yes (Core), the tree described in words", "T1, T2"],
+        ["f) determine the probability of independent events using tree diagrams", "L8–L10", "Yes (Core), a part-filled tree is printed", "T1, T2"],
         ["g) appreciate the application of probability in real life", "L1–L12", "Not scored (an attitude)", "—"]],
     SECTION_SUMMARY="Experiments and the Probability Scale, Outcomes and Single Events, The Laws of Probability (diagnostic multiple choice plus “Which working…?” P7), Tree Diagrams (Core only), Always / Sometimes / Never, Who Is Right? (W1 multiple choice, W2 the one written item, 3 points).",
     CODE_SOURCES="M1, M2 and M7 come from Lessons 1 to 3; M3 from Lesson 4; M4 and M5 from Lessons 6 and 8; M6 from Lesson 7; M8 from Lessons 9 and 10; M9 is the standard confusion of exclusive and independent events (Lessons 6 and 7).",
     TYPES="Question types follow the sample: diagnostic multiple choice, “Which working…?” (P7, T2), Always / Sometimes / Never (key set has Sometimes AND Always or Never on both papers), Who Is Right? (W1 and W2). There is no True/False set.",
     REALLIFE="Real-life items: P1 (Kamau’s tally), P6 (bag of cards), P9 (matatu), P10 and T1, T2 (rain), W1 (examination results). The others are clean worked problems with coins and dice.",
-    DIAGRAMS="No diagrams. Every situation is described in words (a tree diagram is described by its two stages). Black and white only.",
+    DIAGRAMS="One small black-and-white sketch, used by T1 and T2 (teacher reply r3 #8, Priority 2 #8; Mark 2026-12-14): the two-day rain tree with the Rain branches marked 3/5; the No rain branches and the outcome probabilities are left blank. Stems, options and keys are unchanged. Black and white only.",
     PROBLEMS=[
         "1. Dependent events. Lesson 8 says dependent events arise without replacement, and Lesson 11 questions the independence of seats. The test uses only independent and mutually exclusive events (the KICD outcomes d and f).",
         "2. Tree diagram and addition. Lesson 10 adds end branches (“at least one”, “exactly one”). The Essential plan does not teach tree diagrams, so T1 and T2 are Core only.",
@@ -217,7 +218,7 @@ CFG = dict(
         ["W1, W2", "3/4 and 2/3, independent", "3/4 × 2/3 = 1/2 is right. Otieno’s 3/4 + 2/3 = 17/12 is wrong (more than 1). Invented results."]],
     JUDGE=[
         "Essential scope (Section 5): do Essential learners meet P4 (a die with six outcomes) and E2 (exactly one head in two tosses)? Are P8 and P9 inside “two experiments, two outcomes”?",
-        "The tree questions (T1, T2) are described in words. Is that clear enough, or should a drawn tree be added to the booklet?",
+        "T1 and T2 now print a part-filled tree (teacher reply r3 #8). Is it clear?",
         "S4 (exactly 5 heads in 10 tosses, “Sometimes”) and S1 (exclusive events are independent, “Never”) are hard understanding items. Keep or replace?",
         "Lessons 11 and 12 are not tested. Is that acceptable?"],
     LESSON_MAP="Lessons-covered map. Reached: Lessons 1 to 10. NOT reached by any question: Lesson 11 (application: the data and the model disagree) and Lesson 12 (games and unit synthesis). Lesson 1 is reached only lightly (P1).",

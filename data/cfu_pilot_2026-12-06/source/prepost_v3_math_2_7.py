@@ -122,7 +122,7 @@ spec = dict(
             rows=(["Both boxes use 216 cm² of sheet,", "so they hold the same amount."], ["Box A: 6 × 6 × 6 = 216 cm³", "Box B: 4 × 4 × 11.5 = 184 cm³", "They hold different amounts."])),
     ESS_NOTE="The Essential paper has no surface-area questions (the Essential unit is Volume and Capacity); it adds E1 (usable fill), E2 (pyramid and prism), E3 (a cone’s capacity) and E4 (a frustum as a difference of two cones).",
     NOT_TESTED=["Not tested on paper: making nets, filling models with sand or water, measuring, and the project and model-building tasks (Lessons 1, 5, 6 and 8). The value of π is given (22/7) wherever a number is needed; no calculator is needed.",
-                "The paper has no diagrams: every solid is described in words with its measurements."],
+                "Every solid is described in words with its measurements, and a small sketch, not to scale, is printed with it (teacher reply r3 #8)."],
     HOW_BULLETS=["Diagnostic questions. Every wrong answer comes from one known error, so the letter a learner circles tells you what went wrong (for example surface area read as volume, the slant height used for volume, or the ⅓ left out).",
                  "“Which working…?” (V4, V5) shows whether a learner sets up the volume correctly without needing to calculate.",
                  "True / False (F1, both papers) checks four statements about surface area, height, litres and pyramids.",
@@ -190,7 +190,7 @@ spec = dict(
         ["W1, W2", "boxes 216 cm²", "Cube 6³ = 216; box 4 × 4 × 11.5 = 184, same sheet 2(36 × 3) = 216 and 2(16 + 46 + 46) = 216. Otieno is right."]],
     BL_JUDGE=[
         "Essential scope (Section 5): is surface area in the Essential course at all (W1, S1, F1 i)? Do Essential learners use π = 22/7 and the litre conversions? Is V5 (the frustum working) in scope?",
-        "Size: the papers have 20 (Core) and 17 (Essential) circled lines because of the 85% rule; guide v0.4 proposes 9 to 12 and 6 to 9. Which should win? Is 40 minutes (Core) and 30 minutes (Essential) right? The Core paper has many calculations with 22/7.",
+        "Size: the papers have 20 (Core) and 17 (Essential) circled lines because of the 85% rule; guide v0.4 proposes 9 to 12 and 6 to 9. Which should win? Is about 35 minutes (Core) and 30 minutes (Essential), in one 40-minute lesson, right? The Core paper has many calculations with 22/7.",
         "S1 (same surface area, same volume): is “Sometimes” the right key?",
         "Should π = 22/7 be given in the stem (as here) or recalled?",
         "The surface area of a frustum is not tested; the volume of a frustum is tested as a working (V5) and a difference (E4). Accept?",

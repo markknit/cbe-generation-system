@@ -12,6 +12,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
+import prepost_math_figures as FIG   # sketches (teacher reply r3 #8); modules without figures are unchanged
+T_NOTE = "Give the test in one lesson; it is written to take well under 40 minutes, including handing out and collecting the papers. On first use, write down how many minutes the class needed and tell SeaVuria: we shorten a test if most learners cannot finish."   # teacher reply r3 #1
 
 ROOT = "/home/markk/ares/cbe-generation-system/"
 PINK = "CF128C"
@@ -32,7 +34,7 @@ def configure(spec):
     g.update(spec)
     g["CODE_IDS"] = [c[0] for c in CODES]
     g["BY"] = {it["code"]: it for it in ITEMS}
-    g["PAPERS"] = {"core": dict(name="Core", long="Core Mathematics", mins=40, sections=SECTIONS_CORE),
+    g["PAPERS"] = {"core": dict(name="Core", long="Core Mathematics", mins=35, sections=SECTIONS_CORE),
                    "ess": dict(name="Essential", long="Essential Mathematics", mins=30, sections=SECTIONS_ESS)}
     g["OUT"] = ROOT + "data/pre_post_assessments/" + OUT_NAME + "/"
     g["CODES_JSON"] = ROOT + "data/cfu_pilot_2026-12-06/source/prepost_v3_%s_codes.json" % MODULE
@@ -285,6 +287,7 @@ def booklet(pk):
     title_box(d, f"{TITLE_SUB}: Unit Test ({P['long']})", [
         (INSTR, dict(bold=True, color=PINK)),
         (f"Time: {P['mins']} minutes.  No calculators or mathematical tables are needed.  You may use the back of the answer sheet for working.  Answer every question; if you are not sure, make your best guess.", {}),
+        *([(FIG.note(MODULE, [c for _, cs in P["sections"] for c in cs]), dict(size=10))] if FIG.note(MODULE, [c for _, cs in P["sections"] for c in cs]) else []),
         ("Question numbers are fixed codes. Some numbers are skipped on purpose.", dict(italic=True, size=10))])
     for si, (sname, codes) in enumerate(P["sections"], 1):
         section_head(d, f"Section {si}: {sname}")
@@ -294,7 +297,7 @@ def booklet(pk):
         for c in codes:
             it = BY[c]
             if c == "W1":
-                para(d, W1["intro"], after=3, keep=True)
+                para(d, W1["intro"], after=3, keep=True); FIG.add(d, MODULE, "W1")
                 t = d.add_table(rows=2, cols=2); t.autofit = False; borders(t, "000000"); cell_margins(t)
                 for ci in range(2):
                     c0 = t.rows[0].cells[ci]; c0.width = Emu(4819 * 635); shade(c0, GREY); run(c0.paragraphs[0], W1["heads"][ci], bold=True)
@@ -308,14 +311,14 @@ def booklet(pk):
                 stem(d, "W1", "Who is right?")
                 for i, (tx, _) in enumerate(it["opts"]): optline(d, LET[i], tx, keep=i < 3)
             elif it["kind"] == "mcq":
-                stem(d, c, it["stem"])
+                stem(d, c, it["stem"]); FIG.add(d, MODULE, c)
                 for i, (tx, _) in enumerate(it["opts"]): optline(d, LET[i], tx, keep=i < 3)
             elif it["kind"] == "tf":
-                stem(d, c, it["stem"])
+                stem(d, c, it["stem"]); FIG.add(d, MODULE, c)
                 for i, (tx, _, _) in enumerate(it["lines"]):
                     p = para(d, "", after=2, keep=i < 3, indent=500); run(p, f"{'i ii iii iv'.split()[i]}.  ", bold=True); run(p, tx)
             elif it["kind"] == "asn":
-                stem(d, c, it["stem"])
+                stem(d, c, it["stem"]); FIG.add(d, MODULE, c)
             elif it["kind"] == "w2":
                 p = para(d, "", before=6, after=3); run(p, "W2  ", bold=True)
                 run(p, "On your answer sheet: (i) Explain the mistake the other learner made. (ii) Show how you could check that your answer is correct.")
@@ -333,18 +336,19 @@ def teacher_guide():
     heading(d, "1  Before you start")
     para(d, f"The pretest and posttest are the SAME test. Learners take it before the first lesson of {TITLE_SUB} and again after the last lesson ({len(LESSONS)} lessons). One test covers this one sub-strand.")
     heading(d, "Two papers: Core and Essential", 2)
-    for t in (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, 40 minutes.",
+    for t in (f"Core Mathematics learners sit the Core paper: {cl} lines to circle plus one short written answer, about 35 minutes.",
               f"Essential Mathematics learners sit the Essential paper: {el} lines to circle plus the same written answer, 30 minutes.",
               "Most questions appear on BOTH papers with the same code. Those shared questions let SeaVuria compare growth in Core and Essential classes on the same skills. " + ESS_NOTE):
         para(d, t, style="List Paragraph")
-    heading(d, "Timing (one 45-minute session)", 2)
+    heading(d, "Timing (one 40-minute lesson)", 2)   # teacher reply r3 #1
     table(d, ["Time", "What happens"], [
-        ["5 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
-        ["40 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
-        ["At the end", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
+        ["3 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
+        ["About 35 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
+        ["2 minutes", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
+    para(d, T_NOTE, after=4)   # teacher reply r3 #1: one 40-minute lesson, record the minutes
     for t in ("Say before the pretest: “This is not for marks. It shows what you know now. Answer honestly, even if you are guessing. You will take it again at the end to see how much you have grown.”",
               *NOT_TESTED,
-              "The timings are not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 40 minutes (Core) or 30 minutes (Essential) is too short or too long."):
+              "The timings are not yet tested with learners (estimate: Core about 25 to 30 minutes, Essential about 20 to 25 minutes of work)."):
         para(d, t, style="List Paragraph")
     heading(d, "How the questions work", 2)
     for t in HOW_BULLETS:
@@ -423,7 +427,7 @@ def build_log(ranks):
               f"Misconception codes (Teacher Guide Section 4), each written as a learner would think it; each wrong option carries exactly one code; at most 9 M codes. " + BL_CODES_NOTE,
               "Question types follow the sample: diagnostic multiple choice, “Which working…?”, " + BL_TF_NOTE + "Always / Sometimes / Never (key set has Sometimes AND Always or Never on both papers), Who Is Right? (W1 and W2).",
               BL_REAL_LIFE,
-              "No diagrams. Every situation is described in words (coordinates and side lengths are given in the text). Black and white only; no colour-dependent item.",
+              FIG.buildlog_line(MODULE, "No diagrams. Every situation is described in words (coordinates and side lengths are given in the text). Black and white only; no colour-dependent item."),
               "Rank rule: the correct numeric value is never the largest or smallest option (rank among the four, 1 = smallest): " + ", ".join(f"{c} {r+1}" for c, r in sorted(ranks.items())) + ". No option is “all/none of the above”; no capital NOT in a stem; British spelling (metres, cubic metres)."):
         para(d, t, style="List Bullet")
     heading(d, "Answer letters", 3)
@@ -491,7 +495,7 @@ def run_spec(spec):
         d.core_properties.author = "SeaVuria"; d.core_properties.title = name[:-5]
         d.core_properties.created = d.core_properties.modified = __import__("datetime").datetime(2026, 12, 8)
         d.save(OUT + name)
-    meta = dict(unitId=UNIT_ID, module=MODULE, version="v3", core=dict(lines=lines("core"), points=points("core"), minutes=40),
+    meta = dict(unitId=UNIT_ID, module=MODULE, version="v3", core=dict(lines=lines("core"), points=points("core"), minutes=35),
                 essential=dict(lines=lines("ess"), points=points("ess"), minutes=30),
                 codes={c: t for c, t, _ in CODES},
                 items={it["code"]: dict(paper=it["paper"], kind=it["kind"],

@@ -23,9 +23,27 @@ def strip_sentences(text):
     return " ".join(keep)
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prepost_math_figures as FIG   # stacked column vectors (teacher reply r3 #8)
+
+
 def set_text(p, text):
     runs = p.runs
     if not runs:
+        return
+    maths = p._p.findall(qn("m:oMath"))
+    if maths or FIG.has_vector(text):
+        # a paragraph with stacked column vectors: rebuild it from the first visible run's formatting, so every
+        # "(x over y)" is again a hidden text run plus a column equation (the old equations are removed)
+        tmpl = next((r for r in runs if not r.font.hidden), runs[0])._r
+        for m in maths: m.getparent().remove(m)
+        for r in runs: r._r.getparent().remove(r._r)
+        def mk(t):
+            e = copy.deepcopy(tmpl); p._p.append(e)
+            from docx.text.run import Run
+            rr = Run(e, p); rr.text = t; rr.font.hidden = None; return rr
+        sz = tmpl.find(qn("w:rPr")); sz = sz.find(qn("w:sz")) if sz is not None else None
+        FIG.write_with_vectors(p, text, mk, int(sz.get(qn("w:val"))) / 2 if sz is not None else 11)
         return
     runs[0].text = text
     for r in runs[1:]:
@@ -82,6 +100,8 @@ def process(src, dst):
     d = docx.Document(src)
     repl = [("Two papers: Core and Essential", "The paper: Core Mathematics"), ("Core and Essential", "Core"),
             ("40 min (Core) / 30 min (Essential)", "40 minutes"), ("40 minutes (Core) or 30 minutes (Essential)", "40 minutes"),
+            ("About 35 min (Core) / 30 min (Essential)", "About 35 minutes"),   # timing row since teacher reply r3 #1
+            ("(estimate: Core about 25 to 30 minutes, Essential about 20 to 25 minutes of work)", "(estimate: about 25 to 30 minutes of work)"),
             # per-unit clauses that name the Essential paper (checked one by one, 2026-12-10)
             (", and ab sin C for a parallelogram (Essential).", "."),
             ("; treating compatible events as exclusive (M9, Essential E1).", "."),
@@ -135,7 +155,7 @@ def empties(dst):
 def scan(dst):
     d = docx.Document(dst)
     txt = [p.text for p in d.paragraphs] + [c.text for t in d.tables for r in t.rows for c in r.cells]
-    bad = ["EMPTY CELL: " + e for e in empties(dst)] + [t[:150] for t in txt if ESS.search(t) or "Essential only" in t or "30 min" in t or re.search(r"\b20 points\b", t)]
+    bad = ["EMPTY CELL: " + e for e in empties(dst)] + [t[:150] for t in txt if ESS.search(t) or "Essential only" in t or re.search(r"(?<!25 to )\b30 min", t) or re.search(r"\b20 points\b", t)]
     return bad
 
 

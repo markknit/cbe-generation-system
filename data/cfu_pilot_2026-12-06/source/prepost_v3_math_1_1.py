@@ -87,7 +87,7 @@ W1 = dict(intro="Two learners worked out the reciprocal of −8.",
                 ("Otieno’s working", ["The reciprocal of −8 is −1/8,", "because −8 × (−1/8) = 1."])])
 
 PAPERS = {
-    "core": dict(name="Core", long="Core Mathematics", mins=40, sections=[
+    "core": dict(name="Core", long="Core Mathematics", mins=35, sections=[
         ("Number Types", ["I1", "I2", "I3", "I4", "I5", "I6"]), ("Reciprocals", ["R1", "R2", "R3", "R4", "R5", "R6", "R7"]),
         ("Always, Sometimes or Never True?", ["S1", "S2", "S3", "S4"]), ("Who Is Right?", ["W1", "W2"])]),
     "ess": dict(name="Essential", long="Essential Mathematics", mins=30, sections=[
@@ -185,7 +185,7 @@ INVENTED = [
 JUDGE = [
     "Essential scope (Section 5): do Essential learners meet 0.7777… as rational (I7 iv), the reciprocal of 1 (R8) and the zero statement (S5)? Do they need the reciprocal of a decimal (R1)?",
     "I3 (prime numbers) and Lesson 2: is it fair to test 2, 7, 11 as primes when the lesson names only 1, 7, 28 and 160?",
-    "Size: 18 (Core) and 17 (Essential) circled lines because of the 85% rule. Is 40 minutes (Core) and 30 minutes (Essential) right?",
+    "Size: 18 (Core) and 17 (Essential) circled lines because of the 85% rule. Is about 35 minutes (Core) and 30 minutes (Essential), in one 40-minute lesson, right?",
     "I2 uses 0.4545… = 5/11. Is the fraction in the option acceptable, or should the option say only “it repeats, so it is rational”?",
     "S4 (a number is bigger than its reciprocal, “Sometimes”) is a hard understanding item. Keep or replace?",
     "W2: is the 3-point rubric (name, reason, check by multiplying) easy to mark?",
