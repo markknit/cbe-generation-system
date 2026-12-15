@@ -108,3 +108,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Chemistry/SS2.2_Introduction_to_Salts](reletter_20261215/units/17_Chemistry_SS2.2_Introduction_to_Salts.json) | 4 | 2 | 5 | 0 | 2 | 3 |
 | [Essential Mathematics/SS1.1_Real_Numbers](reletter_20261215/units/18_Essential_Mathematics_SS1.1_Real_Numbers.json) | 6 | 1 | 6 | 0 | 2 | 3 |
 | [Essential Mathematics/SS1.2_Indices](reletter_20261215/units/19_Essential_Mathematics_SS1.2_Indices.json) | 5 | 0 | 5 | 0 | 2 | 3 |
+| [Essential Mathematics/SS1.3_Quadratic_Equations_I](reletter_20261215/units/20_Essential_Mathematics_SS1.3_Quadratic_Equations_I.json) | 6 | 0 | 6 | 0 | 2 | 3 |
