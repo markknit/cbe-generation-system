@@ -100,3 +100,33 @@ Outputs rebuilt: `node generators/generate.js bio_2_1` (link check PASS, consist
 PDFs of the two docx re-converted with soffice. `source/cfu_<unit>.py` not run.
 Checks: validate_corpus PASS; ids 0 errors (97 modules); check_cfu_ids --prepost PASS; check_attribution 0 FAIL (data/outputs/v2,
 data/pre_post_assessments); key_integrity --before c365029f worktree --after main: 0 mismatches (699 CFU, 1,299 pre/post rows, 38 bundle, 108 citations).
+
+## BIO-L10-QC — Plant Nutrition L10 Quick Check at Final Explanation level (P0 brief 20261215T174942Z-P1, Mark: "fix it"), 2026-12-15
+
+Why: after BIO-L10, five of L10's seven Quick Check items still asked about extension content (Q3 ATP/NADPH, Q4 ATP/NADPH in shade,
+Q5 limiting factor, Q6 nitrogen, Q7 fertiliser) and Q3/Q5 placements named the old Station 4/5 (two-stage diagram with molecules, rate graph).
+Q3-Q7 rewritten by hand; Q1 and Q2 unchanged. Same item count (7), same phases, same correct letters (DACACBC), so the unit's answer-letter
+counts are unchanged (A 18, B 15, C 24, D 20). No correct option is strictly the longest. Wording only from the unit: FE Part 3(b)/(c),
+Part 4 exemplar and advice (b); L4 (raw materials, word equation, CO2 in and water vapour out through the stomata); L10 Station 1/4 and the
+written task Part 3. No new facts. Full old/new objects in `changes_bio.jsonl` (item "BIO-L10-QC").
+- Q3 (observe): "What do the light-dependent reactions supply to the Calvin cycle? -> ATP and NADPH" -> "How are the light stage (stacks of
+  flat membranes) and dark stage (fluid around them) linked? -> the light stage traps light energy and supplies what the dark stage needs
+  to change carbon dioxide into sugar". Placement: Station 4 two-stage diagram "with key molecules labelled" -> "light stage on the stacks
+  of flat membranes and dark stage in the fluid around them".
+- Q4 (explain): shade answer "less ATP and NADPH" -> "less light slows the light stage, so it supplies less to the dark stage, less glucose".
+- Q5 (observe): limiting-factor rate graph (Station 5, no longer in L10) -> what passes through open stomata at midday (CO2 in, water vapour
+  out by transpiration). Placement -> Station 1 (water through the xylem and stomata, Lesson 4).
+- Q6 (explain): nitrogen and chlorophyll -> the correct word equation (carbon dioxide + water gives glucose + oxygen, with light energy and
+  chlorophyll). Placement -> "the raw materials and the word equation" in the group model brief.
+- Q7 (end): "more sunlight and add nitrogen manure/fertiliser" -> "move to a place with enough sunlight, so the light stage is faster and
+  more glucose is made" (FE Part 4(b) advice). Distractor "spray with iodine" kept, rewritten.
+Rebuilt: `node generators/build_quiz.js <quiz.json> --lessons 10 --pdf` (validate_quiz gate: 0 failures; L10 no warnings) -> L10
+QuickCheck.pptx, AnswerKey.html/.docx, and PDF copies (QuickCheck.pdf, AnswerKey.pdf, AnswerKey.html). Other lessons not rebuilt.
+
+## BIO-L10-RES — L10 Observe/Explain videos "Photosynthesis: Calvin cycle" (EN and Kiswahili dub): KEEP, 2026-12-15
+
+Decision: keep. The dark stage is core content (Lesson 7; FE Part 3(b)-(c); L10 Station 4 and the model brief), and these are the same
+two videos core Lesson 7 uses for it, so they match what L10's gallery walk and model review. The only other stage-level video in the unit
+list ("Breaking down photosynthesis stages") is already L10's Predict/Model video; swapping would duplicate it and would need either an
+`aresKeywords` change (which re-ranks every L10 link) or a hand override outside the matcher. The term "Calvin cycle" appears in the video
+title only; teachers can say "the dark stage (the Calvin cycle)". Nothing changed.
