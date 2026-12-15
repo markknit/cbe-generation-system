@@ -117,3 +117,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Essential Mathematics/SS2.6_Surface_Area_of_Solids](reletter_20261215/units/26_Essential_Mathematics_SS2.6_Surface_Area_of_Solids.json) | 0 | 0 | 2 | 0 | 2 | 3 |
 | [Essential Mathematics/SS2.7_Volume_and_Capacity](reletter_20261215/units/27_Essential_Mathematics_SS2.7_Volume_and_Capacity.json) | 0 | 0 | 2 | 0 | 2 | 3 |
 | [Essential Mathematics/SS2.8_Commercial_Arithmetic_1](reletter_20261215/units/28_Essential_Mathematics_SS2.8_Commercial_Arithmetic_1.json) | 7 | 0 | 7 | 0 | 2 | 3 |
+| [Essential Mathematics/SS3.1_Statistics_I](reletter_20261215/units/29_Essential_Mathematics_SS3.1_Statistics_I.json) | 0 | 0 | 2 | 0 | 2 | 3 |
