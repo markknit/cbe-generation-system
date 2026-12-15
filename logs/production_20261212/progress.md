@@ -154,3 +154,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Physics/SS1.3_Mechanical_Properties_of_Materials](reletter_20261215/units/63_Physics_SS1.3_Mechanical_Properties_of_Materials.json) | 6 | 4 | 6 | 0 | 2 | 3 |
 | [Physics/SS1.4_Temperature_and_Thermal_Expansion](reletter_20261215/units/64_Physics_SS1.4_Temperature_and_Thermal_Expansion.json) | 4 | 0 | 4 | 0 | 2 | 3 |
 | [Physics/SS1.5_Moments_of_Equilibrium](reletter_20261215/units/65_Physics_SS1.5_Moments_of_Equilibrium.json) | 4 | 6 | 6 | 0 | 2 | 3 |
+| [Physics/SS1.6_Energy,_Work,_Power_and_Machines](reletter_20261215/units/66_Physics_SS1.6_Energy,_Work,_Power_and_Machines.json) | 9 | 1 | 9 | 0 | 2 | 3 |
