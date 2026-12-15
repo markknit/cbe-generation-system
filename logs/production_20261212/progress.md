@@ -158,3 +158,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Physics/SS2.1_Properties_of_Waves](reletter_20261215/units/67_Physics_SS2.1_Properties_of_Waves.json) | 8 | 1 | 8 | 0 | 2 | 3 |
 | [Physics/SS2.2_Radioactivity_and_Stability_of_Isotopes](reletter_20261215/units/68_Physics_SS2.2_Radioactivity_and_Stability_of_Isotopes.json) | 7 | 7 | 7 | 0 | 2 | 3 |
 | [Physics/SS3.1_Electrostatics](reletter_20261215/units/69_Physics_SS3.1_Electrostatics.json) | 7 | 6 | 9 | 0 | 2 | 3 |
+| [Physics/SS3.2_Current_Electricity](reletter_20261215/units/70_Physics_SS3.2_Current_Electricity.json) | 8 | 10 | 12 | 0 | 2 | 3 |
