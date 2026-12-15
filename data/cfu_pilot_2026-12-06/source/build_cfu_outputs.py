@@ -49,6 +49,8 @@ def build_docx(j, out):
         rows.append([f"L{l['lesson']} {l.get('title','')}", l.get('duration', ''), '1' if l['cfu'] else 'None', l.get('reason') or ('Big idea completed: ' + cf[l['lesson']]['bigIdea'].split('. ')[0].rstrip('.') + '.')])
     table(d, rows, [0.22, 0.1, 0.07, 0.61], header=True, content_w=cw)
     d.add_paragraph(f"Total: {len(j['cfus'])} CFUs for {len(j['lessons'])} lessons. None sits right after collected written work.")
+    # r3 #2 (Priority 2 teacher questions, accepted 2026-12-14): one check per 40-minute lesson, first question only when short.
+    d.add_paragraph('Timing: each 40-minute lesson keeps one check for understanding (about 4 minutes). When time is short, or when about 8 in 10 learners got the first question right, give only the first question (about 1.5 minutes) and skip the second.')
     for c in j['cfus']:
         d.add_heading(f"L{c['lesson']} ({c['when'][0].lower() + c['when'][1:].rstrip('.')})", 2)
         rows = [['Label', 'CHECK FOR UNDERSTANDING'], ['Big idea checked', c['bigIdea']], ['Misconception targeted', f"{c['code']}: {c['codeText']}"], ['Question', c['question']]]
