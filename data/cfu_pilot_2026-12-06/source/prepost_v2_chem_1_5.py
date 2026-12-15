@@ -54,7 +54,7 @@ Q[2] = dict(
     "Magnesium ribbon is shiny and sodium is stored under oil, so the oil is what makes the sodium react faster."])
 Q[3] = dict(
  head="Question 3.  Bleaching a Kanga",
- stem="At a school in Kisumu, the teacher makes a small amount of chlorine gas in the open air by adding dilute hydrochloric acid to bleaching powder. The gas is yellow-green with a sharp, choking smell. The class dips half of a piece of coloured kanga cloth into chlorine water. The wet part loses its colour. The part above the water keeps its colour. The water treatment plant in Kisumu also uses chlorine.",
+ stem="At a school in Kisumu, the teacher makes a small amount of chlorine gas in the open air by adding dilute hydrochloric acid to bleaching powder. The gas is yellow-green with a sharp, choking smell. The teacher dips half of a piece of coloured kanga cloth into chlorine water while the class watches. The wet part loses its colour. The part above the water keeps its colour. The water treatment plant in Kisumu also uses chlorine.",
  a_head="3a  Decide whether each statement is True or False.",
  a=["Dry chlorine gas bleaches dry cloth.",
     "Chlorine, bromine and iodine are all gases at room temperature.",

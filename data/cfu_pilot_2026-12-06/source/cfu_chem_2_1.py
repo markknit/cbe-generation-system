@@ -77,7 +77,7 @@ cfus = [
   ans='A', correct="A. An insoluble salt forms as a solid when two soluble salts are mixed; the solid is kept on the filter paper.",
   wrong=[('B','M9',"takes the insoluble salt from the clear liquid instead of the filter paper."),('C','M9',"uses the acid and metal method for every salt."),('D','M3',"thinks an insoluble salt dissolves in hot water.")],
   reasons=["A reasoning: \"insoluble, so mix two solutions and keep the solid.\"","B reasoning: \"evaporate the clear liquid\" (M9).","C reasoning: \"the acid method works for any salt\" (M9).","D reasoning: \"hot water dissolves it\" (M3)."],
-  ifs=IFS("Point to the Decision Tree. Ask: \"Soluble or insoluble? Which branch? Where is the product at the end, in the filtrate or on the paper?\" Then ask one similar question about making barium sulphate by a teacher demonstration."),
+  ifs=IFS("Point to the Decision Tree. Ask: \"Soluble or insoluble? Which branch? Where is the product at the end, in the filtrate or on the paper?\" Then ask one similar question about making barium sulphate in the group practical."),
   pre="Pre/post item 3 (3b C, 3c C) and item 4 do not ask for a method for an insoluble salt. This asks which method makes calcium carbonate powder and where the product is kept.",
   teacher=""),
  dict(n=6, tag='EXPLAIN', when="After pairs complete the Frayer Model for the three terms, before the individual written explanations.", next="the individual written explanations",
