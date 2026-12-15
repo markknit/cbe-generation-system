@@ -95,7 +95,8 @@ def add_unit_ids_to_buildlog(d, mod, unit_id):
     for k, (lid, title) in enumerate(L, 1):
         for c, txt in zip(T.rows[k].cells, (str(k), lid, title)): set_text(c.paragraphs[0], txt)
 def build(src_name, dst_name, edits, extras, lesson_map=None):
-    SRC, DST = R + src_name + "/", R + dst_name + "/"
+    # PREPOST_OUT=<dir>: write the set to <dir>/<dst_name>/ (scratch rebuild for comparison); templates are always read from R.
+    SRC, DST = R + src_name + "/", os.path.join(os.environ.get("PREPOST_OUT") or R, dst_name) + "/"
     os.makedirs(DST, exist_ok=True)
     for k in KINDS:
         src = glob.glob(SRC + f"*{k}_v1.docx")[0]

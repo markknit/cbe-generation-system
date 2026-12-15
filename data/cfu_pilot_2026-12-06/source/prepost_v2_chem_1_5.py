@@ -12,7 +12,9 @@ from docx.text.paragraph import Paragraph
 
 ROOT = "/home/markk/ares/cbe-generation-system/"
 R = ROOT + "data/pre_post_assessments/"
-SRC, DST = R + "Chemistry_The_Atom_v2/", R + "Chemistry_Periodicity_v2/"
+SRC = R + "Chemistry_The_Atom_v2/"
+# PREPOST_OUT=<dir>: write the set to <dir>/Chemistry_Periodicity_v2/ (scratch rebuild for comparison); templates are always read from R.
+DST = os.path.join(os.environ.get("PREPOST_OUT") or R, "Chemistry_Periodicity_v2") + "/"
 HERE = os.path.dirname(os.path.abspath(__file__))
 UNIT_ID = "ARES-U-FXSZEXTM"
 
@@ -193,9 +195,20 @@ def S(p, new):
         rs[0].text = new
         for r in rs[1:]: r.text = ""
     else: p.add_run(new)
+# The template set (The Atom v2) carries the r3 #1 timing note (scripts/prepost_timing_r3.py edits finished sets in place).
+# The element indices below are those of the template WITHOUT that note, so it is dropped on load and put back at the
+# end of main() by prepost_timing_r3 (2026-12-15; before this the build stopped with an AssertionError on table 24).
+# Periodicity's own key letters are the KEY below; the 2026-12-15 answer-letter pass did not re-letter this set.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts"))
+import prepost_timing_r3
 class Doc:
     def __init__(s, path):
-        s.d = docx.Document(path); s.E = list(s.d.element.body)
+        s.d = docx.Document(path)
+        for e in list(s.d.element.body):
+            if e.tag.endswith("}p") and (Paragraph(e, s.d._body).text == prepost_timing_r3.NOTE
+                                         or Paragraph(e, s.d._body).text.startswith("Re-lettered 2026-12-15")):
+                e.getparent().remove(e)  # also The Atom's own answer-letter note (Build Log), which is not about this set
+        s.E = list(s.d.element.body)
     def P(s, i, text):
         e = s.E[i]; assert e.tag.endswith("}p"), (i, e.tag)
         S(Paragraph(e, s.d._body), text)
@@ -450,6 +463,9 @@ def main():
     os.makedirs(DST, exist_ok=True)
     booklet(); answersheet(); teacherguide(); buildlog_all()
     codes_json()
+    # r3 #1 timing (one 40-minute lesson + the note), the same edit prepost_timing_r3.py makes on finished sets
+    for r in (prepost_timing_r3.guide(out("TeacherGuide"), True), prepost_timing_r3.booklet(out("QuestionBooklet"), True)):
+        print(r); assert not r.startswith("FAIL"), r
 
 def buildlog_all():
     import types

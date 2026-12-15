@@ -7,7 +7,15 @@ EDITS = {"QuestionBooklet": [
   ("iii.  The freezing water pushed outward on the glass walls.",
    "iii.  Water is densest at about 4 °C, so as it cools from 4 °C to 0 °C it expands slightly."),
 ], "TeacherGuide": [("DRAFT v1 FOR REVIEW", "DRAFT v2 FOR REVIEW")]}
+def fix_footer(d):  # the v1 template footers name Moments and Equilibrium (patched in place on 2026-12-09; done at build time since 2026-12-15, as prepost_v2_phys_1_2.py)
+    for sec in d.sections:
+        for part in (sec.footer, sec.first_page_footer, sec.even_page_footer, sec.header, sec.first_page_header, sec.even_page_header):
+            if part.is_linked_to_previous: continue  # reading .paragraphs on an undefined part would create one
+            for para in part.paragraphs:
+                for r in para.runs:
+                    r.text = r.text.replace("Moments and Equilibrium", "Temperature and Thermal Expansion").replace("ARES-U-E8W8B39W", "ARES-U-0YH16NKS")
 def extra_guide(d):
+    fix_footer(d)
     edit_key(d, "1a", 2, "i: M1   ii: M1   iii: SF", "i: M1   ii: M1   iii: M8")
     sub(d, "the 4 °C point of maximum density of water (Lesson 4), superficial and volumetric", "superficial and volumetric")
     sub(d, "A teacher may want a second form for these.", "A teacher may want a second form for these. The 4 °C point of maximum density of water (Lesson 4) is tested only in words, in line 1a iii.", count=1)
@@ -17,6 +25,7 @@ def extra_guide(d):
     add_code_row(d, ["M8", "Water keeps getting smaller as it cools until it freezes: its smallest volume is thought to be at 0 °C, with no turning point at 4 °C.", "Water is densest at about 4 °C and expands slightly as it cools to 0 °C, then about 9% on freezing (L4, L6)."])
     add_code_row(d, ["M8", "Water has no 4 °C turning point", ""])
 def extra_log(d):
+    fix_footer(d)
     sub(d, "Build Log: Temperature and Thermal Expansion Pre/Post Assessment (v1)", "Build Log: Temperature and Thermal Expansion Pre/Post Assessment (v2)")
     sub(d, "Built by Claude (P1), 5 December 2026", "Built by Claude (P1), 5 December 2026; v2 edit 6 December 2026", count=1)
     sub(d, "The 4 °C maximum density is NOT tested (line limit).", "v2: the 4 °C maximum density is tested in words only, line 1a iii.")
@@ -29,3 +38,8 @@ def extra_log(d):
     sub(d, "It tests the freezing expansion only (Section 4, problem 4).", "It tests the freezing expansion, and in v2 one line on the 4 °C turning point (Section 4, problem 4).")
     sub(d, "Q1 tests the freezing expansion only. Should the 4 °C maximum density", "v2: Q1 also tests the 4 °C turning point in one line (1a iii). Should the 4 °C maximum density")
 build("Physics_Temperature_and_Thermal_Expansion_v1", "Physics_Temperature_and_Thermal_Expansion_v2", EDITS, {"TeacherGuide": extra_guide, "BuildLog": extra_log})
+# r3 #1 timing (one 40-minute lesson + the note; the v1 template still says 45 minutes): same edit as scripts/prepost_timing_r3.py
+import os, glob; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts")); import prepost_timing_r3
+_dst = os.path.join(os.environ.get("PREPOST_OUT") or R, "Physics_Temperature_and_Thermal_Expansion_v2")
+for _r in (prepost_timing_r3.guide(glob.glob(_dst + "/*TeacherGuide_v2.docx")[0], True), prepost_timing_r3.booklet(glob.glob(_dst + "/*QuestionBooklet_v2.docx")[0], True)):
+    print(_r); assert not _r.startswith("FAIL"), _r
