@@ -25,6 +25,13 @@ EDITS = {"QuestionBooklet": [
   ("i.  Chlorophyll is a raw material that is used up, like water.", "i.  Chlorophyll traps light energy and is not used up when the plant makes food."),
 ], "TeacherGuide": [("DRAFT v1 FOR REVIEW", "DRAFT v2 FOR REVIEW")]}
 def extra_guide(d):
+    # P0 brief 20261215T082755Z follow-up 3 (Mark #12): reteach points to core lessons, not the optional L8/L9, and uses no extension words
+    sub(d, "Lesson 4 (raw materials and the equation) and Lesson 9 (minerals are building materials, not food).",
+        "Lesson 4 (raw materials and the equation) and Lesson 2 (plants make their own food; they do not take it in from the soil).", count=1)
+    sub(d, "Lesson 6 (photolysis of water at the thylakoid membranes) and Lesson 7 (ATP and NADPH come before the sugar step; the dark stage does not use light directly).",
+        "Lesson 6 (water is split in the light stage, on the stacked membranes of the chloroplast) and Lesson 7 (the light stage supplies the dark stage before the sugar step; the dark stage does not use light directly).", count=1)
+    sub(d, "Plants make their own food; minerals are building materials (L1, L4, L9).", "Plants make their own food (L1, L2, L4).", count=1)
+    replace(d, "L6, L7 (L8)", "L6, L7")
     # answer key
     edit_key(d, "1a", 2, "i: M2   ii: M3   iii: M3   iv: M2", "i: M2   ii: M2   iii: M2   iv: M2")
     edit_key(d, "1b", 2, "A: M3   C: M2   D: M3", "A: M2   C: M2   D: M2")
