@@ -67,3 +67,36 @@ File: data/cfu_pilot_2026-12-06/source/prepost_v2_bio_1_2.py
 - BIO-12 (r2): bio_3_2 L2 teacherMoves, sensemakingStrategy, summaryTablePrompt.observed, SUMMARY_TABLE.lessons[1].observed: "Kipchoge curve" -> "illustrative elite-runner curve ... (not Kipchoge's actual data)".
 - BIO-10 (r2): bio_3_3 L10 summaryTablePrompt.observed and SUMMARY_TABLE.lessons[9].observed: "(~70 m²)" -> "(about 70 square metres; textbook estimate)".
 - Re-rendered: node generators/generate.js bio_3_2, bio_3_3 (docx needing PDF: SS3.2_Animal_Transport and SS3.3_Animal_Gaseous_Exchange_and_Respiration LessonSequence + SummaryTable docx).
+
+## BIO-L10 (P0 brief 20261215T132935Z-P1, 15 Dec 2026; follows Mark #12 / BIO-N-11): bio_2_1 Lesson 10 aligned with the revised scope
+Reason: P2's review (`cbe-presentations/logs/production_20261212/reletter_20261215/review.md`, "Source decision still open") found that L10's
+model and its summative written task still required leaf cross-sections (L3), limiting factors (L8) and minerals (L9) and the words ATP/NADPH,
+which the revised Final Explanation no longer assesses. A summative task must not assess optional content.
+Sources for all new wording (no new facts): the revised bio_2_1 FINAL_EXPLANATION (Parts 1-4 and exemplars), L4 (water through xylem/stomata,
+light drives transpiration), L1-L2 (autotroph/heterotroph), L5 (starch test), and the UNIT "Optional extension" paragraph.
+Edits: 24 exact-text edits via `scripts/wording_edit.py`, each with old/new in `changes_bio.jsonl` (item "BIO-L10 ..."). Only LESSONS[9] and
+SUMMARY_TABLE.lessons[9] changed. Before -> after, in short:
+- Summative task (Model Building Phase): Part 1 words "stomata, transpiration, turgor pressure, limiting factor, and light intensity" ->
+  "stomata, transpiration, xylem and turgor"; Part 2 words "chlorophyll, light-dependent reactions, ATP and glucose" + optional nitrogen ->
+  "chlorophyll, light stage, dark stage and glucose"; Part 3 "ideas from mineral nutrition, limiting factors, or photosynthesis rate" ->
+  "ideas from your explanation, for example when to water and where to plant" + "ideas from the optional Lessons 3, 8 and 9 are not needed".
+  Marking: Part 2 chain "less ATP and NADPH" -> "a slower light stage that supplies less to the dark stage"; "confuses wilting with mineral
+  deficiency" -> "...with pallor (less food made)"; optional-lesson ideas not required and not marked.
+- Group model brief (Explain Phase): leaf cross-section, light-dependent/independent reactions, limiting-factor arrows and two minerals ->
+  plant sketch with water up the xylem and out through the stomata, raw materials + word equation, starch-test evidence, light and dark stage
+  (where, and how the light stage supplies the dark stage), arrows for light shortage in the shade; optional EXTENSION box allowed, not marked.
+  Teacher prompts: minerals prompt -> starch-test prompt; thylakoid/CO2-fixation error prompt -> "stacks of flat membranes" / "which part of the
+  chloroplast". 4-point rubric level 3 "includes limiting factors and minerals" -> "includes the starch-test evidence and the link between the two stages".
+- Gallery walk (Observe Phase): cards from "Lessons 2 to 9" -> "Lessons 1 to 7"; Station 1 leaf cross-section (L3) -> water through xylem and
+  stomata (L4); Station 4 diagram worded at FE level; Station 5 rate graph + mineral table (L8, L9) -> autotroph vs heterotroph (L1, L2);
+  optional-lesson cards may be pinned up separately as EXTENSION. Station 1 and 5 questions and the FA example chain follow.
+- DQB phase: questions only L3/8/9 answer go in an EXTENSION column; FA example "Calvin cycle intermediates / mineral-enzyme" -> core examples.
+- SLO knowledge, purposeInStoryline, overview, summary-table row (observed/learned/explained, in the lesson and SUMMARY_TABLE): core list;
+  limiting factors and minerals kept only in a marked "(Extension ... not assessed)" sentence.
+Not changed: timing (phase minutes and the 8-minute writing/model windows), aresKeywords (it drives the ARES resource search; changing it
+would change resource links), L3/L8/L9, the Final Explanation (re-rendered byte-identical), CFUs, pre/post, quizzes (L10 has no CFU or
+change in its Quick Check).
+Outputs rebuilt: `node generators/generate.js bio_2_1` (link check PASS, consistency PASS): LessonSequence.docx, SummaryTable.docx, data.json;
+PDFs of the two docx re-converted with soffice. `source/cfu_<unit>.py` not run.
+Checks: validate_corpus PASS; ids 0 errors (97 modules); check_cfu_ids --prepost PASS; check_attribution 0 FAIL (data/outputs/v2,
+data/pre_post_assessments); key_integrity --before c365029f worktree --after main: 0 mismatches (699 CFU, 1,299 pre/post rows, 38 bundle, 108 citations).
