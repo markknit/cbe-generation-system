@@ -126,3 +126,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [General Science/SS1.5_Respiration](reletter_20261215/units/35_General_Science_SS1.5_Respiration.json) | 9 | 0 | 9 | 0 | 2 | 3 |
 | [General Science/SS1.6_Plant_Growth_and_Development](reletter_20261215/units/36_General_Science_SS1.6_Plant_Growth_and_Development.json) | 0 | 0 | 2 | 0 | 2 | 3 |
 | [General Science/SS1.7_Microorganisms](reletter_20261215/units/37_General_Science_SS1.7_Microorganisms.json) | 0 | 0 | 2 | 0 | 2 | 3 |
+| [General Science/SS2.1_The_Periodic_Table](reletter_20261215/units/38_General_Science_SS2.1_The_Periodic_Table.json) | 0 | 0 | 2 | 0 | 2 | 3 |
