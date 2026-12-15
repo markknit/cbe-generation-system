@@ -145,3 +145,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Mathematics/SS2.5_Area_of_Polygons](reletter_20261215/units/54_Mathematics_SS2.5_Area_of_Polygons.json) | 5 | 0 | 5 | 0 | 2 | 3 |
 | [Mathematics/SS2.6_Area_of_a_Part_of_a_Circle](reletter_20261215/units/55_Mathematics_SS2.6_Area_of_a_Part_of_a_Circle.json) | 10 | 2 | 10 | 1 | 2 | 3 |
 | [Mathematics/SS2.7_Surface_Area_and_Volume_of_Solids](reletter_20261215/units/56_Mathematics_SS2.7_Surface_Area_and_Volume_of_Solids.json) | 5 | 0 | 5 | 0 | 2 | 3 |
+| [Mathematics/SS2.8_Vectors](reletter_20261215/units/57_Mathematics_SS2.8_Vectors.json) | 7 | 0 | 7 | 0 | 2 | 3 |
