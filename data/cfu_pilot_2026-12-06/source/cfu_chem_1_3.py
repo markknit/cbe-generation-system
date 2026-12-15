@@ -145,7 +145,7 @@ cfus = [
   "one more electron lost, +2 to +3.",
   "Draw the ladder. Ask: \"Where is iron(II)? Where is iron(III)? How many steps? Up or down?\" Then ask one similar question about copper(I) to copper(II).",
   "Pre/post item 7 (7a i, 7a ii, 7b, 7c) asks learners to judge claims Njeri, Kiplagat and Halima and a data table. This asks what happens to iron(II) hydroxide in air, using the experiment colours.",
-  "The pale green to brown change of iron(II) is in the lesson (Part A, pale green solid browned in air); confirm the samples really brown before using this."),
+  "The pale green to brown change of iron(II) is in the lesson (Part A, pale green solid browned in air); confirm the samples really brown before using this. If your school could not make fresh pale-green iron(II) hydroxide and watch it brown, show the video or the Colour Data Card of the browning first; the question states the result."),
  C(11, 'OBSERVE', "After groups build K₂SO₄, KNO₃ and (NH₄)₂SO₄ with ion and radical cards, before the criss-cross method is extended to radicals.", "the criss-cross method with radicals",
   "When more than one radical is needed, put the radical in brackets before the number: (NH₄)₂SO₄ has two NH₄ and one SO₄.",
   "calc", "criss-cross working errors (no brackets round a radical, or swapping wrongly)",

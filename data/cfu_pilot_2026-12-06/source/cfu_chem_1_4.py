@@ -85,7 +85,7 @@ cfus = [
    "the dissolved salt, not the water, supplies the moving charges.",
    "Hold up the Station B record. Ask: \"Which beaker is the control? What does it tell us about the water? So where do the moving charges come from?\" Then ask one similar question about the sugar solution.",
    "Pre/post items 1a, 1b and 1c ask why salt solution conducts and sugar solution does not. This asks what the water-only control shows, which is a different step.",
-   "The lesson prepares the solutions with distilled or rain water. Tap water can make the bulb glow faintly, so the control may not be fully off; check the water used. Learners do not taste any sample."),
+   "The lesson prepares the solutions with distilled or rain water. Tap water can make the bulb glow faintly, so the control may not be fully off; check the water used. Learners do not taste any sample. If no distilled or rain water was available, show the video or the supplied results (salt solution: bulb lights; water alone: bulb off) first; the question states the result."),
  C(9, 'EXPLAIN', "After the teacher draws the graphite layers (three bonds per carbon, weak forces between layers), before learners annotate their notebook diagram.", "labelling the graphite diagram in notebooks",
    "In graphite the bonds inside each layer are strong, but the forces between layers are weak. The layers slide over each other and rub off as a grey mark.",
    "M6", "mixes up the strong bonds inside a layer with the weak forces between layers, or gives graphite a different kind of atom",
