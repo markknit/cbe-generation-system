@@ -99,3 +99,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Biology/SS3.1_Animal_Nutrition](reletter_20261215/units/08_Biology_SS3.1_Animal_Nutrition.json) | 4 | 0 | 4 | 0 | 2 | 3 |
 | [Biology/SS3.2_Animal_Transport](reletter_20261215/units/09_Biology_SS3.2_Animal_Transport.json) | 9 | 0 | 9 | 1 | 2 | 3 |
 | [Biology/SS3.3_Animal_Gaseous_Exchange_and_Respiration](reletter_20261215/units/10_Biology_SS3.3_Animal_Gaseous_Exchange_and_Respiration.json) | 5 | 0 | 5 | 0 | 2 | 3 |
+| [Chemistry/SS1.1_Introduction_to_Chemistry](reletter_20261215/units/11_Chemistry_SS1.1_Introduction_to_Chemistry.json) | 4 | 0 | 4 | 0 | 2 | 3 |
