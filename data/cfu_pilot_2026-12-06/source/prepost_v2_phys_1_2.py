@@ -9,7 +9,17 @@ EDITS = {"QuestionBooklet": [
   ("i.  When the wheel hits a bump, the compressed coil spring pushes back on the body of the matatu.",
    "i.  A matatu spring that is compressed twice as far stores twice as much energy."),
 ], "TeacherGuide": [("DRAFT v1 FOR REVIEW", "DRAFT v2 FOR REVIEW")]}
+def fix_footer(d):  # the v1 template footers name Moments and Equilibrium (fixed in place on 2026-12-09; now done at build time)
+    for sec in d.sections:
+        for part in (sec.footer, sec.first_page_footer, sec.even_page_footer, sec.header, sec.first_page_header, sec.even_page_header):
+            if part.is_linked_to_previous: continue  # reading .paragraphs on an undefined part would create one
+            for para in part.paragraphs:
+                for r in para.runs:
+                    r.text = r.text.replace("Moments and Equilibrium", "Mechanical Properties of Materials").replace("ARES-U-E8W8B39W", "ARES-U-TSC48A4C")
+def extra_booklet(d):  # PHYS-N-05 (r2 15 Dec 2026)
+    sub(d, "Both springs stay within their elastic limit up to 5 N.", "Both springs stay within their limit of proportionality (the straight-line part of the graph) up to 5 N.", count=1)
 def extra_guide(d):
+    fix_footer(d)
     edit_key(d, "5a", 1, "i T   ii F   iii T", "i F   ii F   iii T")
     edit_key(d, "5a", 2, "i: SF   ii: M6   iii: M3", "i: M8   ii: M6   iii: M3")
     edit_key(d, "2a", 2, "i: SF   ii: M3   iii: M2", "i: M8   ii: M3   iii: M2")
@@ -22,6 +32,7 @@ def extra_guide(d):
     edit_row(d, "Question", "5  The Bouncing", 2, "L3, L4")
     sub(d, "elastic potential energy, Ep = ½kx², and the safe working load (Lessons 3 and 6; the unit itself says Ep is added by the sequence and is not in the KICD content list); numerical use of F = kx (Lesson 4);",
         "the safe working load (Lessons 3 and 6); numerical use of Ep = ½kx² (Lessons 3 and 6; the unit itself says Ep is added by the sequence and is not in the KICD content list, so the test touches it only in words, in lines 2a i and 5a i); numerical use of F = kx (Lesson 4);")
+    sub(d, "extension is proportional to force up to the elastic limit", "extension is proportional to force up to the limit of proportionality (a different point from the elastic limit, at or just before it)")  # PHYS-N-05 (r2 15 Dec)
     sub(d, "(a stiffer spring has a larger k).", "(a stiffer spring has a larger k), and that the energy stored in a spring is the area under its graph (line 2a i).")
     sub(d, "Some think the proportional rule holds for any load (M2).", "Some think the proportional rule holds for any load (M2), or do not link stored energy to the area under the graph (M8).")
     sub(d, "recalculate F ÷ x at three points on the line.", "recalculate F ÷ x at three points on the line. Lesson 3: shade the triangle under the line and rebuild Ep = ½kx² from it.")
@@ -31,6 +42,7 @@ def extra_guide(d):
     add_code_row(d, ["M8", "Elastic potential energy is misunderstood: it is taken as force × extension (the half is forgotten), as doubling when the extension doubles, or as unrelated to the area under the force-extension graph.", "Elastic potential energy, Ep = ½kx², and the area under the force-extension graph (L3, L6). Not a KICD content item: added by the unit."])
     add_code_row(d, ["M8", "Elastic potential energy misunderstood", ""])
 def extra_log(d):
+    fix_footer(d)
     sub(d, "Build Log: Mechanical Properties of Materials Pre/Post Assessment (v1)", "Build Log: Mechanical Properties of Materials Pre/Post Assessment (v2)")
     sub(d, "Built by Claude (P1), 5 December 2026", "Built by Claude (P1), 5 December 2026; v2 edit 6 December 2026", count=1)
     sub(d, "NOT tested. The Build Guide scope rule is 'in KICD AND taught'; Ep is taught but is not a KICD content item. See Section 4, problem 4.",
@@ -46,4 +58,9 @@ def extra_log(d):
     sub(d, "Elastic potential energy (taught, not in KICD) is not tested.", "v2: Elastic potential energy (taught, not in KICD) is tested in words only, lines 2a i and 5a i.")
     sub(d, "Elastic potential energy is taught in Lessons 3 and 6 but is not in the KICD list, so it is not tested. Do the teachers want a second form for it, or should it count as assessed content?",
         "Elastic potential energy is taught in Lessons 3 and 6 but is not in the KICD list. v2 tests it in two lines (2a i, 5a i). Is that wanted, or should it move to a second form? Should the safe working load be tested too?")
-build("Physics_Mechanical_Properties_of_Materials_v1", "Physics_Mechanical_Properties_of_Materials_v2", EDITS, {"TeacherGuide": extra_guide, "BuildLog": extra_log})
+    # PHYS-N-05 (r2 15 Dec 2026): the lessons now keep the two terms separate
+    sub(d, "stay within their elastic limit up to 5 N", "stay within their limit of proportionality up to 5 N")
+    sub(d, "both within the elastic limit up to 5 N", "both within the limit of proportionality up to 5 N")
+    sub(d, "2. Hooke's Law range and the elastic limit.", "2. Hooke's Law range and the elastic limit (resolved 15 December 2026, teacher reply PHYS-N-05: the lessons now teach the limit of proportionality and the elastic limit as two separate terms; Q1 uses the elastic limit and the Q2 stem the limit of proportionality).")
+    sub(d, "Should Q1 use the Lesson 2 meaning of the elastic limit only? Lesson 3 equates it with the end of the Hooke's Law range (Section 4, problem 2). The SoW owner may want one meaning.", "Resolved (teacher reply PHYS-N-05, 15 December 2026): the elastic limit and the limit of proportionality are taught as two separate terms; Q1 keeps the elastic limit (Lesson 2 meaning).")
+build("Physics_Mechanical_Properties_of_Materials_v1", "Physics_Mechanical_Properties_of_Materials_v2", EDITS, {"QuestionBooklet": extra_booklet, "TeacherGuide": extra_guide, "BuildLog": extra_log})
