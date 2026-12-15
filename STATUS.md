@@ -1,11 +1,12 @@
 # Generation Status — Kenya CBE Grade 10 Lesson Plans
 
-### IN PROGRESS — teacher-reply pass (P0 brief 20261214T175153Z-P1, resumed by 20261215T001039Z-P1)
+### 2026-12-14/15 — P0 brief 20261214T175153Z-P1 (resends ...192001Z, ...200001Z, 20261215T001039Z, 20261215T010001Z): teacher replies applied (step 1 of the teacher-reply pass)
 
-Progress list for a fresh run (change logs in `data/teacher_replies_2026-12-14/`). Do NOT run `scripts/reletter/run_pass.sh`.
-- DONE (committed): r3 #2 CFU timing paragraph `b91c0b81`; Physics `98d99ff2`; Maths lesson plans + r3 #6 `cf004a04`; Biology lesson plans part 1 `e10543d7`; Chemistry part 1 (Mark #1-#5, REAGENT-03/10/11, N-01/02, r3 #4) `8bbb916e`. Mark #6 KICD numbering: verified already correct (2.1 Acids and Bases, 2.2 Salts in data, folders, quizzes, CFUs, pre/post guides); no change.
-- IN PROGRESS (workers, uncommitted): Chemistry rest (CHEM-01, r1 verify, r2 no-answer items, ITEMS_chem.md); Biology CFU/tests (BIO-N-02/-N-11/-N-14/-N-16/-N-24, r3 #3, ITEMS_bio.md); Maths pre/post sketches + column vectors (r3 #8) + r3 #7 (ITEMS_maths_pp.md). Biology pre/post sets and Maths BuildLogs in the tree are rebuilds from these workers.
-- NEXT: r3 #1 check; full checks; review subagent; STATUS session log; report.
+- DONE (local commits, not pushed): r3 #2 CFU timing paragraph `b91c0b81`; Physics no-answer items `98d99ff2`; Maths lesson plans + Mark #7-#9 + r3 #6 `cf004a04`; Biology lesson plans `e10543d7`, CFUs/tests (Mark #11-#13, BIO-N-14, N-02, r3 #3) `5b28bfce`; Chemistry Mark #1-#5 etc. `8bbb916e`, CHEM-01/N-06/N-19 + r1 verification `707187b8`; Maths pre/post sketches + stacked column vectors (Mark #10/r3 #8), A3 (r3 #7) `709c749d`, `d0d56226`, `65affe4d`; r3 #1 science tests 40 minutes `343c5670`; PDFs `f5807f46`; review fixes `d30aa27e`. Logs and item tables: `data/teacher_replies_2026-12-14/` (ITEMS_*.md, CHANGES_*.md, changes_*.jsonl).
+- Mark #6 KICD numbering: already correct (2.1 Acids and Bases, 2.2 Salts); no change.
+- Independent review (subagent, foreground): no blockers. Fixed in `d30aa27e`: barium gloves, L2/L18/L21 Chemistry wording, Periodicity pre/post Q3 (teacher dips the kanga), Salts CFU #5 reteach. **Open for P0/Mark:** (1) Mark #3 reading: L16/L18 still make chlorine water from Jik + 2 M HCl; non-acidified Jik is only the fallback. (2) bio_2_1 Final Explanation still assesses the extension content (L8 limiting factors, L9 minerals, thylakoid/stroma, ATP/NADPH). (3) Plant Nutrition pre/post guide reteach points to L9 (now optional). Minor: Vectors V6 sketch label crowding.
+- Checks (all units): validate_corpus PASS 97/1031; ids 0 errors; check_cfu_ids --prepost PASS (758 CFUs); check_attribution 0 FAIL; prepost_check v2 0 FAIL on 30 science sets; prepost_check_maths 0 FAIL on 14 Mathematics + 13 Essential sets; cfu_math_validate OK; cfu_gensci_check OK (WARNs = unit-id not passed).
+- Known for run_pass: 30 CFU guides carry the r3 #2 timing paragraph only after their rebuild; science pre/post builders start from templates that prepost_timing_r3.py has edited in place: `prepost_v2_chem_1_5.py` now fails (AssertionError, table index); re-run prepost_timing_r3.py after any rebuild. MANIFEST bio_2_1 cfus 8->5 and placement rows bio_2_1 L3/L8/L9 not updated (P0/run_pass). Do NOT run run_pass.sh until Physics is settled.
 
 ### 2026-12-13 — P0 brief 20261213T070127Z-P1: content fixes in the new units (no model calls)
 
