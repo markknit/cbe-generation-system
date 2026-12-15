@@ -141,3 +141,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Mathematics/SS2.1_Similarity_and_Enlargement](reletter_20261215/units/50_Mathematics_SS2.1_Similarity_and_Enlargement.json) | 6 | 0 | 6 | 0 | 2 | 3 |
 | [Mathematics/SS2.2_Reflection_and_Congruence](reletter_20261215/units/51_Mathematics_SS2.2_Reflection_and_Congruence.json) | 5 | 0 | 5 | 0 | 2 | 3 |
 | [Mathematics/SS2.3_Rotation](reletter_20261215/units/52_Mathematics_SS2.3_Rotation.json) | 6 | 2 | 6 | 0 | 2 | 3 |
+| [Mathematics/SS2.4_Trigonometry_1](reletter_20261215/units/53_Mathematics_SS2.4_Trigonometry_1.json) | 3 | 1 | 4 | 0 | 2 | 3 |
