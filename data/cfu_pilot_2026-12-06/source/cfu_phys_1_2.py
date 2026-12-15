@@ -24,7 +24,7 @@ cfus = [
  mk(3, 'OBSERVE', "After the teacher shades the triangle under the straight part of the graph and the area beyond the limit of proportionality, before the formula Ep = ½kx² is derived.", "the derivation of Ep = ½kx²",
   "Up to the limit of proportionality the graph is a straight line. Beyond it the line curves: the extension is no longer proportional to the force.", "M2", "thinks the proportional rule holds at any load, or that every material goes back whatever the load",
   "A spring's force-extension graph is straight to 6 N, then curves. What does the curve show?",
-  "The spring is past its limit of proportionality: the extension is no longer in proportion to the force.", "Beyond the limit of proportionality the extension is no longer proportional to the force.", "the straight part shows proportion, and the curve shows it has stopped.",
+  "Past its limit of proportionality: extension is no longer in proportion to force.", "Beyond the limit of proportionality the extension is no longer proportional to the force.", "the straight part shows proportion, and the curve shows it has stopped.",
   [("The spring still obeys Hooke's law; the line should always be straight.", "M2", "thinks the proportional rule holds at any load.", "Hooke's law holds at any load"),
    ("The spring has broken in two at the bend.", "M2", "thinks a changed spring has broken.", "the bend is a break"),
    ("The ruler was misread above 6 N, so the curve is only a mistake.", "SF", "an idea unrelated to the physics of the spring.", "a reading mistake")],
