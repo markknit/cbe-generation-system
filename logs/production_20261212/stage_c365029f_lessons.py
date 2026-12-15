@@ -363,6 +363,7 @@ def chemistry(edits):
         spec['glance']['fallback'] = 'No Jik? Show the previewed kanga bleaching video. If sealed bromine or iodine samples are unavailable, use the photograph and data cards.'
         add(spec['glance']['materials'], 'Teacher: diluted Jik, tongs and 5 cm kanga strip')
         demo['notes']['do'][0] = 'At the front bench, use tongs to dip the strip into teacher-prepared diluted Jik. Keep learners at least 1.5 m away.'
+        demo['subtitle'] = 'Watch the teacher use diluted Jik. Stay at least 1.5 m away.'
         demo['notes']['say'][0] = 'Watch the kanga where it touches the bleach solution. Record what changes and when.'
         demo['notes']['if_then'][0] = 'If Jik is unavailable, show the previewed kanga bleaching video. Label that evidence as observed in a recording.'
         record = slide(spec, 'Your turn: record the kanga evidence')
@@ -405,6 +406,9 @@ def chemistry(edits):
                 ('Recorded evidence only. No live chlorine tests today.', 'Watch the teacher from at least 3 m away, or use the recorded evidence.'),
                 ('Use an approved offline recording or simulation if one is available. Do not run or reproduce a live test.', 'The teacher demonstrates the iron and magnesium reactions only where the approved chlorine handling and disposal arrangements are in place. Otherwise use the recorded evidence.'),
                 ('Use recorded evidence only. Do not set out chemicals or demonstration equipment.', 'Set up the teacher-only demonstrations under the lesson’s chlorine safety requirements. Use the recorded routes if the demonstration cannot be run safely.'),
+                ('Have groups work from an approved offline record or a teacher-read evidence report. Use no chemicals.', 'Groups record what they see during the teacher’s demonstration. Where the demonstration cannot run safely, use an approved offline record or evidence report.'),
+                ('Use recorded evidence to test the class’s predictions about chlorine and compare what happens to dry and damp cloth.', 'Use the teacher demonstration or recorded evidence to test predictions about chlorine and compare dry and damp cloth.'),
+                ('Record what you see or hear in the record or report.', 'Record what you see in the teacher demonstration or learn from the video or report.'),
                 ('The Lesson 13 record showed magnesium burning brightly and leaving a white solid.', 'If seen in the demonstration or Lesson 13 record, magnesium burned brightly and left a white solid.'))
 
     def silver_only(spec, aids):
