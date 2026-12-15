@@ -46,28 +46,28 @@ ITEMS = [
                 ("In a pie chart, the angles of all the sectors add up to 360°.", "T", "M8")],
          outcome="a) frequency table; b) mean and mode; c) pie charts", lessons="L2, L4, L7"),
     mcq("F1", P, "The shoe sizes of ten learners are 5, 6, 6, 7, 5, 6, 8, 6, 7, 6. In a frequency table, what is the frequency of size 6?",
-        [("5", None), ("4", "M2"), ("6", "M5"), ("10", "calc")], "a) frequency distribution table", "L2"),
+        [("4", "M2"), ("5", None), ("6", "M5"), ("10", "calc")], "a) frequency distribution table", "L2"),
     mcq("A1", P, "In a quiz, 2 learners scored 3, 5 learners scored 4 and 3 learners scored 5. What is the mean score?",
-        [("4", "M3"), ("about 13.7", "M3"), ("4.1", None), ("about 3.3", "M5")], "b) mean of ungrouped data", "L3"),
+        [("4.1", None), ("4", "M3"), ("about 13.7", "M3"), ("about 3.3", "M5")], "b) mean of ungrouped data", "L3"),
     mcq("A2", P, "Five numbers have a total of 40, so their mean is 8. One of them, 8, is changed to 24. What is the new mean?",
-        [("8", "M3"), ("11.2", None), ("14", "M3"), ("16", "calc")], "b) mean (sensitivity to one value)", "L3"),
+        [("8", "M3"), ("14", "M3"), ("11.2", None), ("16", "calc")], "b) mean (sensitivity to one value)", "L3"),
     mcq("N1", P, "The ages of six learners are 18, 14, 17, 15, 16, 15. Which working gives the median age?",
         [("(17 + 15) ÷ 2 = 16, the middle two as listed", "M4"), ("Order them; the middle is 16", "M4"),
          ("15, as it appears twice", "M5"), ("Order them; (15 + 16) ÷ 2 = 15.5", None)], "b) median of ungrouped data", "L4"),
     mcq("D1", P, "A group’s marks are 2, 3, 3, 6, 7, 8, 9. Which statement is right?",
-        [("The mode is 3 and the median is 6", None), ("The mode is 2 and the median is 6", "M5"),
+        [("The mode is 2 and the median is 6", "M5"), ("The mode is 3 and the median is 6", None),
          ("The mode is 3 and the median is 3", "M5"), ("The mode is 3 and the median is 5.5", "calc")], "b) mode and median", "L4"),
     # ---- Section 2: graphs (L5 to L8)
     mcq("L1", P, "A line graph joins a temperature of 18 °C read at 8 a.m. to 24 °C read at 10 a.m. What does it tell us about 9 a.m.?",
         [("Exactly 21 °C, as the line passes through there", "M7"), ("24 °C, the last reading taken", "calc"),
-         ("About 21 °C: an estimate, not a reading", None), ("18 °C, as it was not read at 9 a.m.", "calc")], "c), d) line graphs", "L6"),
+         ("18 °C, as it was not read at 9 a.m.", "calc"), ("About 21 °C: an estimate, not a reading", None)], "c), d) line graphs", "L6"),
     mcq("P1", P, "In a class of 30, 10 learners walk to school. On a pie chart of how the class travels, what angle shows walkers?",
         [("10°", "M8"), ("33°", "M8"), ("120°", None), ("240°", "calc")], "c) pie charts", "L7"),
     mcq("P2", P, "A report puts 12 bicycles counted in March, 30 buses in June and 8 cars in July into one pie chart. Is that right?",
-        [("Yes: any counts can share one pie", "M8"), ("No: they are not parts of one whole", None),
+        [("No: they are not parts of one whole", None), ("Yes: any counts can share one pie", "M8"),
          ("Yes, if the angles add up to 360°", "M8"), ("No: a pie needs four or more sectors", "calc")], "c), d) pie charts (the whole)", "L7"),
     mcq("G1", P, "On a bar graph whose axis starts at 40, Shop A’s bar is twice as tall as Shop B’s. Shop A sold 60. What did Shop B sell?",
-        [("50, as the bars start at 40", None), ("30, half of Shop A", "M9"), ("10, its height above the 40 line", "calc"), ("120, twice Shop A", "calc")],
+        [("30, half of Shop A", "M9"), ("10, its height above the 40 line", "calc"), ("50, as the bars start at 40", None), ("120, twice Shop A", "calc")],
         "d) interpret data from bar graphs", "L8"),
     # ---- Section 3: using data (L10)
     mcq("U1", P, "A school canteen in Kisumu sold 40, 45, ?, 50 and 55 meals from Monday to Friday; Wednesday’s record is lost. What is best?",
@@ -83,12 +83,12 @@ ITEMS = [
          outcome="Understanding check (c)", lessons="L7"),
     # ---- Section 5: who is right
     mcq("W1", P, "Who is right?",
-        [("Achieng", "M1"), ("Kiprotich", None), ("Both of them", "M1"), ("Neither of them", "calc")], "b) mean and mode (the unit phenomenon)", "L2, L3"),
+        [("Kiprotich", None), ("Achieng", "M1"), ("Both of them", "M1"), ("Neither of them", "calc")], "b) mean and mode (the unit phenomenon)", "L2, L3"),
     dict(code="W2", kind="w2", paper=P, outcome="b) mean and mode (the unit phenomenon)", lessons="L2, L3"),
 ]
 SECTIONS_ESS = [("Tables, Mean, Median and Mode", ["T1", "F1", "A1", "A2", "N1", "D1"]), ("Graphs", ["L1", "P1", "P2", "G1"]),
                 ("Using Data", ["U1"]), ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]), ("Who Is Right?", ["W1", "W2"])]
-NUM = {"F1": [5, 4, 6, 10], "A1": [4, 13.7, 4.1, 3.3], "A2": [8, 11.2, 14, 16], "P1": [10, 33, 120, 240]}
+NUM = {"F1": [4, 5, 6, 10], "A1": [4.1, 4, 13.7, 3.3], "A2": [8, 14, 11.2, 16], "P1": [10, 33, 120, 240]}
 
 
 def extra():

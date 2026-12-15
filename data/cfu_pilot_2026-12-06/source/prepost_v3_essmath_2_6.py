@@ -54,40 +54,40 @@ ITEMS = [
                 ("A cone has one third of the volume of a cylinder with the same base and height, so it has one third of its surface area.", "F", "M8")],
          outcome="a) cones and pyramids; b) sphere; d) volume and area are different", lessons="L1, L3, L4, L10"),
     mcq("N1", P, "A cone has base radius 6 cm and vertical height 8 cm. Its net is a sector and a circle. What is the radius of the sector?",
-        [("6 cm, the base radius", "calc"), ("8 cm, the vertical height", "M1"), ("10 cm", None), ("12 cm, the base diameter", "M4")],
+        [("10 cm", None), ("6 cm, the base radius", "calc"), ("8 cm, the vertical height", "M1"), ("12 cm, the base diameter", "M4")],
         "a) surface area of cones from the net", "L1"),
     mcq("C1", P, "A cone has base radius 5 cm and vertical height 12 cm. What is its curved surface area, in terms of π?",
-        [("60π cm²", "M1"), ("65π cm²", None), ("90π cm²", "M2"), ("130π cm²", "M4")],
+        [("60π cm²", "M1"), ("90π cm²", "M2"), ("130π cm²", "M4"), ("65π cm²", None)],
         "a) surface area of cones", "L1"),
     mcq("P1", P, "A closed pyramid has a square base of side 6 cm. Its vertical height is 4 cm and each triangular face has a height of 5 cm. What is its total surface area?",
-        [("84 cm²", "M1"), ("132 cm²", "M2"), ("60 cm²", "M2"), ("96 cm²", None)],
+        [("84 cm²", "M1"), ("132 cm²", "M2"), ("96 cm²", None), ("60 cm²", "M2")],
         "a) surface area of pyramids from the net", "L2"),
     mcq("P2", P, "A pyramid has a rectangular base 8 cm by 6 cm. The faces on the 8 cm edges have height 5 cm; the faces on the 6 cm edges have height 5.7 cm. Which working gives the area of the four triangular faces?",
-        [("2 × ½ × 8 × 5 + 2 × ½ × 6 × 5.7", None), ("4 × ½ × 8 × 5", "M3"),
-         ("2 × ½ × 8 × 5.7 + 2 × ½ × 6 × 5", "M3"), ("2 × ½ × 8 × 5 + 2 × ½ × 6 × 5.7 + 8 × 6", "M2")],
+        [("4 × ½ × 8 × 5", "M3"), ("2 × ½ × 8 × 5.7 + 2 × ½ × 6 × 5", "M3"),
+         ("2 × ½ × 8 × 5 + 2 × ½ × 6 × 5.7 + 8 × 6", "M2"), ("2 × ½ × 8 × 5 + 2 × ½ × 6 × 5.7", None)],
         "a) surface area of pyramids (rectangular base)", "L3"),
     # ---- Section 2: spheres and hemispheres (L4, L5)
     mcq("B1", P, "A ball has a diameter of 14 cm. What is its surface area?   " + PI,
         [("616 cm²", None), ("154 cm²", "calc"), ("2 464 cm²", "M4"), ("1 437⅓ cm³", "M8")],
         "b) surface area of a sphere", "L4"),
     mcq("H1", P, "A solid hemisphere has radius 7 cm. What is its total surface area, flat face included?   " + PI,
-        [("308 cm²", "M5"), ("616 cm²", "M5"), ("1 848 cm²", "M4"), ("462 cm²", None)],
+        [("308 cm²", "M5"), ("462 cm²", None), ("616 cm²", "M5"), ("1 848 cm²", "M4")],
         "b) surface area of a hemisphere", "L5"),
     # ---- Section 3: frustums (L6 to L8)
     mcq("F1", P, "An open-top bucket is a frustum of a cone. The top radius is 14 cm, the bottom radius is 7 cm, the vertical height is 24 cm and the slant height is 25 cm. What is the area of its outside surface (the curved side and the bottom)?   " + PI,
-        [("1 738 cm²", "M1"), ("1 804 cm²", None), ("2 420 cm²", "M2"), ("2 266 cm²", "M6")],
+        [("1 738 cm²", "M1"), ("2 420 cm²", "M2"), ("2 266 cm²", "M6"), ("1 804 cm²", None)],
         "c) surface area of frustums of cones", "L6"),
     mcq("F2", P, "A closed box is a frustum of a square pyramid. The top is 4 cm square, the bottom is 10 cm square, each trapezium face has height 5 cm and the vertical height is 4 cm. Which working gives its total surface area?",
-        [("4 × ½ × (4 + 10) × 5", "M2"), ("π × (2 + 5) × 5 + π × 2² + π × 5²", "M7"),
-         ("4 × ½ × (4 + 10) × 5 + 4² + 10²", None), ("4 × ½ × (4 + 10) × 4 + 4² + 10²", "M1")],
+        [("4 × ½ × (4 + 10) × 5 + 4² + 10²", None), ("4 × ½ × (4 + 10) × 5", "M2"),
+         ("π × (2 + 5) × 5 + π × 2² + π × 5²", "M7"), ("4 × ½ × (4 + 10) × 4 + 4² + 10²", "M1")],
         "c) surface area of frustums of pyramids", "L7, L8"),
     # ---- Section 4: using surface area (L9, L10)
     mcq("A1", P, "A grain-store cover in Kitui is a cone with no base. Its radius is 0.7 m, its vertical height 2.4 m and its slant height 2.5 m. What area of canvas does it need?   " + PI,
-        [("5.28 m²", "M1"), ("7.04 m²", "M2"), ("5.5 m²", None), ("11 m²", "M4")],
+        [("5.28 m²", "M1"), ("5.5 m²", None), ("7.04 m²", "M2"), ("11 m²", "M4")],
         "d) apply surface area of cones in real life", "L10"),
     mcq("U1", P, "In Kakamega, a group measures a ball’s diameter in three directions: 13.8 cm, 14.2 cm and 14.0 cm. They use 4πr² with r = 7 cm. Which is best?",
-        [("It is an estimate: a real ball is not a perfect sphere", None), ("Say the area is exact, because the formula is exact", "M9"),
-         ("Two of the readings must be mistakes, as a ball has one diameter", "M9"), ("Use 4πd², because they measured the diameter", "M4")],
+        [("Say the area is exact, because the formula is exact", "M9"), ("Two of the readings must be mistakes, as a ball has one diameter", "M9"),
+         ("It is an estimate: a real ball is not a perfect sphere", None), ("Use 4πd², because they measured the diameter", "M4")],
         "d) apply surface area in real life (measurement limits)", "L9"),
     # ---- Section 5: always / sometimes / never
     dict(code="S1", kind="asn", paper=P, stem="The total surface area of a closed cone is greater than its curved surface area.", ans="Always", wrong="M2",
@@ -104,8 +104,8 @@ ITEMS = [
 SECTIONS_ESS = [("Cones and Pyramids", ["T1", "N1", "C1", "P1", "P2"]), ("Spheres and Hemispheres", ["B1", "H1"]),
                 ("Frustums", ["F1", "F2"]), ("Using Surface Area", ["A1", "U1"]),
                 ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]), ("Who Is Right?", ["W1", "W2"])]
-NUM = {"N1": [6, 8, 10, 12], "C1": [60, 65, 90, 130], "P1": [84, 132, 60, 96], "B1": [616, 154, 2464, F(4312, 3)],
-       "H1": [308, 616, 1848, 462], "F1": [1738, 1804, 2420, 2266], "A1": [5.28, 7.04, 5.5, 11]}
+NUM = {"N1": [10, 6, 8, 12], "C1": [60, 90, 130, 65], "P1": [84, 132, 96, 60], "B1": [616, 154, 2464, F(4312, 3)],
+       "H1": [308, 462, 616, 1848], "F1": [1738, 2420, 2266, 1804], "A1": [5.28, 5.5, 7.04, 11]}
 PI7 = F(22, 7)
 
 

@@ -35,7 +35,7 @@ CODES = [
 ITEMS = [
     # ---- Section 1: Vectors and notation
     mcq("V1", "both", "Which of these quantities is a vector?",
-        [("The mass of a sack of maize", "M1"), ("The time a matatu takes to reach Nakuru", "M1"), ("A walk of 3 km north", None), ("The temperature in Eldoret", "M1")], "2.8 a", "L1"),
+        [("The mass of a sack of maize", "M1"), ("The time a matatu takes to reach Nakuru", "M1"), ("The temperature in Eldoret", "M1"), ("A walk of 3 km north", None)], "2.8 a", "L1"),
     mcq("V2", "both", "Two matatus leave Kencom. One goes 8 km north-west and the other goes 8 km south-east. Are the two journeys equal vectors?",
         [("Yes, both journeys are 8 km long", "M1"), ("No, their directions are different", None), ("Yes, because they start at the same place", "M1"), ("No, because one of the journeys must be longer", "calc")], "2.8 d", "L1–L2"),
     dict(code="E1", kind="tf", paper="ess", stem="Decide whether each statement is True or False.",
@@ -46,26 +46,26 @@ ITEMS = [
     mcq("V4", "both", "a = (2 over 5) and b = (3 over 1). What is a + b?",
         [("(5 over 6)", None), ("(7 over 4)", "M2"), ("(5 over 5)", "M2"), ("(6 over 5)", "calc")], "2.8 e, g", "L3"),
     mcq("V5", "both", "Which working gives the correct answer to V4?",
-        [("(2 + 3 over 5)", "M2"), ("(2 × 3 over 5 × 1) = (6 over 5)", "calc"), ("(2 + 5 over 3 + 1)", "M2"), ("(2 + 3 over 5 + 1)", None)], "2.8 e", "L3"),
+        [("(2 + 3 over 5)", "M2"), ("(2 × 3 over 5 × 1) = (6 over 5)", "calc"), ("(2 + 3 over 5 + 1)", None), ("(2 + 5 over 3 + 1)", "M2")], "2.8 e", "L3"),
     mcq("V6", "both", "Kamau walks 3 km east and 2 km north. Then he walks 1 km east and 4 km north. Which column vector gives his position from the start?",
-        [("(6 over 4)", "M9"), ("(4 over 6)", None), ("(5 over 5)", "M2"), ("(2 over 2)", "calc")], "2.8 e, g", "L3"),
+        [("(6 over 4)", "M9"), ("(5 over 5)", "M2"), ("(2 over 2)", "calc"), ("(4 over 6)", None)], "2.8 e, g", "L3"),
     mcq("V7", "both", "a = (2 over −1). What is 3a?",
         [("(6 over −3)", None), ("(6 over −1)", "M4"), ("(5 over 2)", "M4"), ("(−6 over 3)", "calc")], "2.8 f, g", "L4"),
     mcq("V8", "both", "p = (5 over 4) and q = (2 over 1). What is p − q?",
         [("(7 over 5)", "M2"), ("(−3 over −3)", "M5"), ("(3 over 3)", None), ("(3 over 5)", "M2")], "2.8 e, f", "L4"),
     # ---- Section 3: Position, length, midpoint, translation
     mcq("V9", "both", "On a grid with origin O, the point P is at (4, 7). What is the position vector OP?",
-        [("(7 over 4)", "M9"), ("(−4 over −7)", "M5"), ("(11 over 0)", "M2"), ("(4 over 7)", None)], "2.8 g, h", "L5"),
+        [("(7 over 4)", "M9"), ("(4 over 7)", None), ("(−4 over −7)", "M5"), ("(11 over 0)", "M2")], "2.8 g, h", "L5"),
     mcq("V10", "core", "What is the magnitude (length) of the vector (5 over 12)?",
-        [("17", "M3"), ("169", "M3"), ("13", None), ("7", "calc")], "2.8 i", "L6"),
+        [("17", "M3"), ("169", "M3"), ("7", "calc"), ("13", None)], "2.8 i", "L6"),
     mcq("V11", "core", "A boat on Lake Victoria travels 9 km east and 12 km north. How far is it, in a straight line, from where it started?",
-        [("21 km", "M3"), ("225 km", "M3"), ("3 km", "calc"), ("15 km", None)], "2.8 i", "L6"),
+        [("21 km", "M3"), ("225 km", "M3"), ("15 km", None), ("3 km", "calc")], "2.8 i", "L6"),
     mcq("V12", "core", "A is the point (2, 3) and B is the point (8, 9). What are the coordinates of the midpoint of AB?",
         [("(10, 12)", "M6"), ("(5, 6)", None), ("(3, 3)", "M6"), ("(5, 9)", "M6")], "2.8 j", "L6"),
     mcq("V13", "core", "The point P(1, 2) is translated by the vector (3 over −1). What are the coordinates of the image of P?",
-        [("(−2, 3)", "M8"), ("(3, −1)", "M8"), ("(4, 1)", None), ("(4, 3)", "M8")], "2.8 k", "L7"),
+        [("(−2, 3)", "M8"), ("(3, −1)", "M8"), ("(4, 3)", "M8"), ("(4, 1)", None)], "2.8 k", "L7"),
     mcq("V14", "core", "A point moves from (2, 5) to (6, 3) under a translation. What is the translation vector?",
-        [("(−4 over 2)", "M5"), ("(8 over 8)", "M2"), ("(4 over 2)", "M8"), ("(4 over −2)", None)], "2.8 k", "L7"),
+        [("(−4 over 2)", "M5"), ("(8 over 8)", "M2"), ("(4 over −2)", None), ("(4 over 2)", "M8")], "2.8 k", "L7"),
     # ---- Always / Sometimes / Never
     dict(code="S1", kind="asn", paper="both", stem="Two vectors with the same length are equal vectors.", ans="Sometimes", wrong="M1",
          outcome="Understanding check (2.8 a, d)", lessons="L1–L2"),
@@ -117,7 +117,7 @@ def CHECKS():
     assert all(add(a, b) == add(b, a) for a in ((1, 2), (-3, 5)) for b in ((4, -1), (0, 0)))
 
 
-NUM = {"V10": [17, 169, 13, 7], "V11": [21, 225, 3, 15]}
+NUM = {"V10": [17, 169, 7, 13], "V11": [21, 225, 15, 3]}
 
 CFG = dict(
     ITEMS=ITEMS, CODES=CODES, LESSONS=LESSONS, SECTIONS_CORE=SECTIONS_CORE, SECTIONS_ESS=SECTIONS_ESS, NUM=NUM, CHECKS=CHECKS,

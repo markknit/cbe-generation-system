@@ -33,21 +33,21 @@ CODES = [
 ITEMS = [
     # ---- Section 1: index notation (L1)
     mcq("N1", P, "What is the value of −3⁴?",
-        [("81", "M2"), ("−12", "M1"), ("−81", None), ("−243", "calc")], "a) express numbers in index form", "L1"),
+        [("−81", None), ("81", "M2"), ("−12", "M1"), ("−243", "calc")], "a) express numbers in index form", "L1"),
     mcq("N2", P, "Which of these shows 200 as a product of powers of prime numbers?",
-        [("8 × 25", "M6"), ("10² × 2", "M6"), ("2² × 5³", "calc"), ("2³ × 5²", None)], "a) express numbers in index form (prime factors)", "L1"),
+        [("8 × 25", "M6"), ("10² × 2", "M6"), ("2³ × 5²", None), ("2² × 5³", "calc")], "a) express numbers in index form (prime factors)", "L1"),
     # ---- Section 2: laws of indices (L2 to L5)
     mcq("P1", P, "Write 7² × 7⁵ as a single power.",
-        [("7¹⁰", "M3"), ("7⁷", None), ("49⁷", "M4"), ("14⁷", "M4")], "b), c) product law", "L2"),
+        [("7¹⁰", "M3"), ("49⁷", "M4"), ("14⁷", "M4"), ("7⁷", None)], "b), c) product law", "L2"),
     mcq("P2", P, "Which working gives 6⁹ ÷ 6³ correctly?",
-        [("Subtract the indices: 9 − 3 = 6, so 6⁶", None), ("Divide the indices: 9 ÷ 3 = 3, so 6³", "M3"),
-         ("Divide the bases and subtract: 6 ÷ 6 = 1, so 1⁶", "M4"), ("Add the indices: 9 + 3 = 12, so 6¹²", "M3")], "b), c) quotient law", "L3"),
+        [("Divide the indices: 9 ÷ 3 = 3, so 6³", "M3"), ("Divide the bases and subtract: 6 ÷ 6 = 1, so 1⁶", "M4"),
+         ("Subtract the indices: 9 − 3 = 6, so 6⁶", None), ("Add the indices: 9 + 3 = 12, so 6¹²", "M3")], "b), c) quotient law", "L3"),
     mcq("P3", P, "Write (5²)³ as a single power.",
-        [("5⁶", None), ("5⁵", "M7"), ("5⁸", "calc"), ("10⁶", "M4")], "b), c) power of a power", "L4"),
+        [("5⁵", "M7"), ("5⁸", "calc"), ("10⁶", "M4"), ("5⁶", None)], "b), c) power of a power", "L4"),
     mcq("P4", P, "What is the value of 4⁰ × 4²?",
-        [("0", "M8"), ("64", "M8"), ("8", "M1"), ("16", None)], "b), c) zero index", "L2, L5"),
+        [("0", "M8"), ("16", None), ("64", "M8"), ("8", "M1")], "b), c) zero index", "L2, L5"),
     mcq("P5", P, "What is the value of 2³ + 2²?",
-        [("32", "M5"), ("12", None), ("64", "M3"), ("10", "M1")], "c) numerical computation (laws apply to products, not sums)", "L2"),
+        [("32", "M5"), ("64", "M3"), ("10", "M1"), ("12", None)], "c) numerical computation (laws apply to products, not sums)", "L2"),
     dict(code="T1", kind="tf", paper=P, stem="Decide whether each statement is True or False.",
          lines=[("2³ × 3² = 6⁵", "F", "M4"), ("(2⁴)² = 2⁸", "T", "M7"), ("0⁴ = 0", "T", "M8"), ("4³ = 12", "F", "M1")],
          outcome="a), b), c) notation and laws", lessons="L1, L2, L4, L5"),
@@ -56,9 +56,9 @@ ITEMS = [
         [("243", None), ("36", "M9"), ("729", "M3"), ("54", "M1")], "c), d) use of indices in computations (real life)", "L6"),
     mcq("A2", P, "A store in Eldoret has a stack of maize bags 5 long, 5 wide and 5 high, so it holds 5³ bags. "
                  "An identical second stack is added. Which expression gives the total number of bags?",
-        [("5⁴", "M9"), ("10³", "M4"), ("2 × 5³", None), ("5⁶", "M5")], "c), d) use of indices in computations (real life)", "L7"),
+        [("5⁴", "M9"), ("2 × 5³", None), ("10³", "M4"), ("5⁶", "M5")], "c), d) use of indices in computations (real life)", "L7"),
     mcq("A3", P, "A ward has 63 480 people. Rounded to the nearest thousand, which shows this number using a power of 10?",
-        [("64 × 10³", "calc"), ("63 × 30", "M1"), ("63 × 10⁴", "calc"), ("63 × 10³", None)], "a), d) index form in different situations (nearest thousand)", "L6"),
+        [("63 × 10³", None), ("64 × 10³", "calc"), ("63 × 30", "M1"), ("63 × 10⁴", "calc")], "a), d) index form in different situations (nearest thousand)", "L6"),
     # ---- Section 4: always / sometimes / never
     dict(code="S1", kind="asn", paper=P, stem="When two powers are multiplied, you can add the indices.", ans="Sometimes", wrong="M4",
          outcome="Understanding check (b)", lessons="L2"),
@@ -73,7 +73,7 @@ ITEMS = [
 ]
 SECTIONS_ESS = [("Index Notation", ["N1", "N2"]), ("Laws of Indices", ["P1", "P2", "P3", "P4", "P5", "T1"]),
                 ("Using Indices", ["A1", "A2", "A3"]), ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]), ("Who Is Right?", ["W1", "W2"])]
-NUM = {"N1": [81, -12, -81, -243], "P4": [0, 64, 8, 16], "P5": [32, 12, 64, 10], "A1": [243, 36, 729, 54]}
+NUM = {"N1": [-81, 81, -12, -243], "P4": [0, 16, 64, 8], "P5": [32, 64, 10, 12], "A1": [243, 36, 729, 54]}
 
 
 def extra():

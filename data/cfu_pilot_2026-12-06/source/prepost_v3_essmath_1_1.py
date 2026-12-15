@@ -41,27 +41,27 @@ ITEMS = [
          outcome="a) classify real numbers (exact and approximate)", lessons="L1, L2"),
     # ---- Section 2: operations on rational numbers (L3, L4)
     mcq("O1", P, "What is 2/3 + 1/4?",
-        [("3/7", "M3"), ("11/12", None), ("11/7", "M3"), ("1/6", "calc")], "b) combined operations on rational numbers", "L3"),
+        [("11/12", None), ("3/7", "M3"), ("11/7", "M3"), ("1/6", "calc")], "b) combined operations on rational numbers", "L3"),
     mcq("O2", P, "What is (−3/4) ÷ (−3/2)?",
-        [("−1/2", "M4"), ("1/2", None), ("9/8", "M6"), ("2", "M6")], "b) operations on rational numbers (signs, division)", "L3"),
+        [("−1/2", "M4"), ("9/8", "M6"), ("1/2", None), ("2", "M6")], "b) operations on rational numbers (signs, division)", "L3"),
     mcq("O3", P, "What is the value of 24 ÷ 6 × 2?",
-        [("2", "M5"), ("30", "calc"), ("8", None), ("288", "calc")], "b) combined operations (order)", "L4"),
+        [("8", None), ("2", "M5"), ("30", "calc"), ("288", "calc")], "b) combined operations (order)", "L4"),
     mcq("O4", P, "What is the value of −4² + 10?",
-        [("−6", None), ("26", "M9"), ("2", "calc"), ("−26", "calc")], "b) combined operations (powers and signs)", "L4"),
+        [("26", "M9"), ("2", "calc"), ("−6", None), ("−26", "calc")], "b) combined operations (powers and signs)", "L4"),
     # ---- Section 3: reciprocals (L5)
     mcq("P1", P, "What is the reciprocal of −2/5?",
-        [("5/2", "M7"), ("2/5", "M7"), ("−5/2", None), ("−2/5", "calc")], "c) reciprocal of real numbers", "L5"),
+        [("5/2", "M7"), ("−5/2", None), ("2/5", "M7"), ("−2/5", "calc")], "c) reciprocal of real numbers", "L5"),
     mcq("P2", P, "Why does 0 have no reciprocal?",
-        [("No number multiplied by 0 gives 1.", None), ("It has one: the reciprocal of 0 is 0.", "M7"),
-         ("It has one: the reciprocal of 0 is 1.", "M7"), ("0 is not a real number.", "M1")], "c) reciprocal (zero has none)", "L5"),
+        [("It has one: the reciprocal of 0 is 0.", "M7"), ("It has one: the reciprocal of 0 is 1.", "M7"),
+         ("0 is not a real number.", "M1"), ("No number multiplied by 0 gives 1.", None)], "c) reciprocal (zero has none)", "L5"),
     # ---- Section 4: using real numbers (L6, L7)
     mcq("A1", P, "A bottle in Kitui holds 5/6 L of water. Then 1/2 L is drunk and 1/3 L is added. How much water is in the bottle now?",
-        [("5/3 L", "M8"), ("0 L", "M8"), ("1/2 L", "calc"), ("2/3 L", None)], "d) rational numbers in real life", "L6"),
+        [("5/3 L", "M8"), ("0 L", "M8"), ("2/3 L", None), ("1/2 L", "calc")], "d) rational numbers in real life", "L6"),
     mcq("A2", P, "Early one morning on the slopes of Mount Kenya the temperature was −1.5 °C. At noon it was 4.5 °C. Which working gives the change in temperature?",
         [("4.5 − (−1.5) = 6 °C", None), ("4.5 − 1.5 = 3 °C", "M4"), ("−1.5 − 4.5 = −6 °C", "M4"), ("4.5 °C, the noon reading", "M8")],
         "d) integers and rational numbers in real life (change)", "L6"),
     mcq("A3", P, "A school cook has 3 L of porridge and keeps 1/2 L in reserve. Each cup holds 3/8 L. How many full cups can the cook serve?",
-        [("15/16", "M8"), ("7", "M8"), ("6", None), ("8", "calc")], "b), d) division by a fraction in real life", "L7"),
+        [("15/16", "M8"), ("7", "M8"), ("8", "calc"), ("6", None)], "b), d) division by a fraction in real life", "L7"),
     # ---- Section 5: always / sometimes / never
     dict(code="S1", kind="asn", paper=P, stem="The square root of a whole number is irrational.", ans="Sometimes", wrong="M1",
          outcome="Understanding check (a)", lessons="L1"),
@@ -77,8 +77,8 @@ ITEMS = [
 SECTIONS_ESS = [("Classifying Real Numbers", ["C1", "C2"]), ("Operations on Rational Numbers", ["O1", "O2", "O3", "O4"]),
                 ("Reciprocals", ["P1", "P2"]), ("Using Real Numbers", ["A1", "A2", "A3"]),
                 ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]), ("Who Is Right?", ["W1", "W2"])]
-NUM = {"O1": [3 / 7, 11 / 12, 11 / 7, 1 / 6], "O2": [-0.5, 0.5, 1.125, 2], "O3": [2, 30, 8, 288], "O4": [-6, 26, 2, -26],
-       "A1": [5 / 3, 0, 0.5, 2 / 3], "A3": [15 / 16, 7, 6, 8]}
+NUM = {"O1": [11 / 12, 3 / 7, 11 / 7, 1 / 6], "O2": [-0.5, 1.125, 0.5, 2], "O3": [8, 2, 30, 288], "O4": [26, 2, -6, -26],
+       "A1": [5 / 3, 0, 2 / 3, 0.5], "A3": [15 / 16, 7, 8, 6]}
 
 
 def extra():

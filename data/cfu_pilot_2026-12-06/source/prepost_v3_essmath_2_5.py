@@ -47,28 +47,28 @@ ITEMS = [
     mcq("R1", P, "A round mat in Nyeri has a diameter of 28 cm. A sector of the mat with a central angle of 135° is painted. What is the area of the painted sector?   " + PI,
         [("33 cm²", "M3"), ("231 cm²", None), ("924 cm²", "M1"), ("462 cm²", "M2")], "a) area of a sector", "L2"),
     mcq("R2", P, "Which working gives the area of a sector with radius 6 cm and central angle 120°?",
-        [("(120/360) × π × 6²", None), ("(120/360) × 2 × π × 6", "M3"), ("(360/120) × π × 6²", "M2"), ("(120/360) × π × 12²", "M1")],
+        [("(120/360) × 2 × π × 6", "M3"), ("(360/120) × π × 6²", "M2"), ("(120/360) × π × 6²", None), ("(120/360) × π × 12²", "M1")],
         "a) area of a sector", "L2"),
     mcq("R3", P, "A sector has radius 10 cm and central angle 72°. What is its area, in terms of π?",
-        [("2π cm²", "M8"), ("4π cm²", "M3"), ("20π cm²", None), ("40π cm²", "M2")], "a) area of a sector (exact form)", "L2"),
+        [("2π cm²", "M8"), ("4π cm²", "M3"), ("40π cm²", "M2"), ("20π cm²", None)], "a) area of a sector (exact form)", "L2"),
     mcq("R4", P, "A circle has an area of 616 cm². A sector of this circle has an area of 154 cm². What is the central angle of the sector?",
-        [("25°", "M2"), ("45°", "M2"), ("90°", None), ("270°", "M4")], "a) sector fraction of the circle", "L2"),
+        [("25°", "M2"), ("90°", None), ("45°", "M2"), ("270°", "M4")], "a) sector fraction of the circle", "L2"),
     # ---- Section 2: segments (L4 to L6)
     mcq("G1", P, "A chord cuts off a minor segment from a circle of radius 4 cm. The ends of the chord make an angle of 90° at the centre. What is the area of the minor segment, in terms of π?",
-        [("(4π + 8) cm²", "M5"), ("(16π − 8) cm²", "M5"), ("(4π − 16) cm²", "calc"), ("(4π − 8) cm²", None)], "b) area of a segment", "L4"),
+        [("(4π − 8) cm²", None), ("(4π + 8) cm²", "M5"), ("(16π − 8) cm²", "M5"), ("(4π − 16) cm²", "calc")], "b) area of a segment", "L4"),
     mcq("G2", P, "A round table top in Machakos has radius 21 cm. A straight cut removes a minor segment of area 126 cm². The ends of the cut make an angle of 90° at the centre. What is the area of the major segment that is left?   " + PI,
-        [("1 039.5 cm²", "M6"), ("1 260 cm²", None), ("1 165.5 cm²", "M5"), ("1 512 cm²", "calc")], "b) area of a segment (major segment)", "L5"),
+        [("1 039.5 cm²", "M6"), ("1 165.5 cm²", "M5"), ("1 260 cm²", None), ("1 512 cm²", "calc")], "b) area of a segment (major segment)", "L5"),
     mcq("G3", P, "A circle has centre O and radius 10 cm. The chord AB is about 14.1 cm long and angle AOB is 90°. Which working gives the area of sector AOB?",
-        [("(90/360) × π × 10²", None), ("(90/360) × π × 14.1²", "M9"), ("(90/360) × 2 × π × 10", "M3"), ("(90/180) × π × 10²", "M2")],
+        [("(90/360) × π × 14.1²", "M9"), ("(90/360) × π × 10²", None), ("(90/360) × 2 × π × 10", "M3"), ("(90/180) × π × 10²", "M2")],
         "a), b) the radius, not the chord", "L6"),
     # ---- Section 3: using area of part of a circle (L7, L8)
     mcq("A1", P, "A school gate in Nakuru is 1.4 m wide. It swings through 90° about its hinge. On a plan of the ground, the region it sweeps is a sector. What is the area of this sector?   " + PI,
-        [("1.1 m²", "M8"), ("2.2 m²", "M3"), ("6.16 m²", "M2"), ("1.54 m²", None)], "c) apply in real-life situations", "L7"),
+        [("1.54 m²", None), ("1.1 m²", "M8"), ("2.2 m²", "M3"), ("6.16 m²", "M2")], "c) apply in real-life situations", "L7"),
     mcq("A2", P, "A decorator cuts a cap (a minor segment) off a round board along the chord AB. O is the centre. Which expression gives the area of the board that is left?",
         [("circle − sector AOB", "M7"), ("circle − sector AOB − triangle AOB", "M5"), ("major sector AOB + triangle AOB", None), ("major sector AOB on its own", "M6")],
         "b), c) major segment in an application", "L5, L8"),
     mcq("A3", P, "A round cake in Mombasa has a diameter of 28 cm. It is cut into 8 equal slices from the centre. What is the area of the top of one slice?   " + PI,
-        [("77 cm²", None), ("11 cm²", "M3"), ("308 cm²", "M1"), ("154 cm²", "M2")], "a), c) sector in a real-life situation", "L2, L7"),
+        [("11 cm²", "M3"), ("308 cm²", "M1"), ("154 cm²", "M2"), ("77 cm²", None)], "a), c) sector in a real-life situation", "L2, L7"),
     # ---- Section 4: always / sometimes / never
     dict(code="S1", kind="asn", paper=P, stem="A sector of a circle has a larger area than a segment of the same circle.", ans="Sometimes", wrong="M4",
          outcome="Understanding check (a, b)", lessons="L5, L9"),
@@ -78,13 +78,13 @@ ITEMS = [
          ans="Never", wrong="M6", outcome="Understanding check (b)", lessons="L5"),
     # ---- Section 5: who is right
     mcq("W1", P, "Who is right?",
-        [("Wanjiru", "M7"), ("Otieno", None), ("Both of them", "M7"), ("Neither of them", "calc")], "b), c) area left after a cap is removed", "L8"),
+        [("Otieno", None), ("Wanjiru", "M7"), ("Both of them", "M7"), ("Neither of them", "calc")], "b), c) area left after a cap is removed", "L8"),
     dict(code="W2", kind="w2", paper=P, outcome="b), c) area left after a cap is removed", lessons="L4, L8"),
 ]
 SECTIONS_ESS = [("Regions and Sectors", ["B1", "R1", "R2", "R3", "R4"]), ("Segments", ["G1", "G2", "G3"]),
                 ("Using Area of a Part of a Circle", ["A1", "A2", "A3"]), ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]),
                 ("Who Is Right?", ["W1", "W2"])]
-NUM = {"R1": [33, 231, 924, 462], "R4": [25, 45, 90, 270], "G2": [1039.5, 1260, 1165.5, 1512], "A1": [1.1, 2.2, 6.16, 1.54], "A3": [77, 11, 308, 154]}
+NUM = {"R1": [33, 231, 924, 462], "R4": [25, 90, 45, 270], "G2": [1039.5, 1165.5, 1260, 1512], "A1": [1.54, 1.1, 2.2, 6.16], "A3": [11, 308, 154, 77]}
 PI7 = F(22, 7)
 
 

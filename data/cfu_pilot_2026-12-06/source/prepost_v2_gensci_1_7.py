@@ -55,8 +55,8 @@ Q = [
                 dict(p="1c", kind="mcq", stem="Which reason BEST supports your answer to 1b?",
                      opts=[("A microorganism that is useful in one place can never be harmful.", "M1"),
                            ("Yeast and bread mould are both bacteria, not fungi.", "M2"),
-                           ("Machakos market sells mala and bread every day.", "SF"),
-                           ("One group of microorganisms can have useful and harmful members.", None)])]),
+                           ("One group of microorganisms can have useful and harmful members.", None),
+                           ("Machakos market sells mala and bread every day.", "SF")])]),
     dict(num=2, title="How Did It Spread?", lessons="L3, L4, L5",
          outcome="b) explain modes of transmission; c) identify types of infections; d) describe methods of prevention",
          context="A school health club in Kakamega reads three invented case notes. A reviewed health source names the type of each infection.",
@@ -113,7 +113,7 @@ Q = [
 ]
 NOTES = {
     1: ("Whether learners can name the three groups (fungi, bacteria, viruses) with an example and see that one group can include useful and harmful members (Lessons 1, 2 and 7). It is the unit phenomenon’s poster.",
-        "Learners may think every microorganism is harmful (M1) or mix up the groups, for example calling yeast a bacterium or a virus a bacterium (M2). Option C in 1c is true but does not answer the question (SF).",
+        "Learners may think every microorganism is harmful (M1) or mix up the groups, for example calling yeast a bacterium or a virus a bacterium (M2). Option D in 1c is true but does not answer the question (SF).",
         "Lesson 1 (sorting examples into groups) and Lesson 2 (useful and harmful effects). Ask: “What makes bread rise? What makes mala? Are those microorganisms harmful?”"),
     2: ("Whether learners can match a case to its route, name the type of infection from a reviewed source, and choose a measure that matches the route (Lessons 3 to 5).",
         "Learners may give the wrong route (M4), the wrong infection type (M3), or a measure that does not match the route (M5).",

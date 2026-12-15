@@ -54,38 +54,38 @@ ITEMS = [
         "a) identify properties of similar figures", "L1"),
     # ---- Section 2: centre and linear scale factor (L2 to L4)
     mcq("C1", P, "Triangle ABC has A(1, 1), B(3, 1) and C(1, 2). Its image after an enlargement is A′(2, 2), B′(6, 2), C′(2, 4). What are the centre and the scale factor?",
-        [("Centre (0, 0), scale factor 2", None), ("Centre (0, 0), scale factor ½", "M3"),
-         ("Centre (1, 1), scale factor 2", "M5"), ("Centre (0, 0), scale factor 4, as A′B′ = 4", "calc")],
+        [("Centre (0, 0), scale factor ½", "M3"), ("Centre (1, 1), scale factor 2", "M5"),
+         ("Centre (0, 0), scale factor 4, as A′B′ = 4", "calc"), ("Centre (0, 0), scale factor 2", None)],
         "b) determine the centre and the linear scale factor", "L2"),
     mcq("R1", P, "A learner joins one point, A(2, 1), to its image A′(4, 2) and extends the line. What does this one pair show about the centre?",
         [("Exactly at the origin, as the line passes through it", "M3"), ("At A, the first point of the pair", "M5"),
          ("On line AA′; one more pair is needed", None), ("The centre is the midpoint of AA′", "calc")],
         "b) the centre needs two or more pairs of corresponding points", "L2"),
     mcq("N1", P, "Triangle PQR is enlarged with centre O and scale factor ½. Which statement is true?",
-        [("It cannot be done: an enlargement must make it bigger", "M4"), ("Each side doubles, as ½ goes from image to object", "M4"),
-         ("Each side keeps its length; only the position moves", "calc"), ("Each side halves; each point is half as far from O", None)],
+        [("Each side halves; each point is half as far from O", None), ("It cannot be done: an enlargement must make it bigger", "M4"),
+         ("Each side doubles, as ½ goes from image to object", "M4"), ("Each side keeps its length; only the position moves", "calc")],
         "c) draw the image for a positive scale factor less than 1", "L3"),
     mcq("N2", P, "Point P(5, 3) is enlarged with centre E(1, 1) and scale factor 2. Where is its image P′?",
-        [("P′(9, 5)", None), ("P′(10, 6), doubling each coordinate", "M5"),
+        [("P′(10, 6), doubling each coordinate", "M5"), ("P′(9, 5)", None),
          ("P′(3, 2), halving the distance from E", "M3"), ("P′(8, 4), doubling the distance from E only", "M5")],
         "c) draw the image given the centre and the scale factor", "L4"),
     # ---- Section 3: area and volume scale factors (L5 to L7)
     mcq("K1", P, "A photo 10 cm by 15 cm is enlarged so the 10 cm side becomes 30 cm. Which working gives the area of the new photo?",
-        [("150 × 3 = 450 cm²", "M6"), ("30 × 15 = 450 cm², as only one side changes", "M9"),
-         ("150 × 3 × 3 = 1 350 cm²", None), ("150 + 3 + 3 = 156 cm²", "calc")],
+        [("150 × 3 × 3 = 1 350 cm²", None), ("150 × 3 = 450 cm²", "M6"),
+         ("30 × 15 = 450 cm², as only one side changes", "M9"), ("150 + 3 + 3 = 156 cm²", "calc")],
         "d) determine the area scale factor", "L5"),
     mcq("F1", P, "Two similar triangles have corresponding sides 4 cm and 10 cm. The smaller one has an area of 8 cm². What is the area of the larger one?",
-        [("20 cm²", "M6"), ("125 cm²", "M7"), ("3.2 cm²", "M3"), ("50 cm²", None)],
+        [("20 cm²", "M6"), ("125 cm²", "M7"), ("50 cm²", None), ("3.2 cm²", "M3")],
         "d) area scale factor of similar figures", "L5"),
     mcq("V1", P, "Two similar tins: the larger is 3 times as tall as the smaller. The smaller holds 2 litres. How much does the larger hold?",
-        [("6 litres", "M7"), ("54 litres", None), ("18 litres", "M7"), ("162 litres", "calc")],
+        [("6 litres", "M7"), ("18 litres", "M7"), ("162 litres", "calc"), ("54 litres", None)],
         "e) volume scale factor of similar objects", "L6"),
     mcq("Q1", P, "The areas of two similar maps are in the ratio 1 : 25. What is the ratio of their corresponding lengths?",
         [("1 : 5", None), ("1 : 25", "M6"), ("1 : 12.5", "M8"), ("1 : 625", "M8")],
         "f) relate the linear scale factor to the area scale factor", "L7"),
     # ---- Section 4: using similarity (L8)
     mcq("U1", P, "A photo 6 cm wide and 4 cm tall is resized to 9 cm wide for a school notice in Kisii. Which height keeps its shape?",
-        [("7 cm, as 4 + 3", "M2"), ("4 cm: the height can stay the same", "M9"), ("About 2.7 cm, as 4 ÷ 1.5", "M3"), ("6 cm", None)],
+        [("7 cm, as 4 + 3", "M2"), ("4 cm: the height can stay the same", "M9"), ("6 cm", None), ("About 2.7 cm, as 4 ÷ 1.5", "M3")],
         "g) apply similarity and enlargement to real-life situations", "L8"),
     # ---- Section 5: always / sometimes / never
     dict(code="S1", kind="asn", paper=P, stem="Two triangles whose corresponding angles are equal are similar.", ans="Always", wrong="M1",
@@ -102,7 +102,7 @@ ITEMS = [
 SECTIONS_ESS = [("Similar Figures", ["T1", "E1"]), ("Centre and Scale Factor", ["C1", "R1", "N1", "N2"]),
                 ("Area and Volume Scale Factors", ["K1", "F1", "V1", "Q1"]), ("Using Similarity", ["U1"]),
                 ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]), ("Who Is Right?", ["W1", "W2"])]
-NUM = {"F1": [20, 125, 3.2, 50], "V1": [6, 54, 18, 162], "U1": [7, 4, F(8, 3), 6]}
+NUM = {"F1": [20, 125, 50, 3.2], "V1": [6, 18, 162, 54], "U1": [7, 4, 6, F(8, 3)]}
 
 
 def extra():

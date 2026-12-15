@@ -28,23 +28,23 @@ CODES = [
 ITEMS = [
     # ---- Section 1: data, tables and averages
     mcq("I1", "both", "Which of these statements is data (a recorded fact or figure) rather than an opinion?",
-        [("48 matatus stopped at the stage between 6 am and 7 am on Monday", None), ("The stage near our school is far too crowded and noisy for everyone", "M5"),
-         ("The drivers at the stage are careless, so the road is unsafe for all", "M5"), ("The stage ought to be moved, because it is not a good place", "M5")], "3.1 a", "L1–L2"),
+        [("The stage near our school is far too crowded and noisy for everyone", "M5"), ("The drivers at the stage are careless, so the road is unsafe for all", "M5"),
+         ("48 matatus stopped at the stage between 6 am and 7 am on Monday", None), ("The stage ought to be moved, because it is not a good place", "M5")], "3.1 a", "L1–L2"),
     mcq("I2", "both", "A class records how many days 20 learners were absent in a term. The days absent were 1, 2, 3, 4 and 5, and the number of learners for each was 6, 5, 4, 3 and 2 (so 6 learners were absent for 1 day, 5 learners for 2 days, and so on). How many learners are in this table altogether?",
-        [("5 learners", "M1"), ("15 learners", "M1"), ("20 learners", None), ("50 days in total", "calc")], "3.1 b", "L3–L4"),
+        [("5 learners", "M1"), ("20 learners", None), ("15 learners", "M1"), ("50 days in total", "calc")], "3.1 b", "L3–L4"),
     mcq("I3", "both", "Use the table in I2. What is the mean number of days absent per learner?",
-        [("2.0 days", "M4"), ("2.5 days", None), ("3.0 days", "M1"), ("10.0 days", "M1")], "3.1 c", "L5"),
+        [("2.0 days", "M4"), ("3.0 days", "M1"), ("10.0 days", "M1"), ("2.5 days", None)], "3.1 c", "L5"),
     mcq("I4", "both", "Which working gives the correct answer to I3?",
-        [("(1 + 2 + 3 + 4 + 5) ÷ 5", "M1"), ("(1×6 + 2×5 + 3×4 + 4×3 + 5×2) ÷ 5", "M1"), ("(1×6 + 2×5 + 3×4 + 4×3 + 5×2) ÷ 20", None),
+        [("(1×6 + 2×5 + 3×4 + 4×3 + 5×2) ÷ 20", None), ("(1 + 2 + 3 + 4 + 5) ÷ 5", "M1"), ("(1×6 + 2×5 + 3×4 + 4×3 + 5×2) ÷ 5", "M1"),
          ("(1×6 + 2×5 + 3×4 + 4×3 + 5×2) ÷ (1 + 2 + 3 + 4 + 5)", "M1")], "3.1 c", "L5"),
     mcq("I5", "both", "Use the table in I2. What is the median number of days absent?",
-        [("2", None), ("1", "M4"), ("3", "M8"), ("10", "M8")], "3.1 c", "L6"),
+        [("1", "M4"), ("3", "M8"), ("2", None), ("10", "M8")], "3.1 c", "L6"),
     mcq("I6", "both", "Eight passengers paid these fares in KSh, in the order they got on a matatu: 30, 60, 90, 50, 10, 60, 40, 60. What is the median fare?",
         [("KSh 50", "M4"), ("KSh 60", "M3"), ("KSh 30", "M3"), ("KSh 55", None)], "3.1 c", "L6"),
     mcq("I7", "both", "What is the mode of the fares in I6?",
-        [("3 passengers", "M4"), ("KSh 90", "M4"), ("KSh 60", None), ("KSh 50", "M4")], "3.1 c", "L5–L6"),
+        [("KSh 60", None), ("3 passengers", "M4"), ("KSh 90", "M4"), ("KSh 50", "M4")], "3.1 c", "L5–L6"),
     mcq("I8", "both", "What is the range of the fares in I6?",
-        [("KSh 70", "calc"), ("KSh 90", "M4"), ("KSh 100", "calc"), ("KSh 80", None)], "3.1 c", "L6"),
+        [("KSh 70", "calc"), ("KSh 90", "M4"), ("KSh 80", None), ("KSh 100", "calc")], "3.1 c", "L6"),
     tf("I14", "ess", "Decide whether each statement is True or False.",
        [("The mode of the list 2, 5, 5, 7, 9 is 5.", "T", "M4"),
         ("The range of the list 4, 9, 12 is 12.", "F", "M4"),
@@ -54,11 +54,11 @@ ITEMS = [
     mcq("I9", "core", "The waiting times of 20 patients at a clinic are grouped into the classes (in minutes) 0 to <10, 10 to <20, 20 to <30 and 30 to <40. A patient waited exactly 20 minutes. Which class holds this time?",
         [("10 to <20", "M7"), ("20 to <30", None), ("Both 10 to <20 and 20 to <30", "M7"), ("30 to <40", "calc")], "3.1 b", "L7"),
     mcq("I10", "core", "The same 20 patients, by class in minutes: 0 to <10 has 5 patients, 10 to <20 has 6, 20 to <30 has 1 and 30 to <40 has 8. Which is the modal class?",
-        [("30 to <40", None), ("8 patients", "M4"), ("10 to <20", "M4"), ("35", "calc")], "3.1 c", "L7"),
+        [("8 patients", "M4"), ("10 to <20", "M4"), ("35", "calc"), ("30 to <40", None)], "3.1 c", "L7"),
     mcq("I11", "core", "Use the table in I10. What is the estimated mean waiting time?",
-        [("15 minutes", "M6"), ("20 minutes", "M1"), ("420 minutes", "M1"), ("21 minutes", None)], "3.1 c", "L8"),
+        [("15 minutes", "M6"), ("20 minutes", "M1"), ("21 minutes", None), ("420 minutes", "M1")], "3.1 c", "L8"),
     mcq("I12", "core", "Use the table in I10. The 20 waiting times are put in order. In which class are the 10th and 11th times, which give the median?",
-        [("0 to <10", "calc"), ("10 to <20", None), ("20 to <30, the middle row", "M8"), ("30 to <40, the most patients", "M4")], "3.1 c", "L9"),
+        [("0 to <10", "calc"), ("20 to <30, the middle row", "M8"), ("30 to <40, the most patients", "M4"), ("10 to <20", None)], "3.1 c", "L9"),
     mcq("I13", "core", "A histogram of waiting times has one column for 0 to <10 minutes holding 8 patients and one column for 10 to <30 minutes holding 12 patients. Which statement about the two columns is correct?",
         [("The 0 to <10 column is taller, although it holds fewer patients", None), ("The 10 to <30 column is taller, because it holds more patients", "M2"),
          ("The two columns are equally tall, because both classes hold patients", "M2"), ("The 10 to <30 column is exactly twice as tall as the 0 to <10 column", "calc")], "3.1 d, e", "L11"),
@@ -82,8 +82,8 @@ SECTIONS_ESS = [("Data, Tables and Averages", ["I1", "I2", "I3", "I4", "I5", "I6
                 ("Always, Sometimes or Never True?", ["S1", "S2", "S4", "S5"]),
                 ("Who Is Right?", ["W1", "W2"])]
 
-NUM = {"I2": [5, 15, 20, 50], "I3": [2, 2.5, 3, 10], "I5": [2, 1, 3, 10], "I6": [50, 60, 30, 55], "I7": [3, 90, 60, 50],
-       "I8": [70, 90, 100, 80], "I11": [15, 20, 420, 21]}
+NUM = {"I2": [5, 20, 15, 50], "I3": [2, 3, 10, 2.5], "I5": [1, 3, 2, 10], "I6": [50, 60, 30, 55], "I7": [60, 3, 90, 50],
+       "I8": [70, 90, 80, 100], "I11": [15, 20, 21, 420]}
 
 def CHECKS():
     from statistics import mean, median

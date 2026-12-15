@@ -38,7 +38,7 @@ CODES = [
 ITEMS = [
     # ---- Section 1: equally likely outcomes and experiments (L1 to L3)
     mcq("E1", P, "A bag in Kakamega holds 3 maize grains and 5 beans of the same size, well mixed. One seed is taken without looking. What is the probability that it is a maize grain?",
-        [("1/2", "M1"), ("3/8", None), ("3/5", "calc"), ("1/8", "calc")], "b) probability of equally likely outcomes", "L1, L3"),
+        [("1/2", "M1"), ("3/5", "calc"), ("1/8", "calc"), ("3/8", None)], "b) probability of equally likely outcomes", "L1, L3"),
     dict(code="E2", kind="tf", paper=P, stem="Decide whether each statement is True or False.",
          lines=[("A probability can be greater than 1.", "F", "M2"),
                 ("An event that is certain to happen has a probability of 1.", "T", "M2"),
@@ -46,27 +46,27 @@ ITEMS = [
                 ("Shaking the bag and drawing without looking help to make each counter equally likely.", "T", "M4")],
          outcome="c) range of probability; a) equally likely outcomes (method)", lessons="L1, L3"),
     mcq("E3", P, "Akinyi tosses a coin 20 times and records 13 heads. What is the relative frequency of heads?",
-        [("1/2", "M3"), ("7/20", "calc"), ("13/7", "calc"), ("13/20", None)], "a) experiments; relative frequency", "L2"),
+        [("1/2", "M3"), ("7/20", "calc"), ("13/20", None), ("13/7", "calc")], "a) experiments; relative frequency", "L2"),
     mcq("E4", P, "A group tosses a fair coin 20 times, honestly, and gets 12 heads. Which conclusion is best?",
-        [("A short run varies; 12 of 20 is near 1/2", None), ("The coin is unfair, because it was not 10 heads", "M3"),
+        [("The coin is unfair, because it was not 10 heads", "M3"), ("A short run varies; 12 of 20 is near 1/2", None),
          ("The record must be wrong, so change it to 10 heads", "M3"), ("Tails is now more likely, to even out the record", "M9")],
         "a) experiments (observed and ideal)", "L2, L6"),
     # ---- Section 2: mutually exclusive events (L4)
     mcq("X1", P, "Ten cards are numbered 1 to 10. One card is picked without looking. What is the probability that it shows 3 or 8?",
-        [("1/100", "M5"), ("1/10", "calc"), ("1/5", None), ("1/2", "M1")], "f) probability of a single chance (exclusive events)", "L4"),
+        [("1/100", "M5"), ("1/10", "calc"), ("1/2", "M1"), ("1/5", None)], "f) probability of a single chance (exclusive events)", "L4"),
     mcq("X2", P, "A fair die is thrown once. Event A is “an even number”. Event B is “a 5”. Which statement is true?",
         [("P(A or B) = 1/2 × 1/6 = 1/12", "M5"), ("A and B are independent, so P(A and B) = 1/2 × 1/6", "M5"),
-         ("A and B can both happen, as 5 is a number", "calc"), ("A and B cannot both happen, so P(A and B) = 0", None)],
+         ("A and B cannot both happen, so P(A and B) = 0", None), ("A and B can both happen, as 5 is a number", "calc")],
         "d) identify mutually exclusive events", "L4"),
     # ---- Section 3: independent events (L5 to L7)
     mcq("I1", P, "Two fair coins are tossed together. How many different ordered results (such as HT) are possible?",
-        [("2", "M7"), ("3", "M7"), ("4", None), ("8", "calc")], "g), h) independent events (listing outcomes)", "L5"),
+        [("2", "M7"), ("3", "M7"), ("8", "calc"), ("4", None)], "g), h) independent events (listing outcomes)", "L5"),
     mcq("I2", P, "A fair coin is tossed and a fair die is thrown. What is the probability of a head and a 6?",
-        [("2/3", "M6"), ("1/36", "calc"), ("1/12", None), ("1/8", "M7")], "h) probability of independent events", "L5, L7"),
+        [("1/12", None), ("2/3", "M6"), ("1/36", "calc"), ("1/8", "M7")], "h) probability of independent events", "L5, L7"),
     mcq("I3", P, "In a seed trial in Bungoma, each of two seeds grows with probability 3/4, independently. Which working gives the probability that neither seed grows?",
-        [("1/4 × 1/4", None), ("1 − 3/4 × 3/4", "M8"), ("1/4 + 1/4", "M6"), ("1 − 3/4 − 3/4", "calc")], "h) probability of independent events", "L7"),
+        [("1 − 3/4 × 3/4", "M8"), ("1/4 × 1/4", None), ("1/4 + 1/4", "M6"), ("1 − 3/4 − 3/4", "calc")], "h) probability of independent events", "L7"),
     mcq("I4", P, "In the same trial, what is the probability that both seeds grow?",
-        [("3/2", "M6"), ("3/4", "calc"), ("3/8", "calc"), ("9/16", None)], "h) probability of independent events", "L7"),
+        [("3/2", "M6"), ("3/4", "calc"), ("9/16", None), ("3/8", "calc")], "h) probability of independent events", "L7"),
     mcq("R1", P, "A seed packet says each seed grows with probability 9/10. Halima plants 10 of the seeds. Which statement is best?",
         [("Exactly 9 will grow, because the packet promises it", "M9"), ("About 9 are expected; it could be more or fewer", None),
          ("All 10 will grow, because 9/10 is nearly certain", "M9"), ("Only 1 will grow, because 1/10 is what is left", "calc")],
@@ -80,13 +80,13 @@ ITEMS = [
          outcome="Understanding check (i)", lessons="L8"),
     # ---- Section 5: who is right
     mcq("W1", P, "Who is right?",
-        [("Wanjiru", "M7"), ("Otieno", None), ("Both of them", "M7"), ("Neither of them", "calc")], "h) independent events (exactly one)", "L5, L7"),
+        [("Otieno", None), ("Wanjiru", "M7"), ("Both of them", "M7"), ("Neither of them", "calc")], "h) independent events (exactly one)", "L5, L7"),
     dict(code="W2", kind="w2", paper=P, outcome="h) independent events (exactly one)", lessons="L5, L7"),
 ]
 SECTIONS_ESS = [("Equally Likely Outcomes", ["E1", "E2", "E3", "E4"]), ("Mutually Exclusive Events", ["X1", "X2"]),
                 ("Independent Events and Using Probability", ["I1", "I2", "I3", "I4", "R1"]), ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]), ("Who Is Right?", ["W1", "W2"])]
-NUM = {"E1": [0.5, 0.375, 0.6, 0.125], "E3": [0.5, 0.35, 13 / 7, 0.65], "X1": [0.01, 0.1, 0.2, 0.5], "I1": [2, 3, 4, 8],
-       "I2": [2 / 3, 1 / 36, 1 / 12, 1 / 8], "I4": [1.5, 0.75, 0.375, 0.5625]}
+NUM = {"E1": [0.5, 0.6, 0.125, 0.375], "E3": [0.5, 0.35, 0.65, 13 / 7], "X1": [0.01, 0.1, 0.5, 0.2], "I1": [2, 3, 8, 4],
+       "I2": [1 / 12, 2 / 3, 1 / 36, 1 / 8], "I4": [1.5, 0.75, 0.5625, 0.375]}
 
 
 def extra():

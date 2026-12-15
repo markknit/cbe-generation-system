@@ -46,9 +46,9 @@ ITEMS = [
                 ("In a reflection, a point on the mirror line stays where it is.", "T", "M9")],
          outcome="a) lines of symmetry; b) properties of reflection", lessons="L1, L2"),
     mcq("R1", P, "A marker stands 30 cm in front of a flat mirror. It is moved back until it is 45 cm from the mirror. How far behind the mirror is its image now?",
-        [("30 cm", "M2"), ("90 cm", "calc"), ("45 cm", None), ("15 cm", "M2")], "b) properties of reflection (equal distances)", "L2"),
+        [("30 cm", "M2"), ("45 cm", None), ("90 cm", "calc"), ("15 cm", "M2")], "b) properties of reflection (equal distances)", "L2"),
     mcq("R2", P, "The corners of triangle ABC go A, B, C clockwise. The triangle is reflected in a line. How do the image corners A′, B′, C′ go?",
-        [("Clockwise, because a reflection keeps everything", "M3"), ("Anticlockwise", None),
+        [("Anticlockwise", None), ("Clockwise, because a reflection keeps everything", "M3"),
          ("Anticlockwise, but the image is smaller", "M2"), ("It depends on how far the triangle is from the line", "calc")],
         "b) properties of reflection (orientation)", "L2"),
     mcq("R3", P, "On plain paper (no axes), point P is 3 cm from the mirror line m. How should a learner place its image P′?",
@@ -57,7 +57,7 @@ ITEMS = [
         "c) draw an image on a plane surface", "L3"),
     # ---- Section 2: the Cartesian plane (L4 to L6)
     mcq("C1", P, "The point (4, 2) is reflected in the line x = 0. What is its image?",
-        [("(4, −2)", "M5"), ("(−4, 2)", None), ("(−4, −2)", "M6"), ("(2, 4)", "M7")], "d) image on a Cartesian plane (x = 0)", "L4"),
+        [("(−4, 2)", None), ("(4, −2)", "M5"), ("(−4, −2)", "M6"), ("(2, 4)", "M7")], "d) image on a Cartesian plane (x = 0)", "L4"),
     mcq("C2", P, "The point (−3, 5) is reflected in the line y = 0. What is its image?",
         [("(3, −5)", "M6"), ("(3, 5)", "M5"), ("(−3, −5)", None), ("(5, −3)", "M7")], "d) image on a Cartesian plane (y = 0)", "L5"),
     mcq("C3", P, "Which working gives the image of the point (3, −5) after a reflection in the line y = x?",
@@ -65,20 +65,20 @@ ITEMS = [
          ("(5, −3): swap and change both signs", "M7"), ("(3, 5): change the sign of y", "M7")], "d) image on a Cartesian plane (y = x)", "L6"),
     # ---- Section 3: mirror lines (L7, L8)
     mcq("L1", P, "Point A is at (1, 4) and its image A′ is at (4, 1). Which line is the mirror line?",
-        [("y = −x", "M7"), ("The line through A and A′", "M8"), ("x = 0, the y-axis", "calc"), ("y = x", None)],
+        [("y = −x", "M7"), ("y = x", None), ("The line through A and A′", "M8"), ("x = 0, the y-axis", "calc")],
         "e) draw the mirror line on a Cartesian plane", "L6, L7"),
     mcq("L2", P, "On plain paper, a point and its image are 8 cm apart. Which line is the mirror line?",
-        [("The perpendicular bisector of the joining segment", None), ("The joining segment itself, 8 cm long", "M8"),
-         ("Any line through the midpoint of the joining segment", "M4"), ("The line through the image at right angles to the segment", "M2")],
+        [("The joining segment itself, 8 cm long", "M8"), ("Any line through the midpoint of the joining segment", "M4"),
+         ("The line through the image at right angles to the segment", "M2"), ("The perpendicular bisector of the joining segment", None)],
         "e) draw the mirror line on a plane surface", "L7"),
     mcq("L3", P, "Three points and their images are: (1, 2) → (−1, 2); (3, 0) → (−3, 0); (2, 5) → (2, −5). Which statement is true?",
         [("The mirror is x = 0, because the first pair fits", "M9"), ("The mirror is y = 0, because the last pair fits", "M9"),
-         ("The mirror is y = x, because it fits every pair", "calc"), ("No one mirror line fits all three pairs", None)],
+         ("No one mirror line fits all three pairs", None), ("The mirror is y = x, because it fits every pair", "calc")],
         "e) mirror line (every pair must fit)", "L8"),
     # ---- Section 4: using reflection (L9)
     mcq("A1", P, "A designer in Kitale draws half of a symmetric emblem to the left of a fold line. One corner is 5 cm from the fold. Where is the matching corner?",
         [("5 cm from the fold, anywhere on the right side", "M4"), ("10 cm to the right of the fold, straight across", "M2"),
-         ("5 cm to the right of the fold, straight across", None), ("On the fold line itself, 5 cm from the corner", "M2")],
+         ("On the fold line itself, 5 cm from the corner", "M2"), ("5 cm to the right of the fold, straight across", None)],
         "f) apply reflection in real life", "L9"),
     # ---- Section 5: always / sometimes / never
     dict(code="S1", kind="asn", paper=P, stem="A diagonal of a quadrilateral is a line of symmetry.", ans="Sometimes", wrong="M1",
@@ -95,7 +95,7 @@ ITEMS = [
 SECTIONS_ESS = [("Symmetry and Properties of Reflection", ["T1", "R1", "R2", "R3"]), ("Reflection on the Cartesian Plane", ["C1", "C2", "C3"]),
                 ("Finding the Mirror Line", ["L1", "L2", "L3"]), ("Using Reflection", ["A1"]),
                 ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]), ("Who Is Right?", ["W1", "W2"])]
-NUM = {"R1": [30, 90, 45, 15]}
+NUM = {"R1": [30, 45, 90, 15]}
 
 
 def extra():

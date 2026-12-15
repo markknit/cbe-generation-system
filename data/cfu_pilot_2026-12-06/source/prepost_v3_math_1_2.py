@@ -68,41 +68,41 @@ def mcq(code, paper, stem, opts, outcome, lessons, note=""):
 ITEMS = [
     # ---- Section: Indices
     mcq("I1", "both", "2³ × 2⁴ = ?",
-        [("2¹²", "M1"), ("4⁷", "M2"), ("2⁷", None), ("2¹", "M1")], "1.2 b, c", "L2"),
+        [("2¹²", "M1"), ("4⁷", "M2"), ("2¹", "M1"), ("2⁷", None)], "1.2 b, c", "L2"),
     mcq("I2", "both", "Which working gives the correct answer to I1?",
-        [("2³ × 2⁴ = 2³⁺⁴", None), ("2³ × 2⁴ = 2¹²  (3 × 4 = 12)", "M1"),
-         ("2³ × 2⁴ = (2 × 2)³⁺⁴", "M2"), ("2³ × 2⁴ = (2 × 3) × (2 × 4)", "M7")], "1.2 b", "L2"),
+        [("2³ × 2⁴ = 2¹²  (3 × 4 = 12)", "M1"), ("2³ × 2⁴ = (2 × 2)³⁺⁴", "M2"),
+         ("2³ × 2⁴ = 2³⁺⁴", None), ("2³ × 2⁴ = (2 × 3) × (2 × 4)", "M7")], "1.2 b", "L2"),
     mcq("I3", "both", "7⁰ × 2⁵ = ?",
-        [("224", "M3"), ("32", None), ("0", "M3"), ("10", "M7")], "1.2 b, c", "L2"),
+        [("32", None), ("224", "M3"), ("0", "M3"), ("10", "M7")], "1.2 b, c", "L2"),
     mcq("I4", "both", "3⁸ ÷ 3² = ?",
-        [("3⁴", "M1"), ("1⁶", "M2"), ("3¹⁰", "M1"), ("3⁶", None)], "1.2 b, c", "L2"),
+        [("3⁴", "M1"), ("3⁶", None), ("1⁶", "M2"), ("3¹⁰", "M1")], "1.2 b, c", "L2"),
     mcq("I5", "both", "(3²)³ = ?",
-        [("3⁵", "M1"), ("3⁶", None), ("6³", "M7"), ("3¹²", "calc")], "1.2 b, c", "L3"),
+        [("3⁵", "M1"), ("6³", "M7"), ("3¹²", "calc"), ("3⁶", None)], "1.2 b, c", "L3"),
     mcq("I6", "both",
         "A cube-shaped water tank at a school in Machakos has edges of length 2² metres. The volume of a cube is (edge)³. What is the volume of the tank in cubic metres?",
         [("32", "M1"), ("12", "M7"), ("64", None), ("128", "calc")], "1.2 a, c", "L1, L3"),
     mcq("I7", "both", "10² − 2³ = ?",
         [("14", "M7"), ("108", "calc"), ("98", "calc"), ("92", None)], "1.2 a, c", "L1–L3"),
     mcq("I8", "core", "5⁻² = ?",
-        [("1/10", "M7"), ("−25", "M4"), ("−1/25", "M4"), ("1/25", None)], "1.2 c", "L3"),
+        [("1/10", "M7"), ("−25", "M4"), ("1/25", None), ("−1/25", "M4")], "1.2 c", "L3"),
     mcq("I9", "core", "27^(2/3) = ?",
-        [("18", "M5"), ("9", None), ("3", "M5"), ("54", "M5")], "1.2 c", "L3"),
+        [("9", None), ("18", "M5"), ("3", "M5"), ("54", "M5")], "1.2 c", "L3"),
     dict(code="I10", kind="tf", paper="ess", stem="Decide whether each statement is True or False.",
          lines=[("4⁰ = 0", "F", "M3"), ("5³ = 125", "T", "M7"), ("2⁵ × 2² = 4⁷", "F", "M2"), ("7⁶ ÷ 7² = 7⁴", "T", "M1")],
          outcome="1.2 b, c", lessons="L2"),
     mcq("I11", "ess", "(y³)⁴ = ?",
-        [("y¹²", None), ("y⁷", "M1"), ("y^(3/4)", "M1"), ("4y³", "M7")], "1.2 c", "L3"),
+        [("y⁷", "M1"), ("y¹²", None), ("y^(3/4)", "M1"), ("4y³", "M7")], "1.2 c", "L3"),
     mcq("I12", "ess", "m⁷ ÷ m⁴ = ?",
         [("m¹¹", "M1"), ("m²⁸", "M1"), ("m³", None), ("1³", "M2")], "1.2 c", "L2"),
     # ---- Section: Logarithms (Core only)
     mcq("L1", "core", "log₁₀ 10 000 = ?   (log₁₀ means logarithm to base 10)",
-        [("4", None), ("5", "M8"), ("1 000", "M8"), ("3", "calc")], "1.2 d", "L4"),
+        [("5", "M8"), ("4", None), ("1 000", "M8"), ("3", "calc")], "1.2 d", "L4"),
     mcq("L2", "core", "log₁₀ 25 + log₁₀ 4 = ?",
-        [("100", "M8"), ("log₁₀ 29", "M6"), ("2", None), ("log₁₀ 21", "M6")], "1.2 f", "L6"),
+        [("2", None), ("100", "M8"), ("log₁₀ 29", "M6"), ("log₁₀ 21", "M6")], "1.2 f", "L6"),
     mcq("L3", "core", "Which step is correct when working out 300 ÷ 3 using logarithms?",
-        [("(log 300) ÷ (log 3)", "M6"), ("log 300 − log 3", None), ("log (300 − 3)", "M6"), ("log 300 + log 3", "M6")], "1.2 f", "L6"),
+        [("(log 300) ÷ (log 3)", "M6"), ("log (300 − 3)", "M6"), ("log 300 + log 3", "M6"), ("log 300 − log 3", None)], "1.2 f", "L6"),
     mcq("L4", "core", "log₁₀ (2⁵) = ?",
-        [("5 + log₁₀ 2", "M6"), ("(log₁₀ 2)⁵", "M6"), ("log₁₀ 2 + log₁₀ 5", "M6"), ("5 log₁₀ 2", None)], "1.2 f", "L7"),
+        [("5 + log₁₀ 2", "M6"), ("5 log₁₀ 2", None), ("(log₁₀ 2)⁵", "M6"), ("log₁₀ 2 + log₁₀ 5", "M6")], "1.2 f", "L7"),
     # ---- Always / Sometimes / Never
     dict(code="S1", kind="asn", paper="both", stem="Cubing a number makes it bigger.", ans="Sometimes", wrong="M9",
          outcome="Understanding check (1.2 a, c)", lessons="L1–L3"),
@@ -167,8 +167,8 @@ def verify():
             low = " ".join(texts + [it["stem"]]).lower()
             if "all of the above" in low or "none of the above" in low or " NOT " in it["stem"]: errs.append(f"{it['code']}: banned wording")
     # numeric rank: correct value not the largest or smallest
-    NUM = {"I3": [224, 32, 0, 10], "I6": [32, 12, 64, 128], "I7": [14, 108, 98, 92], "I8": [0.1, -25, -1 / 25, 1 / 25],
-           "I9": [18, 9, 3, 54], "L1": [4, 5, 1000, 3]}
+    NUM = {"I3": [32, 224, 0, 10], "I6": [32, 12, 64, 128], "I7": [14, 108, 98, 92], "I8": [0.1, -25, 1 / 25, -1 / 25],
+           "I9": [9, 18, 3, 54], "L1": [5, 4, 1000, 3]}
     ranks = {}
     for c, vals in NUM.items():
         k = BY[c]["key"]; r = sorted(vals).index(vals[k]); ranks[c] = r

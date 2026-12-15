@@ -38,35 +38,35 @@ CODES = [
 
 ITEMS = [
     mcq("I1", "both", "Rectangle P is 4 cm by 6 cm. Which rectangle is similar to P?",
-        [("10 cm by 12 cm", "M1"), ("8 cm by 12 cm", None), ("4 cm by 9 cm", "M2"), ("5 cm by 7 cm", "M1")], "2.1 a", "L1"),
+        [("10 cm by 12 cm", "M1"), ("4 cm by 9 cm", "M2"), ("5 cm by 7 cm", "M1"), ("8 cm by 12 cm", None)], "2.1 a", "L1"),
     mcq("I2", "both", "A side of 6 cm in a small triangle matches a side of 15 cm in a similar large triangle. What is the linear scale factor from the small to the large triangle?",
-        [("2.5", None), ("9", "M1"), ("0.4", "M3"), ("90", "calc")], "2.1 a", "L2"),
+        [("9", "M1"), ("0.4", "M3"), ("2.5", None), ("90", "calc")], "2.1 a", "L2"),
     mcq("I3", "both", "Which working gives the correct answer to I2?",
-        [("15 ÷ 6 = 2.5", None), ("15 − 6 = 9", "M1"), ("6 ÷ 15 = 0.4", "M3"), ("15 × 6 = 90", "calc")], "2.1 a", "L2"),
+        [("15 − 6 = 9", "M1"), ("6 ÷ 15 = 0.4", "M3"), ("15 × 6 = 90", "calc"), ("15 ÷ 6 = 2.5", None)], "2.1 a", "L2"),
     mcq("I4", "core", "Triangle ABC is enlarged with centre O and scale factor −2. Which statement about the image is correct?",
-        [("Twice as long, on the opposite side of O", None), ("Twice as long, on the same side of O", "M4"),
-         ("Half as long, on the opposite side of O", "M4"), ("Two units shorter, still on the same side of O", "M4")], "2.1 b", "L3, L4"),
+        [("Twice as long, on the same side of O", "M4"), ("Half as long, on the opposite side of O", "M4"),
+         ("Twice as long, on the opposite side of O", None), ("Two units shorter, still on the same side of O", "M4")], "2.1 b", "L3, L4"),
     mcq("I5", "both", "The point (3, 2) is enlarged with the origin as centre and scale factor 2. What is the image?",
-        [("(5, 4)", "M5"), ("(6, 4)", None), ("(6, 2)", "M5"), ("(1.5, 1)", "M3")], "2.1 b", "L4"),
+        [("(6, 4)", None), ("(5, 4)", "M5"), ("(6, 2)", "M5"), ("(1.5, 1)", "M3")], "2.1 b", "L4"),
     mcq("I6", "both", "The centre of enlargement is C(1, 1) and the scale factor is 3. What is the image of P(2, 3)?",
-        [("(6, 9)", "M5"), ("(3, 5)", "calc"), ("(7, 10)", "M5"), ("(4, 7)", None)], "2.1 b", "L4"),
+        [("(6, 9)", "M5"), ("(4, 7)", None), ("(3, 5)", "calc"), ("(7, 10)", "M5")], "2.1 b", "L4"),
     tf("I7", "ess", "Decide whether each statement is True or False.",
        [("All squares are similar to each other", "T", "M2"), ("All rectangles are similar to each other", "F", "M2"),
         ("If every length of a solid is doubled, its volume is doubled", "F", "M7"), ("If every length is multiplied by 3, the area is multiplied by 9", "T", "M6")], "2.1 a, c, d", "L1, L5, L6"),
     mcq("A1", "both", "A rectangle has area 12 cm². It is enlarged with linear scale factor 3. What is the area of the image in cm²?",
-        [("36", "M6"), ("15", "M1"), ("108", None), ("324", "M7")], "2.1 c", "L5"),
+        [("36", "M6"), ("15", "M1"), ("324", "M7"), ("108", None)], "2.1 c", "L5"),
     mcq("A2", "core", "A figure has area 40 cm². It is reduced with linear scale factor 1/2. What is the area of the image in cm²?",
         [("20", "M6"), ("10", None), ("80", "M3"), ("5", "M7")], "2.1 c", "L5"),
     mcq("V1", "both", "The linear scale factor is 2. What are the area scale factor and the volume scale factor?",
-        [("4 and 6", "M7"), ("2 and 4", "M6"), ("4 and 8", None), ("8 and 4", "M8")], "2.1 d", "L6"),
+        [("4 and 8", None), ("4 and 6", "M7"), ("2 and 4", "M6"), ("8 and 4", "M8")], "2.1 d", "L6"),
     mcq("V2", "core", "The volumes of two similar tanks are in the ratio 8 : 27. What is the ratio of their heights?",
-        [("2 : 3", None), ("8 : 27", "M8"), ("4 : 9", "M8"), ("3 : 2", "M3")], "2.1 c, d", "L6"),
+        [("8 : 27", "M8"), ("2 : 3", None), ("4 : 9", "M8"), ("3 : 2", "M3")], "2.1 c, d", "L6"),
     mcq("R1", "both", "The floor areas of two similar classrooms are in the ratio 1 : 9. What is the ratio of their lengths?",
-        [("1 : 9", "M8"), ("1 : 81", "M8"), ("1 : 4.5", "M8"), ("1 : 3", None)], "2.1 c, d", "L5, L6"),
+        [("1 : 9", "M8"), ("1 : 81", "M8"), ("1 : 3", None), ("1 : 4.5", "M8")], "2.1 c, d", "L5, L6"),
     mcq("P1", "both", "A plan has scale 1 : 200. A classroom block is 4 cm long on the plan. What is its real length in metres?",
-        [("800", "M9"), ("0.02", "M3"), ("80", "M9"), ("8", None)], "2.1 e", "L2, L7"),
+        [("8", None), ("800", "M9"), ("0.02", "M3"), ("80", "M9")], "2.1 e", "L2, L7"),
     mcq("P2", "core", "On a map with scale 1 : 50 000, 1 cm on the map is how many kilometres on the ground?",
-        [("5", "M9"), ("50", "M9"), ("0.5", None), ("0.05", "calc")], "2.1 e", "L7"),
+        [("5", "M9"), ("50", "M9"), ("0.05", "calc"), ("0.5", None)], "2.1 e", "L7"),
     asn("S1", "both", "Two figures with equal corresponding angles are similar.", "Sometimes", "M2", "Understanding check (2.1 a)", "L1"),
     asn("S2", "core", "The image of an enlargement lies on the opposite side of the centre from the object.", "Sometimes", "M4", "Understanding check (2.1 b)", "L3, L4"),
     asn("S3", "both", "When a figure is enlarged, each of its angles stays the same size.", "Always", "M2", "Understanding check (2.1 a)", "L1"),
@@ -91,7 +91,7 @@ PAPERS = {
         ("Scale Factors for Area, Volume and Real Life", ["A1", "V1", "R1", "P1"]),
         ("Always, Sometimes or Never True?", ["S1", "S3", "S5"]), ("Who Is Right?", ["W1", "W2"])])}
 
-NUM = {"I2": [2.5, 9, 0.4, 90], "A1": [36, 15, 108, 324], "A2": [20, 10, 80, 5], "P1": [800, 0.02, 80, 8], "P2": [5, 50, 0.5, 0.05]}
+NUM = {"I2": [9, 0.4, 2.5, 90], "A1": [36, 15, 324, 108], "A2": [20, 10, 80, 5], "P1": [8, 800, 0.02, 80], "P2": [5, 50, 0.05, 0.5]}
 
 def check():
     assert F(4, 6) == F(8, 12) and F(4, 6) != F(10, 12) and F(4, 6) != F(4, 9) and F(4, 6) != F(5, 7)

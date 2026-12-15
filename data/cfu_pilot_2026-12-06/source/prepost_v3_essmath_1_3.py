@@ -34,7 +34,7 @@ CODES = [
 ITEMS = [
     # ---- Section 1: forming expressions and equations (L1, L2, L3)
     mcq("F1", P, "Chairs in a hall are set out in n rows. Each row has (n + 4) chairs. Which expression gives the number of chairs?",
-        [("n² + 4n", None), ("2n + 4", "M1"), ("n² + 4", "M2"), ("4n²", "calc")], "a), b) form quadratic expressions", "L1"),
+        [("2n + 4", "M1"), ("n² + 4n", None), ("n² + 4", "M2"), ("4n²", "calc")], "a), b) form quadratic expressions", "L1"),
     mcq("F2", P, "A rectangular garden is x m wide and (x + 3) m long. Its area is 40 m². Which equation is correct?",
         [("2x + 3 = 40", "M1"), ("x² + 3 = 40", "M2"), ("x² + 3x − 40 = 0", None), ("4x + 6 = 40", "M1")], "b) form quadratic equations from real-life situations", "L2"),
     dict(code="F3", kind="tf", paper=P, stem="Decide whether each statement is True or False.",
@@ -45,17 +45,17 @@ ITEMS = [
     mcq("K1", P, "Factorise 4p² − 49.",
         [("(2p − 7)(2p − 7)", "M4"), ("(4p − 7)(p + 7)", "M5"), ("(2p − 49)(2p + 1)", "calc"), ("(2p − 7)(2p + 7)", None)], "c) factorise (difference of two squares)", "L3"),
     mcq("K2", P, "Factorise x² − x − 20.",
-        [("(x + 5)(x − 4)", "M4"), ("(x − 5)(x + 4)", None), ("(x − 10)(x + 2)", "M3"), ("(x − 5)(x − 4)", "M4")], "c) factorise (signed pairs)", "L4"),
+        [("(x − 5)(x + 4)", None), ("(x + 5)(x − 4)", "M4"), ("(x − 10)(x + 2)", "M3"), ("(x − 5)(x − 4)", "M4")], "c) factorise (signed pairs)", "L4"),
     mcq("K3", P, "Which working factorises x² + 9x + 18 correctly?",
-        [("(x + 3)(x + 6), since 3 × 6 = 18 and 3 + 6 = 9", None), ("(x + 2)(x + 9), since 2 × 9 = 18 and 9 is the middle number", "M3"),
-         ("(x + 1)(x + 18), since 1 × 18 = 18, the last number", "M3"), ("(x − 3)(x − 6), since −3 × −6 = 18 and 3 + 6 = 9", "M4")], "c) factorise (sum and product)", "L4"),
+        [("(x + 2)(x + 9), since 2 × 9 = 18 and 9 is the middle number", "M3"), ("(x + 1)(x + 18), since 1 × 18 = 18, the last number", "M3"),
+         ("(x − 3)(x − 6), since −3 × −6 = 18 and 3 + 6 = 9", "M4"), ("(x + 3)(x + 6), since 3 × 6 = 18 and 3 + 6 = 9", None)], "c) factorise (sum and product)", "L4"),
     mcq("K4", P, "Factorise 3x² + 7x + 2.",
-        [("(3x + 2)(x + 1)", "M6"), ("(x + 1)(x + 2)", "M6"), ("(3x + 1)(x + 2)", None), ("(3x − 1)(x − 2)", "M4")], "c) factorise (leading coefficient 3)", "L5"),
+        [("(3x + 2)(x + 1)", "M6"), ("(3x + 1)(x + 2)", None), ("(x + 1)(x + 2)", "M6"), ("(3x − 1)(x − 2)", "M4")], "c) factorise (leading coefficient 3)", "L5"),
     # ---- Section 3: solving and using quadratic equations (L6, L7)
     mcq("E1", P, "Solve x² = 7x.",
-        [("x = 7 only", "M8"), ("x = 0 or x = 7", None), ("x = −7 or x = 0", "M4"), ("x = 0 only", "calc")], "d) solve by factorisation (common factor)", "L6"),
+        [("x = 7 only", "M8"), ("x = −7 or x = 0", "M4"), ("x = 0 or x = 7", None), ("x = 0 only", "calc")], "d) solve by factorisation (common factor)", "L6"),
     mcq("E2", P, "Solve x(x + 2) = 15.",
-        [("x = 15 or x = 13", "M7"), ("x = 0 or x = −2", "M7"), ("x = −3 or x = 5", "M4"), ("x = 3 or x = −5", None)], "d) solve by factorisation (rearrange first)", "L6"),
+        [("x = 15 or x = 13", "M7"), ("x = 3 or x = −5", None), ("x = 0 or x = −2", "M7"), ("x = −3 or x = 5", "M4")], "d) solve by factorisation (rearrange first)", "L6"),
     mcq("E3", P, "How many different solutions does x² − 10x + 25 = 0 have?",
         [("One: x = 5", None), ("Two: x = 5 and x = 5", "M8"), ("Two: x = 5 and x = −5", "M4"), ("None, as 25 is positive", "calc")], "d) solve by factorisation (repeated root)", "L6"),
     mcq("A1", P, "A rectangular plot in Nyandarua is twice as long as it is wide. Its area is 50 m². How wide is it?",
@@ -69,7 +69,7 @@ ITEMS = [
          outcome="Understanding check (d)", lessons="L6"),
     # ---- Section 5: who is right
     mcq("W1", P, "Who is right?",
-        [("Wanjiru", "M9"), ("Otieno", None), ("Both of them", "M9"), ("Neither of them", "calc")], "d), e) roots in a real-life situation", "L7"),
+        [("Otieno", None), ("Wanjiru", "M9"), ("Both of them", "M9"), ("Neither of them", "calc")], "d), e) roots in a real-life situation", "L7"),
     dict(code="W2", kind="w2", paper=P, outcome="d), e) roots in a real-life situation", lessons="L6, L7"),
 ]
 SECTIONS_ESS = [("Forming Expressions and Equations", ["F1", "F2", "F3"]), ("Factorising", ["K1", "K2", "K3", "K4"]),

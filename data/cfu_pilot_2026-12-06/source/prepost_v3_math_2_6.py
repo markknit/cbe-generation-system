@@ -42,36 +42,36 @@ PI = "Use π = 22/7."
 ITEMS = [
     # ---- Section 1: Circles and sectors
     mcq("D1", "both", "A round chapati pan lid has a diameter of 14 cm. What is its area?   (" + PI + ")",
-        [("616 cm²", "M1"), ("154 cm²", None), ("44 cm²", "M4"), ("77 cm²", "calc")], "2.6 b", "L1"),
+        [("154 cm²", None), ("616 cm²", "M1"), ("44 cm²", "M4"), ("77 cm²", "calc")], "2.6 b", "L1"),
     mcq("D2", "both", "A sector of a circle has radius 28 cm and central angle 90°. What is its area?   (" + PI + ")",
-        [("1 232 cm²", "M2"), ("9 856 cm²", "M2"), ("616 cm²", None), ("308 cm²", "calc")], "2.6 b", "L2"),
+        [("1 232 cm²", "M2"), ("9 856 cm²", "M2"), ("308 cm²", "calc"), ("616 cm²", None)], "2.6 b", "L2"),
     mcq("D3", "both", "Which working gives the correct area of the sector in D2?",
-        [("(90/360) × (22/7) × 28²", None), ("(360/90) × (22/7) × 28²", "M2"), ("(90/360) × (22/7) × (2 × 28)²", "M1"),
+        [("(360/90) × (22/7) × 28²", "M2"), ("(90/360) × (22/7) × (2 × 28)²", "M1"), ("(90/360) × (22/7) × 28²", None),
          ("(90/360) × 2 × (22/7) × 28", "M4")], "2.6 b", "L2"),
     mcq("D4", "both", "A centre-pivot sprinkler on a Laikipia farm has an arm 21 m long. The arm sweeps through 120°. What area is watered?   (" + PI + ")",
-        [("924 m²", "M2"), ("132 m²", "M4"), ("1 848 m²", "M1"), ("462 m²", None)], "2.6 b, f", "L2–L3"),
+        [("924 m²", "M2"), ("462 m²", None), ("132 m²", "M4"), ("1 848 m²", "M1")], "2.6 b, f", "L2–L3"),
     mcq("D5", "core", "A sector of area 77 cm² is cut from a circle of area 616 cm². What is the central angle of the sector?",
-        [("77°", "M2"), ("45°", None), ("8°", "M2"), ("315°", "M6")], "2.6 b", "L2"),
+        [("77°", "M2"), ("8°", "M2"), ("45°", None), ("315°", "M6")], "2.6 b", "L2"),
     # ---- Section 2: Rings and annular sectors (Core only)
     mcq("N1", "core", "A circular flower bed in Kericho has radius 21 m. A circular pond of radius 14 m is in the middle. What is the area of the bed around the pond?   (" + PI + ")",
-        [("154 m²", "M3"), ("1 386 m²", "M3"), ("770 m²", None), ("1 540 m²", "calc")], "2.6 a", "L1, L3"),
+        [("154 m²", "M3"), ("770 m²", None), ("1 386 m²", "M3"), ("1 540 m²", "calc")], "2.6 a", "L1, L3"),
     mcq("N2", "core", "Which working gives the correct answer to N1?",
-        [("(22/7) × (21 − 14)²", "M3"), ("(22/7) × 21²", "M3"), ("2 × (22/7) × (21 − 14)", "M4"), ("(22/7) × (21² − 14²)", None)], "2.6 a", "L1"),
+        [("(22/7) × (21² − 14²)", None), ("(22/7) × (21 − 14)²", "M3"), ("(22/7) × 21²", "M3"), ("2 × (22/7) × (21 − 14)", "M4")], "2.6 a", "L1"),
     mcq("N3", "core", "An annular sector is cut from the ring between circles of radius 14 m and 7 m. Its central angle is 180°. What is its area?   (" + PI + ")",
-        [("231 m²", None), ("154 m²", "M7"), ("924 m²", "M2"), ("77 m²", "M3")], "2.6 c", "L4"),
+        [("154 m²", "M7"), ("231 m²", None), ("924 m²", "M2"), ("77 m²", "M3")], "2.6 c", "L4"),
     # ---- Section 3: Segments and the common region
     mcq("G1", "both", "A chord cuts a minor segment from a circle of radius 14 cm. The chord makes an angle of 90° at the centre. What is the area of the minor segment?   (" + PI + ")",
-        [("154 cm²", "M5"), ("56 cm²", None), ("98 cm²", "M5"), ("28 cm²", "calc")], "2.6 d", "L5"),
+        [("154 cm²", "M5"), ("98 cm²", "M5"), ("28 cm²", "calc"), ("56 cm²", None)], "2.6 d", "L5"),
     mcq("G2", "both", "Which working gives the correct answer to G1?",
         [("(90/360) × (22/7) × 14² + ½ × 14²", "M5"), ("(90/360) × (22/7) × (2 × 14)² − ½ × 14²", "M1"),
          ("(90/360) × (22/7) × 14² − ½ × 14²", None), ("(22/7) × 14² − ½ × 14²", "M2")], "2.6 d", "L5"),
     mcq("G3", "both", "A circular lid has radius 7 cm. A straight crack cuts off a minor segment of area 14 cm². What is the area of the larger piece?   (" + PI + ")",
-        [("168 cm²", "M6"), ("14 cm²", "M6"), ("126 cm²", "calc"), ("140 cm²", None)], "2.6 d", "L6"),
+        [("140 cm²", None), ("168 cm²", "M6"), ("14 cm²", "M6"), ("126 cm²", "calc")], "2.6 d", "L6"),
     mcq("L1", "core", "Two circular fish ponds overlap. The common chord splits the common region into two segments, one from each pond, of areas 48 m² and 40 m². What is the area of the common region?",
-        [("88 m²", None), ("48 m²", "M8"), ("8 m²", "calc"), ("96 m²", "M8")], "2.6 e", "L7–L8"),
+        [("48 m²", "M8"), ("8 m²", "calc"), ("88 m²", None), ("96 m²", "M8")], "2.6 e", "L7–L8"),
     mcq("L2", "core", "Which statement about the common region of two overlapping circles is correct?",
-        [("It is one sector of the larger circle.", "M8"), ("It is made of two segments, one from each circle.", None),
-         ("Its area is the sum of the areas of the two circles.", "M8"), ("Its area is the larger circle minus the smaller circle.", "M8")], "2.6 e", "L7"),
+        [("It is one sector of the larger circle.", "M8"), ("Its area is the sum of the areas of the two circles.", "M8"),
+         ("Its area is the larger circle minus the smaller circle.", "M8"), ("It is made of two segments, one from each circle.", None)], "2.6 e", "L7"),
     dict(code="E1", kind="tf", paper="ess", stem="Decide whether each statement is True or False.",
          lines=[("A sector is the region between a chord and an arc.", "F", "M5"),
                 ("A sector with a central angle of 180° is half of its circle.", "T", "M2"),
@@ -79,7 +79,7 @@ ITEMS = [
                 ("The area of a sector is a fraction of the area of its circle.", "T", "M2")],
          outcome="2.6 b, d", lessons="L2, L5"),
     mcq("E2", "ess", "A circle has area 308 cm². A chord cuts off a minor segment of area 40 cm². What is the area of the major segment?",
-        [("268 cm²", None), ("348 cm²", "M6"), ("40 cm²", "M6"), ("228 cm²", "calc")], "2.6 d", "L6"),
+        [("348 cm²", "M6"), ("268 cm²", None), ("40 cm²", "M6"), ("228 cm²", "calc")], "2.6 d", "L6"),
     # ---- Always / Sometimes / Never
     dict(code="S1", kind="asn", paper="both", stem="Doubling the radius of a circle doubles its area.", ans="Never", wrong="M9",
          outcome="Understanding check (2.6 b)", lessons="L1–L2"),
@@ -91,7 +91,7 @@ ITEMS = [
          outcome="Understanding check (2.6 b)", lessons="L2–L3"),
     # ---- Who is right
     mcq("W1", "both", "Who is right?",
-        [("Otieno", "M2"), ("Both of them", "M2"), ("Wanjiru", None), ("Neither of them", "calc")], "2.6 b", "L2"),
+        [("Wanjiru", None), ("Both of them", "M2"), ("Otieno", "M2"), ("Neither of them", "calc")], "2.6 b", "L2"),
     dict(code="W2", kind="w2", paper="both", outcome="2.6 b", lessons="L2"),
 ]
 
@@ -127,9 +127,9 @@ def CHECKS():
     assert len({154, 616, 462, 770, 231, 56, 140, 88, 268}) == 9
 
 
-NUM = {"D1": [616, 154, 44, 77], "D2": [1232, 9856, 616, 308], "D4": [924, 132, 1848, 462], "D5": [77, 45, 8, 315],
-       "N1": [154, 1386, 770, 1540], "N3": [231, 154, 924, 77], "G1": [154, 56, 98, 28], "G3": [168, 14, 126, 140],
-       "L1": [88, 48, 8, 96], "E2": [268, 348, 40, 228]}
+NUM = {"D1": [154, 616, 44, 77], "D2": [1232, 9856, 308, 616], "D4": [924, 462, 132, 1848], "D5": [77, 8, 45, 315],
+       "N1": [154, 770, 1386, 1540], "N3": [154, 231, 924, 77], "G1": [154, 98, 28, 56], "G3": [140, 168, 14, 126],
+       "L1": [48, 8, 88, 96], "E2": [348, 268, 40, 228]}
 
 CFG = dict(
     ITEMS=ITEMS, CODES=CODES, LESSONS=LESSONS, SECTIONS_CORE=SECTIONS_CORE, SECTIONS_ESS=SECTIONS_ESS, NUM=NUM, CHECKS=CHECKS,

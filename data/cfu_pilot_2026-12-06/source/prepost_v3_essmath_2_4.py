@@ -48,13 +48,13 @@ ITEMS = [
                 ("A pentagon with five equal sides is always a regular pentagon.", "F", "M8")],
          outcome="a) two sides and the included angle; b) Heron’s formula; d) regular pentagon", lessons="L1, L3, L4, L7"),
     mcq("A1", P, "In triangle PQR, PQ = 8 cm, PR = 10 cm and angle QPR = 30°. Use sin 30° = 0.5. What is the area of the triangle?",
-        [("40 cm²", "M2"), ("20 cm²", None), ("80 cm²", "M6"), ("10 cm²", "calc")], "a) area from two sides and the included angle", "L1"),
+        [("20 cm²", None), ("40 cm²", "M2"), ("80 cm²", "M6"), ("10 cm²", "calc")], "a) area from two sides and the included angle", "L1"),
     mcq("A2", P, "In triangle ABC, AB = 6 cm, BC = 9 cm and angle BAC = 30°. Amina writes: Area = ½ × 6 × 9 × sin 30°. What is wrong?",
         [("Nothing: any angle of the triangle can be used here", "M1"), ("The ½ is not needed when a sine is used", "M2"),
-         ("The 30° angle is not between those two sides", None), ("She should use 6 × 9 and leave out the sine", "M6")],
+         ("She should use 6 × 9 and leave out the sine", "M6"), ("The 30° angle is not between those two sides", None)],
         "a) the angle must be included", "L1"),
     mcq("H1", P, "A triangle has sides 5 cm, 5 cm and 6 cm. Which working gives its area using Heron’s formula?",
-        [("s = 8; √(8 × 3 × 3 × 2) = 12 cm²", None), ("s = 16; √(16 × 11 × 11 × 10)", "M3"),
+        [("s = 16; √(16 × 11 × 11 × 10)", "M3"), ("s = 8; √(8 × 3 × 3 × 2) = 12 cm²", None),
          ("s = 8; 8 × 3 × 3 × 2 = 144 cm²", "M4"), ("½ × 6 × 5 = 15 cm², with a side as the height", "M6")],
         "b) Heron’s formula", "L3"),
     mcq("V1", P, "Which set of three lengths can form a triangle?",
@@ -67,16 +67,16 @@ ITEMS = [
         [("192 cm²", "M7"), ("100 cm²", "M7"), ("56 cm²", "calc"), ("96 cm²", None)], "c) area of a rhombus", "L6"),
     # ---- Section 3: regular pentagon and hexagon (L7, L8)
     mcq("G1", P, "A five-sided garden bed has all sides 4 m, but its angles are not all equal. A planner uses the regular-pentagon area method. What is wrong?",
-        [("The method also needs all five angles equal", None), ("Nothing: five equal sides make a pentagon regular", "M8"),
+        [("Nothing: five equal sides make a pentagon regular", "M8"), ("The method also needs all five angles equal", None),
          ("The method works only for six-sided shapes", "M8"), ("He should add the five sides and square the total", "calc")],
         "d) regular pentagon (regularity)", "L7"),
     mcq("G2", P, "A regular pentagon has sides of 10 cm. The perpendicular from its centre to a side is 6.9 cm. What is its area?",
-        [("345 cm²", "M2"), ("34.5 cm²", "M8"), ("172.5 cm²", None), ("50 cm²", "calc")], "d) area of a regular pentagon", "L7"),
+        [("172.5 cm²", None), ("345 cm²", "M2"), ("34.5 cm²", "M8"), ("50 cm²", "calc")], "d) area of a regular pentagon", "L7"),
     mcq("X1", P, "A regular hexagon has sides of 4 cm. It splits into equilateral triangles, each of area 6.9 cm² (rounded). What is the area of the hexagon?",
-        [("6.9 cm²", "M8"), ("34.5 cm²", "M8"), ("82.8 cm²", "calc"), ("41.4 cm²", None)], "d) area of a regular hexagon", "L8"),
+        [("6.9 cm²", "M8"), ("34.5 cm²", "M8"), ("41.4 cm²", None), ("82.8 cm²", "calc")], "d) area of a regular hexagon", "L8"),
     # ---- Section 4: using areas (L9)
     mcq("U1", P, "A storeroom floor of 6 m² in Nyeri is to be covered with tiles of 0.15 m² each. Which statement is best?",
-        [("Exactly 40 tiles: area ÷ tile area is the count", "M9"), ("At least 40, plus spares for cut edges", None),
+        [("At least 40, plus spares for cut edges", None), ("Exactly 40 tiles: area ÷ tile area is the count", "M9"),
          ("4 tiles, as 6 ÷ 0.15 = 4", "calc"), ("0.9 tiles, as 6 × 0.15 = 0.9", "calc")],
         "e) apply areas of polygons in real life", "L9"),
     # ---- Section 5: always / sometimes / never
@@ -94,7 +94,7 @@ ITEMS = [
 SECTIONS_ESS = [("Area of a Triangle", ["T1", "A1", "A2", "H1", "V1"]), ("Parallelogram and Rhombus", ["P1", "R1"]),
                 ("Regular Pentagon and Hexagon", ["G1", "G2", "X1"]), ("Using Areas", ["U1"]),
                 ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]), ("Who Is Right?", ["W1", "W2"])]
-NUM = {"A1": [40, 20, 80, 10], "P1": [60, 15, 30, 32], "R1": [192, 100, 56, 96], "G2": [345, 34.5, 172.5, 50], "X1": [6.9, 34.5, 82.8, 41.4]}
+NUM = {"A1": [20, 40, 80, 10], "P1": [60, 15, 30, 32], "R1": [192, 100, 56, 96], "G2": [172.5, 345, 34.5, 50], "X1": [6.9, 34.5, 41.4, 82.8]}
 
 
 def extra():

@@ -54,21 +54,21 @@ ITEMS = [
                 ("An angle of depression is measured down from the vertical.", "F", "M7")],
          outcome="a) sides; b) ratios; c) complementary angles; d) elevation and depression", lessons="L1, L2, L4, L7"),
     mcq("N1", P, "Triangle ABC has its right angle at C. AB = 13 cm, BC = 5 cm and AC = 12 cm. Which side is adjacent to angle A?",
-        [("AC, 12 cm", None), ("AB, 13 cm, as it also touches angle A", "M1"), ("BC, 5 cm, the side across from A", "M1"),
-         ("BC, 5 cm, as it is the shortest side", "calc")],
+        [("AB, 13 cm, as it also touches angle A", "M1"), ("BC, 5 cm, the side across from A", "M1"), ("BC, 5 cm, as it is the shortest side", "calc"),
+         ("AC, 12 cm", None)],
         "a) identify the sides in relation to a particular angle", "L1"),
     mcq("R1", P, "Triangle PQR has its right angle at R. PQ = 13 cm, QR = 5 cm and PR = 12 cm. What is sin P?",
-        [("12/13", "M2"), ("13/5", "M2"), ("5/13", None), ("5/12", "M2")],
+        [("12/13", "M2"), ("5/13", None), ("13/5", "M2"), ("5/12", "M2")],
         "b) sine of an acute angle in a right-angled triangle", "L2"),
     mcq("R2", P, "Triangle XYZ has its right angle at Z. XY = 10 cm, YZ = 6 cm and XZ = 8 cm. A similar triangle has every side 3 times as long. What is sin X in the larger triangle?",
-        [("9/5, three times 3/5", "M3"), ("4/5", "M2"), ("18 cm, the side opposite X", "M3"), ("3/5", None)],
+        [("9/5, three times 3/5", "M3"), ("4/5", "M2"), ("3/5", None), ("18 cm, the side opposite X", "M3")],
         "b) ratios are the same in similar triangles", "L2"),
     mcq("C1", P, "A learner works out that sin A = 1.25 for an acute angle A in a right-angled triangle. What is best?",
         [("Accept it: a sine can be any number, even more than 1", "M4"), ("It is wrong: no side is longer than the hypotenuse", None),
          ("Accept it, but round it to 1.3", "M4"), ("Change it to 125°, as 1.25 × 100", "calc")],
         "b) a reasonableness check on a sine value", "L3"),
     mcq("K1", P, "Use sin 25° ≈ 0.42 (rounded). Which of these is also about 0.42?",
-        [("cos 65°", None), ("cos 25°", "M5"), ("sin 65°", "M5"), ("tan 25°", "calc")],
+        [("cos 25°", "M5"), ("sin 65°", "M5"), ("cos 65°", None), ("tan 25°", "calc")],
         "c) relate sines and cosines of complementary angles", "L4"),
     # ---- Section 2: choosing a ratio (L5)
     mcq("H1", P, "A ramp is modelled as triangle ABC with the right angle at B. Angle A = 40° and the flat length AB = 20 m. Which working gives the height BC?",
@@ -83,12 +83,12 @@ ITEMS = [
         [("tan 35° = 50 ÷ d", None), ("tan 55° = 50 ÷ d", "M7"), ("sin 35° = 50 ÷ d, with d along the sightline", "M7"), ("tan 35° = d ÷ 50", "M2")],
         "d) apply trigonometric ratios to angles of depression", "L7"),
     mcq("D2", P, "From the top of a tower, the angle of depression of a gate on level ground is 28°. What is the angle of elevation of the tower top from the gate?",
-        [("62°, as 90° − 28°", "M7"), ("28°", None), ("14°, half of 28°", "calc"), ("152°, as 180° − 28°", "calc")],
+        [("62°, as 90° − 28°", "M7"), ("14°, half of 28°", "calc"), ("152°, as 180° − 28°", "calc"), ("28°", None)],
         "d) depression and elevation angles are equal", "L7"),
     # ---- Section 4: using trigonometry (L8 to L10)
     mcq("U1", P, "In Machakos, a group measures the same angle of elevation three times with a home-made clinometer: 31°, 33° and 32°. Which is best?",
-        [("Only one can be right, so two are mistakes", "M9"), ("Use 31°, the first reading", "M9"),
-         ("Add them: the angle is 96°", "calc"), ("Use about 32°, with a spread of about 1°", None)],
+        [("Use about 32°, with a spread of about 1°", None), ("Only one can be right, so two are mistakes", "M9"),
+         ("Use 31°, the first reading", "M9"), ("Add them: the angle is 96°", "calc")],
         "e) recognise the use of trigonometry in real-life situations (repeat readings)", "L9"),
     # ---- Section 5: always / sometimes / never
     dict(code="S1", kind="asn", paper=P, stem="The sine of an acute angle is less than 1.", ans="Always", wrong="M4",
@@ -105,7 +105,7 @@ ITEMS = [
 SECTIONS_ESS = [("Sides and Ratios", ["T1", "N1", "R1", "R2", "C1", "K1"]), ("Choosing a Ratio", ["H1"]),
                 ("Elevation and Depression", ["E1", "D1", "D2"]), ("Using Trigonometry", ["U1"]),
                 ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]), ("Who Is Right?", ["W1", "W2"])]
-NUM = {"E1": [60, 15, 30, 120], "D2": [62, 28, 14, 152]}
+NUM = {"E1": [60, 15, 30, 120], "D2": [62, 14, 152, 28]}
 
 
 def extra():

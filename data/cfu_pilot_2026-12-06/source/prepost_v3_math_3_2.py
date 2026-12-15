@@ -40,41 +40,41 @@ CODES = [
 ITEMS = [
     # ---- Section 1: Experiments and the scale
     mcq("P1", "both", "Kamau recorded 20 trips. His matatu was full on 8 of them. What is the experimental probability that a trip is full?",
-        [("8", "M1"), ("2/5", None), ("1/5", "calc"), ("2/3", "M1")], "3.2 a", "L1–L2"),
+        [("2/5", None), ("8", "M1"), ("1/5", "calc"), ("2/3", "M1")], "3.2 a", "L1–L2"),
     mcq("P2", "both", "Which of these numbers can be the probability of an event?",
-        [("3/4", None), ("1.5", "M2"), ("−0.2", "M2"), ("50", "M2")], "3.2 b", "L3"),
+        [("1.5", "M2"), ("−0.2", "M2"), ("50", "M2"), ("3/4", None)], "3.2 b", "L3"),
     mcq("P5", "both", "A fair coin is tossed 10 times and lands heads 7 times. Which statement is correct?",
         [("The coin is not fair, because a fair coin gives exactly 5 heads in 10 tosses.", "M7"),
-         ("7 heads is possible; more tosses usually give a share nearer to half.", None),
-         ("The next toss must be tails to balance the heads.", "M6"), ("From now on the probability of heads is 7/10.", "M7")], "3.2 a", "L2"),
+         ("The next toss must be tails to balance the heads.", "M6"),
+         ("7 heads is possible; more tosses usually give a share nearer to half.", None), ("From now on the probability of heads is 7/10.", "M7")], "3.2 a", "L2"),
     mcq("P10", "both", "The probability that it rains tomorrow is 0.3. What is the probability that it does not rain?",
-        [("−0.3", "M2"), ("1.3", "M2"), ("0.7", None), ("0.3", "calc")], "3.2 b", "L3"),
+        [("−0.3", "M2"), ("0.7", None), ("1.3", "M2"), ("0.3", "calc")], "3.2 b", "L3"),
     # ---- Section 2: Outcomes and single events
     mcq("P3", "both", "A 10-shilling coin is tossed twice and the two results are recorded in order. How many different outcomes are there?",
         [("2", "M3"), ("3", "M3"), ("4", None), ("8", "calc")], "3.2 c", "L4"),
     mcq("T3", "core", "Kamau’s matatu stops at three towns. At each stop a seat is either taken or empty. How many different outcomes are there for the three stops?",
         [("6", "M3"), ("8", None), ("9", "M3"), ("4", "calc")], "3.2 c", "L4"),
     mcq("P4", "both", "A fair die is thrown once. What is the probability of getting a number greater than 4?",
-        [("2", "M1"), ("1/2", "M1"), ("1/6", "calc"), ("1/3", None)], "3.2 c", "L5"),
+        [("1/3", None), ("2", "M1"), ("1/2", "M1"), ("1/6", "calc")], "3.2 c", "L5"),
     # ---- Section 3: The laws of probability
     mcq("P6", "both", "A bag holds 10 cards: 4 red, 3 blue and 3 green. One card is drawn. What is the probability that it is red or blue?",
-        [("7/10", None), ("3/25", "M5"), ("1/10", "calc"), ("7", "M1")], "3.2 d, e", "L6"),
+        [("3/25", "M5"), ("1/10", "calc"), ("7", "M1"), ("7/10", None)], "3.2 d, e", "L6"),
     mcq("P7", "both", "Which working gives the correct answer to P6?",
         [("4/10 × 3/10 = 12/100", "M5"), ("4 + 3 = 7 cards, so the probability is 7", "M1"), ("4/10 + 3/10 = 7/10", None), ("4/10 − 3/10 = 1/10", "calc")], "3.2 e", "L6"),
     mcq("E1", "ess", "A fair die is thrown once. Which two events cannot happen together?",
         [("Getting an even number and getting a 6", "M9"), ("Getting a prime number and getting an odd number", "M9"),
          ("Getting a number below 4 and getting a 2", "M9"), ("Getting a 1 and getting a 6", None)], "3.2 d", "L6"),
     mcq("P8", "both", "A fair die is thrown and a fair coin is tossed. The two results are independent. What is the probability of a six and a head?",
-        [("2/3", "M4"), ("1/8", "M3"), ("1/24", "calc"), ("1/12", None)], "3.2 d, e", "L7–L8"),
+        [("2/3", "M4"), ("1/12", None), ("1/8", "M3"), ("1/24", "calc")], "3.2 d, e", "L7–L8"),
     mcq("P9", "both", "The chance that a matatu is full is 2/5 in the morning and 2/5 in the afternoon, and the two trips are independent. What is the probability that it is full on both trips?",
-        [("4/5", "M4"), ("4/25", None), ("2/5", "calc"), ("2/25", "calc")], "3.2 d, e", "L8"),
+        [("4/5", "M4"), ("2/5", "calc"), ("4/25", None), ("2/25", "calc")], "3.2 d, e", "L8"),
     mcq("E2", "ess", "A fair coin is tossed twice. What is the probability of exactly one head?",
-        [("1/4", "M3"), ("1/3", "M3"), ("1/2", None), ("1", "M4")], "3.2 d, e", "L7, L10"),
+        [("1/4", "M3"), ("1/2", None), ("1/3", "M3"), ("1", "M4")], "3.2 d, e", "L7, L10"),
     # ---- Section 4: Tree diagrams (Core only)
     mcq("T1", "core", "On a tree diagram, the chance of rain is 3/5 on each of two days, and the days are independent. What is the probability of rain on exactly one of the two days?",
         [("6/25", "M8"), ("9/25", "M8"), ("1", "M8"), ("12/25", None)], "3.2 f", "L9–L10"),
     mcq("T2", "core", "Rain has probability 3/5 on each of two independent days. Which working gives the probability of rain on at least one of the two days?",
-        [("9/25 + 6/25 + 6/25", None), ("(9/25) × (6/25) × (6/25)", "M8"), ("3/5 + 3/5", "M4"), ("3/5 × 3/5", "M8")], "3.2 f", "L10"),
+        [("(9/25) × (6/25) × (6/25)", "M8"), ("9/25 + 6/25 + 6/25", None), ("3/5 + 3/5", "M4"), ("3/5 × 3/5", "M8")], "3.2 f", "L10"),
     # ---- Always / Sometimes / Never
     dict(code="S1", kind="asn", paper="both", stem="Two mutually exclusive events, each with a probability greater than 0, are independent.", ans="Never", wrong="M9",
          outcome="Understanding check (3.2 d)", lessons="L6–L7"),
@@ -128,10 +128,10 @@ def CHECKS():
     from math import comb; assert comb(10, 5) == 252 and F(comb(10, 5), 2 ** 10) < 1 and comb(10, 5) > 0
 
 
-NUM = {"P1": [8, F(2, 5), F(1, 5), F(2, 3)], "P2": [F(3, 4), 1.5, -0.2, 50], "P4": [2, F(1, 2), F(1, 6), F(1, 3)],
-       "P6": [F(7, 10), F(3, 25), F(1, 10), 7], "P8": [F(2, 3), F(1, 8), F(1, 24), F(1, 12)], "P9": [F(4, 5), F(4, 25), F(2, 5), F(2, 25)],
-       "P10": [-0.3, 1.3, 0.7, 0.3], "P3": [2, 3, 4, 8], "T3": [6, 8, 9, 4], "T1": [F(6, 25), F(9, 25), 1, F(12, 25)],
-       "E2": [F(1, 4), F(1, 3), F(1, 2), 1]}
+NUM = {"P1": [F(2, 5), 8, F(1, 5), F(2, 3)], "P2": [1.5, -0.2, 50, F(3, 4)], "P4": [F(1, 3), 2, F(1, 2), F(1, 6)],
+       "P6": [F(3, 25), F(1, 10), 7, F(7, 10)], "P8": [F(2, 3), F(1, 12), F(1, 8), F(1, 24)], "P9": [F(4, 5), F(2, 5), F(4, 25), F(2, 25)],
+       "P10": [-0.3, 0.7, 1.3, 0.3], "P3": [2, 3, 4, 8], "T3": [6, 8, 9, 4], "T1": [F(6, 25), F(9, 25), 1, F(12, 25)],
+       "E2": [F(1, 4), F(1, 2), F(1, 3), 1]}
 
 CFG = dict(
     ITEMS=ITEMS, CODES=CODES, LESSONS=LESSONS, SECTIONS_CORE=SECTIONS_CORE, SECTIONS_ESS=SECTIONS_ESS, NUM=NUM, CHECKS=CHECKS,

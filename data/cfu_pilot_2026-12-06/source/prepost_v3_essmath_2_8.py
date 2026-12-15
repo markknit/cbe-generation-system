@@ -37,7 +37,7 @@ CODES = [
 ITEMS = [
     # ---- Section 1: budgets (L1, L7)
     mcq("B1", P, "A youth club in Embu has an income of KES 5 000. It plans KES 2 800 for equipment and KES 1 200 for transport, and keeps KES 600 in reserve. What is its total planned allocation, in KES?",
-        [("4 000", "M8"), ("5 000", "M8"), ("4 600", None), ("400", "calc")], "a) prepare a budget", "L1, L7"),
+        [("4 600", None), ("4 000", "M8"), ("5 000", "M8"), ("400", "calc")], "a) prepare a budget", "L1, L7"),
     dict(code="B2", kind="tf", paper=P, stem="Decide whether each statement is True or False. About a club budget…",
          lines=[("A balanced budget must spend all of its income straight away.", "F", "M8"),
                 ("Money kept in reserve is part of the plan, but it has not been spent.", "T", "M8"),
@@ -46,27 +46,27 @@ ITEMS = [
          outcome="a) prepare a budget (reserve, unallocated funds, who pays)", lessons="L1, L3, L7"),
     # ---- Section 2: discounts and commission (L2, L3)
     mcq("D1", P, "Shop P marks a pen at KES 60 and gives a 10% discount. Shop Q marks the same pen at KES 50 and gives a 4% discount. Which shop is cheaper for one pen?",
-        [("Shop Q, by KES 6", None), ("Shop P, as 10% is a bigger discount than 4%", "M1"),
-         ("Shop P, as its discount of KES 6 is more than KES 2", "M3"), ("Shop Q, by KES 10", "calc")], "b) discount and percentage discount", "L2"),
+        [("Shop P, as 10% is a bigger discount than 4%", "M1"), ("Shop P, as its discount of KES 6 is more than KES 2", "M3"),
+         ("Shop Q, by KES 10", "calc"), ("Shop Q, by KES 6", None)], "b) discount and percentage discount", "L2"),
     mcq("D2", P, "A school bag in Thika is marked KES 1 200. The shop gives a 15% discount. How much does a customer pay, in KES?",
-        [("180", "M3"), ("1 185", "M5"), ("1 380", "M3"), ("1 020", None)], "b) discount (price paid)", "L2"),
+        [("180", "M3"), ("1 020", None), ("1 185", "M5"), ("1 380", "M3")], "b) discount (price paid)", "L2"),
     mcq("K1", P, "A salesperson earns 3% commission on her sales. One month she sells goods worth KES 40 000. How much commission does she earn, in KES?",
-        [("120", "M5"), ("1 200", None), ("41 200", "M4"), ("12 000", "M5")], "c) commission", "L3"),
+        [("120", "M5"), ("41 200", "M4"), ("1 200", None), ("12 000", "M5")], "c) commission", "L3"),
     mcq("K2", P, "Wanjiku earned KES 900 commission on sales of KES 36 000. Which working gives her percentage commission?",
-        [("(36 000 ÷ 900) × 100%", "M5"), ("900 × 36 000 ÷ 100", "calc"), ("900 ÷ 36 000", "M5"), ("(900 ÷ 36 000) × 100%", None)], "c) percentage commission (finding the rate)", "L3"),
+        [("(900 ÷ 36 000) × 100%", None), ("(36 000 ÷ 900) × 100%", "M5"), ("900 × 36 000 ÷ 100", "calc"), ("900 ÷ 36 000", "M5")], "c) percentage commission (finding the rate)", "L3"),
     # ---- Section 3: profit and loss (L4)
     mcq("P1", P, "A trader in Kisumu buys oranges for KES 4 000 and sells them all for KES 5 000. What is her percentage profit?",
-        [("25%", None), ("20%", "M2"), ("125%", "M2"), ("1 000%", "calc")], "d) percentage profit", "L4"),
+        [("20%", "M2"), ("125%", "M2"), ("25%", None), ("1 000%", "calc")], "d) percentage profit", "L4"),
     mcq("P2", P, "A farmer spends KES 3 000 on a batch of eggs and sells them all for KES 2 400. Which is right?",
-        [("A loss of 25%", "M2"), ("A profit of 20%", "calc"), ("A loss of 80%", "M2"), ("A loss of 20%", None)], "d) percentage loss", "L4"),
+        [("A loss of 25%", "M2"), ("A loss of 20%", None), ("A profit of 20%", "calc"), ("A loss of 80%", "M2")], "d) percentage loss", "L4"),
     # ---- Section 4: currency (L5, L6)
     mcq("X1", P, "A bureau in Mombasa buys US dollars at KES 120 per USD and sells them at KES 125 per USD. A visitor sells USD 60 to the bureau. How many shillings (KES) does she get?",
         [("7 500", "M6"), ("2", "M7"), ("7 200", None), ("180", "calc")], "e) convert currencies using exchange rates", "L5"),
     mcq("X2", P, "At the same bureau (buys at KES 120, sells at KES 125 per USD), a learner buys US dollars with KES 6 000. How many dollars does he get?",
-        [("USD 50", "M6"), ("about USD 0.02", "M7"), ("USD 48", None), ("USD 750 000", "M7")], "e) convert currencies (reverse conversion)", "L6"),
+        [("USD 48", None), ("USD 50", "M6"), ("about USD 0.02", "M7"), ("USD 750 000", "M7")], "e) convert currencies (reverse conversion)", "L6"),
     mcq("X3", P, "At the same bureau, Juma sells USD 100 and at once uses all the shillings to buy dollars back. How many dollars does he get back?",
-        [("USD 100, the same money both ways", "M9"), ("USD 96, fewer than he started with", None),
-         ("about USD 104, more than he started with", "M6"), ("USD 4, the bureau’s share", "calc")], "e) convert currencies (round trip)", "L6"),
+        [("USD 100, the same money both ways", "M9"), ("about USD 104, more than he started with", "M6"),
+         ("USD 4, the bureau’s share", "calc"), ("USD 96, fewer than he started with", None)], "e) convert currencies (round trip)", "L6"),
     # ---- Section 5: always / sometimes / never
     dict(code="S1", kind="asn", paper=P, stem="A bigger percentage discount gives a lower price to pay.", ans="Sometimes", wrong="M1",
          outcome="Understanding check (b)", lessons="L2"),
@@ -81,9 +81,9 @@ ITEMS = [
 ]
 SECTIONS_ESS = [("Budgets", ["B1", "B2"]), ("Discounts and Commission", ["D1", "D2", "K1", "K2"]), ("Profit and Loss", ["P1", "P2"]),
                 ("Changing Money", ["X1", "X2", "X3"]), ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]), ("Who Is Right?", ["W1", "W2"])]
-NUM = {"B1": [4000, 5000, 4600, 400], "D2": [180, 1185, 1380, 1020], "K1": [120, 1200, 41200, 12000],
-       "P1": [25, 20, 125, 1000], "P2": [-25, 20, -80, -20], "X1": [7500, 2, 7200, 180], "X2": [50, 125 / 6000, 48, 750000],
-       "X3": [100, 96, 104, 4]}
+NUM = {"B1": [4600, 4000, 5000, 400], "D2": [180, 1020, 1185, 1380], "K1": [120, 41200, 1200, 12000],
+       "P1": [20, 125, 25, 1000], "P2": [-25, -20, 20, -80], "X1": [7500, 2, 7200, 180], "X2": [48, 50, 125 / 6000, 750000],
+       "X3": [100, 104, 4, 96]}
 
 
 def extra():

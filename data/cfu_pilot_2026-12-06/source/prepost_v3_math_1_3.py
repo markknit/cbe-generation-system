@@ -39,7 +39,7 @@ ITEMS = [
     mcq("I1", "both", "A rectangular plot is x metres wide. It is 5 metres longer than it is wide. Which expression gives its area in square metres?",
         [("5x²", "M8"), ("x² + 5", "M2"), ("x² + 5x", None), ("4x + 10", "calc")], "1.3 a", "L1"),
     mcq("I2", "both", "(x + 3)² = ?",
-        [("x² + 6x + 9", None), ("x² + 9", "M1"), ("2x + 6", "M2"), ("x² + 12x + 9", "calc")], "1.3 b, c", "L2"),
+        [("x² + 9", "M1"), ("x² + 6x + 9", None), ("2x + 6", "M2"), ("x² + 12x + 9", "calc")], "1.3 b, c", "L2"),
     mcq("I3", "both", "Which working gives the correct answer to I2?",
         [("(x + 3)² = x² + 3² = x² + 9", "M1"), ("(x + 3)² = x² + 2 × 3 = x² + 6", "M2"),
          ("(x + 3)² = 2 × (x + 3) = 2x + 6", "M2"), ("(x + 3)(x + 3) = x² + 6x + 9", None)], "1.3 b, c", "L2"),
@@ -50,31 +50,31 @@ ITEMS = [
     mcq("I6", "core", "Factorise  x² − 49.",
         [("(x − 7)²", "M4"), ("(x − 7)(x + 7)", None), ("(x + 7)²", "M4"), ("(x − 49)(x + 1)", "M3")], "1.3 b, d", "L3"),
     mcq("I7", "core", "Use a² − b² = (a − b)(a + b) to work out 52² − 48².",
-        [("16", "M4"), ("400", None), ("4", "M4"), ("10 000", "M4")], "1.3 c", "L3"),
+        [("400", None), ("16", "M4"), ("4", "M4"), ("10 000", "M4")], "1.3 c", "L3"),
     mcq("I8", "core", "Factorise  x² + 2x − 15.",
         [("(x − 5)(x + 3)", "M3"), ("(x + 5)(x + 3)", "M3"), ("(x + 5)(x − 3)", None), ("(x − 15)(x + 1)", "M3")], "1.3 d", "L4"),
     tf("I9", "ess", "Decide whether each statement is True or False.",
        [("(x + 2)(x + 3) = x² + 5x + 6", "T", "M2"), ("(x + 4)² = x² + 16", "F", "M1"),
         ("x² − 25 = (x − 5)(x + 5)", "T", "M4"), ("The solutions of (x − 1)(x + 6) = 0 are x = 1 and x = 6", "F", "M5")], "1.3 b, c, f", "L2–L4, L6"),
     mcq("E1", "both", "The solutions of (x + 4)(x − 3) = 0 are",
-        [("x = −4 or x = 3", None), ("x = 4 or x = −3", "M5"), ("x = −4 only", "M7"), ("x = 4 or x = 3", "M5")], "1.3 f", "L6"),
+        [("x = 4 or x = −3", "M5"), ("x = −4 or x = 3", None), ("x = −4 only", "M7"), ("x = 4 or x = 3", "M5")], "1.3 f", "L6"),
     mcq("E2", "both", "A tray holds 45 mandazi in rows. There are x rows and 4 more columns than rows. Which equation is correct?",
-        [("x² + 4 = 45", "M2"), ("4x² = 45", "M8"), ("x + (x + 4) = 45", "calc"), ("x² + 4x = 45", None)], "1.3 e, g", "L7"),
+        [("x² + 4x = 45", None), ("x² + 4 = 45", "M2"), ("4x² = 45", "M8"), ("x + (x + 4) = 45", "calc")], "1.3 e, g", "L7"),
     mcq("E3", "both", "A rectangle has width w metres and length (w + 2) metres. Its area is 24 square metres, and (w + 6)(w − 4) = 0. What is the width?",
-        [("4 m", None), ("6 m", "M5"), ("4 m or −6 m", "M7"), ("−6 m", "M7")], "1.3 f, g", "L6, L7"),
+        [("6 m", "M5"), ("4 m or −6 m", "M7"), ("−6 m", "M7"), ("4 m", None)], "1.3 f, g", "L6, L7"),
     mcq("E4", "core", "The solutions of x² − 5x + 6 = 0 are",
-        [("x = −2 or x = −3", "M5"), ("x = 6 or x = −1", "M3"), ("x = 2 only", "M7"), ("x = 2 or x = 3", None)], "1.3 f", "L6"),
+        [("x = −2 or x = −3", "M5"), ("x = 6 or x = −1", "M3"), ("x = 2 or x = 3", None), ("x = 2 only", "M7")], "1.3 f", "L6"),
     mcq("E5", "core", "A path of width w metres goes all round a plot that is 12 m long and 8 m wide. Which expression gives the length of the outer rectangle in metres?",
-        [("12 + 2w", None), ("12 + w", "M8"), ("12 + 2 \u00d7 8", "calc"), ("12w", "M8")], "1.3 e, g", "L7"),
+        [("12 + w", "M8"), ("12 + 2 \u00d7 8", "calc"), ("12w", "M8"), ("12 + 2w", None)], "1.3 e, g", "L7"),
     mcq("E6", "ess", "Factorise  3x² + 6x.",
-        [("x(3x + 6)", "M9"), ("3x(x + 2)", None), ("3(x² + 2x)", "M9"), ("3x(x + 6)", "M9")], "1.3 d", "L5"),
+        [("x(3x + 6)", "M9"), ("3(x² + 2x)", "M9"), ("3x(x + 2)", None), ("3x(x + 6)", "M9")], "1.3 d", "L5"),
     asn("S1", "both", "For any numbers a and b, (a + b)² = a² + b².", "Sometimes", "M1", "Understanding check (1.3 b)", "L2"),
     asn("S2", "core", "For any numbers a and b, (a + b)(a − b) = a² − b².", "Always", "M4", "Understanding check (1.3 b)", "L3"),
     asn("S3", "both", "If two numbers multiply to give 0, then at least one of them is 0.", "Always", "M6", "Understanding check (1.3 f)", "L6"),
     asn("S4", "core", "A quadratic equation has two different solutions.", "Sometimes", "M7", "Understanding check (1.3 f)", "L6"),
     asn("S5", "ess", "The width of a rectangle can be a negative solution of an equation.", "Never", "M7", "Understanding check (1.3 g)", "L6, L7"),
     mcq("W1", "both", "Who is right?",
-        [("Wanjiru", "M6"), ("Otieno", None), ("Both of them", "M6"), ("Neither of them", "calc")], "1.3 f", "L6"),
+        [("Otieno", None), ("Wanjiru", "M6"), ("Both of them", "M6"), ("Neither of them", "calc")], "1.3 f", "L6"),
     w2("1.3 f", "L6"),
 ]
 
@@ -92,7 +92,7 @@ PAPERS = {
         ("Quadratic Equations", ["E1", "E2", "E3"]),
         ("Always, Sometimes or Never True?", ["S1", "S3", "S5"]), ("Who Is Right?", ["W1", "W2"])])}
 
-NUM = {"I7": [16, 400, 4, 10000]}
+NUM = {"I7": [400, 16, 4, 10000]}
 
 def check():
     xs = range(-10, 11)

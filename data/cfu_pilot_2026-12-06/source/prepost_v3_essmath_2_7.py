@@ -55,21 +55,21 @@ ITEMS = [
                 ("The capacity of a container can be found from its outside measurements alone.", "F", "M2")],
          outcome="a) units; b), c) frustums; d) capacity in real life", lessons="L1, L6, L7"),
     mcq("U1", P, "A water tank holds 2.5 m³. How many litres is that?",
-        [("250 L", "M1"), ("2 500 L", None), ("25 000 L", "calc"), ("2 500 000 L", "M1")],
+        [("250 L", "M1"), ("25 000 L", "calc"), ("2 500 000 L", "M1"), ("2 500 L", None)],
         "a) volume and capacity units", "L1"),
     mcq("C1", P, "A cone has base radius 7 cm, vertical height 24 cm and slant height 25 cm. What is its volume?   " + PI,
         [("1 283⅓ cm³", "M4"), ("3 696 cm³", "M3"), ("1 232 cm³", None), ("176 cm³", "calc")],
         "a) volume of cones", "L2"),
     mcq("P1", P, "A pyramid has a square base of side 6 cm. Its vertical height is 4 cm and each triangular face has a height of 5 cm. What is its volume?",
-        [("48 cm³", None), ("60 cm³", "M4"), ("144 cm³", "M3"), ("8 cm³", "calc")],
+        [("60 cm³", "M4"), ("48 cm³", None), ("144 cm³", "M3"), ("8 cm³", "calc")],
         "a) volume of pyramids", "L3"),
     mcq("R1", P, "Inside, a pyramid-shaped container has a rectangular base 30 cm by 20 cm and a vertical height of 25 cm. What is its capacity?",
         [("15 L", "M3"), ("50 L", "M1"), ("0.5 L", "M1"), ("5 L", None)],
         "a) capacity of pyramids", "L3"),
     # ---- Section 2: frustums (L4 to L6)
     mcq("F1", P, "A frustum of a cone has end radii 6 cm and 3 cm and a vertical height of 7 cm. Which working gives its volume?",
-        [("π × 7 × (6² + 3²) ÷ 2", "M5"), ("(π × 7 ÷ 3) × (6 − 3)²", "M5"),
-         ("(π × 7 ÷ 3) × (6² + 6 × 3 + 3²)", None), ("(π × 7 ÷ 3) × (12² + 12 × 6 + 6²)", "M6")],
+        [("π × 7 × (6² + 3²) ÷ 2", "M5"), ("(π × 7 ÷ 3) × (6² + 6 × 3 + 3²)", None),
+         ("(π × 7 ÷ 3) × (6 − 3)²", "M5"), ("(π × 7 ÷ 3) × (12² + 12 × 6 + 6²)", "M6")],
         "b) volume of a frustum of a cone", "L4"),
     mcq("F2", P, "A frustum of a square pyramid has a 10 cm square bottom, a 4 cm square top and a vertical height of 6 cm. Use V = (h ÷ 3) × (A₁ + A₂ + √(A₁ × A₂)). What is its volume?",
         [("312 cm³", None), ("232 cm³", "M5"), ("348 cm³", "M5"), ("936 cm³", "M3")],
@@ -79,14 +79,14 @@ ITEMS = [
         "a), d) similar models (scale)", "L7, L8"),
     # ---- Section 3: using volume and capacity (L5, L9, L10)
     mcq("A1", P, "In Machakos, a tank’s inside volume is 2 000 L. It is filled only to 80%. Water flows in at 40 L a minute. How long does it take to fill to that level from empty?",
-        [("50 minutes", "M2"), ("40 minutes", None), ("10 minutes", "calc"), ("64 000 minutes", "calc")],
+        [("50 minutes", "M2"), ("10 minutes", "calc"), ("40 minutes", None), ("64 000 minutes", "calc")],
         "d) apply capacity in real life (usable fill)", "L10"),
     mcq("A2", P, "A bucket’s rim measures 30 cm across from the outside. The wall is 0.5 cm thick. Which radius should a capacity estimate use?",
-        [("15 cm", "M2"), ("29 cm", "M6"), ("14.5 cm", None), ("14 cm", "calc")],
+        [("14.5 cm", None), ("15 cm", "M2"), ("29 cm", "M6"), ("14 cm", "calc")],
         "d) apply capacity in real life (inside measurements)", "L5"),
     mcq("D1", P, "A group report in Embu shows one photo of a finished paper cone model, with its ID and the date. What does the photo show?",
-        [("That a model like this existed then", None), ("That every learner in the group built it", "M9"),
-         ("That it holds exactly its calculated capacity", "M2"), ("That every step was done correctly", "M9")],
+        [("That every learner in the group built it", "M9"), ("That it holds exactly its calculated capacity", "M2"),
+         ("That a model like this existed then", None), ("That every step was done correctly", "M9")],
         "d), e) records of model making", "L9"),
     # ---- Section 4: always / sometimes / never
     dict(code="S1", kind="asn", paper=P, stem="The volume of a cone is one third of the volume of a cylinder.", ans="Sometimes", wrong="M3",
@@ -97,14 +97,14 @@ ITEMS = [
          outcome="Understanding check (a)", lessons="L3"),
     # ---- Section 5: who is right (the unit phenomenon)
     mcq("W1", P, "Who is right?",
-        [("Achieng", "M2"), ("Kiprotich", None), ("Both of them", "M2"), ("Neither of them", "calc")], "a), d) outside volume is not usable capacity (the unit phenomenon)", "L1"),
+        [("Kiprotich", None), ("Achieng", "M2"), ("Both of them", "M2"), ("Neither of them", "calc")], "a), d) outside volume is not usable capacity (the unit phenomenon)", "L1"),
     dict(code="W2", kind="w2", paper=P, outcome="a), d) outside volume is not usable capacity (the unit phenomenon)", lessons="L1, L5"),
 ]
 SECTIONS_ESS = [("Units, Cones and Pyramids", ["T1", "U1", "C1", "P1", "R1"]), ("Frustums and Similar Models", ["F1", "F2", "K1"]),
                 ("Using Volume and Capacity", ["A1", "A2", "D1"]), ("Always, Sometimes or Never True?", ["S1", "S2", "S3"]),
                 ("Who Is Right?", ["W1", "W2"])]
-NUM = {"U1": [250, 2500, 25000, 2500000], "C1": [F(3850, 3), 3696, 1232, 176], "P1": [48, 60, 144, 8], "R1": [15, 50, 0.5, 5],
-       "F2": [312, 232, 348, 936], "K1": [200, 400, 1000, 800], "A1": [50, 40, 10, 64000], "A2": [15, 29, 14.5, 14]}
+NUM = {"U1": [250, 25000, 2500000, 2500], "C1": [F(3850, 3), 3696, 1232, 176], "P1": [60, 48, 144, 8], "R1": [15, 50, 0.5, 5],
+       "F2": [312, 232, 348, 936], "K1": [200, 400, 1000, 800], "A1": [50, 10, 40, 64000], "A2": [14.5, 15, 29, 14]}
 PI7 = F(22, 7)
 
 

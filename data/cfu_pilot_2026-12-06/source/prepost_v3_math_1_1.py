@@ -39,12 +39,12 @@ CODES = [
 
 ITEMS = [
     mcq("I1", "both", "Which of these numbers is irrational?",
-        [("0.333…", "M1"), ("22/7", "M2"), ("√5", None), ("√49", "M3")], "1.1 b", "L1, L3"),
+        [("√5", None), ("0.333…", "M1"), ("22/7", "M2"), ("√49", "M3")], "1.1 b", "L1, L3"),
     mcq("I2", "both", "The decimal 0.4545… repeats the digits 45 for ever. Which statement is correct?",
-        [("It is irrational, because it never ends", "M1"), ("It is rational: it is the fraction 5/11", None),
-         ("It is not a real number, because it never ends", "M1"), ("It is irrational, because it is not a whole number", "M4")], "1.1 b", "L3"),
+        [("It is irrational, because it never ends", "M1"), ("It is not a real number, because it never ends", "M1"),
+         ("It is irrational, because it is not a whole number", "M4"), ("It is rational: it is the fraction 5/11", None)], "1.1 b", "L3"),
     mcq("I3", "core", "Which list has only prime numbers?",
-        [("2, 7, 11", None), ("3, 5, 9", "M5"), ("1, 3, 7", "M5"), ("5, 11, 15", "M5")], "1.1 a", "L2"),
+        [("3, 5, 9", "M5"), ("1, 3, 7", "M5"), ("2, 7, 11", None), ("5, 11, 15", "M5")], "1.1 a", "L2"),
     mcq("I4", "both", "√12 lies between which two whole numbers?",
         [("3 and 4", None), ("6 and 7", "M3"), ("12 and 13", "calc"), ("2 and 3", "calc")], "1.1 b", "L4"),
     mcq("I5", "core", "Which statement about −7 is correct?",
@@ -52,24 +52,24 @@ ITEMS = [
          ("It is irrational, because it is negative", "M4"), ("It is a whole number and a rational number", "M4")], "1.1 b", "L2"),
     mcq("I6", "both", "Which statement about 22/7 is correct?",
         [("It is irrational, because π is irrational", "M2"), ("It is exactly equal to π", "M2"),
-         ("It is irrational, because its decimal is very long", "M1"), ("It is rational and only close to π", None)], "1.1 b", "L1, L3"),
+         ("It is rational and only close to π", None), ("It is irrational, because its decimal is very long", "M1")], "1.1 b", "L1, L3"),
     tf("I7", "ess", "Decide whether each statement is True or False.",
        [("−5 is a rational number", "T", "M4"), ("√9 is an irrational number", "F", "M3"),
         ("π is exactly equal to 22/7", "F", "M2"), ("0.7777… is a rational number", "T", "M1")], "1.1 b", "L2, L3"),
     mcq("R1", "both", "The reciprocal of 0.25 is",
         [("−4", "M6"), ("4", None), ("40", "calc"), ("0.75", "calc")], "1.1 c", "L5"),
     mcq("R2", "both", "The reciprocal of 3/4 is",
-        [("1/3", "M7"), ("−4/3", "M6"), ("4/3", None), ("7/4", "calc")], "1.1 c", "L5"),
+        [("1/3", "M7"), ("−4/3", "M6"), ("7/4", "calc"), ("4/3", None)], "1.1 c", "L5"),
     mcq("R3", "both", "Which working gives the correct answer to R2?",
-        [("1 ÷ 3/4 = 1/3", "M7"), ("1 ÷ 3/4 = −3/4", "M6"), ("1 ÷ 3/4 = 1 − 3/4 = 1/4", "calc"), ("1 ÷ 3/4 = 1 × 4/3", None)], "1.1 c", "L5"),
+        [("1 ÷ 3/4 = 1/3", "M7"), ("1 ÷ 3/4 = −3/4", "M6"), ("1 ÷ 3/4 = 1 × 4/3", None), ("1 ÷ 3/4 = 1 − 3/4 = 1/4", "calc")], "1.1 c", "L5"),
     mcq("R4", "both", "A trader has 5 litres of cooking oil. She fills small bottles that each hold 1/4 litre. How many bottles can she fill?",
-        [("20", None), ("1.25", "M8"), ("9", "calc"), ("25", "calc")], "1.1 e", "L8"),
+        [("1.25", "M8"), ("9", "calc"), ("25", "calc"), ("20", None)], "1.1 e", "L8"),
     mcq("R5", "core", "The reciprocal of 2.5 is",
-        [("0.2", "M7"), ("−2.5", "M6"), ("0.4", None), ("1.5", "calc")], "1.1 c", "L5"),
+        [("0.4", None), ("0.2", "M7"), ("−2.5", "M6"), ("1.5", "calc")], "1.1 c", "L5"),
     mcq("R6", "core", "The reciprocal of π is",
-        [("1/π", None), ("−π", "M6"), ("7/22", "M2"), ("π²", "calc")], "1.1 c", "L5"),
+        [("−π", "M6"), ("7/22", "M2"), ("π²", "calc"), ("1/π", None)], "1.1 c", "L5"),
     mcq("R7", "core", "Which expression has the same value as 6 ÷ 3/4?",
-        [("6 × 3/4", "M8"), ("6 ÷ 3 ÷ 4", "M7"), ("6 − 3/4", "calc"), ("6 × 4/3", None)], "1.1 e", "L8"),
+        [("6 × 4/3", None), ("6 × 3/4", "M8"), ("6 ÷ 3 ÷ 4", "M7"), ("6 − 3/4", "calc")], "1.1 e", "L8"),
     mcq("R8", "ess", "The reciprocal of 1 is",
         [("0", "M9"), ("−1", "M6"), ("1", None), ("2", "calc")], "1.1 c", "L5"),
     asn("S1", "both", "A decimal that goes on for ever is irrational.", "Sometimes", "M1", "Understanding check (1.1 b)", "L3"),
@@ -94,7 +94,7 @@ PAPERS = {
         ("Number Types", ["I1", "I2", "I4", "I6", "I7"]), ("Reciprocals", ["R1", "R2", "R3", "R4", "R8"]),
         ("Always, Sometimes or Never True?", ["S1", "S3", "S5"]), ("Who Is Right?", ["W1", "W2"])])}
 
-NUM = {"R1": [-4, 4, 40, 0.75], "R2": [1 / 3, -4 / 3, 4 / 3, 7 / 4], "R4": [20, 1.25, 9, 25], "R5": [0.2, -2.5, 0.4, 1.5], "R8": [0, -1, 1, 2]}
+NUM = {"R1": [-4, 4, 40, 0.75], "R2": [1 / 3, -4 / 3, 7 / 4, 4 / 3], "R4": [1.25, 9, 25, 20], "R5": [0.4, 0.2, -2.5, 1.5], "R8": [0, -1, 1, 2]}
 
 def check():
     assert F(45, 99) == F(5, 11) and str(F(5, 11).limit_denominator()) == "5/11"

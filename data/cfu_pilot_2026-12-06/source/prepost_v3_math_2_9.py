@@ -30,17 +30,17 @@ ITEMS = [
     mcq("I1", "both", "A boda-boda rider rides 6 km east from home to a market, then rides 6 km back home along the same road. What is the total distance he rode, and what is his displacement from home at the end?",
         [("Distance 6 km, displacement 6 km", "calc"), ("Distance 0 km, displacement 12 km", "M1"), ("Distance 12 km, displacement 0 km", None), ("Distance 12 km, displacement 12 km", "M1")], "2.9 a", "L1–L2"),
     mcq("I2", "both", "A learner runs 100 m in 20 seconds at a steady speed. What is her speed in metres per second (m/s)?",
-        [("5 m/s", None), ("0.2 m/s", "M2"), ("2 000 m/s", "M2"), ("80 m/s", "calc")], "2.9 b", "L2–L3"),
+        [("0.2 m/s", "M2"), ("2 000 m/s", "M2"), ("80 m/s", "calc"), ("5 m/s", None)], "2.9 b", "L2–L3"),
     mcq("I3", "both", "Which working gives the correct answer to I2?",
-        [("speed = time ÷ distance = 20 ÷ 100", "M2"), ("speed = distance × time = 100 × 20", "M2"), ("speed = distance − time = 100 − 20", "calc"), ("speed = distance ÷ time = 100 ÷ 20", None)], "2.9 b", "L2–L3"),
+        [("speed = distance ÷ time = 100 ÷ 20", None), ("speed = time ÷ distance = 20 ÷ 100", "M2"), ("speed = distance × time = 100 × 20", "M2"), ("speed = distance − time = 100 − 20", "calc")], "2.9 b", "L2–L3"),
     mcq("I4", "both", "A matatu travels 30 km in 30 minutes at a steady speed. What is its speed in kilometres per hour (km/h)?",
         [("1 km/h", "M3"), ("60 km/h", None), ("900 km/h", "M3"), ("15 km/h", "calc")], "2.9 b", "L3, L13"),
     mcq("I5", "both", "A bus speeds up steadily from rest to 20 m/s in 10 seconds. What is its acceleration?",
-        [("0.5 m/s²", "M2"), ("10 m/s²", "calc"), ("2 m/s²", None), ("20 m/s²", "M9")], "2.9 b", "L3"),
+        [("2 m/s²", None), ("0.5 m/s²", "M2"), ("10 m/s²", "calc"), ("20 m/s²", "M9")], "2.9 b", "L3"),
     mcq("I6", "core", "A car slows down steadily from 20 m/s to rest in 5 seconds. What is its acceleration?",
-        [("−4 m/s²", None), ("4 m/s²", "M4"), ("−0.25 m/s²", "M2"), ("−100 m/s²", "M2")], "2.9 b", "L3"),
+        [("4 m/s²", "M4"), ("−0.25 m/s²", "M2"), ("−100 m/s²", "M2"), ("−4 m/s²", None)], "2.9 b", "L3"),
     mcq("I7", "ess", "A runner’s speed changes steadily from 2 m/s to 14 m/s in 4 seconds. What is her acceleration?",
-        [("12 m/s²", "M2"), ("3 m/s²", None), ("1/3 m/s²", "M2"), ("14 m/s²", "M9")], "2.9 b", "L3"),
+        [("12 m/s²", "M2"), ("1/3 m/s²", "M2"), ("14 m/s²", "M9"), ("3 m/s²", None)], "2.9 b", "L3"),
     tf("I8", "ess", "Decide whether each statement is True or False.",
        [("A runner who runs one full lap of a 400 m track and stops at the start has run a distance of 400 m.", "T", "M1"),
         ("A car that travels 90 km in 3 hours has an average speed of 270 km/h.", "F", "M2"),
@@ -48,20 +48,20 @@ ITEMS = [
         ("A cyclist who rides 12 km in 30 minutes has an average speed of 6 km/h.", "F", "M3")], "2.9 a, b", "L1–L3"),
     # ---- Section: graphs
     mcq("I9", "both", "A matatu’s displacement from Nakuru is 0 km at 0 minutes, 6 km at 10 minutes, 10 km at 20 minutes and 12 km at 30 minutes. The points are joined by straight lines on a displacement–time graph. In which 10-minute period was the matatu moving fastest?",
-        [("0 to 10 minutes", None), ("10 to 20 minutes", "calc"), ("20 to 30 minutes", "M6"), ("It moved at the same speed throughout", "M6")], "2.9 d", "L4–L7"),
+        [("10 to 20 minutes", "calc"), ("20 to 30 minutes", "M6"), ("0 to 10 minutes", None), ("It moved at the same speed throughout", "M6")], "2.9 d", "L4–L7"),
     mcq("I10", "core", "On a displacement–time graph, a straight line passes through the points (20 min, 12 km) and (40 min, 22 km). What is the velocity, in km per minute, from the gradient of this line?",
-        [("0.25 km/min", "calc"), ("0.5 km/min", None), ("0.55 km/min", "M6"), ("2 km/min", "M2")], "2.9 d", "L6"),
+        [("0.5 km/min", None), ("0.25 km/min", "calc"), ("0.55 km/min", "M6"), ("2 km/min", "M2")], "2.9 d", "L6"),
     mcq("I11", "core", "Which part of a velocity–time graph gives the acceleration of a body?",
-        [("The area under the line", "M6"), ("The height of the line at the end", "M9"), ("The total time shown on the graph", "calc"), ("Its gradient (steepness)", None)], "2.9 f", "L9"),
+        [("The area under the line", "M6"), ("Its gradient (steepness)", None), ("The height of the line at the end", "M9"), ("The total time shown on the graph", "calc")], "2.9 f", "L9"),
     mcq("I12", "core", "A velocity–time graph rises steadily from 0 m/s to 12 m/s in 4 seconds, then stays at 12 m/s for 6 seconds. How far does the body travel in the 10 seconds?",
         [("12 m", "M6"), ("72 m", "M7"), ("96 m", None), ("120 m", "M7")], "2.9 f", "L10"),
     # ---- Section: relative speed
     mcq("I13", "both", "A car travelling at 90 km/h follows a bus travelling at 60 km/h in the same direction on a straight road. At what rate is the car closing the gap, in km/h?",
-        [("150 km/h", "M8"), ("15 km/h", "calc"), ("60 km/h", "calc"), ("30 km/h", None)], "2.9 g", "L11"),
+        [("150 km/h", "M8"), ("30 km/h", None), ("15 km/h", "calc"), ("60 km/h", "calc")], "2.9 g", "L11"),
     mcq("I14", "core", "A cyclist and a walker start 40 m apart and move towards each other along a path, the cyclist at 6 m/s and the walker at 2 m/s. After how many seconds do they meet?",
-        [("5 s", None), ("10 s", "M8"), ("20 s", "calc"), ("2 s", "calc")], "2.9 g", "L11"),
+        [("10 s", "M8"), ("20 s", "calc"), ("2 s", "calc"), ("5 s", None)], "2.9 g", "L11"),
     mcq("I15", "ess", "A car travelling at 50 km/h and a lorry travelling at 40 km/h drive towards each other on a straight road. At what rate are they closing the gap between them?",
-        [("10 km/h", "M8"), ("45 km/h", "calc"), ("90 km/h", None), ("2 000 km/h", "M2")], "2.9 g", "L11"),
+        [("10 km/h", "M8"), ("45 km/h", "calc"), ("2 000 km/h", "M2"), ("90 km/h", None)], "2.9 g", "L11"),
     # ---- Always / Sometimes / Never
     asn("S1", "both", "The distance travelled by a body is the same as its displacement.", "Sometimes", "M1", "Understanding check (2.9 a)", "L1"),
     asn("S2", "both", "A body moving at a constant velocity in a straight line has zero acceleration.", "Always", "M9", "Understanding check (2.9 b)", "L3, L9"),
@@ -84,8 +84,8 @@ SECTIONS_ESS = [("Distance, Speed and Acceleration", ["I1", "I2", "I3", "I4", "I
                 ("Always, Sometimes or Never True?", ["S1", "S2", "S5"]),
                 ("Who Is Right?", ["W1", "W2"])]
 
-NUM = {"I2": [5, 0.2, 2000, 80], "I4": [1, 60, 900, 15], "I5": [0.5, 10, 2, 20], "I6": [-4, 4, -0.25, -100], "I7": [12, 3, 1 / 3, 14],
-       "I10": [0.25, 0.5, 0.55, 2], "I12": [12, 72, 96, 120], "I13": [150, 15, 60, 30], "I14": [5, 10, 20, 2], "I15": [10, 45, 90, 2000]}
+NUM = {"I2": [0.2, 2000, 80, 5], "I4": [1, 60, 900, 15], "I5": [2, 0.5, 10, 20], "I6": [4, -0.25, -100, -4], "I7": [12, 1 / 3, 14, 3],
+       "I10": [0.5, 0.25, 0.55, 2], "I12": [12, 72, 96, 120], "I13": [150, 30, 15, 60], "I14": [10, 20, 2, 5], "I15": [10, 45, 2000, 90]}
 
 def CHECKS():
     from fractions import Fraction as F
