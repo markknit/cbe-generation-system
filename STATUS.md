@@ -3,8 +3,9 @@
 ### IN PROGRESS — teacher-reply pass (P0 brief 20261214T175153Z-P1, resumed by 20261215T001039Z-P1)
 
 Progress list for a fresh run (change logs in `data/teacher_replies_2026-12-14/`). Do NOT run `scripts/reletter/run_pass.sh`.
-- DONE (committed): r3 #2 CFU timing paragraph `b91c0b81`; Physics `98d99ff2`; Maths lesson plans + r3 #6 `cf004a04`; Biology lesson plans part 1 `e10543d7`.
-- NEXT: Biology CFUs/tests (BIO-N-02, -N-11, -N-14, -N-16, -N-24, r3 #3) + ITEMS_bio.md; Chemistry (55 LP edits uncommitted, not rendered? check; Mark #1-#6, r1 verify, KICD numbering) + ITEMS_chem.md; Maths pre/post sketches + column vectors (r3 #8, `prepost_math_figures.py` unfinished) and r3 #7; r3 #1; full checks; review subagent; STATUS session log.
+- DONE (committed): r3 #2 CFU timing paragraph `b91c0b81`; Physics `98d99ff2`; Maths lesson plans + r3 #6 `cf004a04`; Biology lesson plans part 1 `e10543d7`; Chemistry part 1 (Mark #1-#5, REAGENT-03/10/11, N-01/02, r3 #4) `8bbb916e`. Mark #6 KICD numbering: verified already correct (2.1 Acids and Bases, 2.2 Salts in data, folders, quizzes, CFUs, pre/post guides); no change.
+- IN PROGRESS (workers, uncommitted): Chemistry rest (CHEM-01, r1 verify, r2 no-answer items, ITEMS_chem.md); Biology CFU/tests (BIO-N-02/-N-11/-N-14/-N-16/-N-24, r3 #3, ITEMS_bio.md); Maths pre/post sketches + column vectors (r3 #8) + r3 #7 (ITEMS_maths_pp.md). Biology pre/post sets and Maths BuildLogs in the tree are rebuilds from these workers.
+- NEXT: r3 #1 check; full checks; review subagent; STATUS session log; report.
 
 ### 2026-12-13 — P0 brief 20261213T070127Z-P1: content fixes in the new units (no model calls)
 
