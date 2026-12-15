@@ -94,3 +94,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Biology/SS1.3_Cell_Structure_and_Specialisation](reletter_20261215/units/03_Biology_SS1.3_Cell_Structure_and_Specialisation.json) | 6 | 0 | 6 | 2 | 2 | 3 |
 | [Biology/SS1.4_Chemicals_of_Life](reletter_20261215/units/04_Biology_SS1.4_Chemicals_of_Life.json) | 6 | 0 | 6 | 0 | 2 | 3 |
 | [Biology/SS2.1_Plant_Nutrition](reletter_20261215/units/05_Biology_SS2.1_Plant_Nutrition.json) | 7 | 0 | 7 | 0 | 2 | 3 |
+| [Biology/SS2.2_Plant_Transport](reletter_20261215/units/06_Biology_SS2.2_Plant_Transport.json) | 8 | 3 | 8 | 3 | 2 | 3 |
