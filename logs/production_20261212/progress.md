@@ -82,3 +82,11 @@ The production baseline is $196.123 with deck usage line 4444. The Part 2 ceilin
 | 2026-12-14 13:52 | General Science SS1.1: 7/7 checks and aid sets, 14 IDs/0 problems, six Explain CFUs, 20 aid DOCX, seven CUDA sheets/122 slides and the final L3/L7 viewed. Zero residual MAJOR. Preflight verified 771 distinct decks across 73 units. | 7 | $276.564 + pending accounting | (this unit commit) |
 | 2026-12-14 13:57 | Stage 5 completed locally. Both ZIPs contain 771 decks, 771 PDFs and 771 teacher notes across 73 units. CRC and independently rechecked SHA-256 passed. Verified all seven new KICD paths and absence of the seven old paths. Old archives retained. | 771 packaged | $276.564 + pending terminal accounting | (this package commit) |
 | 2026-12-14 14:04 | Superseded L3 author batch cancelled with zero returned usage. All workers exited. The final package review indexes the 20 inspected Part 2 PNGs and links all ten unit receipts. | 771 verified | $276.564 final | (this accounting commit) |
+
+## 2026-12-15 | P1 c365029f review revision
+
+Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for the deck and aid changes, P1 provenance, checks and visual samples. Flags are findings already present in the baseline. This run used $0 in paid model calls.
+
+| Unit | CFU deck refreshes | Lesson edits | Automated checks | Baseline flags | Visual samples | P1 papers |
+|---|---:|---:|---:|---:|---:|---:|
+| [Biology/SS1.1_Introduction_to_Biology](reletter_20261215/units/01_Biology_SS1.1_Introduction_to_Biology.json) | 1 | 0 | 2 | 0 | 2 | 3 |
