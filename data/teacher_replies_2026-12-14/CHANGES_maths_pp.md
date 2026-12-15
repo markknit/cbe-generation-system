@@ -27,3 +27,6 @@ No model/API calls. No git operations. Builders run with PYTHONPATH=/tmp/p1cfu/p
 
 ## Outputs rebuilt
 All 14 `data/pre_post_assessments/Mathematics_*_v3/` sets (builders), the 13 Core-only guides (`make_core_guides.py`) and Indices' (`prepost_v3_math_1_2.py --core-guide`); 14 `prepost_v3_math_*_codes.json`. AnswerSheet docx: byte-identical to HEAD (not in git status). Essential_Mathematics_* sets and the capture bundle: not rebuilt, not changed.
+
+## Lead follow-up (r3 #7)
+| r3 #7 | r3, "Priority 2_ Check CFU and Pre_Post Assessments.docx" | `cfu_math_2_5.py` L75 + `substrands/math_2_5.json` `prepostCheck` | "sides 13, 14 and 15 ... with 21 and 7 056 as wrong options" -> "sides 5, 5 and 6 ... with 8 (s alone) and 144 as wrong options". Field is not printed in the CFU docx/pptx (rebuild gave identical files). |

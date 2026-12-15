@@ -72,7 +72,7 @@ cfus = [
     ("16 cm, the two shorter sides added.", "M4", "adds only two sides.", '"7 plus 9" (M4).')],
    "s = (7 + 9 + 12) ÷ 2 = 14 cm.",
    "Write the three sides. Ask: \"What is the perimeter? What is s?\" Then ask one similar question with sides 6, 8 and 10.",
-   "Pre/post item A3 gives the sides 13, 14 and 15 and asks for the area, with 21 and 7 056 as wrong options. This asks for s alone, with different sides.",
+   "Pre/post item A3 gives the sides 5, 5 and 6 and asks for the area, with 8 (s alone) and 144 as wrong options. This asks for s alone, with different sides.",
    "A triangle with sides 7, 9 and 12 is valid (7 + 9 is more than 12)."),
  C(7, 'EXPLAIN', "After groups finish the Nakuru garden problem, before the gallery walk with sticky notes.", "the gallery walk",
    "For a composite shape add the parts that join and subtract the parts that are removed: 160 + 30 − 10 = 180.",
