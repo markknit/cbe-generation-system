@@ -111,3 +111,4 @@ Staged in `data/outputs/presentations_grade10_c365029f/`. See each receipt for t
 | [Essential Mathematics/SS1.3_Quadratic_Equations_I](reletter_20261215/units/20_Essential_Mathematics_SS1.3_Quadratic_Equations_I.json) | 6 | 0 | 6 | 0 | 2 | 3 |
 | [Essential Mathematics/SS2.1_Similarity_and_Enlargement](reletter_20261215/units/21_Essential_Mathematics_SS2.1_Similarity_and_Enlargement.json) | 0 | 0 | 2 | 0 | 2 | 3 |
 | [Essential Mathematics/SS2.2_Reflection](reletter_20261215/units/22_Essential_Mathematics_SS2.2_Reflection.json) | 10 | 0 | 10 | 0 | 2 | 3 |
+| [Essential Mathematics/SS2.3_Trigonometry](reletter_20261215/units/23_Essential_Mathematics_SS2.3_Trigonometry.json) | 0 | 0 | 2 | 0 | 2 | 3 |
