@@ -236,7 +236,14 @@ def check_bundle(bdir, R, schema, guide, booklet, tmp):
                 f"booklet item {b['code']} has {n_scored} scored part(s) in the key")
     pair = [it["pair_item_id"] for it in items if it["pair_item_id"]]
     R.check(len(pair) == len(set(pair)), sc, "each non-null pair_item_id once in this stage")
-    R.info(sc, "comparison_scale_id", str(key["comparison_scale_id"]) + " (null until comparability is approved)")
+    csid = key["comparison_scale_id"]
+    if csid is None:
+        R.info(sc, "comparison_scale_id", "null (until comparability is approved)")
+    else:
+        exp_id = f"cs-{key['unit_id'].rsplit('-', 1)[-1]}-{ {'essential': 'ess', 'core': 'core'}.get(key['paper_id'], key['paper_id']) }" \
+                 f"-f{key['form_version']}-k{key['key_revision']}"
+        R.check(csid == exp_id, sc, "comparison_scale_id follows the scheme cs-<unit hex>-<paper key>-f<form>-k<key revision>",
+                f"{csid} (expected {exp_id})")
 
     # ---- layout geometry and binding
     R.check([p["page_index"] for p in lay["pages"]] == list(range(1, lay["page_count"] + 1)), sc,

@@ -12,7 +12,9 @@ Writes, per stage, data/pre_post_assessments/<unit_id>/capture/<paper_id>/<stage
   fixtures/blank-set.pdf  fixtures/marked-set.pdf  fixtures/expected-results.{json,csv}  fixtures/booklet-codes.json
 
 Run from the repo root with the SYSTEM python (it has reportlab's QR encoder; the venv does not):
-  /usr/bin/python3 -I scripts/prepost_capture/build_bundle.py [--replace-unissued | --fixtures-only]
+  /usr/bin/python3 -I scripts/prepost_capture/build_bundle.py [--replace-unissued | --fixtures-only | --key-only]
+--key-only rewrites only key.json (e.g. comparison_scale_id from APPROVED_SCALES) and SHA256SUMS of existing bundles,
+and refuses if the items read from the sources differ from the existing key.
 An existing bundle is never overwritten unless --replace-unissued is given (only while nothing is issued).
 --fixtures-only rewrites only fixtures/marked-set.pdf and fixtures/expected-results.{json,csv} of existing bundles,
 reusing each fixture's booklet code from fixtures/booklet-codes.json; the answer sheet, key, layout, SHA256SUMS,
@@ -36,6 +38,30 @@ UNIT_ID = "ARES-U-C1DF7840"     # permanent unit ID (contract R2) of module essm
 PAPER_ID = "essential"          # the set's only paper (the engine's paper key is "ess", its name "Essential")
 FORM_VERSION = 1
 KEY_REVISION = 2                # re-lettered 2026-12-15 (P0 brief 20261214T035603Z-P1); 1 = Teacher Guide v3 as committed in 6c7b605a / 0a46dc5a
+PAPER_KEY = "ess"               # the pre/post engine's short paper key for PAPER_ID (engine papers: "core", "ess")
+
+# comparison_scale_id (key.json). A shared, reviewed scale ID declares that paper-level scores of the stages carrying it
+# may be compared; it stays null until comparability is approved. Scheme (P1, 2026-12-16; the capture spec and CONTRACT
+# define none):  cs-<unit hex>-<paper key>-f<form_version>-k<key_revision>, e.g. cs-C1DF7840-ess-f1-k2.
+# Same ID on PRE and POST of one form_version only when they are the SAME items, options, keys and points (check_bundle
+# checks that). key_revision is part of the ID: a re-keyed form needs a new approval, and results scored under
+# different revisions are never compared (rescore both under the newer one first).
+APPROVED_SCALES = {
+    # (form_version, key_revision): approval record
+    (1, 2): "Mark 2026-12-15 (P1 report 20261215T195715Z-P1 recommendation), P0 brief 20261216T065048Z-P1",
+}
+
+
+def comparison_scale_id(unit_id, paper_key, form_version, key_revision):
+    return f"cs-{unit_id.rsplit('-', 1)[-1]}-{paper_key}-f{form_version}-k{key_revision}"
+
+
+def approved_scale_id():
+    if (FORM_VERSION, KEY_REVISION) not in APPROVED_SCALES:
+        return None
+    sid = comparison_scale_id(UNIT_ID, PAPER_KEY, FORM_VERSION, KEY_REVISION)
+    assert len(sid) <= 24, sid      # capture schema $defs/id: ^[A-Za-z0-9][A-Za-z0-9_-]{0,23}$
+    return sid
 TITLE = "Indices · Essential Mathematics · Answer sheet"
 SUBTITLE = "Grade 10 Essential Mathematics · Sub-Strand 1.2 Indices"
 OBJ = "KICD-EM-1-2-"            # + outcome letter a..d (KICD Sub-Strand 1.2 outcomes, as in the Teacher Guide map)
@@ -345,10 +371,41 @@ def sha(p):
         return hashlib.sha256(f.read()).hexdigest()
 
 
+def write_key(out, key):
+    with open(os.path.join(out, "key.json"), "w", encoding="utf-8") as f:
+        json.dump(key, f, ensure_ascii=False, indent=1); f.write("\n")
+
+
+def write_sums(out):
+    with open(os.path.join(out, "SHA256SUMS"), "w") as f:
+        for n in ("answer-sheet.pdf", "answer-sheet.docx", "key.json", "layout.json"):
+            f.write(f"{sha(os.path.join(out, n))}  {n}\n")
+
+
+def key_only(items, total):
+    """Rewrite key.json and SHA256SUMS of the existing bundles only (metadata such as comparison_scale_id).
+    Refuses if the items or maximum read from the approved documents differ from the existing key: a scoring change
+    needs a new key_revision and a full rebuild. Answer sheet, layout and fixtures are not touched."""
+    for stage in ("PRE", "POST"):
+        out = os.path.join(CAPTURE, stage, str(FORM_VERSION))
+        old = json.load(open(os.path.join(out, "key.json"), encoding="utf-8"))
+        if old["items"] != items or old["max_points"] != total or old["key_revision"] != KEY_REVISION:
+            sys.exit(f"REFUSED: {out}/key.json items/max_points/key_revision differ from the sources; full rebuild needed")
+        sums = {l.split()[1]: l.split()[0] for l in open(os.path.join(out, "SHA256SUMS"))}
+        key = dict(old, comparison_scale_id=approved_scale_id())
+        write_key(out, key)
+        write_sums(out)
+        for n in ("answer-sheet.pdf", "answer-sheet.docx", "layout.json"):
+            assert sha(os.path.join(out, n)) == sums[n], n
+        print(f"key-only {out}: comparison_scale_id {old['comparison_scale_id']} -> {key['comparison_scale_id']}")
+
+
 def main():
     replace = "--replace-unissued" in sys.argv
     fx_only = "--fixtures-only" in sys.argv
     items, rows, total, w2_label, tg = build_items()
+    if "--key-only" in sys.argv:
+        return key_only(items, total)
     groups = choice_layout(rows)
     used = set()
     for st in ("PRE", "POST"):
@@ -380,10 +437,9 @@ def main():
             continue
         os.makedirs(fxd)
         key = dict(schema_version=1, unit_id=UNIT_ID, paper_id=PAPER_ID, stage=stage, form_version=FORM_VERSION,
-                   key_revision=KEY_REVISION, comparison_scale_id=None, max_points=total, items=items)
+                   key_revision=KEY_REVISION, comparison_scale_id=approved_scale_id(), max_points=total, items=items)
         stage_items[stage] = items
-        with open(os.path.join(out, "key.json"), "w", encoding="utf-8") as f:
-            json.dump(key, f, ensure_ascii=False, indent=1); f.write("\n")
+        write_key(out, key)
         with open(os.path.join(out, "layout.json"), "w", encoding="utf-8") as f:
             json.dump(layout_json(stage, groups), f, ensure_ascii=False, indent=1); f.write("\n")
         d = Doc()
@@ -392,9 +448,7 @@ def main():
         d.save(os.path.join(out, "answer-sheet.docx"), title=f"{TITLE} ({stage})")
         pdf = to_pdf(os.path.join(out, "answer-sheet.docx"), tmp)
         shutil.copy(pdf, os.path.join(out, "answer-sheet.pdf"))
-        with open(os.path.join(out, "SHA256SUMS"), "w") as f:
-            for n in ("answer-sheet.pdf", "answer-sheet.docx", "key.json", "layout.json"):
-                f.write(f"{sha(os.path.join(out, n))}  {n}\n")
+        write_sums(out)
 
         # blank printed set: two issued booklets, labels applied, nothing filled in
         codes = []

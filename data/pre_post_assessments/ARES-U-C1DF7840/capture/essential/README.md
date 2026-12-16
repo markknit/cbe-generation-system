@@ -7,6 +7,8 @@ P0 brief 20261212T042619Z-P1, 2026-12-11. The 70 existing and 26 planned pre/pos
 - Source set: `data/pre_post_assessments/Essential_Mathematics_Indices_v3/` (module `essmath_1_2`, the pilot unit; one paper, 18 circled lines + W2 = 21 points).
   Same booklet PRE and POST. Items, option labels, keys, distractor codes, points and the W2 rubric are read from that booklet and Teacher Guide at build time.
 - `unit_id` = `ARES-U-C1DF7840` (permanent unit ID), `paper_id` = `essential`, `form_version` = 1, `key_revision` = 2 (re-lettered 2026-12-15; was 1).
+- `comparison_scale_id` = `cs-C1DF7840-ess-f1-k2` on PRE and POST (approved 2026-12-15, set 2026-12-16 with `--key-only`;
+  scheme in `build_bundle.py` → `comparison_scale_id()`).
 
 | Path | What |
 |---|---|
@@ -26,6 +28,7 @@ Build and check (system python: it has reportlab's QR encoder; the venv does not
 ```bash
 /usr/bin/python3 -I scripts/prepost_capture/build_bundle.py            # refuses to overwrite; --replace-unissued while not issued
 /usr/bin/python3 -I scripts/prepost_capture/build_bundle.py --fixtures-only   # rewrite marked set + expected results only, same booklet codes
+/usr/bin/python3 -I scripts/prepost_capture/build_bundle.py --key-only        # rewrite key.json + SHA256SUMS only (e.g. scale ID); refuses if items changed
 /usr/bin/python3 -I scripts/prepost_capture/check_bundle.py data/pre_post_assessments/ARES-U-C1DF7840/capture/essential
 ```
 
