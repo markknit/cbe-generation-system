@@ -282,13 +282,16 @@ class ReviewInputs:
         name = unit["unit"] if unit else meta["substrand_name"]
         stem = f"{subject}_{name.replace(' ', '_')}_CFUs"
         docx = self.cfu_root / "outputs" / f"{stem}.docx"
+        pptx = docx.with_suffix(".pptx")
         if not docx.is_file():
-            self.missing(dest / "Teacher_only", docx, required=bool(unit and unit.get("cfus")))
+            # P1 releases standalone files for a subset of units with embedded CFUs.
+            self.missing(dest / "Teacher_only", docx, required=pptx.is_file())
             return
         copy_document(docx, dest, teacher_only=True)
-        pdf = docx.with_suffix(".pdf")
-        if pdf.is_file():
-            copy_document(pdf, dest, teacher_only=True)
+        for treatment in (".pptx", ".pdf"):
+            companion = docx.with_suffix(treatment)
+            if companion.is_file():
+                copy_document(companion, dest, teacher_only=True)
 
     def unit(self, sdir, subj, sub, data_path, data):
         sdir = Path(sdir)
@@ -329,7 +332,9 @@ def main():
     ap.add_argument("--credits-dir", type=Path, help="directory holding P1's <Subject>_Credits.docx and .pdf (default: P1 data/outputs/credits)")
     ap.add_argument("--unit", help="restrict packaging to this exact Subject/SubStrand directory")
     ap.add_argument("--deck-root", help="use an alternate Grade*/Subject/SubStrand deck tree for --tag")
-    ap.add_argument("--no-pdf", action="store_true", help="skip the PDF export of each deck")
+    pdf_mode = ap.add_mutually_exclusive_group()
+    pdf_mode.add_argument("--no-pdf", action="store_true", help="skip the PDF export of each deck")
+    pdf_mode.add_argument("--reuse-deck-pdfs", action="store_true", help="copy the verified PDF next to each rebuilt deck")
     ap.add_argument("--also-tag", action="append", default=[],
                     help="also package the sub-strands of another tag's pipeline folders; a sub-strand found under two tags stops the packaging")
     ap.add_argument("--plans-only", action="append", default=[], metavar="SUBJECT",
@@ -380,7 +385,14 @@ def main():
                         pdir = os.path.join(sdir, "Presentations", f"Lesson_{ln:02d}_{title}")
                         os.makedirs(pdir)
                         shutil.copy2(deck, pdir)
-                        if not a.no_pdf and not to_pdf(deck, pdir): gaps.append(f"{subj}/{sub} L{ln}: PDF export failed")
+                        if a.reuse_deck_pdfs:
+                            pdf = Path(deck).with_suffix(".pdf")
+                            if pdf.is_file():
+                                shutil.copy2(pdf, pdir)
+                            else:
+                                gaps.append(f"{subj}/{sub} L{ln}: rebuilt PDF missing")
+                        elif not a.no_pdf and not to_pdf(deck, pdir):
+                            gaps.append(f"{subj}/{sub} L{ln}: PDF export failed")
                         aids = deck[:-5] + "_aids"
                         if os.path.isdir(aids):
                             shutil.copytree(aids, os.path.join(pdir, "Teacher_aids"))
@@ -392,7 +404,7 @@ def main():
                                           (os.path.join(spec_root, subj, sub, f"L{ln}.aids.json"), f"L{ln:02d}.aids.json"),
                                           (os.path.join(spec_root, subj, sub, f"L{ln}.buildlog.json"), f"L{ln:02d}.buildlog.json"),
                                           (deck[:-5] + ".layout.json", f"L{ln:02d}.layout.json")):
-                            if os.path.exists(src):
+                            if os.path.exists(src) and not (review and name.endswith(".buildlog.json")):
                                 shutil.copy2(src, os.path.join(jdir, name))
                         if data:
                             les = next((l for l in data["LESSONS"] if l["number"] == ln), {})

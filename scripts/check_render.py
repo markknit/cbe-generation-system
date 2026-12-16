@@ -25,16 +25,21 @@ def hidden_slides(path):
     return h
 
 
-def check(path, frac=0.25):
-    out = []
+def check(path, frac=0.25, pdf=None):
+    if pdf is not None:
+        return check_pdf(path, pdf, frac)
     with tempfile.TemporaryDirectory() as d:
         profile = Path(d, "lo_profile").as_uri()
         subprocess.run(["soffice", f"-env:UserInstallation={profile}", "--headless", "--convert-to", "pdf", "--outdir", d, path],
                        capture_output=True, timeout=300)
-        pdf = os.path.join(d, os.path.splitext(os.path.basename(path))[0] + ".pdf")
-        if not os.path.exists(pdf):
-            return [(0, "RENDER FAILED", "")]
-        xml = subprocess.run(["pdftotext", "-bbox", pdf, "-"], capture_output=True, text=True).stdout
+        return check_pdf(path, os.path.join(d, os.path.splitext(os.path.basename(path))[0] + ".pdf"), frac)
+
+
+def check_pdf(path, pdf, frac):
+    out = []
+    if not os.path.exists(pdf):
+        return [(0, "RENDER FAILED", "")]
+    xml = subprocess.check_output(["pdftotext", "-bbox", pdf, "-"], text=True)
     shown = [i + 1 for i, hd in enumerate(hidden_slides(path)) if not hd]
     for pi, page in enumerate(re.findall(r"<page .*?</page>", xml, re.S)):
         sn = shown[pi] if pi < len(shown) else pi + 1

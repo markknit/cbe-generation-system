@@ -49,7 +49,7 @@ def lesson_checks(job):
         out["V"] = ["VALIDATOR CRASH: " + txt.strip()[-300:]]
     import check_text_fit, check_render
     out["TF1"] = [f"slide {sn}: {t[:80]}" for sn, over, h, t in check_text_fit.check(deck, 0.04)]
-    out["RO1"] = [f"slide {sn}: '{a}'/'{b}'" for sn, a, b in check_render.check(deck)]
+    out["RO1"] = [f"slide {sn}: '{a}'/'{b}'" for sn, a, b in check_render.check(deck, pdf=job.get("pdf_path"))]
     out["RO2"] = [f"slide {sn}: '{t}'" for sn, t in check_render.check_strokes(deck)]
     spec = json.load(open(spec_p, encoding="utf8"))
     out["FIG"] = gd.coverage_problems(spec, gd.required_figures(data, n))

@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import unicodedata
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
@@ -25,6 +26,7 @@ ANSWER = 'PART 1 OF 2: ANSWER'
 REASON = 'PART 2 OF 2: REASON'
 SLIDE = re.compile(r'ppt/slides/slide(\d+)\.xml$')
 NOTES = re.compile(r'ppt/notesSlides/notesSlide(\d+)\.xml$')
+PREPOST_DOCUMENT = re.compile(r'_(?:QuestionBooklet|AnswerSheet|TeacherGuide(?:_Core)?)_v\d+\.(?:docx|pdf)$')
 
 
 def p1_blobs(revision, *paths):
@@ -116,13 +118,56 @@ def check_deck(deck, spec, expected):
     return len(parts), problems
 
 
-def packet_checks(root, units, authority):
+def check_pdf(path, expected):
+    """Match the PDF pages and the letter printed beside the correct P1 option."""
+    def compact(text):
+        # Poppler can wrap at a hyphen, detach a prime or space out point names.
+        return ''.join(unicodedata.normalize('NFC', text).replace('\u00ad', '').replace('′', '').split())
+
+    def pages(mode):
+        return subprocess.check_output(['pdftotext', mode, path, '-'], text=True).split('\f')
+
+    raw = pages('-raw')
+    answer_pages = [i for i, page in enumerate(raw) if ANSWER in page]
+    reason_pages = [i for i, page in enumerate(raw) if REASON in page]
+    if len(answer_pages) != len(expected) or len(reason_pages) != len(expected):
+        return ['PDF answer/reason page counts differ from P1']
+    layout = None
+
+    def contains(index, want):
+        nonlocal layout
+        if compact(want) in compact(raw[index]):
+            return True
+        if layout is None:
+            layout = pages('-layout')
+        return compact(want) in compact(layout[index])
+
+    problems = []
+    for question, answer_page, reason_page in zip(expected, answer_pages, reason_pages):
+        stem = question['question']
+        if not contains(answer_page, stem) or not contains(reason_page, stem):
+            problems.append(f'{question["id"]}: PDF stem differs from P1')
+        for letter, option in zip('ABCD', question['options']):
+            if not contains(answer_page, f'{letter} {option}'):
+                problems.append(f'{question["id"]}: PDF option {letter} differs from P1')
+        # The default PDF glyph ordering can detach prime symbols from the point names.
+        if (raw[answer_page].count('′') != sum(t.count('′') for t in [stem, *question['options']])
+                or raw[reason_page].count('′') != stem.count('′')):
+            problems.append(f'{question["id"]}: PDF prime glyph count differs from P1')
+    return problems
+
+
+def packet_checks(root, units, authority, p1_root=ROOT):
     count, problems = 0, []
     for subject, sub in units:
-        meta = json.loads(Path(data_for(subject, sub)).read_text())['META']
-        source = Path(latest_prepost(meta['subject'], meta['substrand_name']))
-        prefix = source.relative_to(ROOT).as_posix() + '/'
-        expected = {path.removeprefix(prefix): oid for path, oid in authority.items() if path.startswith(prefix)}
+        meta = json.loads(Path(data_for(subject, sub, root=p1_root, strict=True)).read_text())['META']
+        source = latest_prepost(meta['subject'], meta['substrand_name'], p1_root / 'data/pre_post_assessments')
+        if not source:
+            problems.append(f'{subject}/{sub}: no current P1 pre/post source')
+            continue
+        prefix = Path(source).relative_to(p1_root).as_posix() + '/'
+        expected = {path.removeprefix(prefix): oid for path, oid in authority.items()
+                    if path.startswith(prefix) and PREPOST_DOCUMENT.search(path)}
         if not expected:
             problems.append(f'{subject}/{sub}: no current P1 pre/post source')
             continue
@@ -151,16 +196,22 @@ def main():
     parser.add_argument('--revision', required=True)
     parser.add_argument('--tag', default='grade10')
     parser.add_argument('--packet', type=Path)
+    parser.add_argument('--p1-root', type=Path, default=ROOT)
+    parser.add_argument('--pdfs', action='store_true', help='also compare the printed CFU questions and options in every deck PDF')
     parser.add_argument('--unit', action='append', default=[])
     parser.add_argument('--json', type=Path)
     args = parser.parse_args()
+    p1_root = args.p1_root.resolve()
+    cfu_data.DIR = str(p1_root / 'data/cfu_pilot_2026-12-06/substrands')
+    plan = Path(cfu_data.PLAN).relative_to(ROOT)
+    cfu_data.PLAN = str(p1_root / plan)
     authoritative = p1_blobs(args.revision, 'data/cfu_pilot_2026-12-06/substrands',
-                             'data/pre_post_assessments', cfu_data.PLAN.removeprefix(str(ROOT) + '/'))
+                             'data/pre_post_assessments', str(plan))
     source_paths = [*Path(cfu_data.DIR).glob('*.json'), Path(cfu_data.PLAN)]
-    problems = [str(path.relative_to(ROOT)) + ': local CFU input differs from P1' for path in source_paths
-                if git_blob(path.read_bytes()) != authoritative.get(path.relative_to(ROOT).as_posix())]
+    problems = [str(path.relative_to(p1_root)) + ': local CFU input differs from P1' for path in source_paths
+                if git_blob(path.read_bytes()) != authoritative.get(path.relative_to(p1_root).as_posix())]
     official_cfupaths = {name for name in authoritative if name.startswith('data/cfu_pilot_2026-12-06/substrands/')}
-    problems.extend(f'{name}: missing local CFU file' for name in official_cfupaths if not (ROOT / name).is_file())
+    problems.extend(f'{name}: missing local CFU file' for name in official_cfupaths if not (p1_root / name).is_file())
     specs = ROOT / 'data' / f'presentations_specs_{args.tag}'
     output = ROOT / 'data/outputs' / f'presentations_{args.tag}' / 'Grade10'
     totals = Counter()
@@ -170,7 +221,7 @@ def main():
         if args.unit and f'{subject}/{sub}' not in args.unit:
             continue
         lesson = int(path.name[1:].split('.')[0])
-        unit_id, lesson_id = ids_for(data_for(subject, sub), lesson)
+        unit_id, lesson_id = ids_for(data_for(subject, sub, root=p1_root, strict=True), lesson)
         units.add((subject, sub))
         decks = list((output / subject / sub).glob(f'*_L{lesson}_*.pptx'))
         if len(decks) != 1:
@@ -185,11 +236,18 @@ def main():
         try:
             num, issues = check_deck(decks[0], spec, expected)
             totals['CFU slides'] += num
+            if args.pdfs:
+                pdf = decks[0].with_suffix('.pdf')
+                ordered = {c['id']: c for c in expected}
+                parts = (s['cfu'] for s in spec['slides'] if s.get('cfu') and s['cfu']['part'] == 1)
+                pdf_issues = check_pdf(pdf, [ordered[part['id']] for part in parts])
+                issues.extend(pdf_issues)
+                totals['CFU PDF pages checked'] += num
             problems.extend(f'{path.relative_to(specs)}: {issue}' for issue in issues)
-        except (OSError, ValueError, KeyError) as e:
+        except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as e:
             problems.append(f'{path.relative_to(specs)}: {e}')
     if args.packet:
-        count, issues = packet_checks(args.packet, units, authoritative)
+        count, issues = packet_checks(args.packet, units, authoritative, p1_root)
         totals['pre/post copies'] = count
         problems.extend(issues)
     totals['units'] = len(units)
