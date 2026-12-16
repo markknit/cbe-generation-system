@@ -8,6 +8,8 @@ The package root is `/home/markk/ares/cbe-presentations/data/outputs/presentatio
 
 The teacher ZIP has 8,446 files and the staff ZIP has 12,801. Both passed `ZipFile.testzip()` and matched the respective tree inventory. The staff tree adds lesson-editor specs, aids JSON, layout reports, IDs and art. Both package variants exclude build logs, P1 lesson data JSON and scan-bundle internals. Keys, pre/post guides and standalone CFUs sit in the corresponding `Teacher_only/` folders. Each lesson keeps its notes and print aids in `Teacher_aids/`.
 
+P0 run `20261216T091209Z-P2` refreshed the credits from P1 `527d4697` using the verified `50eba62d9` package. Each manifest changed only the 12 Credits entries (one Word file and one PDF for each of six subjects). The other 8,434 teacher files and 12,789 staff files matched their original SHA-256 digests. Both refreshed ZIPs passed CRC and every archived file matched its manifest SHA-256. P1’s draft attribution checker passed all 12 Credits files in each tree. [Manifest diffs and attribution results](credits_refresh.json)
+
 ## Source reconciliation
 
 | Subject | Units | Decks and PDFs each | Lesson-plan files | Pre/post sets | Quick Checks | Standalone CFU sets |
