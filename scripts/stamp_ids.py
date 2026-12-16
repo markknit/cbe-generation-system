@@ -19,16 +19,16 @@ def subject_of(folder):
     return FOLDER_SUBJECT.get(folder, folder.replace("_", " "))
 
 
-def data_for(subject, substrand_folder):
+def data_for(subject, substrand_folder, root=ROOT, strict=False):
     """The lesson data for (subject, sub-strand folder). Keyed by BOTH: four Essential Mathematics folders (SS1.1_Real_Numbers,
     SS2.1_Similarity_and_Enlargement, SS3.1_Statistics_I, SS3.2_Probability_I) and the Core Mathematics folders share their names
     with Mathematics. The subject may be given as a folder name ('Maths', 'Essential_Mathematics') or as META.subject."""
     subject = subject_of(subject)
-    c = sorted(p for p in glob.glob(os.path.join(ROOT, "data/outputs/v2", "*", substrand_folder, "*_data.json")) if os.sep + "PDF" + os.sep not in p)
+    c = sorted(p for p in glob.glob(os.path.join(root, "data/outputs/v2", "*", substrand_folder, "*_data.json")) if os.sep + "PDF" + os.sep not in p)
     hits = [p for p in c if json.load(open(p, encoding="utf8"))["META"]["subject"] == subject]
     if len(hits) == 1: return hits[0]
     if hits: return None   # two data files for one subject + folder: never guess
-    return c[0] if len(c) == 1 else None
+    return c[0] if not strict and len(c) == 1 else None
 
 
 def ids_for(data_path, lesson_no):

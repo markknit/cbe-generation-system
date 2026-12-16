@@ -130,7 +130,13 @@ def packet_checks(root, units, authority):
         expected = {name: oid for name, oid in expected.items()
                     if 'BuildLog' not in name and not (has_core and '_TeacherGuide_v' in name)
                     and not (subject in ('Maths', 'Mathematics') and '_Essential_' in name)}
-        actual = {p.name: p for p in (root / subject / sub / 'PrePost_Exam').iterdir()}
+        folder = root / subject / sub / 'Pre_Post_Tests'
+        if not folder.is_dir():
+            folder = root / subject / sub / 'PrePost_Exam'
+        files = sorted(p for p in folder.rglob('*') if p.is_file())
+        actual = {p.name: p for p in files}
+        if len(files) != len(actual):
+            problems.append(f'{subject}/{sub}: duplicate pre/post filenames')
         if actual.keys() != expected.keys():
             problems.append(f'{subject}/{sub}: pre/post files missing or extra: {sorted(actual.keys() ^ expected.keys())}')
         for name in expected.keys() & actual.keys():

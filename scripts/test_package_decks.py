@@ -3,6 +3,7 @@
 Run: python3 scripts/test_package_decks.py"""
 import json
 import os
+from pathlib import Path
 import sys
 import tempfile
 import unittest
@@ -88,6 +89,74 @@ class TwoTags(unittest.TestCase):   # --also-tag: the Grade 10 package takes the
 
     def test_one_tag(self):
         self.assertEqual(pk.duplicate_substrands(self.roots(self.a)), [])
+
+
+
+class ReviewPackage(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        self.v2 = self.root / "data/outputs/v2"
+        self.unit = Path("Maths/SS1.2_Indices_and_Logarithms")
+        self.dest = self.root / "package" / self.unit
+        self.plans = self.v2 / self.unit
+        self.data_path = self.plans / "Indices_data.json"
+        self.data = {"META": {"subject": "Mathematics", "substrand_name": "Indices and Logarithms",
+                              "unitId": "ARES-U-00000001"}}
+        self.prepost = self.root / "data/pre_post_assessments/Mathematics_Indices_and_Logarithms_v3"
+        self.pilot = self.root / "data/cfu_pilot_2026-12-06"
+
+    def write(self, path, value="fixture"):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(value)
+        return path
+
+    def test_copies_p1_materials_with_keys_in_teacher_folders(self):
+        unit = {**self.data["META"], "unit": "Indices and Logarithms", "cfus": [{}]}
+        self.write(self.pilot / "substrands/math_1_2.json", json.dumps(unit))
+        for suffix in ("pdf", "docx"):
+            self.write(self.root / "data/outputs/credits" / f"Mathematics_Credits.{suffix}")
+        for name in ("Indices_CBE_LessonSequence", "Indices_FinalExplanation_TeacherKey"):
+            self.write(self.plans / f"{name}.docx")
+            self.write(self.v2 / "PDF" / self.unit / f"{name}.pdf")
+        for name in ("Core_QuestionBooklet", "Core_AnswerSheet", "TeacherGuide_Core",
+                     "TeacherGuide", "Essential_QuestionBooklet", "BuildLog"):
+            self.write(self.prepost / f"Indices_PrePost_{name}_v3.docx")
+        self.write(self.plans / "quiz/Indices_L1_QuickCheck.pptx")
+        self.write(self.plans / "quiz/Indices_L1_AnswerKey.docx")
+        self.write(self.v2 / "PDF" / self.unit / "quiz/Indices_L1_AnswerKey.pdf")
+        cfu = "Mathematics_Indices_and_Logarithms_CFUs.docx"
+        self.write(self.pilot / "outputs" / cfu)
+        gaps = []
+        review = pk.ReviewInputs(self.root, None, False, gaps)
+        review.unit(self.dest, self.unit.parts[0], self.unit.parts[1], self.data_path, self.data)
+        self.assertEqual(gaps, [])
+        self.assertEqual(
+            {p.relative_to(self.dest).as_posix() for p in self.dest.rglob("*") if p.is_file()},
+            {"CFU/Teacher_only/" + cfu,
+             "Quick_Checks/Indices_L1_QuickCheck.pptx",
+             "Quick_Checks/Teacher_only/Indices_L1_AnswerKey.docx",
+             "Quick_Checks/Teacher_only/Indices_L1_AnswerKey.pdf",
+             "Pre_Post_Tests/Indices_PrePost_Core_AnswerSheet_v3.docx",
+             "Pre_Post_Tests/Indices_PrePost_Core_QuestionBooklet_v3.docx",
+             "Pre_Post_Tests/Teacher_only/Indices_PrePost_TeacherGuide_Core_v3.docx",
+             "Lesson_plans/Indices_CBE_LessonSequence.docx",
+             "Lesson_plans/Indices_CBE_LessonSequence.pdf",
+             "Lesson_plans/Teacher_only/Indices_FinalExplanation_TeacherKey.docx",
+             "Lesson_plans/Teacher_only/Indices_FinalExplanation_TeacherKey.pdf"})
+        self.assertTrue((self.dest.parent / "Credits.docx").is_file())
+        self.assertTrue((self.dest.parent / "Credits.pdf").is_file())
+
+    def test_credits_placeholder_only_in_dry_run(self):
+        gaps = []
+        dry = pk.ReviewInputs(self.root, None, True, gaps)
+        dry.credits(self.dest.parent)
+        self.assertEqual(gaps, [])
+        self.assertIn(str(self.root / "data/outputs/credits/Mathematics_Credits.pdf"),
+                      (self.dest.parent / "PENDING_P1.txt").read_text())
+        strict = pk.ReviewInputs(self.root, None, False, gaps)
+        strict.credits(self.root / "other/Maths")
+        self.assertEqual(len(gaps), 2)
+        self.assertFalse((self.root / "other").exists())
 
 
 if __name__ == "__main__":
