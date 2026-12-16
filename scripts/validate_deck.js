@@ -12,7 +12,7 @@
 const fs = require('fs');
 const JSZip = require('jszip');
 const { CFG, PHASE_ORDER } = require('../generators/presentations/lib/theme');
-const { deckAttribution, footerText, attributionUrls } = require('../generators/presentations/lib/attr');
+const { deckAttribution } = require('../generators/presentations/lib/attr');
 const { resourceIndex } = require('../generators/presentations/lib/resources');
 const { lessonLength } = require('../generators/presentations/build_deck');
 const { drivingQuestion } = require('../generators/presentations/lib/unit');
@@ -27,7 +27,10 @@ const LABEL_RE = /^(TIME:|PURPOSE$|BIG IDEA BEING CHECKED$|WHAT EACH WRONG ANSWE
 
 const dec = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 const texts = xml => [...xml.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map(m => dec(m[1]));
-const paraTexts = xml => [...xml.matchAll(/<a:p>([\s\S]*?)<\/a:p>/g)].map(m => texts(m[1]).join(''));
+const paragraphs = xml => [...xml.matchAll(/<a:p(?: [^>]*)?>([\s\S]*?)<\/a:p>/g)].map(m => m[1]);
+const paraTexts = xml => paragraphs(xml).map(p => texts(p).join(''));
+const linkId = /<a:hlinkClick\b[^>]*r:id="([^"]+)"/;
+const legacyAttribution = /\bCC BY-NC 4\.0\b|\blicensed under\b|\battribution and licensing\b|\blicensing & copyright\b|\bcurriculum alignment:|\bcontent & pedagogy:|\bproduction & layout:|\bteacher involvement:|\bstructured in pedagogical alignment\b|\beducational design and curriculum sequencing by SeaVuria\b|\bdesigned with, reviewed, and validated by Kenyan teachers\b|creativecommons\.org\/licenses\/by-nc\//i;
 
 async function readDeck(file) {
   const zip = await JSZip.loadAsync(fs.readFileSync(file));
@@ -48,6 +51,12 @@ async function readDeck(file) {
       if (/TargetMode="External"/.test(m[0])) ext[id] = dec(tg); if (/notesSlide/.test(m[0])) notesRel.push(tg);
     }
     const links = [...xml.matchAll(/<a:hlinkClick[^>]*r:id="([^"]+)"/g)].map(m => ext[m[1]]).filter(Boolean);
+    const namedFooters = [...xml.matchAll(/<p:sp>[\s\S]*?<\/p:sp>/g)]
+      .filter(m => /<p:cNvPr\b[^>]* name="File attribution"/.test(m[0]));
+    const footerLinks = namedFooters.flatMap(([shape]) =>
+      [...shape.matchAll(/<a:r>[\s\S]*?<\/a:r>/g)].filter(([run]) => linkId.test(run))
+        .map(([run]) => ({ text: texts(run).join(''), url: ext[linkId.exec(run)[1]] })));
+    const footers = namedFooters.flatMap(([shape]) => paraTexts(shape));
     let notesXml = '';
     if (notesRel.length) notesXml = await zip.file('ppt/' + notesRel[0].replace(/^\.\.\//, '')).async('string');
     const bodyM = /<p:ph[^>]*type="body"[^>]*\/>[\s\S]*?<p:txBody>([\s\S]*?)<\/p:txBody>/.exec(notesXml);
@@ -55,7 +64,7 @@ async function readDeck(file) {
     const alts = [...xml.matchAll(/<p:cNvPr [^>]*descr="([^"]*)"/g)].map(m => dec(m[1]));
     const sizes = [...xml.matchAll(/<a:rPr[^>]*\bsz="(\d+)"[^>]*>/g)].map(m => +m[1] / 100);
     const fonts = new Set([...xml.matchAll(/typeface="([^"]+)"/g)].map(m => m[1]));
-    slides.push({ path: sp, xml, hidden: /<p:sld [^>]*show="0"/.test(xml), text: texts(xml), paras: paraTexts(xml), notes, links, alts, sizes, fonts });
+    slides.push({ path: sp, xml, hidden: /<p:sld [^>]*show="0"/.test(xml), text: texts(xml), paras: paraTexts(xml), notes, links, footers, footerLinks, alts, sizes, fonts });
   }
   return slides;
 }
@@ -160,10 +169,23 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
   if (spec.safety.rules.length > 5) E('S7', 6, 'more than five safety rules');
   if (spec.key_words.length > 6) W('S7', 5, 'more than six key words');
 
-  // --- footer + logos on every slide; text from attribution.yaml
+  // --- the exact mode-specific footer and linked organisation names on every slide
+  const expectedFooterLinks = attr.segments.filter(seg => seg.url);
+  const attrUrls = new Set(expectedFooterLinks.map(seg => seg.url));
   slides.forEach((s, i) => {
-    const full = i === 0 || i === slides.length - 1, want = footerText(attr, meta, lessonNo, full);
-    if (!s.paras.some(t => t.trim() === want)) E('S8', i + 1, `footer text missing or not equal to attribution output${full ? ' (full lesson_footer expected on title and last slide)' : ''}`);
+    if (s.footers.length !== 1 || s.footers[0] !== attr.footer ||
+        s.paras.filter(p => p === attr.footer).length !== 1) {
+      E('S8', i + 1, `expected exactly one ${attr.mode} file footer with the configured wording`);
+    }
+    if (JSON.stringify(s.footerLinks) !== JSON.stringify(expectedFooterLinks) ||
+        s.links.filter(url => attrUrls.has(url)).length !== expectedFooterLinks.length) {
+      E('S8', i + 1, 'footer hyperlinks must be on the organisation names and point to their configured URLs');
+    }
+    const visible = s.paras.join(' ');
+    if (legacyAttribution.test(visible) ||
+        (attr.mode === 'draft' && /\bCC BY-NC-SA\b|\bCreative Commons\b|creativecommons\.org\/licenses\//i.test(visible))) {
+      E('S8', i + 1, 'old attribution or licence text found on slide');
+    }
     if (!s.alts.includes('SeaVuria logo') || !s.alts.includes('ARES Education logo')) E('S8', i + 1, 'both logos (by alt text) must be on every slide');
   });
   // --- fonts (Calibri only) and text size floor
@@ -183,14 +205,9 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
   });
   const quizOk = quizLinks.allowedUrls(data.META, lessonNo);
   // --- links (Overrides 2/3): only ares.local links of this lesson's resourceLinks; icon alt text; URL also in notes
-  const attrUrls = attributionUrls(attr);   // footer links to SeaVuria, ARES Education and the licence (Mark, 2026-12-12)
   slides.forEach((s, i) => {
     for (const u of s.links) {
-      if (attrUrls.has(u)) {   // allowed only in the full footer of the title and last slide (linked names, no printed URL)
-        const full = i === 0 || i === slides.length - 1, want = footerText(attr, meta, lessonNo, true);
-        if (!full || !s.paras.some(t => t.trim() === want)) E('L1', i + 1, `attribution link outside the title/last-slide footer: ${u}`);
-        continue;
-      }
+      if (attrUrls.has(u)) continue;  // verified as part of the footer above
       const isQuiz = /^http:\/\/ares\.local\/quiz\//.test(u);   // quiz-question links (Mark 2026-11-21): must match the registry's current version for this lesson
       if (isQuiz) { if (!quizOk.has(u)) E('L7', i + 1, `quiz link not in data/quiz_registry.json for this lesson at its current version (regenerate the deck after a quiz version change): ${u}`); }
       else if (!urls.has(u)) E('L1', i + 1, `hyperlink not in this lesson's resourceLinks: ${u}`);
@@ -243,7 +260,7 @@ async function validate({ deck, specP, dataP, lessonNo, opts = {} }) {
     slides: slides.map((s, i) => ({
       n: i + 1, kind: kinds[i], phase: phaseSeq[i] || null, hidden: s.hidden, cfu: /CHECK FOR UNDERSTANDING/.test(s.text.join(' ')),
       noteLabels: s.notes.filter(l => LABEL_RE.test(l)).map(l => l.replace(/:.*/, '').replace(/ \(.*/, '')), links: s.links.length,
-      footer: s.text.find(t => t.includes('CC BY-NC') || t.includes('Creative Commons')) || '', logos: s.alts.filter(a => /logo$/.test(a)).sort(),
+      footer: s.footers[0] || '', logos: s.alts.filter(a => /logo$/.test(a)).sort(),
     })),
   };
   if (opts.golden) {
