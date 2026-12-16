@@ -1,6 +1,7 @@
 # Form comparability: Essential Mathematics 1.2 Indices, PRE and POST (SYNTHETIC TEST DATA kit)
 
-Unit `ARES-U-C1DF7840` (module `essmath_1_2`), paper `essential`, form_version 1, key_revision 2. P1, 2026-12-15.
+Unit `ARES-U-C1DF7840` (module `essmath_1_2`), paper `essential`, form_version 1, key_revision 2,
+comparison_scale_id `cs-C1DF7840-ess-f1-k2`. P1, 2026-12-15; scale ID set 2026-12-16.
 
 ## Same items, not parallel forms
 
@@ -33,13 +34,28 @@ Then: change = POST total − PRE total (points out of 21); in percentage points
 `pair_item_id`; W2 can be compared by component (mistake, reason, check). Class figures use paired learners only, with
 the number paired and the unpaired learners shown beside them (see `expected_results.json` → `classes`).
 
+## Comparison scale ID
+
+`comparison_scale_id` = **`cs-C1DF7840-ess-f1-k2`** in both `PRE/1/key.json` and `POST/1/key.json` (set 2026-12-16,
+P0 brief 20261216T065048Z-P1; Mark approved P1's recommendation on 2026-12-15). It declares that paper-level scores
+(points out of 21, and percentages of 21) from PRE and POST of form_version 1 under key_revision 2 are on one scale.
+
+Scheme (the capture spec and CONTRACT define none, so P1 set it; deterministic, recorded in
+`scripts/prepost_capture/build_bundle.py` → `comparison_scale_id()` / `APPROVED_SCALES`):
+
+    cs-<unit hex>-<paper key>-f<form_version>-k<key_revision>
+
+- `<unit hex>` = the last part of the permanent unit ID (`ARES-U-C1DF7840` → `C1DF7840`); `<paper key>` = the pre/post
+  engine's short paper key (`ess` for paper_id `essential`, `core` for `core`).
+- One ID per unit, paper, form_version and key_revision. PRE and POST of a form get the same ID only when they are the
+  same items, options, keys and points (`check_bundle.py` checks the items pair exactly, that both stages carry the same
+  ID, and that the ID follows the scheme).
+- A new key_revision or form_version gives a new ID and needs its own approval; until then build_bundle writes null.
+  Core and Essential papers of one unit never share an ID (different item sets).
+- Fits the capture schema `id` pattern (max 24 characters).
+
 ## What is still open
 
-- **`comparison_scale_id` is `null`** in both key.json files. The spec says a shared, reviewed `comparison_scale_id`
-  declares comparability for paper-level percentages and stays null until approved. Since the forms are identical, P1
-  recommends approving one scale ID (for example `em-1-2-ess-v1`) for form_version 1 under key_revision 2. Until then,
-  P3 can compute the change for testing, but the report should say the scale is not yet approved. Setting it changes
-  key.json, so the bundle would need a rebuild and new checksums (no layout change). This is a decision for P0/Mark.
 - **Limits of a same-test PRE/POST:** learners see the same questions twice (practice/recall effect), so a gain is
   not purely learning. Do not return the marked PRE sheets or go over the PRE items in class before the POST. A
   ceiling at 21/21 (synthetic learner C-01) can show no gain. Mixed capture routes (paper vs device vs teacher

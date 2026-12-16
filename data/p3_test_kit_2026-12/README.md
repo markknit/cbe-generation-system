@@ -4,10 +4,17 @@
 every data file is marked SYNTHETIC TEST DATA. Built by P1 on 2026-12-15 for P0 brief 20261215T195715Z-P1, for P3's
 testing mode (target Wed 23 Dec).
 
+**Rebuilt 2026-12-16** (P0 brief 20261216T065048Z-P1): key.json now carries `comparison_scale_id` = `cs-C1DF7840-ess-f1-k2`
+on PRE and POST (approved by Mark 2026-12-15), so the key.json SHA-256s changed and the kit was rebuilt against them.
+The rebuild issued **33 new booklet codes** (`booklet-codes.json`; the 15 Dec codes are retired, do not mix sheets from the
+two builds). The question booklet's last line now reads "Check that your assessment ID is on your answer sheet." (was
+"admission number"), matching the answer sheet. Items, keys, marks, cases and all expected scores are unchanged.
+
 ## The assessment bundle (referenced, not copied)
 
 `data/pre_post_assessments/ARES-U-C1DF7840/capture/essential/{PRE,POST}/1/`: answer-sheet.pdf/.docx, key.json,
-layout.json, SHA256SUMS. key_revision **2** (the 15 Dec re-lettering). `check_bundle.py`: 0 FAIL. The SHA-256 of each
+layout.json, SHA256SUMS. key_revision **2** (the 15 Dec re-lettering), `comparison_scale_id` **`cs-C1DF7840-ess-f1-k2`** on both
+stages (see `FORM_COMPARABILITY.md`). `check_bundle.py`: 0 FAIL. The SHA-256 of each
 key.json the kit was built against is in `expected_results.json` → `bundle.key_sha256`; if those change, the kit's
 expected answers are stale and must be rebuilt.
 
@@ -19,9 +26,9 @@ expected answers are stale and must be rebuilt.
 | `sheets/<STAGE>_<learner>_<case>.pdf` | One file per handed-in booklet (35 files). The real PRE/POST answer sheet, filled digitally. File name = sitting, learner, case. |
 | `print/PRE_batch_class-P.pdf` etc. | The same sheets joined per sitting and class in hand-in order: print one file, scan it as one batch. `RESCAN_batch_page-2s.pdf` = the two late page-2 rescans. |
 | `expected_results.json` | The answers. Per booklet: identity, exceptions, machine read per item, resolved response, item points, W2 components, total, disposition. Then per learner/sitting results, PRE→POST pairs, class sums and means, and the scoring rules. |
-| `booklet-codes.json` | Issuance record of the 33 synthetic booklet codes (random 96-bit; none reused from the bundle fixtures). |
+| `booklet-codes.json` | Issuance record of the 33 synthetic booklet codes (random 96-bit; none reused from the bundle fixtures; reissued 2026-12-16). |
 | `w2_rubric_and_samples.pdf` / `.md` | The W2 rubric as the teacher uses it (Teacher Guide text, 3 components 0/1) and the 6 sample answers plus the empty box, each with its expected score and the reason. |
-| `FORM_COMPARABILITY.md` | PRE and POST are the same items; what a comparable paired change needs; the open `comparison_scale_id`. |
+| `FORM_COMPARABILITY.md` | PRE and POST are the same items; what a comparable paired change needs; the `comparison_scale_id` and its scheme. |
 
 ## Cases (sheets/)
 

@@ -383,6 +383,7 @@ def main():
         assert keys[st]["items"] == items, f"{st} key.json differs from the Teacher Guide; rebuild the bundle first"
     KEY_REV = keys["PRE"]["key_revision"]
     assert KEY_REV == keys["POST"]["key_revision"] == bb.KEY_REVISION
+    assert keys["PRE"]["comparison_scale_id"] == keys["POST"]["comparison_scale_id"], "PRE/POST comparison_scale_id differ"
     by = {it["item_id"]: it for it in items}
 
     learners, invalid = roster()
@@ -493,9 +494,11 @@ def main():
                       "points (change / 21 * 100). Learners without both results are listed as unpaired and left out",
         class_means="over paired learners only: sum and n are given exactly; means rounded to 4 dp (half-even)",
         comparability="same booklet, items, key and maxima PRE and POST (see FORM_COMPARABILITY.md); key.json "
-                      "comparison_scale_id is still null pending approval")
+                      f"comparison_scale_id {keys['PRE']['comparison_scale_id']!r} on both stages (null = not approved); "
+                      "pair only results scored under the same key_revision")
     exp = dict(synthetic=True, note=SYN_LINE, kit="data/p3_test_kit_2026-12", unit_id=bb.UNIT_ID, paper_id=bb.PAPER_ID,
-               form_version=bb.FORM_VERSION, key_revision=KEY_REV, max_points=total,
+               form_version=bb.FORM_VERSION, key_revision=KEY_REV,
+               comparison_scale_id=keys["PRE"]["comparison_scale_id"], max_points=total,
                bundle=dict(path=BUNDLE_REL, key_sha256=key_sha), scoring_rules=rules,
                machine_read_note="'machine_read' is what a correct reader should report before any teacher action; "
                                  "'resolved' is the ground truth after teacher review. Faint marks may legitimately go "

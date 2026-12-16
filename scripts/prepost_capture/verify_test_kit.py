@@ -92,6 +92,8 @@ def main():
         check(hashlib.sha256(open(kp, "rb").read()).hexdigest() == exp["bundle"]["key_sha256"][st], f"{st} key.json SHA-256 as recorded")
         keys[st] = json.load(open(kp, encoding="utf-8"))
         check(keys[st]["key_revision"] == exp["key_revision"], f"{st} key_revision", str(keys[st]["key_revision"]))
+        check(keys[st]["comparison_scale_id"] == exp.get("comparison_scale_id"), f"{st} comparison_scale_id as recorded",
+              str(keys[st]["comparison_scale_id"]))
     lk2id = {l["learner_key"]: l["assessment_id"] for l in ros["learners"]}
     accepted = {}
     for b in exp["booklets"]:
