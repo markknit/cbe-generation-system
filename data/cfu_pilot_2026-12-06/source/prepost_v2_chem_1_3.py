@@ -177,7 +177,7 @@ BOOKLET = [
 "B.  Kiplagat’s claim",
 "C.  Halima’s claim",
 "7c  On your answer sheet: (i) Explain how the data support the claim you chose. (ii) Name ONE more piece of evidence you would collect to test that claim.",
-"End of test. Check that your admission number is on your answer sheet.",
+"End of test. Check that your assessment ID is on your answer sheet.",
 ]
 assert len(BOOKLET) == 111, len(BOOKLET)
 BOOK_TABLE = [
@@ -440,7 +440,7 @@ ASSUMPTIONS = [
  "•  Pretest and posttest are identical, and the test refers to Lesson 16 as the end of the unit (the unit’s count), not KICD’s 30.",
  "•  KICD numbering is used in all labels: ‘KICD Sub-Strand 1.3 The Periodic Table’. The repository folder is SS1.3_The_Periodic_Table; the file names use the repository title.",
  f"•  Permanent ID rule (coordination issue 23): the unit’s unitId {UNIT_ID} is printed in the Teacher Guide header and in this log. It was read from META.unitId in generators/data/chem_1_3_data.js.",
- "•  The answer sheet follows the Pressure sheet exactly (name, admission number, class, PRE/POST, circling grid, one written box); only its title changed. The keys are by line, so they will carry over to a redesigned sheet.",
+ "•  The answer sheet follows the Pressure sheet exactly (name, assessment ID, class, PRE/POST, circling grid, one written box); only its title changed. The keys are by line, so they will carry over to a redesigned sheet.",
  "•  Pattern C. KICD 1.3 contains no numerical calculation. The nearest item is deriving a formula, so Q5 uses the Pattern C structure (the answer, then the correct working) for the criss-cross method, with real arithmetic: swapping the valencies and checking that 1 × (+2) + 2 × (−1) = 0. The wrong answers come from real errors (joining one of each; keeping the valencies in place; leaving out brackets). A teacher may judge that this is not a calculation; the structure (2 lines) is the same either way.",
  "•  The method is GIVEN in Q5 (swap, subscripts, drop 1, brackets). KICD says ‘derive’ and ‘practise writing formulae’, and Lessons 8 and 11 teach the steps; a teacher may judge that learners should recall them, which would make Q5 harder.",
  "•  Q4 4b and 4c are written in s and p notation because KICD asks learners to ‘write electron arrangement of ions using s and p notation’. Other questions give arrangements in energy-level form (2,8,1), which is the form the unit uses in Lessons 3 to 7.",

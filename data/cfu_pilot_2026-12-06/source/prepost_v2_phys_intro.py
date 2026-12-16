@@ -448,7 +448,7 @@ def do_log(d):
      "Words outside KICD and the unit, used only in the situations: boda boda, shop, customer, bus, sea level, career day, profile cards, cousin, records, stall, fishing boat, beach. All other terms (matter, energy, branches and their names, sector, geothermal, solar panel, radio waves, circuits, X-ray, coolant, resource person, career, engineer, radiographer, meteorologist) come from KICD or the unit.",
      "Kenyan places: Kijabe, Kisumu, Naivasha, Olkaria, Nakuru, Nairobi, Kericho, Dunga Beach. Names: Wambui and Baraka (the unit’s own passengers), Kipkemboi, Halima, Wanjiku, Kipchumba, Nekesa, Omondi, Chebet.",
      "British spelling; SI units (m, MW, °C, seconds).",
-     "The answer sheet is the template’s (Pressure layout): name, admission number, class, PRE/POST, circling grid, one written box. The keys are by line, so they carry over to a redesigned sheet.",
+     "The answer sheet is the template’s (Pressure layout): name, assessment ID, class, PRE/POST, circling grid, one written box. The keys are by line, so they carry over to a redesigned sheet.",
     ])
     fill(E[43], [
      ["Q3 stem", "Olkaria about 800 MW", "The unit’s own figure (Lesson 4). Not used in any answer."],

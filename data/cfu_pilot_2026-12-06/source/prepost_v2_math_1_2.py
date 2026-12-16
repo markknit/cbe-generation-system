@@ -209,7 +209,7 @@ def booklet_paras():
     out.append("7b  Some values from four-figure tables are shown (sample data in the table). Which solution is correct?")
     out.extend(f"{l}.  {o}" for l, o in zip("ABC", Q7b))
     out.append("7c  On your answer sheet: (i) Choose a learner whose working is wrong. Write the first line where it goes wrong and say why. (ii) Write ONE more check that shows which answer is right.")
-    out.append("End of test. Check that your admission number is on your answer sheet.")
+    out.append("End of test. Check that your assessment ID is on your answer sheet.")
     return out
 
 # the table sits between 7b statement and its options in the template: body_paras skips tables, so the order of paragraphs is unchanged
@@ -314,7 +314,7 @@ def build_guide(d):
         ("Physics Grade 10", f"Mathematics Grade 10  ·  KICD Sub-Strand 1.2 Indices and Logarithms  ·  Unit ID {UNIT_ID}  ·  Use with the Question Booklet and Answer Sheet"),
         ("The pretest and the posttest are the SAME test.", "The pretest and the posttest are the SAME test. Learners take it before Lesson 1 and again after Lesson 8. Because the test does not change, any difference in scores shows growth in understanding. Do not change, add or skip questions."),
         ("Posttest: one session AFTER", "Posttest: one session AFTER Lesson 8. It does not replace the Final Explanation, which is the unit's summative task."),
-        ("Admission numbers matter.", "Admission numbers matter. They are how each learner's pretest is matched to their posttest."),
+        ("Assessment IDs matter.", "Assessment IDs matter. They are how each learner's pretest is matched to their posttest."),
         ("Not tested on paper:", "Not tested on paper: using a scientific calculator, and handling a printed four-figure table (finding a row, a column and a difference). Assess these by observation in Lessons 4 to 6. The paper items test the reasoning behind them, with the table values printed in the question."),
         ("Learners do not need a calculator.", "Learners must NOT use a calculator. Every number is hand-friendly, and the logarithm values that learners would normally read from four-figure tables are printed in the questions (Questions 5, 6 and 7). Given in the questions: the meaning of a logarithm (Question 5), the face area V^(2/3) of a cube and the meaning of a cube root (Question 4). Not given: the laws of indices and the product and root laws of logarithms."),
         ("Taught in the unit but not tested here", "Taught in the unit but not tested here (the 28 to 32 line limit leaves no room): reading a logarithm or an antilogarithm table (rows, columns, mean differences), antilogarithm steps beyond the one in Question 7, the quotient law and the power law of logarithms (they appear only inside wrong workings), the compound-interest and combined-operations problems (Lessons 7 and 8), and the concept map. A teacher may want a second form for these."),
@@ -399,7 +399,7 @@ def build_log(d):
         "Written spellings and symbols: numbers use a space for thousands (1 000, 810 000) as the unit does; a fractional index is written 27^(2/3) because no superscript fraction prints reliably; fractions such as 1/9 are on one line; the minus sign is the true minus (−).",
         "KICD levels are given for the five bundle questions (1, 2, 3, 5, 6) from circled answers. Q4 and Q7 are points only. No level rule was invented for them.",
         "Overall cut-offs are the exemplar's (80, 60, 40 per cent). With 34 points: Exceeds 28 to 34, Meets 21 to 27, Approaches 14 to 20, Below 0 to 13.",
-        "Answer sheet is in the Pressure format (handwritten name and admission number, circle T/F and A–D). Question and part labels (1a, 1b, 1c … 7c) are stable, so a later sheet or an ARES/Kolibri form can reuse them. The 7c box labels on the answer sheet were reworded for Maths.",
+        "Answer sheet is in the Pressure format (handwritten name and assessment ID, circle T/F and A–D). Question and part labels (1a, 1b, 1c … 7c) are stable, so a later sheet or an ARES/Kolibri form can reuse them. The 7c box labels on the answer sheet were reworded for Maths.",
         "Hands-on skills (using a printed log table, using a calculator, the concept map) are not tested on paper; the Teacher Guide says so.",
         "Kenyan places: Kericho, Kisumu, Machakos, Nyeri, Nakuru, Eldoret. Names: Akinyi, Kiprop, Mwende. Objects: tea plant, fish stalls, water tank, sacks of maize, square plot.",
         "Time estimate: about 30 to 35 minutes for a Grade 10 learner (31 circled lines at about 45 seconds, plus reading the stems and the written answer). Claude has NOT timed any learner. Teachers to record the real time on first use."])
