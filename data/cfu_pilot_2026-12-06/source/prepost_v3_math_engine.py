@@ -17,7 +17,8 @@ T_NOTE = "Give the test in one lesson; it is written to take well under 40 minut
 
 ROOT = "/home/markk/ares/cbe-generation-system/"
 PINK = "CF128C"; BOXFILL = "E8F7FB"; GREY = "F2F2F2"
-FOOTER_TXT = "\u00a9 2026 SeaVuria & ARES Education \u00b7 CC BY-NC 4.0    \u00b7    Page "
+import attribution_ooxml as _ATTR   # Level 3 footer from config/attribution.yaml (2026-12-16; was hard-coded)
+FOOTER_TXT = _ATTR.load()["footer"] + " · Page "
 BUILD_DATE = "8 December 2026"
 LET = "ABCD"
 S = None   # the unit spec module, set by main()
@@ -109,7 +110,7 @@ def new_doc(header_text=None):
         h = d.styles[name]; h.font.name = "Calibri"; _fonts(h.element.get_or_add_rPr())
     hp = s.header.paragraphs[0]; hp.text = ""; r = hp.add_run(header_text); r.font.size = Pt(9); r.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
     fp = s.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = fp.add_run(FOOTER_TXT); r.font.size = Pt(9)
+    _ATTR.append_python_docx_runs(fp, _ATTR.footer_segments() + [(" · Page ", None)], font="Calibri", size_pt=9)
     r2 = fp.add_run(); r2.font.size = Pt(9)
     for t, txt in (("begin", None), (None, " PAGE "), ("end", None)):
         if t:

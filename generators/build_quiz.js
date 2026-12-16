@@ -33,7 +33,7 @@ const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   WidthType, BorderStyle, AlignmentType, ShadingType,
 } = require('docx');
-const { attribution, linkedRuns, footerSegments } = require('./lib/attribution');
+const { attribution, fileFooter, footerSegments } = require('./lib/attribution');
 const { writeOffice } = require('./lib/normalise');  // fixed build date, issue #30
 
 const V2_ROOT = path.join(__dirname, '..', 'data', 'outputs', 'v2');
@@ -83,7 +83,10 @@ function buildDeck(meta, quiz, file) {
     { x: 0.8, y: 4.5, w: 11.7, h: 0.5, fontFace: FONT, fontSize: 16, italic: true, color: 'AFC8E8', margin: 0 });
   s.addText(`Sub-Strand ${meta.substrandId}: ${meta.substrandName}   |   Lesson ${meta.lessonNumber}`,
     { x: 0.8, y: 5.75, w: 11.7, h: 0.4, fontFace: FONT, fontSize: 13, color: 'AFC8E8', margin: 0 });
-  s.addText(footerTextRuns(9, '8FA8C8'), { x: 0.8, y: 6.3, w: 11.7, h: 0.9, valign: 'top', margin: 0 });
+  // Level 3 file footer on every slide (attribution levels, 2026-12-15).
+  const slideFooter = (sl, color) => sl.addText(footerTextRuns(9, color),
+    { x: 0.6, y: 7.05, w: 11.8, h: 0.3, valign: 'middle', margin: 0 });
+  slideFooter(s, '8FA8C8');
 
   quiz.forEach((q, i) => {
     s = pres.addSlide();
@@ -107,6 +110,7 @@ function buildDeck(meta, quiz, file) {
     });
     s.addText(String(i + 2), { x: 12.6, y: 7.05, w: 0.5, h: 0.3, fontFace: FONT, fontSize: 10, color: 'C9B8E0',
       align: 'right', margin: 0 });
+    slideFooter(s, 'C9B8E0');
   });
 
   s = pres.addSlide();
@@ -114,6 +118,7 @@ function buildDeck(meta, quiz, file) {
   s.addText('All done', { x: 0.8, y: 2.4, w: 11.7, h: 0.9, fontFace: FONT, fontSize: 34, bold: true, color: C.white, margin: 0 });
   s.addText('Ask your teacher how to submit your answers today (for example, on a paper answer slip).',
     { x: 0.8, y: 3.4, w: 11.7, h: 0.8, fontFace: FONT, fontSize: 18, color: C.lightTeal, margin: 0 });
+  slideFooter(s, '8FA8C8');
   return pres.write({ outputType: 'nodebuffer' }).then(b => writeOffice(file, b));
 }
 
@@ -184,11 +189,9 @@ function buildAnswerKeyDocx(meta, quiz, file) {
     children.push(P([R(`Correct answer: ${L[q.correctIndex]}. `, { bold: true, color: '2E7D4F' }),
       R(q.rationale, { color: '444444', size: 19 })], { spacing: { before: 60, after: 120 } }));
   });
-  children.push(new Paragraph({ spacing: { before: 300 },
-    border: { top: { style: BorderStyle.SINGLE, size: 4, color: 'BBBBBB', space: 4 } },
-    children: linkedRuns(null, { size: 16, font: FONT, color: '666666' }, footerSegments()) }));
+  // Level 3 file footer on every page (attribution levels, 2026-12-15).
   const doc = new Document({ sections: [{ properties: { page: { size: { width: 12240, height: 15840 },
-    margin: { top: 1080, bottom: 1080, left: 1440, right: 1440 } } }, children }] });
+    margin: { top: 1080, bottom: 1080, left: 1440, right: 1440 } } }, footers: { default: fileFooter() }, children }] });
   return Packer.toBuffer(doc).then(b => writeOffice(file, b));
 }
 

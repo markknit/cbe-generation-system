@@ -34,6 +34,11 @@ Usage:
   python3 scripts/patch_attribution_2026_12.py [--write] PATH [PATH ...]
 Without --write it only reports what it would change.
 """
+import sys as _sys
+# SUPERSEDED 2026-12-16: config/attribution.yaml now has three levels and a mode
+# (no lesson_footer / substrand_header list). Use scripts/patch_attribution_semifinal.py.
+if __name__ == '__main__':
+    _sys.exit('patch_attribution_2026_12.py is superseded: use scripts/patch_attribution_semifinal.py')
 import argparse
 import collections
 import html

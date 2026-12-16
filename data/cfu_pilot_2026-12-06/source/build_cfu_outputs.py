@@ -2,6 +2,7 @@
 usage: python3 -I build_cfu_outputs.py bio_3_1 [bio_2_1 ...]   (reads substrands/<module>.json, writes outputs/)
 Slides use the approved template SeaVuria_CFU_TwoPart_Mockup_v3.pptx; only text changes. DRAFT, not for teachers' decks."""
 import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "..", "scripts")); import normalise_office; normalise_office.install()  # fixed build date, issue #30
+import attribution_ooxml as ATTR   # Level 3 footer from config/attribution.yaml (2026-12-16; was hard-coded)
 import sys, os, json, copy, re
 sys.path.insert(0, '/tmp/claude-1001/s/533675135542/scratchpad/pylib')
 from docx import Document
@@ -71,6 +72,7 @@ def build_docx(j, out):
     d.add_heading('Findings for Mark', 2)
     for f in j.get('findings', []): d.add_paragraph(f, style='List Number')
     d.add_paragraph('Each CFU follows the guide: Kenyan context, plain English, only taught vocabulary, four options, each wrong option tied to one code. Teachers should check the level.')
+    ATTR.set_python_docx_footer(d, font='Arial', size_pt=8)   # Level 3 footer on every page
     d.save(out)
 
 
@@ -102,7 +104,9 @@ def notes(j, c):
           f"If: {clip(ifs[0], 20)} {clip(ifs[1], 32) if len(ifs) > 1 else ''}\nThen: {c['nextActivity']}.")
     return na, nb
 
-def footer(j, c): return f"© 2026 SeaVuria and ARES Education · CC BY-NC 4.0 · {j['subject']} G10 · {j['unit']} · DRAFT SAMPLE L{c['lesson']}"
+def footer_suffix(j, c): return f" · {j['subject']} G10 · {j['unit']} · L{c['lesson']}"
+
+def footer(j, c): return ATTR.load()['footer'] + footer_suffix(j, c)   # plain text form (for logs/tests)
 
 def build_pptx(j, out):
     prs = Presentation(TEMPLATE); s1, s2 = prs.slides[0], prs.slides[1]
@@ -134,7 +138,9 @@ def build_pptx(j, out):
         settext(a, 'Text 2', c['phaseTag']); settext(a, 'Text 5', c['question'])
         settext(a, 'Text 8', f"PART 1 OF 2: ANSWER  ·  Draft question – Grade 10 {j['subject']}, {j['unit']}, L{c['lesson']}")
         for n, o in zip(('Text 12', 'Text 16', 'Text 20', 'Text 24'), c['options']): settext(a, n, o)
-        settext(a, 'Text 26', footer(j, c)); settext(b, 'Text 2', c['phaseTag']); settext(b, 'Text 7', c['question']); settext(b, 'Text 29', footer(j, c))
+        settext(b, 'Text 2', c['phaseTag']); settext(b, 'Text 7', c['question'])
+        for sl, nm in ((a, 'Text 26'), (b, 'Text 29')):   # Level 3 footer, names hyperlinked
+            ATTR.pptx_set_text_frame(next(sh for sh in sl.shapes if sh.name == nm), ATTR.footer_segments(), suffix=footer_suffix(j, c))
         na, nb = notes(j, c)
         a.notes_slide.notes_text_frame.text = na; b.notes_slide.notes_text_frame.text = nb
     lst = prs.slides._sldIdLst

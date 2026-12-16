@@ -28,7 +28,8 @@ PINK = "CF128C"
 BOXFILL = "E8F7FB"
 GREY = "F2F2F2"
 HEADER_TXT = "Grade 10 Mathematics · Indices and Logarithms · Pre/Post Assessment v3 (pilot draft)"
-FOOTER_TXT = "© 2026 SeaVuria & ARES Education · CC BY-NC 4.0    ·    Page "
+import attribution_ooxml as _ATTR   # Level 3 footer from config/attribution.yaml (2026-12-16; was hard-coded)
+FOOTER_TXT = _ATTR.load()["footer"] + " · Page "
 BUILD_DATE = "8 December 2026"
 
 LESSONS = [  # (number, lessonId, title) copied from generators/data/math_1_2_data.js (checked at build time below)
@@ -212,7 +213,7 @@ def new_doc(header_text=HEADER_TXT):
         h = d.styles[name]; h.font.name = "Calibri"; _fonts(h.element.get_or_add_rPr())
     hp = s.header.paragraphs[0]; hp.text = ""; r = hp.add_run(header_text); r.font.size = Pt(9); r.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
     fp = s.footer.paragraphs[0]; fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = fp.add_run(FOOTER_TXT); r.font.size = Pt(9)
+    _ATTR.append_python_docx_runs(fp, _ATTR.footer_segments() + [(" · Page ", None)], font="Calibri", size_pt=9)
     r2 = fp.add_run(); r2.font.size = Pt(9)
     for t, txt in (("begin", None), (None, " PAGE "), ("end", None)):
         if t:

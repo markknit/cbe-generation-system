@@ -106,6 +106,15 @@ def build(src_name, dst_name, edits, extras, lesson_map=None):
         if k in extras: extras[k](d)
         out = DST + os.path.basename(src).replace("_v1.docx", "_v2.docx")
         d.save(out); print("wrote", out)
+        _level3_footer(out)
+
+def _level3_footer(path):
+    """Level 3 attribution footer from config/attribution.yaml (2026-12-16): the
+    templates' "SeaVuria Science Pre/Post Assessment" footer gains the yaml line."""
+    import sys as _sy, pathlib as _pl
+    _sy.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts"))
+    import patch_attribution_semifinal as _pa
+    _pa.patch_docx(_pl.Path(path), True)
 
 def table_paras(t):
     return list({id(p._p): p for r in t.rows for c in r.cells for p in c.paragraphs}.values())
