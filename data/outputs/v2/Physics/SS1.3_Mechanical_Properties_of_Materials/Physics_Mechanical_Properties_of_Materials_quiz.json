@@ -575,45 +575,45 @@
    "generatedAt": "2026-11-25T06:23:22+00:00",
    "quiz": [
     {
-     "prompt": "A model old rope has spring constant k = 210 N/m and its elastic limit is at an extension of 2.1 m. The largest force it can carry elastically is 441 N. A heavy sack pulls on this rope with a force of 784 N. Which prediction is best supported by this data?",
+     "prompt": "A model old rope has spring constant k = 210 N/m and its elastic limit is at an extension of 2.1 m. The largest force it can carry elastically is 441 N. A heavy sack pulls on this rope with a force of 800 N. Which prediction is best supported by this data?",
      "choices": [
-      "The rope is safe, because its elastic limit extension of 2.1 m is larger than the 0.92 m extension of the new rope.",
+      "The rope is safe, because its elastic limit extension of 2.1 m is larger than the 0.94 m extension of the new rope.",
       "The rope was pushed beyond its elastic limit, so it will be permanently deformed and may snap.",
       "The rope will stretch more than the new rope, so it must be the stronger rope and will survive.",
       "The rope will return to its original length, because all ropes obey Hooke's Law whatever the load."
      ],
      "correctIndex": 1,
-     "rationale": "784 N is about 1.8 times the 441 N the old rope can carry elastically, so the load exceeds its elastic limit and permanent deformation is expected. Stretching more does not mean stronger, and the extensions of two different ropes cannot be compared this way.",
+     "rationale": "800 N is about 1.8 times the 441 N the old rope can carry elastically, so the load exceeds its elastic limit and permanent deformation is expected. Stretching more does not mean stronger, and the extensions of two different ropes cannot be compared this way.",
      "phase": "predict",
      "placement": "Predict: refined prediction on the Kericho bridge rope data card (which rope was pushed beyond its elastic limit)"
     },
     {
-     "prompt": "A model new rope has spring constant k = 850 N/m. A load of 784 N hangs from it and the rope obeys Hooke's Law. What is its extension?",
+     "prompt": "A model new rope has spring constant k = 850 N/m. A load of 800 N hangs from it and the rope obeys Hooke's Law. What is its extension?",
      "choices": [
-      "0.92 m",
-      "1.08 m",
+      "0.94 m",
+      "1.06 m",
       "0.54 m",
-      "666 400 m"
+      "680 000 m"
      ],
      "correctIndex": 0,
-     "rationale": "Using Hooke's Law, x = F/k = 784 ÷ 850 ≈ 0.92 m. Dividing k by F gives 1.08 m, and multiplying F by k is not Hooke's Law.",
+     "rationale": "Using Hooke's Law, x = F/k = 800 ÷ 850 ≈ 0.94 m. Dividing k by F gives 1.06 m, and multiplying F by k is not Hooke's Law.",
      "phase": "observe",
-     "placement": "Observe, Task 2: calculating the extension of rope A under the 784 N load using x = F/k",
-     "check": "784/850"
+     "placement": "Observe, Task 2: calculating the extension of rope A under the 800 N load using x = F/k",
+     "check": "800/850"
     },
     {
-     "prompt": "A model rope has spring constant k = 850 N/m and is stretched by an extension x = 0.92 m. Using Ep = ½kx², how much elastic potential energy is stored in it?",
+     "prompt": "A model rope has spring constant k = 850 N/m and is stretched by an extension x = 0.94 m. Using Ep = ½kx², how much elastic potential energy is stored in it?",
      "choices": [
-      "721 J",
-      "360 J",
-      "784 J",
-      "391 J"
+      "751 J",
+      "376 J",
+      "800 J",
+      "400 J"
      ],
      "correctIndex": 1,
-     "rationale": "Ep = ½kx² = ½ × 850 × 0.92² ≈ 360 J. Leaving out the square on x gives 391 J, and using the force value 784 as the energy is a common slip.",
+     "rationale": "Ep = ½kx² = ½ × 850 × 0.94² ≈ 376 J. Leaving out the square on x gives about 400 J, leaving out the ½ gives 751 J, and using the force value 800 as the energy is a common slip.",
      "phase": "observe",
      "placement": "Observe, Task 2: stored energy Ep = ½kx² for rope A",
-     "check": "0.5*850*0.92**2"
+     "check": "0.5*850*0.94**2"
     },
     {
      "prompt": "A student stretches a spring that obeys Hooke's Law by different extensions x and calculates the elastic potential energy Ep = ½kx² each time. What shape is the graph of Ep (vertical axis) against x (horizontal axis)?",
@@ -629,17 +629,17 @@
      "placement": "Observe, Task 1: plotting Ep against x from the Lesson 4 spring data"
     },
     {
-     "prompt": "For a rope with k = 210 N/m, Hooke's Law would give an extension of 784 ÷ 210 = 3.73 m under a 784 N load. However, the rope's elastic limit is at an extension of 2.1 m (a force of 441 N). Why is 3.73 m not a trustworthy measurement of the rope's extension?",
+     "prompt": "For a rope with k = 210 N/m, Hooke's Law would give an extension of 800 ÷ 210 = 3.81 m under an 800 N load. However, the rope's elastic limit is at an extension of 2.1 m (a force of 441 N). Why is 3.81 m not a trustworthy measurement of the rope's extension?",
      "choices": [
       "Hooke's Law does not work for ropes made of natural fibre at any load.",
-      "The rope would stretch less than 3.73 m because heavier loads make ropes stiffer.",
+      "The rope would really stretch less than 3.81 m, because heavier loads always make natural-fibre ropes much stiffer.",
       "The calculation is wrong because k should be divided by the force instead.",
-      "Hooke's Law only holds up to the limit of proportionality (here taken to be at the elastic limit), and 784 N is beyond it, so force and extension are no longer proportional."
+      "800 N is past the limit of proportionality (here taken as the elastic limit), so Hooke's Law no longer applies."
      ],
      "correctIndex": 3,
-     "rationale": "Hooke's Law applies only up to the limit of proportionality, here taken to be at the elastic limit. Beyond it the rope is permanently deformed, so 3.73 m only shows what a rope that kept obeying Hooke's Law would do.",
+     "rationale": "Hooke's Law applies only up to the limit of proportionality, here taken to be at the elastic limit. Beyond it the rope is permanently deformed, so 3.81 m only shows what a rope that kept obeying Hooke's Law would do.",
      "phase": "observe",
-     "placement": "Observe, Task 3: comparing 784 N with the 441 N at rope B's elastic limit"
+     "placement": "Observe, Task 3: comparing 800 N with the 441 N at rope B's elastic limit"
     },
     {
      "prompt": "A matatu suspension spring has k = 12 000 N/m. When four passengers board, the spring is compressed by x = 0.23 m. Using Ep = ½kx², how much elastic potential energy is stored in the spring?",
@@ -656,18 +656,18 @@
      "check": "0.5*12000*0.23**2"
     },
     {
-     "prompt": "A person of mass 65 kg jumps from a platform on a bungee cord and falls 20 m to the lowest point, where they are momentarily at rest. Take g = 9.8 N/kg. The gravitational potential energy lost equals the energy now stored in the cord. How much energy is stored in the cord?",
+     "prompt": "A person of mass 65 kg jumps from a platform on a bungee cord and falls 20 m to the lowest point, where they are momentarily at rest. Take g = 10 N/kg. The gravitational potential energy lost equals the energy now stored in the cord. How much energy is stored in the cord?",
      "choices": [
       "1300 J",
-      "6370 J",
-      "12 740 J",
-      "637 J"
+      "6500 J",
+      "13 000 J",
+      "19 500 J"
      ],
      "correctIndex": 2,
-     "rationale": "Energy lost = mgh = 65 × 9.8 × 20 = 12 740 J. The whole 20 m fall counts, not only the 10 m the cord stretches, so using 10 m (6370 J) is wrong.",
+     "rationale": "Energy lost = mgh = 65 × 10 × 20 = 13 000 J. The whole 20 m fall counts, not only the 10 m the cord stretches, so using 10 m (6500 J) is wrong; the stretch is already part of the 20 m, so adding it (30 m, 19 500 J) is also wrong.",
      "phase": "explain",
      "placement": "Explain, Worked Example 2: bungee cord at a Nairobi adventure park on Ngong Road, part (a)",
-     "check": "65*9.8*20"
+     "check": "65*10*20"
     },
     {
      "prompt": "On a force-extension graph for a rope, what does the elastic limit mark?",
@@ -683,15 +683,15 @@
      "placement": "Explain: board diagram of the force-extension graph (Hooke's Law region, elastic limit, plastic deformation, breaking point)"
     },
     {
-     "prompt": "A farmer wants a rope for a bridge that must safely carry a 784 N load again and again. Rope A has k = 850 N/m with an elastic limit at an extension of 1.5 m. Rope B has k = 210 N/m with an elastic limit at an extension of 2.1 m. Which recommendation is best?",
+     "prompt": "A farmer wants a rope for a bridge that must safely carry an 800 N load again and again. Rope A has k = 850 N/m with an elastic limit at an extension of 1.5 m. Rope B has k = 210 N/m with an elastic limit at an extension of 2.1 m. Which recommendation is best?",
      "choices": [
       "Rope B, because its elastic limit extension of 2.1 m is larger, so it is the stronger rope.",
       "Rope B, because it has the smaller spring constant and so stretches more before snapping.",
-      "Rope A, because the largest force it can carry elastically is about 1275 N, which is above 784 N.",
+      "Rope A, because it can carry about 1275 N elastically, which is above 800 N.",
       "Either rope, because both obey Hooke's Law so both can carry any load safely."
      ],
      "correctIndex": 2,
-     "rationale": "Rope A's elastic-limit force is F = kx = 850 × 1.5 = 1275 N, above 784 N, so it stays elastic. Rope B's is only 210 × 2.1 = 441 N, so 784 N would deform it permanently.",
+     "rationale": "Rope A's elastic-limit force is F = kx = 850 × 1.5 = 1275 N, above 800 N, so it stays elastic. Rope B's is only 210 × 2.1 = 441 N, so 800 N would deform it permanently.",
      "phase": "end",
      "placement": "Model: Final Explanation letter to the Kericho Farmer (material recommendation and safe working load)"
     }
