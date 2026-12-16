@@ -357,7 +357,7 @@ def booklet(pk):
     # move intro, table, spacer to just before W1
     w1._p.addprevious(intro._p); w1._p.addprevious(t._tbl); w1._p.addprevious(sp._p)
     para(d, "")
-    para(d, "End of test. Check that your admission number is on your answer sheet.", italic=True)
+    para(d, "End of test. Check that your assessment ID is on your answer sheet.", italic=True)
     return d
 
 # ------------------------------------------------------------------ answer sheets
@@ -365,7 +365,7 @@ def answer_sheet(pk):
     P = PAPERS[pk]; d = new_doc()
     para(d, f"ANSWER SHEET  ·  {TITLE_SUB}  ·  {P['long']}", bold=True, size=13, after=6)
     t = d.add_table(rows=1, cols=4); t.autofit = False; borders(t, "7F7F7F"); cell_margins(t, 90, 90, 90, 90)
-    for c, w, txt in zip(t.rows[0].cells, (3000, 2900, 1700, 2038), ("Name: ________________", "Admission no.: _______", "Class: ________", "☐ PRE    ☐ POST")):
+    for c, w, txt in zip(t.rows[0].cells, (3000, 2900, 1700, 2038), ("Name: ________________", "Assessment ID: _______", "Class: ________", "☐ PRE    ☐ POST")):
         c.width = Emu(w * 635); run(c.paragraphs[0], txt)
     set_cols(t, (3300, 2700, 1700, 1938))
     para(d, "", after=2)
@@ -395,7 +395,7 @@ def answer_sheet(pk):
     # page 2: W2 box
     pb = d.add_paragraph(); pb.add_run().add_break(WD_BREAK.PAGE)
     para(d, f"{TITLE_SUB}  ·  {P['long']}  ·  Page 2 (W2)", bold=True, size=12, after=2)
-    para(d, "Name: ______________________    Admission no.: _________", size=10, after=6)
+    para(d, "Name: ______________________    Assessment ID: _________", size=10, after=6)
     p = para(d, "", after=4); run(p, "W2  ", bold=True)
     run(p, "(i) What mistake did the other learner make?   (ii) How could you check your answer?")
     t = d.add_table(rows=2, cols=1); t.autofit = False; borders(t, "000000"); cell_margins(t, 80, 120, 80, 120)
@@ -443,7 +443,7 @@ def teacher_guide(core_only=False):
         para(d, t, style="List Paragraph")
     heading(d, "Timing (one 40-minute lesson)", 2)   # teacher reply r3 #1
     table(d, ["Time", "What happens"], [
-        ["3 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
+        ["3 minutes", "Hand out booklets and answer sheets. Learners write name, assessment ID and class, and tick PRE or POST."],
         ["About 35 minutes" if core_only else "About 35 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
         ["2 minutes", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
     para(d, T_NOTE, after=4)   # teacher reply r3 #1: one 40-minute lesson, record the minutes
@@ -580,7 +580,7 @@ def build_log(ranks):
         "I6 has a Kenyan situation (Machakos). The other items are clean worked problems. Names Wanjiru and Otieno are the sample’s; places and objects: a school water tank in Machakos.",
         "Notation: Unicode superscripts and subscripts (2⁵, 3⁻², log₁₀); a fractional index on one line as 27^(2/3) (the only caret form; y^(3/4) is an option in I11); a compound exponent as a Unicode superscript (2³⁺⁴); fractions on one line (1/25); the minus sign is the true minus; thousands with a space (1 000, 10 000).",
         "Levels: for the Indices section, the Logarithms section (Core) and the whole paper; the other sections have too few lines for a level. Cut-offs 80, 60 and 40 per cent are SeaVuria suggestions, not official KICD figures. Points: Core and Essential count one point per circled line plus 3 for W2.",
-        "Answer sheet: name, admission number, class, PRE/POST tick, one circle line per answer (the sample’s layout), the W2 box on a second page.",
+        "Answer sheet: name, assessment ID, class, PRE/POST tick, one circle line per answer (the sample’s layout), the W2 box on a second page.",
         "Sample formatting: the booklets and the guide keep the sample’s look (Calibri, the pale header box, headings in the SeaVuria magenta, A4 portrait, the header and footer lines). The magenta headings print as dark grey in black and white; no question or option depends on colour."):
         para(d, t, style="List Bullet")
     heading(d, "6  Invented numbers and data")

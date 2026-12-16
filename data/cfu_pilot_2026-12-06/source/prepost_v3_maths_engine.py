@@ -220,7 +220,7 @@ def answer_sheet(pk):
     P = PAPERS[pk]; d = new_doc()
     para(d, f"ANSWER SHEET  ·  {TITLE_SUB}  ·  {P['long']}", bold=True, size=13, after=6)
     t = d.add_table(rows=1, cols=4); t.autofit = False; borders(t, "7F7F7F"); cell_margins(t, 90, 90, 90, 90)
-    for c, w, txt in zip(t.rows[0].cells, (3000, 2900, 1700, 2038), ("Name: ________________", "Admission no.: _______", "Class: ________", "☐ PRE    ☐ POST")):
+    for c, w, txt in zip(t.rows[0].cells, (3000, 2900, 1700, 2038), ("Name: ________________", "Assessment ID: _______", "Class: ________", "☐ PRE    ☐ POST")):
         c.width = Emu(w * 635); run(c.paragraphs[0], txt)
     set_cols(t, (3300, 2700, 1700, 1938))
     para(d, "", after=2)
@@ -250,7 +250,7 @@ def answer_sheet(pk):
     # page 2: W2 box
     pb = d.add_paragraph(); pb.add_run().add_break(WD_BREAK.PAGE)
     para(d, f"{TITLE_SUB}  ·  {P['long']}  ·  Page 2 (W2)", bold=True, size=12, after=2)
-    para(d, "Name: ______________________    Admission no.: _________", size=10, after=6)
+    para(d, "Name: ______________________    Assessment ID: _________", size=10, after=6)
     p = para(d, "", after=4); run(p, "W2  ", bold=True)
     run(p, "(i) What mistake did the other learner make?   (ii) How could you check your answer?")
     t = d.add_table(rows=2, cols=1); t.autofit = False; borders(t, "000000"); cell_margins(t, 80, 120, 80, 120)
@@ -323,7 +323,7 @@ def booklet(pk):
                 p = para(d, "", before=6, after=3); run(p, "W2  ", bold=True)
                 run(p, "On your answer sheet: (i) Explain the mistake the other learner made. (ii) Show how you could check that your answer is correct.")
     para(d, "")
-    para(d, "End of test. Check that your admission number is on your answer sheet.", italic=True)
+    para(d, "End of test. Check that your assessment ID is on your answer sheet.", italic=True)
     return d
 
 # ------------------------------------------------------------------ teacher guide
@@ -342,7 +342,7 @@ def teacher_guide():
         para(d, t, style="List Paragraph")
     heading(d, "Timing (one 40-minute lesson)", 2)   # teacher reply r3 #1
     table(d, ["Time", "What happens"], [
-        ["3 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
+        ["3 minutes", "Hand out booklets and answer sheets. Learners write name, assessment ID and class, and tick PRE or POST."],
         ["About 35 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
         ["2 minutes", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
     para(d, T_NOTE, after=4)   # teacher reply r3 #1: one 40-minute lesson, record the minutes
@@ -448,7 +448,7 @@ def build_log(ranks):
         "Exactly ONE written item (W2, 3 points): 1 for naming the other learner’s mistake, 1 for the reason, 1 for a check (the guide’s rubric). A learner who chose the wrong learner in W1 can still earn the check point.",
         "Notation: plain text-safe characters (Unicode superscripts and degree signs, fractions on one line, the true minus sign, coordinates as (x, y)). Magenta headings print as dark grey in black and white; no question depends on colour.",
         "Levels: for the whole paper and the sections named in the Teacher Guide; the other sections have too few lines for a level. Cut-offs 80, 60 and 40 per cent are SeaVuria suggestions, not official KICD figures. Points: one per circled line plus 3 for W2.",
-        "Answer sheet: name, admission number, class, PRE/POST tick, one circle line per answer, the W2 box on a second page."]
+        "Answer sheet: name, assessment ID, class, PRE/POST tick, one circle line per answer, the W2 box on a second page."]
     for t in BL_ASSUMPTIONS + common: para(d, t, style="List Bullet")
     heading(d, "6  Invented numbers and data")
     para(d, "All numbers in the questions are invented for this test (no real statistics, no sample data table). Every key was worked by hand and re-checked in python at build time (the builder asserts each one).")

@@ -47,6 +47,39 @@ the teacher index html. Presentations (P2 decks) are P2's and not surveyed here.
 4. **`source/cfu_<unit>.py`**: stale pre/post letters (see table).
 5. Year "2026" is hard-coded in the FOOTER_TXT and CFU `footer()` strings (the yaml has `{YEAR}`).
 
+## 3a. Learner ID wording: "admission number" -> "assessment ID" (added 2026-12-16, P0 brief 20261216T065048Z-P1)
+
+Learners now write their four-digit **assessment ID** (ARES roster ID with a Damm check digit), as the scannable answer
+sheet asks. Builders changed 2026-12-16 (booklet last line "End of test. Check that your assessment ID is on your answer
+sheet.", Word answer-sheet field "Assessment ID:" on both pages, Teacher Guide settle line "Learners write name, assessment ID
+and class", GS "Assessment IDs matter. ...", Build Log answer-sheet line): `prepost_v3_maths_engine.py`, `prepost_v3_maths_lib.py`,
+`prepost_v3_math_engine.py`, `prepost_v3_math_lib.py`, `prepost_v3_math_1_2.py`, `prepost_v3_ess_single.py`,
+`prepost_v2_gensci_engine.py`, `prepost_v2_gensci_1_2.py`. `prepost_check_maths.py` accepts either label.
+
+**Rebuilt now: only the essmath_1_2 question booklet** (`Essential_Mathematics_Indices_v3/..._Essential_QuestionBooklet_v3.docx`,
+last line only). Its Word answer sheet, Teacher Guide and Build Log were built and diffed (only the lines above change) but
+**not kept**, per the brief; they get the wording in the final pass.
+
+Still saying "admission number" and needing the final pass (96 set folders on disk carry it):
+- **Builder-rebuilt (wording comes with the rebuild):** Mathematics v3 (14 sets: Core + Essential booklets, answer sheets,
+  guides, build logs), Essential Mathematics v3 (13 sets; essmath_1_2 booklet already done), General Science v2 (16 sets).
+- **Science v1/v2 (Biology, Chemistry, Physics; 30 v2 sets + v1 folders):** the booklet line ("End of test. Check that your
+  admission number is on your answer sheet."), answer-sheet field ("Admission no.") and guide lines come from the template
+  .docx or were edited in place; the 13 re-lettered sets cannot be rebuilt (section 3). Patch the docx in place
+  (booklet last line, answer-sheet field, guide settle line / "Admission numbers matter"), keeping booklet, sheet and guide
+  of a set consistent. Science builders were **not** changed (`prepost_v2_chem_1_3.py` line "End of test..." and the
+  Build Log notes "name, admission number, class" in `prepost_v2_bio_1_1/1_3/specimen`, `chem_1_1/1_3`, `phys_intro`
+  describe the template sheet; change them in the same patch).
+- `prepost_v2_math_1_2.py` (superseded v2 Mathematics Indices set) not changed.
+
+## 3b. comparison_scale_id for the other pre/post sets (added 2026-12-16)
+
+Set for essmath_1_2 only (`cs-C1DF7840-ess-f1-k2`). Every one of the 96 pre/post set folders on disk is a same-test design
+(Teacher Guide: "the pretest and the posttest are the SAME test"; one booklet per paper used at both sittings), so each
+paper of each set qualifies for a scale ID under the same scheme (`cs-<unit hex>-<paper key>-f<form>-k<key revision>`;
+two-paper Maths sets get one per paper, `core` and `ess`). They have no capture bundle (key.json) yet, so there is nothing
+to set until their bundles are built; add each (form_version, key_revision) to `APPROVED_SCALES` when it is approved.
+
 ## 4. Recommended order for the final pass
 
 1. Decide the new wording in `config/attribution.yaml`; make `FOOTER_TXT` (maths/GS pre/post engines) and the CFU `footer()` read

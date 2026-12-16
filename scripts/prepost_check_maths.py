@@ -26,7 +26,7 @@ Rules (numbers as in the task brief):
  6  exactly one written item; rubric 3 points (1+1+1); Core points = circled + 3, Teacher Guide states the same totals;
     circled lines >= 85% of points
  7  correct-letter spread per paper (<=40% FAIL, >35% WARN); numeric options: correct never always largest / always smallest (WARN)
- 8  answer sheets: one row per circled line, right codes, none from the other paper; name, admission, class, PRE/POST
+ 8  answer sheets: one row per circled line, right codes, none from the other paper; name, assessment ID (or admission no.), class, PRE/POST
  9  notation/language: metre not meter; no bar notation for recurring decimals in options; ASCII caret exponents (WARN);
     no colour-dependent diagram language (WARN); 'calculator' only in a 'No calculators' sentence; no answers leaked in a booklet
  10 build log (single sub-strand only): unitId, every lessonId of the unit, words coverage / assumption / invented|sample data
@@ -451,7 +451,7 @@ def main():
         ok(not wrongfmt, f"{w} answer sheet: response cells fit the item type (and T/F line counts)", ",".join(wrongfmt))
         wc = [c for c, i in it.items() if i["type"] == "W"]
         ok(all(re.search(r"\b" + c + r"\b", atext) for c in wc), f"{w} answer sheet: written item space", ",".join(wc))
-        for lab, rx in (("name", r"Name"), ("admission number", r"Admission"), ("class", r"Class"), ("PRE box", r"PRE\b"), ("POST box", r"POST\b")):
+        for lab, rx in (("name", r"Name"), ("learner ID (assessment ID; admission number on sheets built before 2026-12-16)", r"Assessment ID|Admission"), ("class", r"Class"), ("PRE box", r"PRE\b"), ("POST box", r"POST\b")):
             ok(re.search(rx, atext) is not None, f"{w} answer sheet: has {lab}")
         m = re.search(r"out of\s+(\d+)", atext)
         ok(m is not None and int(m.group(1)) == n_circled(it) + 3, f"{w} answer sheet: score box out of {n_circled(it) + 3}", f"found {m.group(1) if m else None}")

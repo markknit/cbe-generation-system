@@ -137,7 +137,7 @@ def booklet(C, pk):
                 p = para(d, "", before=6, after=3); run(p, "W2  ", bold=True)
                 run(p, "On your answer sheet: (i) Explain the mistake the other learner made. (ii) Show how you could check that your answer is correct.")
     para(d, "")
-    para(d, "End of test. Check that your admission number is on your answer sheet.", italic=True)
+    para(d, "End of test. Check that your assessment ID is on your answer sheet.", italic=True)
     return d
 
 def cut(n):
@@ -174,7 +174,7 @@ def teacher_guide(C):
         para(d, t, style="List Paragraph")
     heading(d, "Timing (one 40-minute lesson)", 2)   # teacher reply r3 #1
     table(d, ["Time", "What happens"], [
-        ["3 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
+        ["3 minutes", "Hand out booklets and answer sheets. Learners write name, assessment ID and class, and tick PRE or POST."],
         ["About 35 min (Core) / 30 min (Essential)", "Silent work. No calculators or tables are needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
         ["2 minutes", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
     para(d, T_NOTE, after=4)   # teacher reply r3 #1: one 40-minute lesson, record the minutes

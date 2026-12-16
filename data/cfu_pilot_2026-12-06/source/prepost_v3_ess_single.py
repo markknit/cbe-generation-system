@@ -45,7 +45,7 @@ def teacher_guide():
         para(d, t, style="List Paragraph")
     heading(d, "Timing (one 40-minute lesson)", 2)
     table(d, ["Time", "What happens"], [
-        ["5 minutes", "Hand out booklets and answer sheets. Learners write name, admission number and class, and tick PRE or POST."],
+        ["5 minutes", "Hand out booklets and answer sheets. Learners write name, assessment ID and class, and tick PRE or POST."],
         ["30 minutes", "Silent work. No calculators or tables are allowed or needed; every question can be done with pen and paper. Keep it the same for every class, both times."],
         ["At the end", "Collect answer sheets and booklets separately. Keep the booklets."]], [2600, 7038])
     for t in ("Say before the pretest: “This is not for marks. It shows what you know now. Answer honestly, even if you are guessing. You will take it again at the end to see how much you have grown.”",
@@ -135,7 +135,7 @@ def build_log(ranks):
         "Exactly ONE written item (W2, 3 points): 1 for naming the other learner’s mistake, 1 for the reason, 1 for a check. A learner who chose the wrong learner in W1 can still earn the check point.",
         S.get("BL_NOTATION", "Notation: Unicode superscripts for indices (no caret), the true minus sign, numbers with a space as the thousands separator (63 480). Magenta headings print as dark grey in black and white; no question depends on colour."),
         S.get("BL_LEVELS", "Levels: for the whole paper and for Section 2 (Laws of Indices, 9 lines); the other sections have too few lines for a level. Cut-offs 80, 60 and 40 per cent are SeaVuria suggestions, not official KICD figures. Points: one per circled line plus 3 for W2."),
-        "Answer sheet: name, admission number, class, PRE/POST tick, one circle line per answer, the W2 box on a second page."]
+        "Answer sheet: name, assessment ID, class, PRE/POST tick, one circle line per answer, the W2 box on a second page."]
     for t in S["BL_ASSUMPTIONS"] + common: para(d, t, style="List Bullet")
     heading(d, "6  Invented numbers and data")
     para(d, "All numbers in the questions are invented for this test (no real statistics; the population count in A3 is made up). Every key was worked by hand and re-checked in python at build time (the builder asserts each one).")

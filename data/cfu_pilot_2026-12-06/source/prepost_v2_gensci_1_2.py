@@ -201,7 +201,7 @@ def booklet():
             elif p["kind"] in ("mcq", "mcq3"):
                 for i, (t, _) in enumerate(p["opts"]):
                     para(d, f"{LET[i]}.  {t}", size=10.5, after=1, indent=300)
-    para(d, "End of test. Check that your admission number is on your answer sheet.", italic=True, size=10, before=8)
+    para(d, "End of test. Check that your assessment ID is on your answer sheet.", italic=True, size=10, before=8)
     return d
 
 
@@ -209,7 +209,7 @@ def booklet():
 def answer_sheet(pts):
     d = new_doc(HDR)
     para(d, f"ANSWER SHEET · {TITLE} (General Science Grade 10)", bold=True, size=13, after=4)
-    table(d, None, [["Name: ____________________", "Admission no.: __________", "Class: ________", "☐ PRE    ☐ POST"]], [3300, 2500, 1700, 2138], size=10)
+    table(d, None, [["Name: ____________________", "Assessment ID: __________", "Class: ________", "☐ PRE    ☐ POST"]], [3300, 2500, 1700, 2138], size=10)
     para(d, "Circle ONE answer for each line. Do not write in the question booklet.", size=10, after=3)
     rows = []
     for _, p in parts():
@@ -261,13 +261,13 @@ def teacher_guide(n, pts):
     para(d, f"The pretest and the posttest are the SAME test. Learners take it before Lesson 1 and again after Lesson {len(LESSONS)}. Because the test does not change, any difference in scores shows growth in understanding. Do not change, add or skip questions.")
     heading(d, "Timing: fits one 40-minute lesson", 2)
     table(d, ["Time", "What happens"], [
-        ["5 minutes", "Hand out booklets and answer sheets. Learners write their name, admission number and class, and tick PRE or POST. Read the instructions aloud."],
+        ["5 minutes", "Hand out booklets and answer sheets. Learners write their name, assessment ID and class, and tick PRE or POST. Read the instructions aloud."],
         ["30 minutes", f"Learners work silently. There are {n} lines to circle and one short written answer (4c)."],
         ["At the end", "Collect answer sheets and booklets separately. Keep the booklets for the next class."]], [2600, 7038])
     for t in (f"Pretest: BEFORE Lesson 1. Do not go over the answers afterwards; learners will find them out during the unit.",
               f"Posttest: AFTER Lesson {len(LESSONS)}. It does not replace the independent audit in Lesson 12, which is the unit's summative task.",
               "Say before the pretest: “This is not for marks. It shows what you think now, so answer honestly, even if you are guessing. You will take it again at the end of the unit to see how much your thinking has grown.”",
-              "Admission numbers matter. They are how each learner's pretest is matched to their posttest.",
+              "Assessment IDs matter. They are how each learner's pretest is matched to their posttest.",
               "Not tested on paper: making a cell model (Lesson 9), searching for, saving and crediting an image source (Lesson 10), and sketching from a real micrograph. Assess these by observation and with the unit's own records. No calculator is needed.",
               "Items test ideas that were taught in a named lesson and are in the KICD design. The unit also teaches scale bars, the scanning electron microscope, the endoplasmic reticulum and Golgi body, and crediting sources; they are not tested here (the 30-minute paper leaves no room).",
               "The timing is not yet tested with learners. Please note how long learners really take, and tell SeaVuria if 30 minutes is too short or too long."):
