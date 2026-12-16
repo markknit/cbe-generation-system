@@ -28,6 +28,8 @@ sys.path.insert(0, HERE)
 import sources, qr
 from assessment_id import is_valid_assessment_id
 from docx_shapes import Doc
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import attribution_ooxml  # Level 3 footer from config/attribution.yaml (2026-12-16)
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SRC = os.path.join(ROOT, "data/pre_post_assessments/Essential_Mathematics_Indices_v3")
@@ -237,6 +239,8 @@ def draw_page(pg, stage, pi, groups, w2_label, tmp):
                             "Do not write on the codes, the black squares or the empty box at the top right.",
             size=8.5)
     pg.text(40, 275.5, 130, 4.5, f"{TITLE} · {stage} · page {pi} of 2", size=7.5, align="center", color="333333")
+    # Level 3 attribution footer (plain text: a machine-read sheet carries no hyperlinks), below the page line
+    pg.text(20, 281, 170, 4, attribution_ooxml.load()["footer"], size=7, align="center", color="333333")
     if pi == 1:
         pg.text(24, 124.5, 160, 5, "Answers. Fill ONE bubble for each question.", size=10, bold=True)
         for g in groups:

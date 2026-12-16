@@ -29,6 +29,8 @@ For every .docx / .pptx / .html / .pdf under the given paths:
                    before sign-off), the final-only footer/header text;
       final mode : "DRAFT", "To be released under", "is to be released".
   * docx/pptx: every r:id in a checked part resolves in that part's rels.
+Scan answer sheets (capture/ bundles, drawn pages): the footer line must be
+printed on each page as plain text (no hyperlinks on a machine-read sheet).
 Files named *BuildLog* and the teacher index.html are internal/navigation
 pages: forbidden-text rules apply, the footer is not required.
 
@@ -86,6 +88,8 @@ def kind(p):
         return 'credits'
     if '_CBE_LessonSequence.' in n:
         return 'lesson_sequence'
+    if '/capture/' in str(p) and p.suffix.lower() == '.docx':
+        return 'scan_sheet'   # machine-read answer sheet: footer drawn as page text, no hyperlinks
     if 'BuildLog' in n or 'Build_Log' in n or n == 'index.html':
         return 'internal'
     return 'footer'
@@ -177,6 +181,9 @@ def check_docx(p, z, k):
         got = [links for _, links in nonempty[i0:i0 + len(CREDIT_PARAS)]]
         if got != exp:
             fails.append('credits links differ from first-mention rule')
+    elif k == 'scan_sheet':
+        if not any(is_footer_line(t) for t, _ in allp):
+            fails.append('no Level 3 footer line on the scan sheet')
     elif k == 'footer':
         doc = z.read(body).decode('utf-8', 'ignore')
         first_sect = re.search(r'<w:sectPr\b.*?</w:sectPr>', doc, re.S)
