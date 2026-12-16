@@ -10,6 +10,8 @@ The teacher ZIP has 8,446 files and the staff ZIP has 12,801. Both passed `ZipFi
 
 P0 run `20261216T091209Z-P2` refreshed the credits from P1 `527d4697` using the verified `50eba62d9` package. Each manifest changed only the 12 Credits entries (one Word file and one PDF for each of six subjects). The other 8,434 teacher files and 12,789 staff files matched their original SHA-256 digests. Both refreshed ZIPs passed CRC and every archived file matched its manifest SHA-256. P1’s draft attribution checker passed all 12 Credits files in each tree. [Manifest diffs and attribution results](credits_refresh.json)
 
+P0 run `20261216T164448Z-P2` refreshed both local packages from `2f6209831`. The packager removed the leading `Codex_` from 522 filenames in each tree. All file counts, directory paths and payload SHA-256 values matched the baseline after accounting for exactly those renames. Both ZIPs passed `testzip()`, every ZIP member matched its manifest SHA-256, and the filename check found zero failures. [Rename proof and baseline hashes](filename_cleanup.json)
+
 ## Source reconciliation
 
 | Subject | Units | Decks and PDFs each | Lesson-plan files | Pre/post sets | Quick Checks | Standalone CFU sets |

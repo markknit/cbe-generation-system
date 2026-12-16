@@ -39,6 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import stamp_ids  # noqa: E402
 import pdfstamp  # noqa: E402
+from archive_semi_final import normalise_package_names  # noqa: E402
 
 
 ART_DIR = os.environ.get("DECK_ART_DIR") or os.path.join(ROOT, "data", "presentations_art_v5")   # same rule as generators/presentations/lib/art.js
@@ -435,6 +436,7 @@ def main():
             "Sub-strands carry Pre_Post_Tests, Quick_Checks, CFU, Lesson_plans and Presentations.\n"
             "Keep Teacher_only and Teacher_aids with the teacher. CFU worksheets contain answer keys.\n"
             "_json_for_lesson_editor is for the lesson editor.\n", encoding="utf8")
+        normalise_package_names(Path(out))
     else:
         Path(out, "README.txt").write_text(
             "Teacher package. Subject / sub-strand / (PrePost_Exam, Lesson_plans, Presentations).\n"

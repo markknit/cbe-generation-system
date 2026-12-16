@@ -12,6 +12,36 @@ import shutil
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 
+TOOL_NAME = re.compile(r'Codex|Claude|Anthropic|OpenAI|ChatGPT|GPT|Sonnet|Opus', re.I)
+
+
+def check_package_names(paths):
+    failures = sorted(path.as_posix() for path in paths
+                      if any(TOOL_NAME.search(part) for part in path.parts))
+    if failures:
+        raise ValueError(f'Package name check: {len(failures)} FAIL\n' + '\n'.join(failures))
+
+
+def normalise_package_names(tree):
+    """Strip the source filename prefix in a writable package staging tree."""
+    names = []
+    renames = []
+    for source in tree.rglob('*'):
+        target = source
+        if source.is_file() and source.name.startswith('Codex_'):
+            name = source.name.removeprefix('Codex_')
+            if not name or name in ('.', '..'):
+                raise ValueError(f'Invalid package filename after stripping prefix: {source}')
+            target = source.with_name(name)
+            if target.exists() or target.is_symlink():
+                raise ValueError(f'Package filename collision: {source} -> {target}')
+            renames.append((source, target))
+        names.append(target.relative_to(tree))
+    check_package_names(names)
+    for source, target in renames:
+        source.rename(target)
+
+
 def digest(path):
     with path.open('rb') as stream:
         return file_digest(stream, 'sha256').hexdigest()
@@ -38,11 +68,13 @@ def archive(tree, target, manifest):
         expected = {f'{tree.name}/{row["path"]}': row['size'] for row in manifest}
         if len(z.infolist()) != len(manifest) or actual != expected:
             raise ValueError(f'{target.name}: archive inventory differs from directory')
+        check_package_names(Path(name) for name in actual)
         if bad := z.testzip():
             raise ValueError(f'{target.name}: failed CRC at {bad}')
     temp.replace(target)
     return {'path': str(target), 'size': target.stat().st_size,
-            'sha256': digest(target), 'entries': len(manifest), 'testzip': 'PASS'}
+            'sha256': digest(target), 'entries': len(manifest), 'testzip': 'PASS',
+            'name_failures': 0}
 
 
 def summarise(manifest):
@@ -77,6 +109,8 @@ def main():
     staff, teacher, out = (p.resolve() for p in (args.staff, args.teacher, args.out))
     if staff.parent != teacher.parent or staff == teacher or teacher.exists():
         parser.error('the teacher tree must be a new sibling of the staged staff tree')
+    check_package_names(Path(p.name) for p in (staff, teacher))
+    normalise_package_names(staff)
     records = aid_gaps(staff)
     staff_files = entries(staff)
     forbidden = re.compile(r'build[ _-]?log|_data\.json$|PENDING_P1|(?:^|/)capture/', re.I)
