@@ -52,7 +52,14 @@ def entries(tree):
 
 
 def measure(path, tree):
-    return {'path': path.relative_to(tree).as_posix(), 'size': path.stat().st_size, 'sha256': digest(path)}
+    relative = path.relative_to(tree)
+    size = path.stat().st_size
+    record = {'path': relative.as_posix(), 'size': size, 'sha256': digest(path)}
+    if (len(relative.parts) == 6 and relative.parts[2] == 'Presentations'
+            and relative.parent.name == 'Teacher_aids'
+            and re.fullmatch(r'Lesson\d+_TeacherNotes\.pdf', path.name)):
+        record.update(role='teacherNotesPdf', sizeBytes=size)
+    return record
 
 
 def archive(tree, target, manifest):

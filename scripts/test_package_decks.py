@@ -7,8 +7,11 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import archive_semi_final as archives  # noqa: E402
 import package_decks as pk  # noqa: E402
 
 
@@ -90,6 +93,62 @@ class TwoTags(unittest.TestCase):   # --also-tag: the Grade 10 package takes the
     def test_one_tag(self):
         self.assertEqual(pk.duplicate_substrands(self.roots(self.a)), [])
 
+
+
+class TeacherNotesPdf(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.source = self.root / "source_aids"
+        self.source.mkdir()
+        self.tree = self.root / "teacher"
+        self.dest = self.tree / "Essential Mathematics/SS1.2_Indices/Presentations/Lesson_01_Indices/Teacher_aids"
+        self.dest.parent.mkdir(parents=True)
+
+    def test_reuses_pdf_and_records_role_in_archive_manifest(self):
+        docx = self.source / "Lesson1_TeacherNotes.docx"
+        pdf = docx.with_suffix(".pdf")
+        docx.write_bytes(b"teacher notes")
+        pdf.write_bytes(b"exported notes")
+        (self.source / "ReferenceFigures.pdf").write_bytes(b"figure")
+        with patch.object(pk, "export") as export:
+            pk.stage_teacher_aids(self.source, self.dest, 1, include_notes_pdf=True)
+        export.assert_not_called()
+        self.assertEqual((self.dest / docx.name).read_bytes(), docx.read_bytes())
+        archived_pdf = self.dest / pdf.name
+        self.assertEqual(archived_pdf.read_bytes(), pdf.read_bytes())
+        manifest = [archives.measure(p, self.tree) for p in archives.entries(self.tree)]
+        row, = [record for record in manifest if "role" in record]
+        self.assertEqual(row, {"role": "teacherNotesPdf", "path": archived_pdf.relative_to(self.tree).as_posix(),
+                               "size": pdf.stat().st_size, "sizeBytes": pdf.stat().st_size,
+                               "sha256": archives.digest(pdf)})
+        target = self.root / "teacher.zip"
+        archives.archive(self.tree, target, manifest)
+        with ZipFile(target) as archive:
+            self.assertEqual(archive.read("teacher/" + row["path"]), pdf.read_bytes())
+
+    def test_exports_missing_pdf_from_staged_docx(self):
+        notes = "Lesson1_TeacherNotes.docx"
+        (self.source / notes).write_bytes(b"teacher notes")
+
+        def export(documents, out, profile):
+            self.assertEqual(documents, [self.dest / notes])
+            self.assertEqual(profile, Path("/tmp/p2-lo-notes"))
+            pdf = out / "Lesson1_TeacherNotes.pdf"
+            pdf.write_bytes(b"exported notes")
+            return [pdf]
+
+        with patch.object(pk, "export", side_effect=export), patch.object(pk.pdfstamp, "stamp") as stamp:
+            pk.stage_teacher_aids(self.source, self.dest, 1, include_notes_pdf=True)
+        stamp.assert_called_once()
+        self.assertEqual((self.dest / "Lesson1_TeacherNotes.pdf").read_bytes(), b"exported notes")
+        self.assertFalse((self.source / "Lesson1_TeacherNotes.pdf").exists())
+
+    def test_missing_docx_rejects_lesson_even_when_pdf_exists(self):
+        (self.source / "Lesson1_TeacherNotes.pdf").write_bytes(b"orphan copy")
+        with self.assertRaisesRegex(RuntimeError, "Teacher notes missing"):
+            pk.stage_teacher_aids(self.source, self.dest, 1, include_notes_pdf=True)
 
 
 class ReviewPackage(unittest.TestCase):

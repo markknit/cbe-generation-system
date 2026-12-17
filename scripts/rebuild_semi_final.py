@@ -15,6 +15,7 @@ from zipfile import ZipFile
 
 import pdfstamp
 from check_grade10_letters import SLIDE, numbered
+from office_pdf import export
 from stamp_ids import data_for
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,16 +26,6 @@ def command(*args, cwd=ROOT, env=None, allowed=(0,)):
     if result.returncode not in allowed:
         raise RuntimeError(f'{args[0]} {args[1]} ({result.returncode})\n{result.stdout}{result.stderr}')
     return result.stdout
-
-
-def export(documents, out, profile):
-    command('soffice', f'-env:UserInstallation={profile.as_uri()}', '--headless', '--convert-to',
-            'pdf', '--outdir', out, *documents)
-    pdfs = [out / doc.with_suffix('.pdf').name for doc in documents]
-    for pdf in pdfs:
-        if not pdf.is_file():
-            raise RuntimeError(f'LibreOffice did not export {pdf.name}')
-    return pdfs
 
 
 def verify_export(pdf, footer, urls, expected_pages=None):
@@ -77,6 +68,9 @@ def rebuild(spec, data, deck_name, target, env, footer, urls):
             raise ValueError(f'{deck_name}: no teacher aids')
         aid_pdfs = export(docs, scratch, scratch / 'profile')
         aid_pages = sum(verify_export(p, footer, urls) for p in aid_pdfs)
+        notes_pdf = scratch / f'Lesson{number}_TeacherNotes.pdf'
+        pdfstamp.stamp(notes_pdf)
+        notes_pdf.replace(aid_dir / notes_pdf.name)
         figure_pages = verify_export(figures, footer, urls) if figures.exists() else 0
         destination = target / aid_dir.name
         if destination.exists():

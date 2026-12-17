@@ -21,6 +21,7 @@ Legacy layout (Mark, 2026-12-09):
   _json_for_lesson_editor/<Subject>/<SubStrand>/art/<art_id>.png   every picture the sub-strand's specs name (hero.art_id and illustration blocks),
       copied from the final folder the build resolves against (DECK_ART_DIR or data/presentations_art_v5, /final/); micrograph ids
       (micro_*) are the build's data/micrographs/final/<id>.jpg. A named id with no final file stops the packaging (issue 23, Mark 2026-12-11).
+Grade 10 teacher notes are supplied as Word and PDF files in Teacher_aids.
 The pipeline's own folders (data/outputs/presentations_<tag>, data/presentations_specs_<tag>) are left untouched.
 Pre/post: the highest version folder of data/pre_post_assessments/<Subject>_<Sub_strand_name>_v<N> (or the PREPOST_ALIASES stem); the build log is left out (P1's working document); Maths: Core papers only.
 """
@@ -40,6 +41,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import stamp_ids  # noqa: E402
 import pdfstamp  # noqa: E402
 from archive_semi_final import normalise_package_names  # noqa: E402
+from office_pdf import NOTES_PROFILE, export  # noqa: E402
 
 
 ART_DIR = os.environ.get("DECK_ART_DIR") or os.path.join(ROOT, "data", "presentations_art_v5")   # same rule as generators/presentations/lib/art.js
@@ -123,15 +125,29 @@ def cut_pdf(src, first, last, dest):
 
 
 def to_pdf(pptx, dest_dir):
-    with tempfile.TemporaryDirectory(dir=dest_dir, prefix=".lo-profile-") as prof:
-        result = subprocess.run(["soffice", f"-env:UserInstallation={Path(prof).resolve().as_uri()}",
-                                 "--headless", "--convert-to", "pdf", "--outdir", dest_dir, pptx],
-                                capture_output=True, text=True, timeout=300)
-    pdf = os.path.join(dest_dir, os.path.basename(pptx)[:-5] + ".pdf")
-    if result.returncode or not os.path.isfile(pdf):
+    try:
+        with tempfile.TemporaryDirectory(dir=dest_dir, prefix=".lo-profile-") as prof:
+            pdf, = export([Path(pptx)], Path(dest_dir), Path(prof).resolve())
+    except RuntimeError:
         return False
     pdfstamp.stamp(pdf)   # fixed date and trailer ID; lesson IDs are copied from the PPTX keywords
     return True
+
+
+def stage_teacher_aids(source, dest, lesson, include_notes_pdf):
+    if source.is_dir():
+        shutil.copytree(source, dest)
+    if not include_notes_pdf:
+        return
+    notes = dest / f"Lesson{lesson}_TeacherNotes.docx"
+    if not notes.is_file():
+        raise RuntimeError(f"Teacher notes missing: {notes}")
+    pdf = notes.with_suffix(".pdf")
+    if not pdf.is_file() or not pdf.stat().st_size:
+        with tempfile.TemporaryDirectory(dir=dest, prefix=".notes-pdf-") as directory:
+            converted, = export([notes], Path(directory), NOTES_PROFILE)
+            pdfstamp.stamp(converted)
+            converted.replace(pdf)
 
 
 def duplicate_substrands(roots):
@@ -394,9 +410,11 @@ def main():
                                 gaps.append(f"{subj}/{sub} L{ln}: rebuilt PDF missing")
                         elif not a.no_pdf and not to_pdf(deck, pdir):
                             gaps.append(f"{subj}/{sub} L{ln}: PDF export failed")
-                        aids = deck[:-5] + "_aids"
-                        if os.path.isdir(aids):
-                            shutil.copytree(aids, os.path.join(pdir, "Teacher_aids"))
+                        try:
+                            stage_teacher_aids(Path(deck[:-5] + "_aids"), Path(pdir, "Teacher_aids"),
+                                               ln, os.path.basename(grade_dir) == "Grade10")
+                        except RuntimeError as error:
+                            gaps.append(f"{subj}/{sub} L{ln}: {error}")
                         jdir = os.path.join(jroot, subj, sub)
                         os.makedirs(jdir, exist_ok=True)
                         sp = os.path.join(spec_root, subj, sub, f"L{ln}.spec.json")
@@ -434,7 +452,7 @@ def main():
              if a.dry_run else "") +
             "Teacher review package. Credits.docx and Credits.pdf sit at the front of each subject.\n"
             "Sub-strands carry Pre_Post_Tests, Quick_Checks, CFU, Lesson_plans and Presentations.\n"
-            "Keep Teacher_only and Teacher_aids with the teacher. CFU worksheets contain answer keys.\n"
+            "Keep Teacher_only and Teacher_aids with the teacher. Teacher notes (Word and PDF) and CFU worksheets contain answer keys.\n"
             "_json_for_lesson_editor is for the lesson editor.\n", encoding="utf8")
         normalise_package_names(Path(out))
     else:
@@ -442,6 +460,7 @@ def main():
             "Teacher package. Subject / sub-strand / (PrePost_Exam, Lesson_plans, Presentations).\n"
             "Lesson_plans: the sub-strand's lesson sequence, summary table and final explanation (Word and PDF), kept together as one unit.\n"
             "Presentations: one folder per lesson with the presentation (.pptx and .pdf) and a Teacher_aids folder.\n"
+            "Keep Teacher_aids with the teacher. The Word and PDF teacher notes contain answer keys.\n"
             "PrePost_Exam: P1's pre/post set (draft, not teacher-reviewed); the Maths set carries the Core papers only (with P1's Core-only teacher guide).\n"
             "_json_for_lesson_editor holds every json file (deck specs, aids, build logs, layout reports, ids) and, per sub-strand, art/ with every picture the specs name. It is for the lesson-plan editor only.\n"
             + ("Sub-strands with no Presentations folder have no decks yet: they carry PrePost_Exam (where P1 has made one) and Lesson_plans only.\n" if plans_only else "") +
