@@ -23,6 +23,7 @@ The status file for the `presentations` branch (worktree
 | Thread | Status | Notes |
 |---|---|---|
 | Semi-final attribution and package | **Filename cleanup verified locally** | 771 deck/PDF pairs across 73 units. P1 d9952a22 with Credits from 527d4697. Both ZIPs passed CRC and the name check. The 8,446 teacher files and 12,801 staff files each include 522 filename changes with identical payloads. [Handoff, counts and open checks](logs/production_20261212/semi_final_20261216/review.md). |
+| P3 offline test kit, Essential Mathematics 1.2 | **Verified locally** | Eight lessons and seven CFUs in each of r1 and r2. ZIPs and detached manifests in `data/outputs/presentations_p3_test_kit/`. [Importer notes and ZIP hashes](docs/presentations/p3_test_kit/README.md). Next: P3 import, switch and rollback test. |
 | Grade 10 review revision at `c365029f` | **Local packages verified. Review gates open.** | 771 decks, 771 PDFs and 771 teacher notes per ZIP across 73 units. 703 CFUs, 1,406 CFU slides and 219 pre/post copies checked with zero mismatches. Ten changed letters matched in PPTX/PDF/notes. 402/416 automated deck spot and change checks pass, with 14 identical baseline findings. Plant Nutrition L10 still needs source alignment. See the [review checkpoint](logs/production_20261212/reletter_20261215/review.md), [unit commits](logs/production_20261212/reletter_20261215/unit_index.json) and [package verification](logs/production_20261212/reletter_20261215/package_verification.json). Package filenames include `c365029f`. Native PowerPoint, Presenter View and teacher approval remain open. $0 new spend, $276.564 total. |
 | Branch + worktree setup | Done 2026-10-20 | Created from `main` at `805f9738`, pushed to `origin/presentations`; symlinks + `npm install` done; Step 0 passes in the worktree. Each session: `/restart`, then `git merge main`. |
 | Teacher review of example decks | In progress; no longer gates the generator build (Mark 2026-10-21) | 4 examples in `handoff_bundle_2026-09-29/presentation_examples_deferred/` (Bio L2, Chem L4, Maths L4, Physics L2). Generator design waits on this feedback. |
@@ -915,6 +916,12 @@ Majors by type, whole run: timing 29, spoiler 12, fidelity to SoW 12, safety 6, 
 - The superseded L3 author attempt ended cancelled with zero returned usage. All unit, packaging and accounting workers have finished. No extra regeneration or package change was needed.
 - Recorded production spend $276.564. The Part 2 increment was $80.441 against a $150 cap. The increment since the resend checkpoint was $80.076. Session usage not visible. The auxiliary weekly guard last showed 40% used.
 - Both local review ZIPs are ready for P0 to inspect. No push or upload. Open review items are native PowerPoint and Presenter View, teacher approval and the two inherited Predict placements. Check the Specimen L9 timing with the actual classroom layout and class size.
+
+## Updates — 2026-12-15 20:02 UTC — Indices offline fixture for P3
+
+- Built r1 and r2 from the verified `c365029f` Grade 10 teacher archive at P2 `bfc3e388`. Each ZIP contains 42 payloads and the root manifest. The SHA-256 values, file lengths, ZIP inventory and CRC passed in both ZIPs. The four off-Git paths and ZIP hashes are documented in [the kit README](docs/presentations/p3_test_kit/README.md).
+- Matched all seven P1 CFUs to both question and reasoning slides, their P1 phases and both exported PDF pages. Visually checked all 14 CFU pages using GB10 CUDA thumbnails at `data/outputs/presentations_p3_qa_eby_mcqg/`. r1 and r2 differ only in the manifest and Lesson 1 notes. LibreOffice rendered the new r2 line above the original notes with all other rendered words retained and nine pages in each revision.
+- Assembly, hashing, text extraction, LibreOffice, Poppler and ZIP verification ran on CPU. Zero model calls and no push or distribution. Native PowerPoint, Presenter View and teacher review remain open. Session usage not visible. This continuity entry is local because the brief limits the commit to the manifests, README and script.
 
 ## Updates — 2026-12-16 — Semi-final preparation (P0 run 20261216T072358Z-P2)
 
