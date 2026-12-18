@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from office_pdf import NOTES_PROFILE, export
+from office_pdf import export
 from pdfstamp import stamp
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,16 +50,16 @@ def git_blob(path):
     return subprocess.check_output(["git", "show", f"{P1}:{path}"], cwd=ROOT)
 
 
-def read_sources():
-    unit = json.loads(git_blob(f"data/cfu_pilot_2026-12-06/substrands/{MODULE}.json"))
+def read_sources(module=MODULE, unit_id=UNIT_ID):
+    unit = json.loads(git_blob(f"data/cfu_pilot_2026-12-06/substrands/{module}.json"))
     plan = csv.DictReader(StringIO(git_blob(
         "data/p1_to_p2_2026-12-07/CFU_PLACEMENT_PLAN_2026-12-09.csv"
     ).decode("utf-8")))
     placements = {
         (row["lessonId"], int(row["cfuOrderInLesson"])): row
-        for row in plan if row["module"] == MODULE and row["deckStatus"] == "BUILD"
+        for row in plan if row["module"] == module and row["deckStatus"] == "BUILD"
     }
-    require(unit["unitId"] == UNIT_ID, "Unexpected P1 unit ID")
+    require(unit["module"] == module and unit["unitId"] == unit_id, "Unexpected P1 unit identity")
     require(len(placements) == len(unit["cfus"]), "P1 CFU and placement counts differ")
     return unit, placements
 
@@ -68,12 +68,12 @@ def file_record(path, contents):
     return {"path": path, "sha256": hashlib.sha256(contents).hexdigest(), "sizeBytes": len(contents)}
 
 
-def source_payload(source_archive, unit):
+def source_payload(source_archive, unit, source_prefix=SOURCE_PREFIX, source_count=42):
     files = {}
     lessons = []
     with ZipFile(source_archive) as archive:
-        members = [name.removeprefix(SOURCE_PREFIX) for name in archive.namelist()
-                   if name.startswith(SOURCE_PREFIX) and not name.endswith("/")]
+        members = [name.removeprefix(source_prefix) for name in archive.namelist()
+                   if name.startswith(source_prefix) and not name.endswith("/")]
         for lesson in unit["lessons"]:
             number = lesson["lesson"]
             prefix = f"Lesson_{number:02d}_"
@@ -91,7 +91,7 @@ def source_payload(source_archive, unit):
                     role = {".pptx": "deck", ".pdf": "pdf"}[Path(name).suffix]
                 path = f"lessons/{name}"
                 require(path not in files, f"Duplicate source member {name}")
-                files[path] = archive.read(SOURCE_PREFIX + name)
+                files[path] = archive.read(source_prefix + name)
                 record = file_record(path, files[path])
                 if role == "aid":
                     manifest_lesson["aids"].append(record)
@@ -101,7 +101,7 @@ def source_payload(source_archive, unit):
             require(set(manifest_lesson["files"]) == {"deck", "pdf", "teacherNotes"},
                     f"Incomplete source lesson {number}")
             lessons.append(manifest_lesson)
-    require(len(files) == len(members) == 42, "Unexpected Indices payload inventory")
+    require(len(files) == len(members) == source_count, "Unexpected source payload inventory")
     return files, lessons
 
 
@@ -134,26 +134,39 @@ def find_cfus(read_file, lessons, unit, placements):
 
         deck = lesson["files"]["deck"]["path"]
         slides = []
+        visible_pages = []
+        visible_count = 0
         for number, root in presentation_slides(read_file(deck)):
+            visible = root.get("show") != "0"
+            visible_count += visible
             strings = [node.text for node in root.iter(TEXT_NS + "t")]
             if cfu["question"] not in strings:
                 continue
             part = PART_LABELS[len(slides)] if len(slides) < len(PART_LABELS) else None
-            require(root.get("show") != "0" and phase in strings and part in strings,
+            require(visible and phase in strings and part in strings,
                     f"Unexpected CFU content on {deck} slide {number}")
             if part == PART_LABELS[0]:
                 options = [value for value in strings if value in cfu["options"]]
                 require(options == cfu["options"], f"CFU options out of order on {deck} slide {number}")
             slides.append(number)
+            visible_pages.append(visible_count)
         require(len(slides) == 2 and slides[1] == slides[0] + 1,
                 f"Missing adjacent CFU slides in {deck}")
 
         pdf = read_file(lesson["files"]["pdf"]["path"])
-        pages = subprocess.check_output(["pdftotext", "-raw", "-", "-"], input=pdf).decode("utf-8")
-        pdf_pages = [i for i, page in enumerate(pages.split("\f"), 1)
-                     if cfu["question"] in " ".join(page.split())]
-        require(len(pdf_pages) == 2 and pdf_pages[1] == pdf_pages[0] + 1,
-                f"CFU question missing from the PDF for {deck}")
+        text = subprocess.check_output(["pdftotext", "-raw", "-", "-"], input=pdf).decode("utf-8")
+        pages = [" ".join(page.split()) for page in text.removesuffix("\f").split("\f")]
+        question = " ".join(cfu["question"].split())
+        pdf_pages = [i for i, page in enumerate(pages, 1) if question in page]
+        require(len(pages) == visible_count and pdf_pages == visible_pages,
+                f"CFU PDF page positions differ from the visible slide positions for {deck}")
+        for number, part in zip(pdf_pages, PART_LABELS, strict=True):
+            require(part in pages[number - 1] and phase in pages[number - 1],
+                    f"CFU part label or phase missing from {deck} PDF page {number}")
+        after_question = pages[pdf_pages[0] - 1].partition(question)[2]
+        for option in cfu["options"]:
+            _, match, after_question = after_question.partition(" ".join(option.split()))
+            require(match, f"CFU PDF options missing or out of order for {deck}")
         entries.append({"cfuId": f"C{index}", "lessonId": lesson_id, "deck": deck,
                         "slideNumbers": slides, "pdfPageNumbers": pdf_pages, "phase": phase})
     return entries
@@ -179,7 +192,7 @@ def build_notes_pdfs(lessons, payload, scratch):
         document = scratch / Path(path).name
         document.write_bytes(payload[path])
         documents.append(document)
-    pdfs = export(documents, scratch, NOTES_PROFILE)
+    pdfs = export(documents, scratch, scratch.resolve() / "lo_profile")
     for pdf in pdfs:
         stamp(pdf)
     return {pdf.name: pdf.read_bytes() for pdf in pdfs}
@@ -194,23 +207,29 @@ def check_notes_pdf(contents, original, lesson, path):
     first = root.find("{*}body/{*}p")
     heading = "".join(node.text or "" for node in first.iterfind(".//{*}t")) if first is not None else ""
     text = subprocess.check_output(["pdftotext", "-raw", "-", "-"], input=contents).decode("utf-8")
-    text = " ".join(text.split())
-    require(any(candidate and candidate in text for candidate in (lesson["title"], heading)),
-            f"Lesson title or opening heading missing from {path}")
+    first_page = " ".join(text.split("\f", 1)[0].split())
+    for candidate in (heading, lesson["title"]):
+        require(candidate and " ".join(candidate.split()) in first_page,
+                f"Lesson title or opening heading missing from the first page of {path}")
 
 
 def revision_three(r1, payload, read_pdf):
     manifest = deepcopy(r1)
     manifest.update(releaseId=f"{MODULE}-r3", version="r3", buildDate=R3_BUILD_DATE)
+    pdfs = add_notes_pdfs(manifest["lessons"], payload, read_pdf)
+    return manifest, pdfs
+
+
+def add_notes_pdfs(lessons, payload, read_pdf):
     pdfs = {}
-    for lesson in manifest["lessons"]:
+    for lesson in lessons:
         notes_path = lesson["files"]["teacherNotes"]["path"]
         path = Path(notes_path).with_suffix(".pdf").as_posix()
         data = read_pdf(path)
         check_notes_pdf(data, payload[notes_path], lesson, path)
         lesson["files"]["teacherNotesPdf"] = file_record(path, data)
         pdfs[path] = data
-    return manifest, pdfs
+    return pdfs
 
 
 def manifest_bytes(manifest):
@@ -232,7 +251,7 @@ def write_release(folder, manifest, payload):
     (folder / f"{release_id}.manifest.json").write_bytes(manifest_data)
 
 
-def verify_release(folder, expected, unit, placements):
+def verify_release(folder, expected, unit, placements, *, reference=None, pinned_sha256=None):
     release_id = expected["releaseId"]
     zip_path = folder / f"{release_id}.zip"
     with ZipFile(zip_path) as archive:
@@ -240,8 +259,8 @@ def verify_release(folder, expected, unit, placements):
         data = archive.read("manifest.json")
         require(data == (folder / f"{release_id}.manifest.json").read_bytes()
                 == manifest_bytes(expected), f"Manifest mismatch for {release_id}")
-        if expected["version"] == "r3" and R3_REFERENCE.exists():
-            require(data == R3_REFERENCE.read_bytes(), f"Reference manifest mismatch for {release_id}")
+        if reference is not None and reference.exists():
+            require(data == reference.read_bytes(), f"Reference manifest mismatch for {release_id}")
         manifest = json.loads(data)
         listed = records(manifest)
         paths = ["manifest.json", *(record["path"] for record in listed)]
@@ -254,13 +273,31 @@ def verify_release(folder, expected, unit, placements):
                 f"Incorrect CFU slide mapping for {release_id}")
     with zip_path.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
-    pinned = PINNED_ZIPS.get(expected["version"])
-    require(pinned is None or digest == pinned, f"Pinned ZIP checksum mismatch for {release_id}")
+    require(pinned_sha256 is None or digest == pinned_sha256,
+            f"Pinned ZIP checksum mismatch for {release_id}")
     return digest
 
 
 def print_verification(folder, manifest, unit, placements):
-    print(f'{verify_release(folder, manifest, unit, placements)}  {manifest["releaseId"]}.zip')
+    version = manifest["version"]
+    digest = verify_release(
+        folder, manifest, unit, placements,
+        reference=R3_REFERENCE if version == "r3" else None,
+        pinned_sha256=PINNED_ZIPS.get(version),
+    )
+    print(f'{digest}  {manifest["releaseId"]}.zip')
+
+
+def publish_release(staged, output, release_id):
+    # Publish both verified files without overwriting an existing fixture.
+    manifest = output / f"{release_id}.manifest.json"
+    zip_path = output / f"{release_id}.zip"
+    os.link(staged / manifest.name, manifest)
+    try:
+        os.link(staged / zip_path.name, zip_path)
+    except OSError:
+        manifest.unlink()
+        raise
 
 
 def run(source_archive, output, verify_only):
@@ -314,13 +351,7 @@ def run(source_archive, output, verify_only):
         write_release(staged, r3, {**payload, **pdfs})
         print_verification(staged, r3, unit, placements)
         if existing:
-            # Each member is published without overwriting an existing fixture.
-            os.link(staged / r3_manifest.name, r3_manifest)
-            try:
-                os.link(staged / r3_zip.name, r3_zip)
-            except OSError:
-                r3_manifest.unlink()
-                raise
+            publish_release(staged, output, r3_id)
         else:
             staged.rename(output)
 

@@ -1,4 +1,6 @@
-# P3 offline test kit | Essential Mathematics 1.2
+# P3 offline test kit
+
+## Essential Mathematics 1.2
 
 Use these teacher-side fixtures to test importing, switching and rolling back
 the Grade 10 Indices unit in the offline workspace. The ZIPs and their detached
@@ -28,7 +30,7 @@ SHA-256 `523cb9d46a326b38437bd6f284ab8c1879ec8ec250b800f2f399253f746f0ef1`.
 | `releaseId`, `version` | Immutable fixture identifier and revision, e.g. `essmath_1_2-r1` and `r1`. Use the same `module` across revisions when switching active releases. |
 | `buildDate`, `sourceCommits` | UTC date (YYYY-MM-DD) and full P1/P2 Git commit hashes for the source content and Grade 10 packaging checkpoint. |
 | `module`, `unitId`, `unitTitle`, `subject`, `grade` | P1 unit identity and workspace labels. |
-| `prePostUnitId` | `ARES-U-C1DF7840`, the join to the separately supplied P1 PRE/POST bundle. |
+| `prePostUnitId` | Join to the separately supplied P1 PRE/POST bundle. Indices uses `ARES-U-C1DF7840` and Introduction to Biology uses `ARES-U-2JW95QHF`. |
 | `lessons[]` | P1 `lessonId`, `lessonNumber`, `title`, file records in `files` (`deck`, `pdf`, `teacherNotes`, and optional `teacherNotesPdf`), and `aids[]` file records. |
 | Each file record | ZIP-root-relative POSIX `path`, lowercase hex `sha256`, and integer `sizeBytes` of the uncompressed file. The records cover every ZIP member except `manifest.json`. |
 | `cfus[]` | Lesson-scoped `cfuId` and P1 `lessonId`, the `deck` path, ordered one-based `slideNumbers` (question then reasoning), corresponding one-based `pdfPageNumbers`, and the P1 `phase` tag. The two slides repeat the original prompt. |
@@ -58,3 +60,45 @@ manifest, page counts and opening text in each notes PDF. Run the same
 command without `--verify` to add r3 to a verified r1/r2 output directory.
 The detached manifests also provide exact digests for offline import
 without access to the P2 checkout.
+
+## Biology 1.1 · Introduction to Biology
+
+`bio_1_1-r1` is a Grade 10 fixture for P3's private lab host. It is the
+smallest Biology unit in the same verified Grade 10 teacher archive as
+Indices, from P1 `c365029f` and P2 `bfc3e388`. The archive has all six
+decks, their slide PDFs and Word teacher notes, and one placed CFU per lesson.
+All six CFUs are in the P1 `OBSERVE` phase. The archive's P1 v2 pre/post
+teacher guide gives the join `ARES-U-2JW95QHF`, which also identifies the unit.
+
+The fixture adds one `teacherNotesPdf` beside each Word notes file. It
+contains 48 payloads and the root manifest. The existing 42 payloads match
+the teacher archive byte for byte. Notes and aids can contain teacher keys
+and must stay in teacher access.
+
+| Artifact under `data/outputs/presentations_p3_test_kit/` | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `bio_1_1-r1.zip` | 36,394,416 | `ee2386e354a2720db8451d9f59132d2f9fd3460cc1916906bcaa804f6c5740f5` |
+| `bio_1_1-r1.manifest.json` | 16,723 | `53d47c3cb0afc51493acc9d2c655d997a1f912762e21f4b94fc441293a105294` |
+
+| Lesson | CFU PPTX slides | CFU PDF pages | Notes PDF page count |
+| ---: | --- | --- | ---: |
+| 1 | 13, 14 | 10, 11 | 11 |
+| 2 | 10, 11 | 7, 8 | 10 |
+| 3 | 20, 21 | 17, 18 | 15 |
+| 4 | 13, 14 | 10, 11 | 10 |
+| 5 | 14, 15 | 11, 12 | 11 |
+| 6 | 11, 12 | 8, 9 | 11 |
+
+Run `python3 scripts/build_p3_biology_test_kit.py` to build the fixture and
+add `--verify` to check the existing files. Use `--output` for a repeat build
+in a separate directory. The build uses `office_pdf.py` with an isolated
+LibreOffice profile and the same PDF stamping as Indices r3.
+
+Biology r1 and Indices r1–r3 passed `--verify`. A fresh build reproduced
+all four ZIPs and detached manifests byte for byte. The Biology check
+matched every manifest record to its ZIP payload and matched all 12 CFU
+slides to their PDF pages. All six notes PDFs opened with their lesson
+titles and headings on page one. The Lesson 1 CFU question (slide PDF page
+10) and notes PDF page 1 were visually inspected using CUDA-resampled
+images. LibreOffice conversion, Poppler rendering and text extraction,
+ZIP work and hashing used CPU.
