@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build or verify P3's Grade 10 Introduction to Biology test fixture."""
+"""Build or verify P3's Grade 10 Introduction to Biology test releases."""
 
 import argparse
 import re
@@ -11,14 +11,16 @@ from zipfile import ZipFile
 from build_p3_indices_test_kit import (
     DEFAULT_OUTPUT, P1, P2, ROOT, SOURCE_ARCHIVE, add_notes_pdfs,
     build_notes_pdfs, find_cfus, git_blob, publish_release, read_sources,
-    require, source_payload, verify_release, write_release,
+    read_unit_documents, release_present, require, source_payload,
+    unit_document_release, verify_release, write_release,
 )
 
 MODULE = "bio_1_1"
 UNIT_ID = "ARES-U-2JW95QHF"
 RELEASE_ID = f"{MODULE}-r1"
 BUILD_DATE = "2026-12-18"
-UNIT_PREFIX = "Teacher_package/Biology/SS1.1_Introduction_to_Biology/"
+UNIT_PATH = "Biology/SS1.1_Introduction_to_Biology"
+UNIT_PREFIX = f"Teacher_package/{UNIT_PATH}/"
 REFERENCE = ROOT / f"docs/presentations/p3_test_kit/{RELEASE_ID}.manifest.json"
 
 
@@ -50,14 +52,12 @@ def run(source_archive, output, verify_only):
         "lessons": lessons, "cfus": find_cfus(payload.__getitem__, lessons, unit, placements),
     }
     archive_path = output / f"{RELEASE_ID}.zip"
-    detached = output / f"{RELEASE_ID}.manifest.json"
-    if verify_only:
+    has_r2 = release_present(output, f"{MODULE}-r2")
+    if verify_only or has_r2 or release_present(output, RELEASE_ID):
         with ZipFile(archive_path) as archive:
             add_notes_pdfs(lessons, payload, archive.read)
         digest = verify_release(output, manifest, unit, placements, reference=REFERENCE)
     else:
-        require(not (archive_path.exists() or detached.exists()),
-                f"{RELEASE_ID} already exists in {output}. Use --verify or choose a new directory.")
         output.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=output.parent, prefix=".p3-biology-") as temporary:
             scratch = Path(temporary).resolve()
@@ -69,6 +69,13 @@ def run(source_archive, output, verify_only):
             digest = verify_release(staged, manifest, unit, placements, reference=REFERENCE)
             publish_release(staged, output, RELEASE_ID)
     print(f"{digest}  {archive_path.name}")
+
+    if not verify_only or has_r2:
+        with ZipFile(source_archive) as archive:
+            documents, files = read_unit_documents(
+                UNIT_PATH, 4, archive=archive, archive_prefix=f"{UNIT_PREFIX}Lesson_plans/",
+            )
+        unit_document_release(output, manifest, "r2", unit, placements, documents, files, verify_only)
 
 
 if __name__ == "__main__":

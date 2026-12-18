@@ -27,6 +27,19 @@ MODULE = "essmath_1_2"
 UNIT_ID = "ARES-U-C1DF7840"
 BUILD_DATE = "2026-12-15"
 R3_BUILD_DATE = "2026-12-17"
+UNIT_DOCUMENT_BUILD_DATE = "2026-12-18"
+INDICES_UNIT = "Essential_Mathematics/SS1.2_Indices"
+UNIT_DOCUMENT_ROLES = (
+    ("lessonSequence", "_CBE_LessonSequence"),
+    ("compactTeacherGuide", "_CompactTeacherGuide"),
+    ("finalAssessment", "_FinalExplanation"),
+    ("finalAssessmentTeacherKey", "_FinalExplanation_TeacherKey"),
+    ("summaryTable", "_SummaryTable"),
+    ("studentSummaryTable", "_StudentSummaryTable"),
+    ("studentMaterials", "_StudentMaterials"),
+    ("materialsTeacherKey", "_MaterialsTeacherKey"),
+    ("assessmentMaterials", "_AssessmentMaterials"),
+)
 PINNED_ZIPS = {
     "r1": "03109272dfa4968b1204df208a0cddf071f6be11ded54f5380cb02dc8fd9efc9",
     "r2": "a71b339e70bfe7cec207dd8dfb0e5b05bdae7f45dd9a2e65a7048929ca66286f",
@@ -34,7 +47,7 @@ PINNED_ZIPS = {
 SOURCE_ARCHIVE = ROOT / "data/outputs/presentations_grade10_c365029f_teacher_package.zip"
 SOURCE_PREFIX = "Teacher_package/Essential Mathematics/SS1.2_Indices/Presentations/"
 DEFAULT_OUTPUT = ROOT / "data/outputs/presentations_p3_test_kit"
-R3_REFERENCE = ROOT / "docs/presentations/p3_test_kit/essmath_1_2-r3.manifest.json"
+REFERENCES = ROOT / "docs/presentations/p3_test_kit"
 REL_NS = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 TEXT_NS = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 PART_LABELS = ("PART 1 OF 2: ANSWER", "PART 2 OF 2: REASON")
@@ -66,6 +79,39 @@ def read_sources(module=MODULE, unit_id=UNIT_ID):
 
 def file_record(path, contents):
     return {"path": path, "sha256": hashlib.sha256(contents).hexdigest(), "sizeBytes": len(contents)}
+
+
+def read_unit_documents(unit_path, expected_count, *, archive=None, archive_prefix=""):
+    by_role = {role: {} for role, _ in UNIT_DOCUMENT_ROLES}
+    payload = {}
+    for kind, directory in (("pdf", "PDF/"), ("docx", "")):
+        prefix = f"data/outputs/v2/{directory}{unit_path}/"
+        paths = subprocess.check_output(
+            ["git", "ls-tree", "--name-only", "-z", P1, "--", prefix], cwd=ROOT,
+        ).decode("utf-8").split("\0")
+        for source in filter(None, paths):
+            name = Path(source)
+            if name.suffix != f".{kind}":
+                continue
+            for role, suffix in UNIT_DOCUMENT_ROLES:
+                if name.stem.endswith(suffix):
+                    require(kind not in by_role[role], f"Duplicate {role} {kind} in {prefix}")
+                    data = git_blob(source)
+                    if archive is not None:
+                        archived = archive.read(archive_prefix + name.name)
+                        if archived == data:
+                            data = archived
+                        else:
+                            print(f"{name.name}: archive differs from P1; using pinned blob")
+                    path = f"unit/{name.name}"
+                    payload[path] = data
+                    by_role[role][kind] = file_record(path, data)
+                    break
+
+    documents = [{"role": role, **files} for role, files in by_role.items() if files]
+    require(len(documents) == expected_count and all("pdf" in doc for doc in documents),
+            f"Unexpected P1 unit document inventory for {unit_path}")
+    return documents, payload
 
 
 def source_payload(source_archive, unit, source_prefix=SOURCE_PREFIX, source_count=42):
@@ -198,10 +244,15 @@ def build_notes_pdfs(lessons, payload, scratch):
     return {pdf.name: pdf.read_bytes() for pdf in pdfs}
 
 
-def check_notes_pdf(contents, original, lesson, path):
+def pdf_page_count(contents, path):
     info = subprocess.check_output(["pdfinfo", "-"], input=contents).decode("utf-8")
     count = re.search(r"^Pages:\s+(\d+)\s*$", info, re.MULTILINE)
     require(count and int(count[1]) > 0, f"No pages in {path}")
+    return int(count[1])
+
+
+def check_notes_pdf(contents, original, lesson, path):
+    pdf_page_count(contents, path)
     with ZipFile(BytesIO(original)) as docx:
         root = ET.fromstring(docx.read("word/document.xml"))
     first = root.find("{*}body/{*}p")
@@ -237,8 +288,11 @@ def manifest_bytes(manifest):
 
 
 def records(manifest):
-    return [item for lesson in manifest["lessons"]
-            for item in [*lesson["files"].values(), *lesson["aids"]]]
+    lessons = [item for lesson in manifest["lessons"]
+               for item in [*lesson["files"].values(), *lesson["aids"]]]
+    documents = [doc[kind] for doc in manifest.get("unitDocuments", [])
+                 for kind in ("pdf", "docx") if kind in doc]
+    return lessons + documents
 
 
 def write_release(folder, manifest, payload):
@@ -251,7 +305,8 @@ def write_release(folder, manifest, payload):
     (folder / f"{release_id}.manifest.json").write_bytes(manifest_data)
 
 
-def verify_release(folder, expected, unit, placements, *, reference=None, pinned_sha256=None):
+def verify_release(folder, expected, unit, placements, *, reference=None, pinned_sha256=None,
+                   unit_payload=None):
     release_id = expected["releaseId"]
     zip_path = folder / f"{release_id}.zip"
     with ZipFile(zip_path) as archive:
@@ -268,7 +323,15 @@ def verify_release(folder, expected, unit, placements, *, reference=None, pinned
                 f"ZIP member list mismatch for {release_id}")
         for record in listed:
             path = record["path"]
-            require(record == file_record(path, archive.read(path)), f"Checksum or size mismatch for {path}")
+            contents = archive.read(path)
+            require(record == file_record(path, contents), f"Checksum or size mismatch for {path}")
+            if unit_payload is not None:
+                if path in unit_payload:
+                    require(contents == unit_payload[path], f"P1 bytes differ for {path}")
+                if path.endswith(".pdf"):
+                    pages = pdf_page_count(contents, path)
+                    if path in unit_payload:
+                        print(f"{release_id}: {path} (pages: {pages})")
         require(find_cfus(archive.read, manifest["lessons"], unit, placements) == manifest["cfus"],
                 f"Incorrect CFU slide mapping for {release_id}")
     with zip_path.open("rb") as stream:
@@ -282,7 +345,7 @@ def print_verification(folder, manifest, unit, placements):
     version = manifest["version"]
     digest = verify_release(
         folder, manifest, unit, placements,
-        reference=R3_REFERENCE if version == "r3" else None,
+        reference=REFERENCES / f'{manifest["releaseId"]}.manifest.json',
         pinned_sha256=PINNED_ZIPS.get(version),
     )
     print(f'{digest}  {manifest["releaseId"]}.zip')
@@ -298,6 +361,36 @@ def publish_release(staged, output, release_id):
     except OSError:
         manifest.unlink()
         raise
+
+
+def release_present(output, release_id):
+    return any((output / f"{release_id}{suffix}").exists()
+               for suffix in (".zip", ".manifest.json"))
+
+
+def unit_document_release(output, base, version, unit, placements, documents, payload, verify_only):
+    manifest = dict(base)
+    release_id = f'{base["module"]}-{version}'
+    manifest.update(releaseId=release_id, version=version, buildDate=UNIT_DOCUMENT_BUILD_DATE)
+    cfus = manifest.pop("cfus")
+    manifest["unitDocuments"] = documents
+    manifest["cfus"] = cfus
+    reference = REFERENCES / f"{release_id}.manifest.json"
+    if verify_only:
+        digest = verify_release(output, manifest, unit, placements, reference=reference,
+                                unit_payload=payload)
+    else:
+        require(not release_present(output, release_id),
+                f"{release_id} already exists in {output}. Use --verify or choose a new directory.")
+        with ZipFile(output / f'{base["releaseId"]}.zip') as archive:
+            previous = {item["path"]: archive.read(item["path"]) for item in records(base)}
+        with TemporaryDirectory(dir=output.parent, prefix=".p3-unit-documents-") as temporary:
+            staged = Path(temporary)
+            write_release(staged, manifest, {**previous, **payload})
+            digest = verify_release(staged, manifest, unit, placements, reference=reference,
+                                    unit_payload=payload)
+            publish_release(staged, output, release_id)
+    print(f"{digest}  {release_id}.zip")
 
 
 def run(source_archive, output, verify_only):
@@ -323,37 +416,40 @@ def run(source_archive, output, verify_only):
 
     r3_id = f"{MODULE}-r3"
     r3_zip = output / f"{r3_id}.zip"
-    r3_manifest = output / f"{r3_id}.manifest.json"
     existing = output.exists()
     if verify_only or existing:
         for manifest in (r1, r2):
             print_verification(output, manifest, unit, placements)
-    if verify_only:
-        if r3_zip.exists() or r3_manifest.exists():
-            with ZipFile(r3_zip) as archive:
-                r3, _ = revision_three(r1, payload, archive.read)
-            print_verification(output, r3, unit, placements)
-        return
 
-    require(not (r3_zip.exists() or r3_manifest.exists()),
-            f"{r3_id} already exists in {output}. Use --verify or choose a new directory.")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=output.parent, prefix=".p3-indices-") as temporary:
-        scratch = Path(temporary)
-        staged = scratch / "release"
-        staged.mkdir()
-        if not existing:
-            for manifest, contents in ((r1, payload), (r2, revised)):
-                write_release(staged, manifest, contents)
-                print_verification(staged, manifest, unit, placements)
-        generated = build_notes_pdfs(lessons, payload, scratch)
-        r3, pdfs = revision_three(r1, payload, lambda path: generated[Path(path).name])
-        write_release(staged, r3, {**payload, **pdfs})
-        print_verification(staged, r3, unit, placements)
-        if existing:
-            publish_release(staged, output, r3_id)
-        else:
-            staged.rename(output)
+    has_r4 = release_present(output, f"{MODULE}-r4")
+    if release_present(output, r3_id) or has_r4:
+        with ZipFile(r3_zip) as archive:
+            r3, _ = revision_three(r1, payload, archive.read)
+        print_verification(output, r3, unit, placements)
+    elif verify_only:
+        return
+    else:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=output.parent, prefix=".p3-indices-") as temporary:
+            scratch = Path(temporary)
+            staged = scratch / "release"
+            staged.mkdir()
+            if not existing:
+                for manifest, contents in ((r1, payload), (r2, revised)):
+                    write_release(staged, manifest, contents)
+                    print_verification(staged, manifest, unit, placements)
+            generated = build_notes_pdfs(lessons, payload, scratch)
+            r3, pdfs = revision_three(r1, payload, lambda path: generated[Path(path).name])
+            write_release(staged, r3, {**payload, **pdfs})
+            print_verification(staged, r3, unit, placements)
+            if existing:
+                publish_release(staged, output, r3_id)
+            else:
+                staged.rename(output)
+
+    if not verify_only or has_r4:
+        documents, files = read_unit_documents(INDICES_UNIT, 9)
+        unit_document_release(output, r3, "r4", unit, placements, documents, files, verify_only)
 
 
 if __name__ == "__main__":
